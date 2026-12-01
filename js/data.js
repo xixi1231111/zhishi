@@ -3,7 +3,7 @@
    - INGREDIENT_ALIASES : 食材别名词典（语义归一化）
    - COMMON_INGREDIENTS : 常见食材快捷标签
    - TASTE_OPTIONS / GOAL_OPTIONS : 偏好选项
-   - RECIPES : 食谱知识库（90 道家常菜）
+   - RECIPES : 食谱知识库（98 道家常菜）
    ============================================================ */
 
 // 食材别名 -> 标准名
@@ -64,6 +64,8 @@ const INGREDIENT_ALIASES = {
   '火腿': '火腿', '香菜': '香菜', '芫荽': '香菜',
   '芝麻': '芝麻', '红枣': '红枣', '蜂蜜': '蜂蜜', '秋葵': '秋葵',
   '芦笋': '芦笋', '莴笋': '莴笋', '豌豆': '豌豆', '芋头': '芋头',
+  '米线': '米线', '米粉': '米粉', '河粉': '河粉', '年糕': '年糕',
+  '米粉丝': '米粉', '乾米粉': '米粉', '沙河粉': '河粉', '粉皮': '河粉',
   '鱼肉': '鱼肉'
 };
 
@@ -83,6 +85,7 @@ function normalizeIngredient(raw) {
 const COMMON_INGREDIENTS = [
   // 主食
   '米饭', '面条', '馒头', '面粉', '小米', '燕麦', '玉米', '红薯', '南瓜', '土豆', '粉丝', '全麦面包',
+  '米粉', '米线', '河粉', '年糕',
   // 肉蛋水产
   '鸡蛋', '鸡肉', '鸡翅', '猪肉', '牛肉', '羊肉', '鱼肉', '三文鱼', '带鱼', '虾', '鱿鱼', '蛤蜊', '火腿', '皮蛋',
   // 豆奶坚果
@@ -930,6 +933,78 @@ const RECIPES = [
     nutrition: {kcal: 390, protein: 32, carb: 12, fat: 24},
     steps: ['羊肉切块冷水焯水去浮沫。','加姜片料酒，小火炖 50 分钟。','下萝卜块再炖 20 分钟，撒葱花调味。'],
     tip: '炖羊肉时不要过早加盐，否则肉质容易发硬。'
+  },
+  {
+    id: 'r91', name: '青菜肉丝米粉', emoji: '🍜', cover: 'linear-gradient(135deg,#eef3e2,#d4e4bd)',
+    ingredients: [{name:'米粉',amount:'200g'},{name:'猪肉',amount:'120g'},{name:'白菜',amount:'150g'},{name:'香菇',amount:'4朵'}],
+    staples: [{name:'生抽',amount:'2勺'},{name:'葱花',amount:'少许'}],
+    taste: ['家常','咸鲜'], goals: ['均衡','快手'], time: 18, difficulty: '简单',
+    nutrition: {kcal: 465, protein: 20, carb: 68, fat: 13},
+    steps: ['米粉温水泡软，肉丝加生抽淀粉腌 10 分钟。','热油滑炒肉丝，下香菇白菜炒软。','加水煮开，下米粉煮 3 分钟，调味撒葱花。'],
+    tip: '米粉提前泡软，下锅后煮 3 分钟即可，久煮易断。'
+  },
+  {
+    id: 'r92', name: '番茄鸡蛋米粉', emoji: '🍅', cover: 'linear-gradient(135deg,#ffe7d1,#ffd0b0)',
+    ingredients: [{name:'米粉',amount:'200g'},{name:'西红柿',amount:'2个'},{name:'鸡蛋',amount:'2个'}],
+    staples: [{name:'葱花',amount:'少许'},{name:'白糖',amount:'1小勺'}],
+    taste: ['家常','咸鲜'], goals: ['素食','快手','均衡'], time: 15, difficulty: '简单',
+    nutrition: {kcal: 420, protein: 14, carb: 70, fat: 10},
+    steps: ['米粉泡软，番茄切块，鸡蛋打散。','蛋液炒凝固盛出，番茄炒出沙汁。','加水煮开下米粉煮 3 分钟，倒回鸡蛋调味。'],
+    tip: '番茄加少许白糖能中和酸味，汤底更鲜。'
+  },
+  {
+    id: 'r93', name: '牛肉米线', emoji: '🍲', cover: 'linear-gradient(135deg,#f5e6d6,#e2c9ae)',
+    ingredients: [{name:'米线',amount:'200g'},{name:'牛肉',amount:'150g'},{name:'豆芽',amount:'100g'},{name:'姜',amount:'3片'}],
+    staples: [{name:'生抽',amount:'2勺'},{name:'料酒',amount:'1勺'}],
+    taste: ['咸鲜','家常'], goals: ['增肌','均衡'], time: 25, difficulty: '中等',
+    nutrition: {kcal: 510, protein: 32, carb: 72, fat: 12},
+    steps: ['牛肉切片加生抽料酒淀粉腌 15 分钟。','米线泡软，姜片煮水成汤底。','下米线煮 3 分钟，加牛肉片烫熟，放豆芽调味。'],
+    tip: '牛肉片最后下锅，烫至变色即可，久煮会老。'
+  },
+  {
+    id: 'r94', name: '酸辣米粉', emoji: '🌶️', cover: 'linear-gradient(135deg,#ffe3d3,#ffc3a6)',
+    ingredients: [{name:'米粉',amount:'200g'},{name:'胡萝卜',amount:'半根'},{name:'豆芽',amount:'100g'},{name:'干辣椒',amount:'3个'}],
+    staples: [{name:'醋',amount:'2勺'},{name:'生抽',amount:'1勺'}],
+    taste: ['酸辣','香辣'], goals: ['素食','快手'], time: 15, difficulty: '简单',
+    nutrition: {kcal: 425, protein: 8, carb: 80, fat: 8},
+    steps: ['米粉泡软，胡萝卜切丝，豆芽洗净。','干辣椒爆香，下蔬菜炒断生。','加水和米粉煮 3 分钟，加醋生抽调味。'],
+    tip: '醋分两次加，出锅前再补一点，酸味更立体。'
+  },
+  {
+    id: 'r95', name: '干炒河粉', emoji: '🍝', cover: 'linear-gradient(135deg,#f4ecda,#e0d0ae)',
+    ingredients: [{name:'河粉',amount:'250g'},{name:'牛肉',amount:'120g'},{name:'豆芽',amount:'100g'},{name:'鸡蛋',amount:'1个'}],
+    staples: [{name:'生抽',amount:'2勺'},{name:'蚝油',amount:'1勺'}],
+    taste: ['咸鲜','家常'], goals: ['均衡','快手'], time: 15, difficulty: '中等',
+    nutrition: {kcal: 540, protein: 24, carb: 78, fat: 16},
+    steps: ['河粉抖散，牛肉切片腌制，鸡蛋打散。','热锅炒蛋盛出，下牛肉滑炒变色。','加河粉豆芽大火快炒，生抽蚝油调味。'],
+    tip: '河粉易碎，用锅铲轻推翻炒，不要大力搅动。'
+  },
+  {
+    id: 'r96', name: '青菜年糕汤', emoji: '🥣', cover: 'linear-gradient(135deg,#eef2e4,#d5e3bd)',
+    ingredients: [{name:'年糕',amount:'200g'},{name:'白菜',amount:'200g'},{name:'香菇',amount:'5朵'}],
+    staples: [{name:'生抽',amount:'1勺'},{name:'香油',amount:'几滴'}],
+    taste: ['清淡','咸鲜'], goals: ['素食','均衡'], time: 15, difficulty: '简单',
+    nutrition: {kcal: 385, protein: 8, carb: 82, fat: 3},
+    steps: ['年糕切片，白菜切段，香菇切片。','香菇爆香，加水煮开。','下年糕和白菜煮至年糕变软，调味滴香油。'],
+    tip: '年糕煮到用筷子能轻松戳透即可，软糯不糊。'
+  },
+  {
+    id: 'r97', name: '韩式炒年糕', emoji: '🌶️', cover: 'linear-gradient(135deg,#ffe0d0,#ffb99f)',
+    ingredients: [{name:'年糕',amount:'250g'},{name:'白菜',amount:'150g'},{name:'洋葱',amount:'半个'},{name:'胡萝卜',amount:'半根'}],
+    staples: [{name:'韩式辣酱',amount:'2勺'},{name:'白糖',amount:'1勺'}],
+    taste: ['香辣','甜口'], goals: ['素食','快手'], time: 18, difficulty: '简单',
+    nutrition: {kcal: 455, protein: 7, carb: 92, fat: 6},
+    steps: ['年糕温水泡软，蔬菜切丝。','锅中加水，放辣酱和糖煮开。','下年糕和蔬菜，中火煮至酱汁浓稠裹住年糕。'],
+    tip: '年糕泡软后再煮，不易粘锅，酱汁更容易挂住。'
+  },
+  {
+    id: 'r98', name: '鸡肉米线', emoji: '🍗', cover: 'linear-gradient(135deg,#f7ebd9,#e5d2b2)',
+    ingredients: [{name:'米线',amount:'200g'},{name:'鸡肉',amount:'150g'},{name:'香菇',amount:'5朵'},{name:'小白菜',amount:'100g'}],
+    staples: [{name:'生抽',amount:'2勺'},{name:'姜丝',amount:'少许'}],
+    taste: ['清淡','咸鲜'], goals: ['减脂','增肌'], time: 25, difficulty: '简单',
+    nutrition: {kcal: 460, protein: 31, carb: 70, fat: 8},
+    steps: ['鸡肉切片加生抽姜丝腌 15 分钟。','米线泡软，香菇煮水成鲜汤底。','下米线煮 3 分钟，加鸡片和青菜烫熟调味。'],
+    tip: '香菇水做汤底鲜味足，无需额外加味精。'
   }
 ];
 
@@ -942,6 +1017,8 @@ const NUTRITION_DB = {
   '玉米': {kcal:112, protein:4, carb:22, fat:1}, '红薯': {kcal:86, protein:2, carb:20, fat:0},
   '南瓜': {kcal:23, protein:1, carb:5, fat:0}, '土豆': {kcal:81, protein:2, carb:18, fat:0},
   '粉丝': {kcal:337, protein:1, carb:83, fat:0}, '全麦面包': {kcal:247, protein:13, carb:41, fat:4},
+  '米粉': {kcal:348, protein:7, carb:79, fat:1}, '米线': {kcal:345, protein:7, carb:78, fat:1},
+  '河粉': {kcal:335, protein:6, carb:77, fat:1}, '年糕': {kcal:315, protein:5, carb:72, fat:1},
   // 肉蛋水产
   '鸡蛋': {kcal:144, protein:13, carb:1, fat:9}, '鸡肉': {kcal:133, protein:24, carb:0, fat:4},
   '鸡翅': {kcal:194, protein:17, carb:0, fat:12}, '猪肉': {kcal:210, protein:20, carb:0, fat:14},
