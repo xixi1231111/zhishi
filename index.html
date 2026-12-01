@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="智食——基于人工智能的智能食谱生成网页。输入手上已有的食材，AI 为你定制健康美味的食谱。" />
+  <meta name="theme-color" content="#ff6b35" />
+  <title>智食 · AI 智能食谱生成器</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- ============ 导航栏 ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">智</span>
+        <span class="brand-text">智食<span class="brand-dot">.</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#lab">AI 实验室</a>
+        <a href="#result">生成结果</a>
+        <a href="#favorites">我的收藏</a>
+        <a href="#about">关于智食</a>
+      </div>
+      <button class="nav-fav" id="navFavBtn" title="查看收藏">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+        <span id="navFavCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ 首屏 ============ -->
+  <header class="hero" id="top">
+    <div class="hero-bg-shapes" aria-hidden="true">
+      <span class="shape shape-1"></span>
+      <span class="shape shape-2"></span>
+      <span class="shape shape-3"></span>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="pulse-dot"></span> AI 驱动 · 智能营养搭配</div>
+        <h1>冰箱里剩下的食材，<br /><span class="gradient-text">也能变成一道好菜。</span></h1>
+        <p class="hero-desc">输入你手边已有的食材，告诉「智食」你的口味与健康目标。智能算法将在毫秒间为你匹配食谱、估算营养、规划步骤——让每一餐都吃得明白、吃得开心。</p>
+        <div class="hero-actions">
+          <a href="#lab" class="btn btn-primary btn-lg">开始智能生成 <span aria-hidden="true">→</span></a>
+          <a href="#about" class="btn btn-ghost btn-lg">了解工作原理</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong id="statRecipes">30+</strong><span>精选食谱</span></div>
+          <div class="stat"><strong>6</strong><span>口味偏好</span></div>
+          <div class="stat"><strong>100%</strong><span>本地运行 · 隐私安全</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="bowl-glow"></div>
+        <svg class="bowl-svg" viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bowlGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#ffe9d6"/>
+            </linearGradient>
+            <linearGradient id="soupGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffb347"/>
+              <stop offset="100%" stop-color="#ff7b3d"/>
+            </linearGradient>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#d95f2a" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+          <!-- 蒸汽 -->
+          <g class="steam" stroke="#ffb083" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.75">
+            <path d="M170 100 C155 78 185 66 170 42"/>
+            <path d="M215 88 C200 64 232 54 215 28"/>
+            <path d="M260 100 C245 78 275 66 260 42"/>
+          </g>
+          <!-- 漂浮食材 -->
+          <g class="float-item" style="--d:0s">
+            <circle cx="92" cy="128" r="26" fill="#ffe1b3"/><text x="92" y="140" font-size="26" text-anchor="middle">🥕</text>
+          </g>
+          <g class="float-item" style="--d:0.6s">
+            <circle cx="340" cy="150" r="24" fill="#d9f2d0"/><text x="340" y="161" font-size="24" text-anchor="middle">🥦</text>
+          </g>
+          <g class="float-item" style="--d:1.2s">
+            <circle cx="320" cy="72" r="22" fill="#ffe1e1"/><text x="320" y="83" font-size="22" text-anchor="middle">🍅</text>
+          </g>
+          <g class="float-item" style="--d:1.8s">
+            <circle cx="110" cy="248" r="22" fill="#eee0ff"/><text x="110" y="259" font-size="22" text-anchor="middle">🍆</text>
+          </g>
+          <!-- 碗 -->
+          <ellipse cx="215" cy="208" rx="142" ry="46" fill="url(#soupGrad)" filter="url(#softShadow)"/>
+          <ellipse cx="215" cy="204" rx="142" ry="44" fill="#ffc26b"/>
+          <ellipse cx="215" cy="202" rx="126" ry="36" fill="url(#soupGrad)"/>
+          <g fill="#fff3d6" opacity="0.9">
+            <circle cx="170" cy="196" r="9"/><circle cx="245" cy="210" r="7"/><circle cx="205" cy="214" r="6"/>
+          </g>
+          <text x="215" y="214" font-size="30" text-anchor="middle">🥗</text>
+          <path d="M73 208 C73 300 130 348 215 348 C300 348 357 300 357 208" fill="url(#bowlGrad)" stroke="#ffcda5" stroke-width="4" filter="url(#softShadow)"/>
+          <path d="M96 236 C112 296 155 326 215 326 C275 326 318 296 334 236" fill="none" stroke="#ffb37a" stroke-width="3" opacity="0.6"/>
+          <ellipse cx="215" cy="348" rx="72" ry="12" fill="#f5c9a5"/>
+          <text x="215" y="378" font-size="15" text-anchor="middle" fill="#b85d2a" font-weight="700" font-family="sans-serif">AI 为你配好每一餐</text>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40 C240 90 480 0 720 40 C960 80 1200 0 1440 40 L1440 80 L0 80 Z" fill="#fffaf5"/></svg>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ AI 实验室 ============ -->
+    <section class="section lab-section" id="lab">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">AI KITCHEN LAB</span>
+          <h2>告诉智食，你想吃什么</h2>
+          <p>选择食材与偏好，智能引擎会为你计算最合适的食谱方案</p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- 食材输入 -->
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-icon icon-orange">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M9 11v5M15 11v5"/></svg>
+              </div>
+              <div><h3>我有哪些食材</h3><p>支持中文名称，回车或点击添加</p></div>
+            </div>
+
+            <div class="input-row">
+              <input type="text" id="ingredientInput" placeholder="例如：鸡蛋、西红柿、米饭…" autocomplete="off" maxlength="20" />
+              <button class="btn btn-add" id="addIngredientBtn" title="添加食材">＋ 添加</button>
+            </div>
+
+            <div class="chips-label">常见食材 · 点击快速添加</div>
+            <div class="quick-chips" id="quickChips"></div>
+
+            <div class="selected-label">已选食材 <span id="selectedCount">0</span> 种</div>
+            <div class="selected-chips" id="selectedChips">
+              <p class="chips-empty">还没有添加食材，试试点击上方标签</p>
+            </div>
+            <button class="clear-btn" id="clearIngredientsBtn">清空全部食材</button>
+          </div>
+
+          <!-- 偏好设置 -->
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-icon icon-green">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M3 12h18M5.6 5.6c3.3 3.3 3.3 9.5 0 12.8M18.4 5.6c-3.3 3.3-3.3 9.5 0 12.8"/></svg>
+              </div>
+              <div><h3>我的口味与目标</h3><p>越了解你，推荐越精准</p></div>
+            </div>
+
+            <div class="pref-group">
+              <label>口味偏好</label>
+              <div class="option-row" id="tasteOptions"></div>
+            </div>
+            <div class="pref-group">
+              <label>健康目标</label>
+              <div class="option-row" id="goalOptions"></div>
+            </div>
+            <div class="pref-group">
+              <label>可用时间 <span class="pref-value" id="timeValue">30 分钟</span></label>
+              <input type="range" id="timeRange" min="10" max="90" step="5" value="30" />
+              <div class="range-labels"><span>10 分钟</span><span>90 分钟</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="generate-wrap">
+          <button class="btn btn-generate" id="generateBtn">
+            <span class="sparkle">✦</span>
+            <span class="btn-label">AI 智能生成食谱</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="generate-hint">点击生成，AI 将分析食材匹配度、营养结构与烹饪偏好</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 生成结果 ============ -->
+    <section class="section result-section" id="result">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">AI RECOMMENDATION</span>
+          <h2>为你定制的食谱</h2>
+          <p id="resultSubtitle">生成结果将显示在这里</p>
+        </div>
+
+        <div class="loading-box" id="loadingBox" hidden>
+          <div class="loading-orbit"><span></span><span></span><span></span></div>
+          <p id="loadingText">AI 正在分析食材组合…</p>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+          <div class="empty-illustration">🍽️</div>
+          <h3>还没有食谱生成</h3>
+          <p>先去上方选择食材和偏好，点击「AI 智能生成食谱」就能看到结果啦</p>
+          <a href="#lab" class="btn btn-primary">去选择食材</a>
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ 收藏 ============ -->
+    <section class="section favorites-section" id="favorites">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">MY COLLECTION</span>
+          <h2>我的收藏</h2>
+          <p>喜欢的食谱保存在浏览器本地，下次打开依然在</p>
+        </div>
+        <div class="recipe-grid" id="favGrid"></div>
+        <div class="fav-empty" id="favEmpty">还没有收藏的食谱，点击食谱卡片上的 ♡ 即可收藏</div>
+      </div>
+    </section>
+
+    <!-- ============ 工作原理 ============ -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">HOW IT WORKS</span>
+          <h2>智食是如何工作的</h2>
+          <p>一个运行在浏览器中的轻量级智能推荐系统</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-num">01</div>
+            <div class="feature-emoji">🧠</div>
+            <h3>食材语义匹配</h3>
+            <p>内置食材别名词典，将用户输入归一化后与食谱 ingredient 集合计算覆盖率，识别「番茄 = 西红柿」这类同义关系。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">02</div>
+            <div class="feature-emoji">⚖️</div>
+            <h3>多目标加权评分</h3>
+            <p>对食材覆盖率、口味、健康目标、时间与难度五个维度加权打分，用启发式评估函数选出最优食谱排序。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">03</div>
+            <div class="feature-emoji">🥗</div>
+            <h3>营养估算与规划</h3>
+            <p>基于食材营养成分表估算每份食谱的热量、蛋白质、碳水与脂肪，并生成三餐结构建议。</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-num">04</div>
+            <div class="feature-emoji">🔒</div>
+            <h3>纯前端 · 零隐私风险</h3>
+            <p>所有计算均在本地浏览器完成，不需要账号、不上传任何数据，断网也能正常使用。</p>
+          </article>
+        </div>
+        <div class="formula-box">
+          <span class="formula-label">核心评分函数</span>
+          <code>Score = 0.45 × 食材覆盖率 + 0.20 × 口味匹配 + 0.15 × 目标匹配 + 0.10 × 时间适配 + 0.10 × 难度适配</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">智</span> 智食 <span class="brand-dot">.</span></div>
+        <p>用人工智能，让每一餐都刚刚好。</p>
+      </div>
+      <div class="footer-meta">
+        <p>《人工智能基础与应用》课程实验作品</p>
+        <p>© 2026 智食团队 · 保留所有权利</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ 食谱详情弹窗 ============ -->
+  <div class="modal" id="recipeModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close-modal aria-label="关闭">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

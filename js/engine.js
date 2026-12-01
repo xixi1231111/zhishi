@@ -1,0 +1,204 @@
+/* ============================================================
+   智食 · 智能推荐引擎
+   纯前端启发式推荐算法（多目标加权评分 + 创意食谱合成）
+
+   Score = 0.45 × 食材覆盖率
+         + 0.20 × 口味匹配度
+         + 0.15 × 健康目标匹配度
+         + 0.10 × 时间适配度
+         + 0.10 × 难度适配度
+   ============================================================ */
+
+const RecipeEngine = (() => {
+
+  const WEIGHTS = { coverage: 0.45, taste: 0.20, goal: 0.15, time: 0.10, difficulty: 0.10 };
+
+  /** 计算一道食谱的综合评分 */
+  function scoreRecipe(recipe, userSet, prefs) {
+    const recipeNames = recipe.ingredients.map(i => normalizeIngredient(i.name)).filter(Boolean);
+
+    // —— 食材覆盖率：兼顾「食谱覆盖率」与「用户食材利用率」——
+    const matched = recipeNames.filter(name => userSet.has(name));
+    const recipeCover = recipeNames.length ? matched.length / recipeNames.length : 0;
+    const userUtil = userSet.size ? matched.length / userSet.size : 0;
+    const coverage = 0.75 * recipeCover + 0.25 * userUtil;
+
+    // —— 口味匹配 ——
+    let tasteScore = 0;
+    if (prefs.taste === 'any') {
+      tasteScore = 0.7;                       // 不限口味时给中性分
+    } else if (recipe.taste.includes(prefs.taste)) {
+      tasteScore = 1;
+    } else {
+      // 相近口味部分得分（家常与咸鲜、酸辣与香辣）
+      const nearMap = { '家常': ['咸鲜', '清淡'], '咸鲜': ['家常'], '酸辣': ['香辣'], '香辣': ['酸辣'] };
+      tasteScore = (nearMap[prefs.taste] || []).some(t => recipe.taste.includes(t)) ? 0.45 : 0;
+    }
+
+    // —— 健康目标匹配 ——
+    let goalScore = 0;
+    if (prefs.goal === 'any') {
+      goalScore = 0.7;
+    } else if (recipe.goals.includes(prefs.goal)) {
+      goalScore = 1;
+    } else {
+      goalScore = 0;
+    }
+
+    // —— 时间适配 ——
+    const timeScore = recipe.time <= prefs.maxTime
+      ? 1
+      : Math.max(0, 1 - (recipe.time - prefs.maxTime) / 40);
+
+    // —— 难度适配 ——
+    const difficultyMap = { '简单': 2, '中等': 1, '较难': 0 };
+    const level = difficultyMap[recipe.difficulty];
+    const limit = prefs.maxTime <= 15 ? 2 : (prefs.maxTime <= 30 ? 1 : 0);
+    const difficultyScore = level >= limit ? 1 : (level === limit + 1 ? 0.6 : 0.4);
+
+    // 微小扰动（基于食谱 id 的确定性哈希），让同分食谱有稳定但不同的排序
+    const jitter = (hashString(recipe.id) % 7) / 1000;
+
+    const total = WEIGHTS.coverage * coverage
+      + WEIGHTS.taste * tasteScore
+      + WEIGHTS.goal * goalScore
+      + WEIGHTS.time * timeScore
+      + WEIGHTS.difficulty * difficultyScore
+      + jitter;
+
+    return {
+      total: Math.min(1, total),
+      coverage, tasteScore, goalScore, timeScore, difficultyScore,
+      matched,
+      missing: recipeNames.filter(n => !userSet.has(n))
+    };
+  }
+
+  /** 字符串哈希（用于确定性扰动） */
+  function hashString(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+    return h;
+  }
+
+  /** 根据偏好合成一道创意食谱（当知识库匹配不足时启用） */
+  function createCreativeRecipe(userNames, prefs) {
+    const names = userNames.slice(0, 6);
+    const display = names.join('、');
+
+    let method, title, emoji, tasteTags, goals, steps, tip, cover;
+    if (prefs.goal === '减脂' || prefs.taste === '清淡') {
+      method = '清炒'; title = '轻盈时蔬拼盘'; emoji = '🥗'; cover = 'linear-gradient(135deg,#e8f5e2,#cae8bd)';
+      tasteTags = ['清淡', prefs.taste === 'any' ? '咸鲜' : prefs.taste];
+      goals = ['减脂', '素食', '快手'];
+      steps = [
+        `将 ${display} 洗净，按食材特性切成合适大小。`,
+        '锅中少油，不易熟的食材先下锅翻炒至变色。',
+        '加入其余食材，大火快炒 2~3 分钟，加少许盐调味即可。'
+      ];
+      tip = '减脂版本建议用橄榄油或不粘锅少油烹饪，保留食材本味。';
+    } else if (prefs.goal === '增肌') {
+      method = '高蛋白'; title = '能量蛋白碗'; emoji = '💪'; cover = 'linear-gradient(135deg,#f4ead9,#e0cba7)';
+      tasteTags = ['咸鲜', '家常']; goals = ['增肌', '均衡'];
+      steps = [
+        `将 ${display} 处理成适口大小，肉类提前用少许生抽腌制。`,
+        '热锅少油先煎熟蛋白质食材，盛出备用。',
+        '同锅炒熟其余食材，最后合炒并加盐、黑胡椒调味。'
+      ];
+      tip = '搭配一份主食（米饭/燕麦）可提升碳水摄入，帮助肌肉恢复。';
+    } else if (prefs.taste === '香辣' || prefs.taste === '酸辣') {
+      method = '香辣'; title = '智食香辣杂炒'; emoji = '🌶️'; cover = 'linear-gradient(135deg,#ffe2d0,#ffb99f)';
+      tasteTags = [prefs.taste, '咸鲜']; goals = ['均衡', '快手'];
+      steps = [
+        `将 ${display} 洗净切好，沥干水分。`,
+        '热油爆香干辣椒与蒜片，下食材大火翻炒。',
+        '加生抽、少许醋和盐调味，炒匀出锅。'
+      ];
+      tip = '喜欢更辣可加入豆瓣酱，但注意豆瓣酱本身有咸味，盐要少放。';
+    } else {
+      method = '家常'; title = '智食创意杂烩'; emoji = '🍲'; cover = 'linear-gradient(135deg,#ffead6,#ffd2ac)';
+      tasteTags = ['家常', '咸鲜']; goals = ['均衡', '快手'];
+      steps = [
+        `将 ${display} 清洗干净，切成大小相近的块状，便于均匀受热。`,
+        '热锅下油，先炒不易熟的食材，再依次加入其余食材翻炒。',
+        '加少许清水盖盖焖 3~5 分钟，最后加盐和生抽调味收汁。'
+      ];
+      tip = '这是一道由 AI 根据现有食材实时合成的创意菜，调味可按个人口味调整。';
+    }
+
+    // 营养估算：每种食材按 120g 计，蛋白质食材额外加权
+    let kcal = 0, protein = 0, carb = 0, fat = 0;
+    names.forEach(name => {
+      const n = NUTRITION_DB[name] || { kcal: 45, protein: 2, carb: 8, fat: 1 };
+      kcal += n.kcal * 1.2; protein += n.protein * 1.2;
+      carb += n.carb * 1.2; fat += n.fat * 1.2;
+    });
+    kcal = Math.round(kcal + 60); // 烹饪用油
+    protein = Math.round(protein); carb = Math.round(carb);
+    fat = Math.round(fat + 6);
+
+    return {
+      id: 'creative-' + hashString(display + prefs.taste + prefs.goal),
+      name: title, emoji, cover,
+      ingredients: names.map(name => ({ name, amount: '适量' })),
+      staples: [],
+      taste: tasteTags, goals,
+      time: Math.max(10, Math.min(prefs.maxTime, 20)),
+      difficulty: '简单',
+      nutrition: { kcal, protein, carb, fat },
+      steps, tip,
+      isCreative: true,
+      method
+    };
+  }
+
+  /**
+   * 主推荐函数
+   * @param {string[]} ingredients 用户输入的食材（原始名称）
+   * @param {object} prefs { taste, goal, maxTime }
+   * @returns {Array} 推荐结果
+   */
+  function recommend(ingredients, prefs) {
+    const normalized = [...new Set(ingredients.map(normalizeIngredient).filter(Boolean))];
+    const userSet = new Set(normalized);
+
+    const scored = RECIPES.map(recipe => {
+      const s = scoreRecipe(recipe, userSet, prefs);
+      return { recipe, ...s };
+    })
+      .filter(item => item.coverage >= 0.22 && item.total >= 0.28)
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 6);
+
+    const results = scored.map(item => ({
+      ...item.recipe,
+      matchScore: Math.round(item.total * 100),
+      matchedIngredients: item.matched,
+      missingIngredients: item.missing,
+      isCreative: false
+    }));
+
+    // 匹配不足时，用创意合成补足到至少 3 条
+    if (results.length < 3 && normalized.length > 0) {
+      const creative = createCreativeRecipe(normalized, prefs);
+      results.push({
+        ...creative,
+        matchScore: Math.min(78, 52 + normalized.length * 4),
+        matchedIngredients: normalized,
+        missingIngredients: []
+      });
+      results.sort((a, b) => b.matchScore - a.matchScore);
+    }
+
+    return results;
+  }
+
+  /** 统计食材营养总量（用于结果页概览） */
+  function summarizeNutrition(recipes) {
+    if (!recipes.length) return null;
+    const avg = key => Math.round(recipes.reduce((s, r) => s + (r.nutrition[key] || 0), 0) / recipes.length);
+    return { kcal: avg('kcal'), protein: avg('protein'), carb: avg('carb'), fat: avg('fat') };
+  }
+
+  return { recommend, summarizeNutrition, normalizeIngredient, WEIGHTS };
+})();
