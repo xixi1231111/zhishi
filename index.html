@@ -166,19 +166,21 @@
               <div><h3>我有哪些食材</h3><p>支持中文名称，回车或点击添加</p></div>
             </div>
 
+            <div class="selected-block">
+              <div class="selected-label">已选食材 <span id="selectedCount">0</span> 种</div>
+              <div class="selected-chips" id="selectedChips">
+                <p class="chips-empty">还没有添加食材，试试点击下方分类标签</p>
+              </div>
+              <button class="clear-btn" id="clearIngredientsBtn">清空全部食材</button>
+            </div>
+
             <div class="input-row">
               <input type="text" id="ingredientInput" placeholder="例如：鸡蛋、西红柿、米饭…" autocomplete="off" maxlength="20" />
               <button class="btn btn-add" id="addIngredientBtn" title="添加食材">＋ 添加</button>
             </div>
 
-            <div class="chips-label">常见食材 · 点击快速添加</div>
+            <div class="chips-label">常见食材 · 按分类点击快速添加</div>
             <div class="quick-chips" id="quickChips"></div>
-
-            <div class="selected-label">已选食材 <span id="selectedCount">0</span> 种</div>
-            <div class="selected-chips" id="selectedChips">
-              <p class="chips-empty">还没有添加食材，试试点击上方标签</p>
-            </div>
-            <button class="clear-btn" id="clearIngredientsBtn">清空全部食材</button>
           </div>
 
           <!-- 偏好设置 -->
