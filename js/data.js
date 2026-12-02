@@ -3,7 +3,7 @@
    - INGREDIENT_ALIASES : 食材别名词典（语义归一化）
    - COMMON_INGREDIENTS : 常见食材快捷标签
    - TASTE_OPTIONS / GOAL_OPTIONS : 偏好选项
-   - RECIPES : 食谱知识库（98 道家常菜）
+   - RECIPES : 食谱知识库（300 道家常菜）
    ============================================================ */
 
 // 食材别名 -> 标准名
@@ -999,12 +999,1830 @@ const RECIPES = [
   },
   {
     id: 'r98', name: '鸡肉米线', emoji: '🍗', cover: 'linear-gradient(135deg,#f7ebd9,#e5d2b2)',
-    ingredients: [{name:'米线',amount:'200g'},{name:'鸡肉',amount:'150g'},{name:'香菇',amount:'5朵'},{name:'小白菜',amount:'100g'}],
+    ingredients: [{name:'米线',amount:'200g'},{name:'鸡肉',amount:'150g'},{name:'香菇',amount:'5朵'},{name:'白菜',amount:'100g'}],
     staples: [{name:'生抽',amount:'2勺'},{name:'姜丝',amount:'少许'}],
     taste: ['清淡','咸鲜'], goals: ['减脂','增肌'], time: 25, difficulty: '简单',
     nutrition: {kcal: 460, protein: 31, carb: 70, fat: 8},
     steps: ['鸡肉切片加生抽姜丝腌 15 分钟。','米线泡软，香菇煮水成鲜汤底。','下米线煮 3 分钟，加鸡片和青菜烫熟调味。'],
     tip: '香菇水做汤底鲜味足，无需额外加味精。'
+  },
+  {
+    id: "r99", name: "蒜蓉菠菜", emoji: "🥬", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"菠菜",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:155, protein:8, carb:16, fat:7},
+    steps: ["菠菜洗净切好，沥干水分。","热油爆香蒜末，下菠菜大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r100", name: "蒜蓉生菜", emoji: "🥬", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"生菜",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:135, protein:3, carb:13, fat:7},
+    steps: ["生菜洗净切好，沥干水分。","热油爆香蒜末，下生菜大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r101", name: "蒜蓉菜花", emoji: "🥬", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"菜花",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:155, protein:6, carb:18, fat:7},
+    steps: ["菜花洗净切好，沥干水分。","热油爆香蒜末，下菜花大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r102", name: "蒜蓉豆芽", emoji: "🥬", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"豆芽",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:140, protein:6, carb:13, fat:7},
+    steps: ["豆芽洗净切好，沥干水分。","热油爆香蒜末，下豆芽大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r103", name: "蒜蓉莴笋", emoji: "🥬", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"莴笋",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:133, protein:3, carb:13, fat:7},
+    steps: ["莴笋洗净切好，沥干水分。","热油爆香蒜末，下莴笋大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r104", name: "蒜蓉冬瓜", emoji: "🥬", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"冬瓜",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:125, protein:1, carb:13, fat:7},
+    steps: ["冬瓜洗净切好，沥干水分。","热油爆香蒜末，下冬瓜大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r105", name: "蒜蓉丝瓜", emoji: "🥬", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"丝瓜",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:145, protein:3, carb:16, fat:7},
+    steps: ["丝瓜洗净切好，沥干水分。","热油爆香蒜末，下丝瓜大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r106", name: "蒜蓉白菜", emoji: "🥬", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"白菜",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:138, protein:3, carb:13, fat:7},
+    steps: ["白菜洗净切好，沥干水分。","热油爆香蒜末，下白菜大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r107", name: "蒜蓉木耳", emoji: "🥬", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"木耳",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:163, protein:3, carb:21, fat:7},
+    steps: ["木耳洗净切好，沥干水分。","热油爆香蒜末，下木耳大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r108", name: "蒜蓉芦笋", emoji: "🥬", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"芦笋",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:150, protein:8, carb:16, fat:7},
+    steps: ["芦笋洗净切好，沥干水分。","热油爆香蒜末，下芦笋大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r109", name: "蒜蓉豌豆", emoji: "🥬", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"豌豆",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:298, protein:13, carb:53, fat:7},
+    steps: ["豌豆洗净切好，沥干水分。","热油爆香蒜末，下豌豆大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r110", name: "蒜蓉山药", emoji: "🥬", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"山药",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:238, protein:6, carb:36, fat:7},
+    steps: ["山药洗净切好，沥干水分。","热油爆香蒜末，下山药大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r111", name: "蒜蓉秋葵", emoji: "🥬", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"秋葵",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:178, protein:6, carb:23, fat:7},
+    steps: ["秋葵洗净切好，沥干水分。","热油爆香蒜末，下秋葵大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r112", name: "蒜蓉莲藕", emoji: "🥬", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"莲藕",amount:"250g"},{name:"大蒜",amount:"4瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 12, difficulty: "简单",
+    nutrition: {kcal:280, protein:6, carb:48, fat:7},
+    steps: ["莲藕洗净切好，沥干水分。","热油爆香蒜末，下莲藕大火翻炒。","加盐和少许蚝油调味，炒匀出锅。"],
+    tip: "蒜末先爆香，香味才能充分释放。"
+  },
+  {
+    id: "r113", name: "清炒菠菜", emoji: "🥬", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"菠菜",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:152, protein:9, carb:15, fat:7},
+    steps: ["菠菜洗净切好，沥干水分。","热锅下油，下菠菜大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r114", name: "清炒豆芽", emoji: "🥬", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"豆芽",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:136, protein:6, carb:12, fat:7},
+    steps: ["豆芽洗净切好，沥干水分。","热锅下油，下豆芽大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r115", name: "清炒莴笋", emoji: "🥬", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"莴笋",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:127, protein:3, carb:12, fat:7},
+    steps: ["莴笋洗净切好，沥干水分。","热锅下油，下莴笋大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r116", name: "清炒秋葵", emoji: "🥬", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"秋葵",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:178, protein:6, carb:23, fat:7},
+    steps: ["秋葵洗净切好，沥干水分。","热锅下油，下秋葵大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r117", name: "清炒芦笋", emoji: "🥬", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"芦笋",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:147, protein:9, carb:15, fat:7},
+    steps: ["芦笋洗净切好，沥干水分。","热锅下油，下芦笋大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r118", name: "清炒豌豆", emoji: "🥬", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"豌豆",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:312, protein:14, carb:57, fat:7},
+    steps: ["豌豆洗净切好，沥干水分。","热锅下油，下豌豆大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r119", name: "清炒丝瓜", emoji: "🥬", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"丝瓜",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:141, protein:3, carb:15, fat:7},
+    steps: ["丝瓜洗净切好，沥干水分。","热锅下油，下丝瓜大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r120", name: "清炒冬瓜", emoji: "🥬", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"冬瓜",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:119, protein:0, carb:12, fat:7},
+    steps: ["冬瓜洗净切好，沥干水分。","热锅下油，下冬瓜大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r121", name: "清炒白菜", emoji: "🥬", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"白菜",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:133, protein:3, carb:12, fat:7},
+    steps: ["白菜洗净切好，沥干水分。","热锅下油，下白菜大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r122", name: "清炒菜花", emoji: "🥬", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"菜花",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:152, protein:6, carb:17, fat:7},
+    steps: ["菜花洗净切好，沥干水分。","热锅下油，下菜花大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r123", name: "清炒金针菇", emoji: "🥬", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"金针菇",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:175, protein:6, carb:20, fat:7},
+    steps: ["金针菇洗净切好，沥干水分。","热锅下油，下金针菇大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r124", name: "清炒莲藕", emoji: "🥬", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"莲藕",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:292, protein:6, carb:51, fat:7},
+    steps: ["莲藕洗净切好，沥干水分。","热锅下油，下莲藕大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r125", name: "清炒山药", emoji: "🥬", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"山药",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:245, protein:6, carb:37, fat:7},
+    steps: ["山药洗净切好，沥干水分。","热锅下油，下山药大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r126", name: "清炒芹菜", emoji: "🥬", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"芹菜",amount:"280g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:130, protein:3, carb:12, fat:7},
+    steps: ["芹菜洗净切好，沥干水分。","热锅下油，下芹菜大火快炒。","加盐调味，炒匀出锅。"],
+    tip: "大火快炒能保持蔬菜的脆嫩与翠绿。"
+  },
+  {
+    id: "r127", name: "青椒炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"青椒",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:326, protein:21, carb:11, fat:21},
+    steps: ["鸡蛋加盐打散，青椒切好。","蛋液炒至凝固盛出。","下青椒炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r128", name: "黄瓜炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"黄瓜",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:315, protein:21, carb:7, fat:21},
+    steps: ["鸡蛋加盐打散，黄瓜切好。","蛋液炒至凝固盛出。","下黄瓜炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r129", name: "芹菜炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"芹菜",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:315, protein:21, carb:7, fat:21},
+    steps: ["鸡蛋加盐打散，芹菜切好。","蛋液炒至凝固盛出。","下芹菜炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r130", name: "菠菜炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"菠菜",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:329, protein:25, carb:9, fat:21},
+    steps: ["鸡蛋加盐打散，菠菜切好。","蛋液炒至凝固盛出。","下菠菜炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r131", name: "豆芽炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"豆芽",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:318, protein:23, carb:7, fat:21},
+    steps: ["鸡蛋加盐打散，豆芽切好。","蛋液炒至凝固盛出。","下豆芽炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r132", name: "菜花炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"菜花",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:329, protein:23, carb:11, fat:21},
+    steps: ["鸡蛋加盐打散，菜花切好。","蛋液炒至凝固盛出。","下菜花炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r133", name: "莴笋炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"莴笋",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:313, protein:21, carb:7, fat:21},
+    steps: ["鸡蛋加盐打散，莴笋切好。","蛋液炒至凝固盛出。","下莴笋炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r134", name: "丝瓜炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"丝瓜",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:322, protein:21, carb:9, fat:21},
+    steps: ["鸡蛋加盐打散，丝瓜切好。","蛋液炒至凝固盛出。","下丝瓜炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r135", name: "秋葵炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"秋葵",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:345, protein:23, carb:14, fat:21},
+    steps: ["鸡蛋加盐打散，秋葵切好。","蛋液炒至凝固盛出。","下秋葵炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r136", name: "芦笋炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"芦笋",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:326, protein:25, carb:9, fat:21},
+    steps: ["鸡蛋加盐打散，芦笋切好。","蛋液炒至凝固盛出。","下芦笋炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r137", name: "豌豆炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"豌豆",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:432, protein:29, carb:36, fat:21},
+    steps: ["鸡蛋加盐打散，豌豆切好。","蛋液炒至凝固盛出。","下豌豆炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r138", name: "香菇炒蛋", emoji: "🥚", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"香菇",amount:"180g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["素食","快手","均衡"], time: 12, difficulty: "简单",
+    nutrition: {kcal:333, protein:23, carb:11, fat:21},
+    steps: ["鸡蛋加盐打散，香菇切好。","蛋液炒至凝固盛出。","下香菇炒熟，倒回鸡蛋翻炒均匀。"],
+    tip: "蛋液里加一小勺水，炒出来更嫩滑。"
+  },
+  {
+    id: "r139", name: "白菜炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"白菜",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:435, protein:33, carb:9, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下白菜炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r140", name: "芹菜炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"芹菜",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:433, protein:33, carb:9, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下芹菜炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r141", name: "莴笋炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"莴笋",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:431, protein:33, carb:9, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下莴笋炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r142", name: "豆芽炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"豆芽",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:437, protein:35, carb:9, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下豆芽炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r143", name: "菜花炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"菜花",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:450, protein:35, carb:14, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下菜花炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r144", name: "西兰花炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"西兰花",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:472, protein:37, carb:18, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下西兰花炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r145", name: "香菇炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"香菇",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:455, protein:35, carb:14, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下香菇炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r146", name: "木耳炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"木耳",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:457, protein:33, carb:16, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下木耳炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r147", name: "金针菇炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"金针菇",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:468, protein:35, carb:16, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下金针菇炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r148", name: "洋葱炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"洋葱",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:486, protein:33, carb:23, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下洋葱炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r149", name: "冬瓜炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"冬瓜",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:424, protein:30, carb:9, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下冬瓜炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r150", name: "丝瓜炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"丝瓜",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:442, protein:33, carb:12, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下丝瓜炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r151", name: "苦瓜炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"苦瓜",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:439, protein:33, carb:12, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下苦瓜炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r152", name: "白萝卜炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"白萝卜",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:444, protein:33, carb:14, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下白萝卜炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r153", name: "莲藕炒肉片", emoji: "🍖", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"莲藕",amount:"220g"},{name:"猪肉",amount:"150g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","增肌"], time: 18, difficulty: "简单",
+    nutrition: {kcal:560, protein:35, carb:40, fat:28},
+    steps: ["猪肉切片，加生抽淀粉腌 10 分钟。","热油滑炒肉片变色盛出。","下莲藕炒熟，倒回肉片调味翻匀。"],
+    tip: "肉片腌制时加一点油，下锅更滑嫩不粘。"
+  },
+  {
+    id: "r154", name: "西红柿蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"西红柿",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:250, protein:15, carb:9, fat:16},
+    steps: ["西红柿处理干净切好，鸡蛋打散。","水开后下西红柿煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r155", name: "黄瓜蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"黄瓜",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:246, protein:15, carb:7, fat:16},
+    steps: ["黄瓜处理干净切好，鸡蛋打散。","水开后下黄瓜煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r156", name: "白菜蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"白菜",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:248, protein:15, carb:7, fat:16},
+    steps: ["白菜处理干净切好，鸡蛋打散。","水开后下白菜煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r157", name: "冬瓜蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"冬瓜",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:238, protein:13, carb:7, fat:16},
+    steps: ["冬瓜处理干净切好，鸡蛋打散。","水开后下冬瓜煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r158", name: "豆芽蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"豆芽",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:250, protein:17, carb:7, fat:16},
+    steps: ["豆芽处理干净切好，鸡蛋打散。","水开后下豆芽煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r159", name: "玉米蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"玉米",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:438, protein:21, carb:45, fat:18},
+    steps: ["玉米处理干净切好，鸡蛋打散。","水开后下玉米煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r160", name: "香菇蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"香菇",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:266, protein:17, carb:11, fat:16},
+    steps: ["香菇处理干净切好，鸡蛋打散。","水开后下香菇煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r161", name: "丝瓜蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"丝瓜",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:254, protein:15, carb:9, fat:16},
+    steps: ["丝瓜处理干净切好，鸡蛋打散。","水开后下丝瓜煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r162", name: "白萝卜蛋花汤", emoji: "🍲", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"白萝卜",amount:"200g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:256, protein:15, carb:11, fat:16},
+    steps: ["白萝卜处理干净切好，鸡蛋打散。","水开后下白萝卜煮 3 分钟，淋入蛋液成蛋花。","加盐调味，滴香油出锅。"],
+    tip: "蛋液细细淋入，蛋花才漂亮。"
+  },
+  {
+    id: "r163", name: "白菜豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"白菜",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:250, protein:16, carb:10, fat:16},
+    steps: ["白菜切好，豆腐切块。","水开下白菜和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r164", name: "冬瓜豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"冬瓜",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:240, protein:14, carb:10, fat:16},
+    steps: ["冬瓜切好，豆腐切块。","水开下冬瓜和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r165", name: "海带豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"海带",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:242, protein:16, carb:8, fat:16},
+    steps: ["海带切好，豆腐切块。","水开下海带和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r166", name: "香菇豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"香菇",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:268, protein:18, carb:14, fat:16},
+    steps: ["香菇切好，豆腐切块。","水开下香菇和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r167", name: "紫菜豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"紫菜",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:165, protein:11, carb:16, fat:6},
+    steps: ["紫菜切好，豆腐切块。","水开下紫菜和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r168", name: "白萝卜豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"白萝卜",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:258, protein:16, carb:14, fat:16},
+    steps: ["白萝卜切好，豆腐切块。","水开下白萝卜和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r169", name: "西红柿豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"西红柿",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:252, protein:16, carb:12, fat:16},
+    steps: ["西红柿切好，豆腐切块。","水开下西红柿和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r170", name: "黄瓜豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"黄瓜",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:248, protein:16, carb:10, fat:16},
+    steps: ["黄瓜切好，豆腐切块。","水开下黄瓜和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r171", name: "豆芽豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"豆芽",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:252, protein:18, carb:10, fat:16},
+    steps: ["豆芽切好，豆腐切块。","水开下豆芽和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r172", name: "玉米豆腐汤", emoji: "🍲", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"玉米",amount:"200g"},{name:"豆腐",amount:"半盒"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","素食","均衡"], time: 15, difficulty: "简单",
+    nutrition: {kcal:440, protein:22, carb:48, fat:18},
+    steps: ["玉米切好，豆腐切块。","水开下玉米和豆腐煮 5 分钟。","加盐调味，撒葱花出锅。"],
+    tip: "豆腐下锅后轻推，不易碎。"
+  },
+  {
+    id: "r173", name: "白菜肉片汤", emoji: "🍲", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"白菜",amount:"220g"},{name:"猪肉",amount:"150g"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["增肌","均衡"], time: 20, difficulty: "简单",
+    nutrition: {kcal:422, protein:32, carb:7, fat:28},
+    steps: ["猪肉切片加生抽淀粉腌 10 分钟。","白菜切好加水煮开。","下肉片煮至变色，加盐调味。"],
+    tip: "肉片最后下锅，煮至变色即可。"
+  },
+  {
+    id: "r174", name: "凉拌菠菜", emoji: "🥗", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"菠菜",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:149, protein:8, carb:14, fat:7},
+    steps: ["菠菜洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在菠菜上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r175", name: "凉拌白菜", emoji: "🥗", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"白菜",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:131, protein:3, carb:12, fat:7},
+    steps: ["白菜洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在白菜上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r176", name: "凉拌豆芽", emoji: "🥗", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"豆芽",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:134, protein:6, carb:12, fat:7},
+    steps: ["豆芽洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在豆芽上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r177", name: "凉拌木耳", emoji: "🥗", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"木耳",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:156, protein:3, carb:19, fat:7},
+    steps: ["木耳洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在木耳上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r178", name: "凉拌莴笋", emoji: "🥗", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"莴笋",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:126, protein:3, carb:12, fat:7},
+    steps: ["莴笋洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在莴笋上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r179", name: "凉拌胡萝卜", emoji: "🥗", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"胡萝卜",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:186, protein:3, carb:27, fat:7},
+    steps: ["胡萝卜洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在胡萝卜上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r180", name: "凉拌芹菜", emoji: "🥗", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"芹菜",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:129, protein:3, carb:12, fat:7},
+    steps: ["芹菜洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在芹菜上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r181", name: "凉拌莲藕", emoji: "🥗", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"莲藕",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:274, protein:6, carb:47, fat:7},
+    steps: ["莲藕洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在莲藕上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r182", name: "凉拌山药", emoji: "🥗", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"山药",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:231, protein:6, carb:34, fat:7},
+    steps: ["山药洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在山药上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r183", name: "凉拌苦瓜", emoji: "🥗", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"苦瓜",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:136, protein:3, carb:14, fat:7},
+    steps: ["苦瓜洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在苦瓜上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r184", name: "凉拌海带", emoji: "🥗", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"海带",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:121, protein:3, carb:9, fat:7},
+    steps: ["海带洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在海带上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r185", name: "凉拌豆腐", emoji: "🥗", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"豆腐",amount:"250g"},{name:"大蒜",amount:"3瓣"}],
+    staples: [],
+    taste: ["酸辣","清淡"], goals: ["素食","减脂","快手"], time: 10, difficulty: "简单",
+    nutrition: {kcal:291, protein:21, carb:9, fat:20},
+    steps: ["豆腐洗净切好，焯水后过凉水沥干。","蒜末加醋、生抽、香油调成料汁。","料汁淋在豆腐上拌匀，冷藏后更佳。"],
+    tip: "焯水后立刻过凉水，口感更爽脆。"
+  },
+  {
+    id: "r186", name: "红烧肉", emoji: "🍛", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"猪肉",amount:"500g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:495, protein:35, carb:8, fat:36},
+    steps: ["猪肉处理干净切块。","热油炒香姜片，下猪肉煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r187", name: "红烧牛肉", emoji: "🍛", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"牛肉",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:617, protein:78, carb:2, fat:31},
+    steps: ["牛肉处理干净切块。","热油炒香姜片，下牛肉煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r188", name: "红烧豆腐", emoji: "🍛", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"豆腐",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:320, protein:24, carb:8, fat:22},
+    steps: ["豆腐处理干净切块。","热油炒香姜片，下豆腐煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r189", name: "红烧茄子", emoji: "🍛", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"茄子",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:140, protein:3, carb:17, fat:7},
+    steps: ["茄子处理干净切块。","热油炒香姜片，下茄子煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r190", name: "红烧土豆", emoji: "🍛", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"土豆",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:320, protein:6, carb:56, fat:7},
+    steps: ["土豆处理干净切块。","热油炒香姜片，下土豆煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r191", name: "红烧冬瓜", emoji: "🍛", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"冬瓜",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:113, protein:0, carb:11, fat:7},
+    steps: ["冬瓜处理干净切块。","热油炒香姜片，下冬瓜煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r192", name: "红烧萝卜", emoji: "🍛", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"白萝卜",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:140, protein:3, carb:17, fat:7},
+    steps: ["白萝卜处理干净切块。","热油炒香姜片，下白萝卜煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r193", name: "红烧鱼", emoji: "🍛", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"鱼肉",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:392, protein:54, carb:2, fat:16},
+    steps: ["鱼肉处理干净切块。","热油炒香姜片，下鱼肉煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r194", name: "红烧虾", emoji: "🍛", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"虾",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:374, protein:72, carb:2, fat:10},
+    steps: ["虾处理干净切块。","热油炒香姜片，下虾煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r195", name: "红烧鸡蛋", emoji: "🍛", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"鸡蛋",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:509, protein:39, carb:5, fat:34},
+    steps: ["鸡蛋处理干净切块。","热油炒香姜片，下鸡蛋煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r196", name: "红烧杏鲍菇", emoji: "🍛", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"杏鲍菇",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:182, protein:3, carb:26, fat:7},
+    steps: ["杏鲍菇处理干净切块。","热油炒香姜片，下杏鲍菇煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r197", name: "红烧莲藕", emoji: "🍛", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"莲藕",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 35, difficulty: "中等",
+    nutrition: {kcal:299, protein:6, carb:53, fat:7},
+    steps: ["莲藕处理干净切块。","热油炒香姜片，下莲藕煸炒上色。","加生抽、老抽、糖和水，小火焖 20 分钟收汁。"],
+    tip: "加一点冰糖，成品色泽更红亮。"
+  },
+  {
+    id: "r198", name: "虾蒸蛋", emoji: "🍮", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"虾",amount:"150g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:435, protein:56, carb:2, fat:22},
+    steps: ["虾处理成小丁铺碗底。","蛋液加温水搅匀过滤后倒入。","盖保鲜膜蒸 12 分钟，淋蒸鱼豉油。"],
+    tip: "蛋液过筛，蒸出来嫩滑无蜂窝。"
+  },
+  {
+    id: "r199", name: "香菇蒸蛋", emoji: "🍮", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"香菇",amount:"150g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:325, protein:23, carb:9, fat:21},
+    steps: ["香菇处理成小丁铺碗底。","蛋液加温水搅匀过滤后倒入。","盖保鲜膜蒸 12 分钟，淋蒸鱼豉油。"],
+    tip: "蛋液过筛，蒸出来嫩滑无蜂窝。"
+  },
+  {
+    id: "r200", name: "菠菜蒸蛋", emoji: "🍮", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"菠菜",amount:"150g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:322, protein:24, carb:8, fat:21},
+    steps: ["菠菜处理成小丁铺碗底。","蛋液加温水搅匀过滤后倒入。","盖保鲜膜蒸 12 分钟，淋蒸鱼豉油。"],
+    tip: "蛋液过筛，蒸出来嫩滑无蜂窝。"
+  },
+  {
+    id: "r201", name: "南瓜蒸蛋", emoji: "🍮", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"南瓜",amount:"150g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:321, protein:21, carb:9, fat:21},
+    steps: ["南瓜处理成小丁铺碗底。","蛋液加温水搅匀过滤后倒入。","盖保鲜膜蒸 12 分钟，淋蒸鱼豉油。"],
+    tip: "蛋液过筛，蒸出来嫩滑无蜂窝。"
+  },
+  {
+    id: "r202", name: "豆腐蒸蛋", emoji: "🍮", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"豆腐",amount:"150g"},{name:"鸡蛋",amount:"3个"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:408, protein:32, carb:5, fat:28},
+    steps: ["豆腐处理成小丁铺碗底。","蛋液加温水搅匀过滤后倒入。","盖保鲜膜蒸 12 分钟，淋蒸鱼豉油。"],
+    tip: "蛋液过筛，蒸出来嫩滑无蜂窝。"
+  },
+  {
+    id: "r203", name: "蒜蓉蒸南瓜", emoji: "🍮", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"南瓜",amount:"300g"},{name:"大蒜",amount:"5瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂"], time: 18, difficulty: "简单",
+    nutrition: {kcal:171, protein:4, carb:22, fat:7},
+    steps: ["南瓜切好摆盘，蒜末炒香铺上。","水开上锅蒸 10 分钟。","淋蒸鱼豉油，撒葱花。"],
+    tip: "蒸的时间按食材厚度调整，勿过久。"
+  },
+  {
+    id: "r204", name: "蒜蓉蒸冬瓜", emoji: "🍮", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"冬瓜",amount:"300g"},{name:"大蒜",amount:"5瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂"], time: 18, difficulty: "简单",
+    nutrition: {kcal:138, protein:1, carb:16, fat:7},
+    steps: ["冬瓜切好摆盘，蒜末炒香铺上。","水开上锅蒸 10 分钟。","淋蒸鱼豉油，撒葱花。"],
+    tip: "蒸的时间按食材厚度调整，勿过久。"
+  },
+  {
+    id: "r205", name: "蒜蓉蒸丝瓜", emoji: "🍮", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"丝瓜",amount:"300g"},{name:"大蒜",amount:"5瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂"], time: 18, difficulty: "简单",
+    nutrition: {kcal:162, protein:4, carb:19, fat:7},
+    steps: ["丝瓜切好摆盘，蒜末炒香铺上。","水开上锅蒸 10 分钟。","淋蒸鱼豉油，撒葱花。"],
+    tip: "蒸的时间按食材厚度调整，勿过久。"
+  },
+  {
+    id: "r206", name: "蒜蓉蒸茄子", emoji: "🍮", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"茄子",amount:"300g"},{name:"大蒜",amount:"5瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂"], time: 18, difficulty: "简单",
+    nutrition: {kcal:165, protein:4, carb:22, fat:7},
+    steps: ["茄子切好摆盘，蒜末炒香铺上。","水开上锅蒸 10 分钟。","淋蒸鱼豉油，撒葱花。"],
+    tip: "蒸的时间按食材厚度调整，勿过久。"
+  },
+  {
+    id: "r207", name: "蒜蓉蒸金针菇", emoji: "🍮", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"金针菇",amount:"300g"},{name:"大蒜",amount:"5瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂"], time: 18, difficulty: "简单",
+    nutrition: {kcal:198, protein:7, carb:25, fat:7},
+    steps: ["金针菇切好摆盘，蒜末炒香铺上。","水开上锅蒸 10 分钟。","淋蒸鱼豉油，撒葱花。"],
+    tip: "蒸的时间按食材厚度调整，勿过久。"
+  },
+  {
+    id: "r208", name: "蒜蓉蒸山药", emoji: "🍮", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"山药",amount:"300g"},{name:"大蒜",amount:"5瓣"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["素食","减脂"], time: 18, difficulty: "简单",
+    nutrition: {kcal:273, protein:7, carb:43, fat:7},
+    steps: ["山药切好摆盘，蒜末炒香铺上。","水开上锅蒸 10 分钟。","淋蒸鱼豉油，撒葱花。"],
+    tip: "蒸的时间按食材厚度调整，勿过久。"
+  },
+  {
+    id: "r209", name: "清蒸虾", emoji: "🍮", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"虾",amount:"300g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["减脂","均衡"], time: 18, difficulty: "简单",
+    nutrition: {kcal:374, protein:72, carb:2, fat:10},
+    steps: ["虾处理干净摆盘，铺姜片。","水开上锅蒸 10 分钟。","淋蒸鱼豉油，浇一勺热油激香。"],
+    tip: "清蒸讲究原味，调料不宜过多。"
+  },
+  {
+    id: "r210", name: "香菇鸡肉盖饭", emoji: "🍚", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"猪肉",amount:"120g"},{name:"鸡蛋",amount:"1个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:520, protein:30, carb:68, fat:15},
+    steps: ["米饭蒸好盛入盘中。","按口味炒好香菇鸡肉浇头。","将浇头浇在米饭上即可。"],
+    tip: "浇头现炒现浇，口感最好。"
+  },
+  {
+    id: "r211", name: "麻婆豆腐盖饭", emoji: "🍚", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"猪肉",amount:"120g"},{name:"鸡蛋",amount:"1个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:480, protein:22, carb:66, fat:14},
+    steps: ["米饭蒸好盛入盘中。","按口味炒好麻婆豆腐浇头。","将浇头浇在米饭上即可。"],
+    tip: "浇头现炒现浇，口感最好。"
+  },
+  {
+    id: "r212", name: "鱼香茄子盖饭", emoji: "🍚", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"猪肉",amount:"120g"},{name:"鸡蛋",amount:"1个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:505, protein:18, carb:70, fat:16},
+    steps: ["米饭蒸好盛入盘中。","按口味炒好鱼香茄子浇头。","将浇头浇在米饭上即可。"],
+    tip: "浇头现炒现浇，口感最好。"
+  },
+  {
+    id: "r213", name: "宫保鸡丁盖饭", emoji: "🍚", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"猪肉",amount:"120g"},{name:"鸡蛋",amount:"1个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:535, protein:32, carb:64, fat:17},
+    steps: ["米饭蒸好盛入盘中。","按口味炒好宫保鸡丁浇头。","将浇头浇在米饭上即可。"],
+    tip: "浇头现炒现浇，口感最好。"
+  },
+  {
+    id: "r214", name: "番茄鸡蛋盖饭", emoji: "🍚", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"猪肉",amount:"120g"},{name:"鸡蛋",amount:"1个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:490, protein:20, carb:70, fat:13},
+    steps: ["米饭蒸好盛入盘中。","按口味炒好番茄鸡蛋浇头。","将浇头浇在米饭上即可。"],
+    tip: "浇头现炒现浇，口感最好。"
+  },
+  {
+    id: "r215", name: "青椒肉丝盖饭", emoji: "🍚", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"猪肉",amount:"120g"},{name:"鸡蛋",amount:"1个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:520, protein:28, carb:66, fat:16},
+    steps: ["米饭蒸好盛入盘中。","按口味炒好青椒肉丝浇头。","将浇头浇在米饭上即可。"],
+    tip: "浇头现炒现浇，口感最好。"
+  },
+  {
+    id: "r216", name: "虾仁炒饭", emoji: "🍚", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"虾",amount:"120g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:681, protein:51, carb:79, fat:17},
+    steps: ["隔夜米饭抓散，配料切丁。","蛋液炒散，下配料炒熟。","加米饭大火翻炒，盐和生抽调味。"],
+    tip: "隔夜饭水分少，炒出来粒粒分明。"
+  },
+  {
+    id: "r217", name: "鸡肉炒饭", emoji: "🍚", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"鸡肉",amount:"120g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:445, protein:22, carb:66, fat:11},
+    steps: ["隔夜米饭抓散，配料切丁。","蛋液炒散，下配料炒熟。","加米饭大火翻炒，盐和生抽调味。"],
+    tip: "隔夜饭水分少，炒出来粒粒分明。"
+  },
+  {
+    id: "r218", name: "牛肉炒饭", emoji: "🍚", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"牛肉",amount:"120g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:470, protein:28, carb:66, fat:12},
+    steps: ["隔夜米饭抓散，配料切丁。","蛋液炒散，下配料炒熟。","加米饭大火翻炒，盐和生抽调味。"],
+    tip: "隔夜饭水分少，炒出来粒粒分明。"
+  },
+  {
+    id: "r219", name: "香菇炒饭", emoji: "🍚", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"香菇",amount:"120g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:593, protein:24, carb:85, fat:16},
+    steps: ["隔夜米饭抓散，配料切丁。","蛋液炒散，下配料炒熟。","加米饭大火翻炒，盐和生抽调味。"],
+    tip: "隔夜饭水分少，炒出来粒粒分明。"
+  },
+  {
+    id: "r220", name: "火腿炒饭", emoji: "🍚", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"火腿",amount:"120g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:490, protein:18, carb:68, fat:17},
+    steps: ["隔夜米饭抓散，配料切丁。","蛋液炒散，下配料炒熟。","加米饭大火翻炒，盐和生抽调味。"],
+    tip: "隔夜饭水分少，炒出来粒粒分明。"
+  },
+  {
+    id: "r221", name: "蔬菜炒饭", emoji: "🍚", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"米饭",amount:"2碗"},{name:"胡萝卜",amount:"120g"},{name:"鸡蛋",amount:"2个"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:616, protein:24, carb:89, fat:17},
+    steps: ["隔夜米饭抓散，配料切丁。","蛋液炒散，下配料炒熟。","加米饭大火翻炒，盐和生抽调味。"],
+    tip: "隔夜饭水分少，炒出来粒粒分明。"
+  },
+  {
+    id: "r222", name: "麻酱拌面", emoji: "🍚", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"黄瓜",amount:"半根"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["咸鲜","香辣"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:444, protein:14, carb:76, fat:10},
+    steps: ["面条煮熟过凉水，沥干。","调好麻酱酱汁。","面条拌入酱汁，加黄瓜丝拌匀。"],
+    tip: "面条过凉水更筋道，酱汁更易裹匀。"
+  },
+  {
+    id: "r223", name: "鸡丝拌面", emoji: "🍚", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"黄瓜",amount:"半根"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["咸鲜","香辣"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:444, protein:14, carb:76, fat:10},
+    steps: ["面条煮熟过凉水，沥干。","调好鸡丝酱汁。","面条拌入酱汁，加黄瓜丝拌匀。"],
+    tip: "面条过凉水更筋道，酱汁更易裹匀。"
+  },
+  {
+    id: "r224", name: "虾仁拌面", emoji: "🍚", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"黄瓜",amount:"半根"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["咸鲜","香辣"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:444, protein:14, carb:76, fat:10},
+    steps: ["面条煮熟过凉水，沥干。","调好虾仁酱汁。","面条拌入酱汁，加黄瓜丝拌匀。"],
+    tip: "面条过凉水更筋道，酱汁更易裹匀。"
+  },
+  {
+    id: "r225", name: "香辣拌面", emoji: "🍚", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"黄瓜",amount:"半根"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["咸鲜","香辣"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:444, protein:14, carb:76, fat:10},
+    steps: ["面条煮熟过凉水，沥干。","调好香辣酱汁。","面条拌入酱汁，加黄瓜丝拌匀。"],
+    tip: "面条过凉水更筋道，酱汁更易裹匀。"
+  },
+  {
+    id: "r226", name: "番茄拌面", emoji: "🍚", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"黄瓜",amount:"半根"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["咸鲜","香辣"], goals: ["均衡","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:444, protein:14, carb:76, fat:10},
+    steps: ["面条煮熟过凉水，沥干。","调好番茄酱汁。","面条拌入酱汁，加黄瓜丝拌匀。"],
+    tip: "面条过凉水更筋道，酱汁更易裹匀。"
+  },
+  {
+    id: "r227", name: "青菜汤面", emoji: "🍚", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"白菜",amount:"150g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:445, protein:14, carb:76, fat:10},
+    steps: ["青菜处理好，煮成汤底。","面条下锅煮熟。","连汤盛入碗中，加盐调味。"],
+    tip: "汤底先调味，面条吸收汤汁更入味。"
+  },
+  {
+    id: "r228", name: "牛肉汤面", emoji: "🍚", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"牛肉",amount:"150g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:690, protein:52, carb:71, fat:22},
+    steps: ["牛肉处理好，煮成汤底。","面条下锅煮熟。","连汤盛入碗中，加盐调味。"],
+    tip: "汤底先调味，面条吸收汤汁更入味。"
+  },
+  {
+    id: "r229", name: "鸡汤汤面", emoji: "🍚", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"面条",amount:"250g"},{name:"鸡肉",amount:"150g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["清淡","咸鲜"], goals: ["均衡","快手"], time: 20, difficulty: "简单",
+    nutrition: {kcal:487, protein:16, carb:83, fat:11},
+    steps: ["鸡肉切块煮成鲜汤底。","面条下锅煮熟。","连汤盛入碗中，加盐调味。"],
+    tip: "汤底先调味，面条吸收汤汁更入味。"
+  },
+  {
+    id: "r230", name: "山药粥", emoji: "🥣", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"山药",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:319, protein:7, carb:52, fat:9},
+    steps: ["山药处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r231", name: "红薯粥", emoji: "🥣", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"红薯",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:354, protein:7, carb:62, fat:9},
+    steps: ["红薯处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r232", name: "玉米粥", emoji: "🥣", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"玉米",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:385, protein:9, carb:64, fat:10},
+    steps: ["玉米处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r233", name: "小米粥", emoji: "🥣", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"小米",amount:"80g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:359, protein:7, carb:60, fat:9},
+    steps: ["小米淘洗干净。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r234", name: "银耳粥", emoji: "🥣", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"银耳",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:491, protein:17, carb:118, fat:10},
+    steps: ["银耳处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r235", name: "核桃粥", emoji: "🥣", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"核桃",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:255, protein:7, carb:42, fat:7},
+    steps: ["核桃处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r236", name: "花生粥", emoji: "🥣", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"花生",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:235, protein:8, carb:34, fat:7},
+    steps: ["花生处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r237", name: "红枣粥", emoji: "🥣", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"红枣",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:567, protein:8, carb:119, fat:9},
+    steps: ["红枣处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r238", name: "菠菜粥", emoji: "🥣", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"菠菜",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:279, protein:8, carb:42, fat:9},
+    steps: ["菠菜处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r239", name: "胡萝卜粥", emoji: "🥣", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"胡萝卜",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:297, protein:6, carb:48, fat:9},
+    steps: ["胡萝卜处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r240", name: "虾粥", emoji: "🥣", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"虾",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:369, protein:33, carb:38, fat:10},
+    steps: ["虾处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r241", name: "鸡肉粥", emoji: "🥣", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"鸡肉",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:410, protein:33, carb:38, fat:13},
+    steps: ["鸡肉处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r242", name: "莲藕粥", emoji: "🥣", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"莲藕",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:339, protein:7, carb:58, fat:9},
+    steps: ["莲藕处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r243", name: "芝麻粥", emoji: "🥣", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"芝麻",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:240, protein:8, carb:36, fat:8},
+    steps: ["芝麻处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r244", name: "南瓜粥", emoji: "🥣", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"南瓜",amount:"120g"},{name:"小米",amount:"50g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","均衡","减脂"], time: 30, difficulty: "简单",
+    nutrition: {kcal:278, protein:6, carb:44, fat:9},
+    steps: ["南瓜处理成小块，小米淘洗。","所有材料加水大火煮开。","转小火熬 25 分钟至浓稠软烂。"],
+    tip: "小火慢熬并偶尔搅拌，粥更香滑。"
+  },
+  {
+    id: "r245", name: "香蕉奶昔", emoji: "🍨", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"香蕉",amount:"200g"},{name:"牛奶",amount:"250ml"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","快手","减脂"], time: 5, difficulty: "简单",
+    nutrition: {kcal:383, protein:10, carb:59, fat:15},
+    steps: ["香蕉去皮切块。","与牛奶一同放入料理机。","打 1 分钟至细腻即可。"],
+    tip: "用冷冻水果打出来更浓稠。"
+  },
+  {
+    id: "r246", name: "苹果奶昔", emoji: "🍨", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"苹果",amount:"200g"},{name:"牛奶",amount:"250ml"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","快手","减脂"], time: 5, difficulty: "简单",
+    nutrition: {kcal:309, protein:8, carb:41, fat:15},
+    steps: ["苹果去皮切块。","与牛奶一同放入料理机。","打 1 分钟至细腻即可。"],
+    tip: "用冷冻水果打出来更浓稠。"
+  },
+  {
+    id: "r247", name: "梨奶昔", emoji: "🍨", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"梨",amount:"200g"},{name:"牛奶",amount:"250ml"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","快手","减脂"], time: 5, difficulty: "简单",
+    nutrition: {kcal:319, protein:8, carb:43, fat:15},
+    steps: ["梨去皮切块。","与牛奶一同放入料理机。","打 1 分钟至细腻即可。"],
+    tip: "用冷冻水果打出来更浓稠。"
+  },
+  {
+    id: "r248", name: "橙子奶昔", emoji: "🍨", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"橙子",amount:"200g"},{name:"牛奶",amount:"250ml"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","快手","减脂"], time: 5, difficulty: "简单",
+    nutrition: {kcal:301, protein:10, carb:37, fat:15},
+    steps: ["橙子去皮切块。","与牛奶一同放入料理机。","打 1 分钟至细腻即可。"],
+    tip: "用冷冻水果打出来更浓稠。"
+  },
+  {
+    id: "r249", name: "菠萝奶昔", emoji: "🍨", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"菠萝",amount:"200g"},{name:"牛奶",amount:"250ml"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","快手","减脂"], time: 5, difficulty: "简单",
+    nutrition: {kcal:293, protein:8, carb:37, fat:15},
+    steps: ["菠萝去皮切块。","与牛奶一同放入料理机。","打 1 分钟至细腻即可。"],
+    tip: "用冷冻水果打出来更浓稠。"
+  },
+  {
+    id: "r250", name: "牛油果奶昔", emoji: "🍨", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"牛油果",amount:"200g"},{name:"牛奶",amount:"250ml"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","快手","减脂"], time: 5, difficulty: "简单",
+    nutrition: {kcal:525, protein:12, carb:31, fat:45},
+    steps: ["牛油果去皮切块。","与牛奶一同放入料理机。","打 1 分钟至细腻即可。"],
+    tip: "用冷冻水果打出来更浓稠。"
+  },
+  {
+    id: "r251", name: "苹果酸奶杯", emoji: "🍨", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"苹果",amount:"150g"},{name:"酸奶",amount:"200g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:292, protein:6, carb:41, fat:11},
+    steps: ["苹果切成小丁。","杯中铺一层酸奶。","放上苹果，可撒少许燕麦。"],
+    tip: "用无糖酸奶更健康。"
+  },
+  {
+    id: "r252", name: "梨酸奶杯", emoji: "🍨", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"梨",amount:"150g"},{name:"酸奶",amount:"200g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:300, protein:6, carb:43, fat:11},
+    steps: ["梨切成小丁。","杯中铺一层酸奶。","放上梨，可撒少许燕麦。"],
+    tip: "用无糖酸奶更健康。"
+  },
+  {
+    id: "r253", name: "菠萝酸奶杯", emoji: "🍨", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"菠萝",amount:"150g"},{name:"酸奶",amount:"200g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:280, protein:6, carb:38, fat:11},
+    steps: ["菠萝切成小丁。","杯中铺一层酸奶。","放上菠萝，可撒少许燕麦。"],
+    tip: "用无糖酸奶更健康。"
+  },
+  {
+    id: "r254", name: "香蕉酸奶杯", emoji: "🍨", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"香蕉",amount:"150g"},{name:"酸奶",amount:"200g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:348, protein:8, carb:55, fat:11},
+    steps: ["香蕉切成小丁。","杯中铺一层酸奶。","放上香蕉，可撒少许燕麦。"],
+    tip: "用无糖酸奶更健康。"
+  },
+  {
+    id: "r255", name: "核桃酸奶杯", emoji: "🍨", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"核桃",amount:"150g"},{name:"酸奶",amount:"200g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:260, protein:9, carb:24, fat:15},
+    steps: ["核桃切成小丁。","杯中铺一层酸奶。","放上核桃，可撒少许燕麦。"],
+    tip: "用无糖酸奶更健康。"
+  },
+  {
+    id: "r256", name: "苹果汁", emoji: "🍨", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"苹果",amount:"250g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:200, protein:0, carb:35, fat:7},
+    steps: ["苹果去皮切块。","放入原汁机或料理机。","榨汁后立即饮用。"],
+    tip: "现榨现喝，营养和风味最佳。"
+  },
+  {
+    id: "r257", name: "橙子汁", emoji: "🍨", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"橙子",amount:"250g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:190, protein:3, carb:30, fat:7},
+    steps: ["橙子去皮切块。","放入原汁机或料理机。","榨汁后立即饮用。"],
+    tip: "现榨现喝，营养和风味最佳。"
+  },
+  {
+    id: "r258", name: "西瓜汁", emoji: "🍨", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"西瓜",amount:"250g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:148, protein:3, carb:20, fat:7},
+    steps: ["西瓜去皮切块。","放入原汁机或料理机。","榨汁后立即饮用。"],
+    tip: "现榨现喝，营养和风味最佳。"
+  },
+  {
+    id: "r259", name: "菠萝汁", emoji: "🍨", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"菠萝",amount:"250g"}],
+    staples: [],
+    taste: ["甜口","清淡"], goals: ["素食","减脂","快手"], time: 5, difficulty: "简单",
+    nutrition: {kcal:180, protein:0, carb:30, fat:7},
+    steps: ["菠萝去皮切块。","放入原汁机或料理机。","榨汁后立即饮用。"],
+    tip: "现榨现喝，营养和风味最佳。"
+  },
+  {
+    id: "r260", name: "香煎虾", emoji: "🍳", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"虾",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:322, protein:60, carb:1, fat:10},
+    steps: ["虾处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r261", name: "香煎豆腐", emoji: "🍳", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"豆腐",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:277, protein:20, carb:6, fat:20},
+    steps: ["豆腐处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r262", name: "香煎南瓜", emoji: "🍳", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"南瓜",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:132, protein:3, carb:14, fat:7},
+    steps: ["南瓜处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r263", name: "香煎莲藕", emoji: "🍳", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"莲藕",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:260, protein:5, carb:44, fat:7},
+    steps: ["莲藕处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r264", name: "香煎鸡翅", emoji: "🍳", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"鸡翅",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:560, protein:43, carb:1, fat:37},
+    steps: ["鸡翅处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r265", name: "香煎牛肉", emoji: "🍳", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"牛肉",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:525, protein:65, carb:1, fat:27},
+    steps: ["牛肉处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r266", name: "香煎香菇", emoji: "🍳", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"香菇",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:140, protein:5, carb:14, fat:7},
+    steps: ["香菇处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r267", name: "香煎杏鲍菇", emoji: "🍳", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"杏鲍菇",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:162, protein:3, carb:21, fat:7},
+    steps: ["杏鲍菇处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r268", name: "香煎秋葵", emoji: "🍳", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"秋葵",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:157, protein:5, carb:19, fat:7},
+    steps: ["秋葵处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r269", name: "香煎土豆", emoji: "🍳", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"土豆",amount:"250g"},{name:"姜",amount:"2片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["减脂","增肌","快手"], time: 15, difficulty: "简单",
+    nutrition: {kcal:277, protein:5, carb:46, fat:7},
+    steps: ["土豆处理成适口大小，擦干水分。","平底锅少油，中火煎至两面金黄。","撒盐和黑胡椒调味出锅。"],
+    tip: "食材表面擦干，煎出来更香脆。"
+  },
+  {
+    id: "r270", name: "土豆焖鸡肉", emoji: "🍲", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"土豆",amount:"250g"},{name:"鸡肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:611, protein:65, carb:46, fat:17},
+    steps: ["鸡肉切块焯水，土豆切块。","炒香姜片，下鸡肉翻炒上色。","加土豆和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r271", name: "萝卜焖牛肉", emoji: "🍲", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"白萝卜",amount:"250g"},{name:"牛肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:638, protein:70, carb:21, fat:30},
+    steps: ["牛肉切块焯水，白萝卜切块。","炒香姜片，下牛肉翻炒上色。","加白萝卜和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r272", name: "海带焖猪肉", emoji: "🍲", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"海带",amount:"250g"},{name:"猪肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:633, protein:53, carb:6, fat:42},
+    steps: ["猪肉切块焯水，海带切块。","炒香姜片，下猪肉翻炒上色。","加海带和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r273", name: "莲藕焖猪肉", emoji: "🍲", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"莲藕",amount:"250g"},{name:"猪肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:420, protein:28, carb:30, fat:21},
+    steps: ["猪肉切块焯水，莲藕切块。","炒香姜片，下猪肉翻炒上色。","加莲藕和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r274", name: "山药焖鸡肉", emoji: "🍲", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"山药",amount:"250g"},{name:"鸡肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:551, protein:65, carb:31, fat:17},
+    steps: ["鸡肉切块焯水，山药切块。","炒香姜片，下鸡肉翻炒上色。","加山药和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r275", name: "香菇焖猪肉", emoji: "🍲", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"香菇",amount:"250g"},{name:"猪肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:666, protein:55, carb:14, fat:42},
+    steps: ["猪肉切块焯水，香菇切块。","炒香姜片，下猪肉翻炒上色。","加香菇和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r276", name: "南瓜焖牛肉", emoji: "🍲", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"南瓜",amount:"250g"},{name:"牛肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:583, protein:68, carb:14, fat:27},
+    steps: ["牛肉切块焯水，南瓜切块。","炒香姜片，下牛肉翻炒上色。","加南瓜和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r277", name: "冬瓜焖虾", emoji: "🍲", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"冬瓜",amount:"250g"},{name:"虾",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:353, protein:60, carb:9, fat:10},
+    steps: ["虾切块焯水，冬瓜切块。","炒香姜片，下虾翻炒上色。","加冬瓜和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r278", name: "白菜焖猪肉", emoji: "🍲", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"白菜",amount:"250g"},{name:"猪肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:643, protein:53, carb:9, fat:42},
+    steps: ["猪肉切块焯水，白菜切块。","炒香姜片，下猪肉翻炒上色。","加白菜和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r279", name: "豆角焖猪肉", emoji: "🍲", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"豆角",amount:"250g"},{name:"猪肉",amount:"250g"},{name:"姜",amount:"3片"}],
+    staples: [],
+    taste: ["咸鲜","家常"], goals: ["均衡","增肌"], time: 40, difficulty: "中等",
+    nutrition: {kcal:678, protein:55, carb:16, fat:42},
+    steps: ["猪肉切块焯水，豆角切块。","炒香姜片，下猪肉翻炒上色。","加豆角和调料，小火焖 30 分钟收汁。"],
+    tip: "小火慢焖，食材更入味软烂。"
+  },
+  {
+    id: "r280", name: "青椒炒鸡蛋", emoji: "🥘", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"青椒",amount:"220g"},{name:"鸡蛋",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:390, protein:26, carb:16, fat:23},
+    steps: ["鸡蛋处理成适口大小，青椒切好。","热油下鸡蛋炒至变色盛出。","下青椒炒熟，倒回鸡蛋调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r281", name: "黄瓜炒鸡肉", emoji: "🥘", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"黄瓜",amount:"220g"},{name:"鸡肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:357, protein:46, carb:9, fat:14},
+    steps: ["鸡肉处理成适口大小，黄瓜切好。","热油下鸡肉炒至变色盛出。","下黄瓜炒熟，倒回鸡肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r282", name: "白菜炒虾", emoji: "🥘", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"白菜",amount:"220g"},{name:"虾",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:298, protein:46, carb:9, fat:9},
+    steps: ["虾处理成适口大小，白菜切好。","热油下虾炒至变色盛出。","下白菜炒熟，倒回虾调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r283", name: "豆角炒猪肉", emoji: "🥘", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"豆角",amount:"220g"},{name:"猪肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:529, protein:41, carb:16, fat:32},
+    steps: ["猪肉处理成适口大小，豆角切好。","热油下猪肉炒至变色盛出。","下豆角炒熟，倒回猪肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r284", name: "芹菜炒牛肉", emoji: "🥘", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"芹菜",amount:"220g"},{name:"牛肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:442, protein:49, carb:9, fat:21},
+    steps: ["牛肉处理成适口大小，芹菜切好。","热油下牛肉炒至变色盛出。","下芹菜炒熟，倒回牛肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r285", name: "莴笋炒鸡蛋", emoji: "🥘", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"莴笋",amount:"220g"},{name:"鸡蛋",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:375, protein:26, carb:11, fat:23},
+    steps: ["鸡蛋处理成适口大小，莴笋切好。","热油下鸡蛋炒至变色盛出。","下莴笋炒熟，倒回鸡蛋调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r286", name: "香菇炒鸡肉", emoji: "🥘", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"香菇",amount:"220g"},{name:"鸡肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:379, protein:48, carb:14, fat:14},
+    steps: ["鸡肉处理成适口大小，香菇切好。","热油下鸡肉炒至变色盛出。","下香菇炒熟，倒回鸡肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r287", name: "木耳炒猪肉", emoji: "🥘", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"木耳",amount:"220g"},{name:"猪肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:520, protein:39, carb:16, fat:32},
+    steps: ["猪肉处理成适口大小，木耳切好。","热油下猪肉炒至变色盛出。","下木耳炒熟，倒回猪肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r288", name: "菜花炒虾", emoji: "🥘", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"菜花",amount:"220g"},{name:"虾",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:314, protein:48, carb:14, fat:9},
+    steps: ["虾处理成适口大小，菜花切好。","热油下虾炒至变色盛出。","下菜花炒熟，倒回虾调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r289", name: "洋葱炒牛肉", emoji: "🥘", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"洋葱",amount:"220g"},{name:"牛肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:495, protein:49, carb:23, fat:21},
+    steps: ["牛肉处理成适口大小，洋葱切好。","热油下牛肉炒至变色盛出。","下洋葱炒熟，倒回牛肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r290", name: "冬瓜炒虾", emoji: "🥘", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"冬瓜",amount:"220g"},{name:"虾",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:287, protein:44, carb:9, fat:9},
+    steps: ["虾处理成适口大小，冬瓜切好。","热油下虾炒至变色盛出。","下冬瓜炒熟，倒回虾调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r291", name: "丝瓜炒鸡蛋", emoji: "🥘", cover: "linear-gradient(135deg,#fff1d6,#ffe3a8)",
+    ingredients: [{name:"丝瓜",amount:"220g"},{name:"鸡蛋",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:386, protein:26, carb:13, fat:23},
+    steps: ["鸡蛋处理成适口大小，丝瓜切好。","热油下鸡蛋炒至变色盛出。","下丝瓜炒熟，倒回鸡蛋调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r292", name: "苦瓜炒猪肉", emoji: "🥘", cover: "linear-gradient(135deg,#f0e6d6,#dcc5a5)",
+    ingredients: [{name:"苦瓜",amount:"220g"},{name:"猪肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:502, protein:39, carb:12, fat:32},
+    steps: ["猪肉处理成适口大小，苦瓜切好。","热油下猪肉炒至变色盛出。","下苦瓜炒熟，倒回猪肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r293", name: "白萝卜炒鸡肉", emoji: "🥘", cover: "linear-gradient(135deg,#eaf2f5,#c8e2ea)",
+    ingredients: [{name:"白萝卜",amount:"220g"},{name:"鸡肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:368, protein:46, carb:14, fat:14},
+    steps: ["鸡肉处理成适口大小，白萝卜切好。","热油下鸡肉炒至变色盛出。","下白萝卜炒熟，倒回鸡肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r294", name: "莲藕炒排骨", emoji: "🥘", cover: "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
+    ingredients: [{name:"莲藕",amount:"220g"},{name:"猪肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:326, protein:8, carb:55, fat:9},
+    steps: ["猪肉切块，莲藕切好。","热油下猪肉炒至变色盛出。","下莲藕炒熟，倒回猪肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r295", name: "山药炒虾", emoji: "🥘", cover: "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
+    ingredients: [{name:"山药",amount:"220g"},{name:"虾",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:386, protein:48, carb:29, fat:9},
+    steps: ["虾处理成适口大小，山药切好。","热油下虾炒至变色盛出。","下山药炒熟，倒回虾调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r296", name: "玉米炒鸡肉", emoji: "🥘", cover: "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
+    ingredients: [{name:"玉米",amount:"220g"},{name:"鸡肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:568, protein:52, carb:51, fat:16},
+    steps: ["鸡肉处理成适口大小，玉米切好。","热油下鸡肉炒至变色盛出。","下玉米炒熟，倒回鸡肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r297", name: "豌豆炒猪肉", emoji: "🥘", cover: "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
+    ingredients: [{name:"豌豆",amount:"220g"},{name:"猪肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:639, protein:47, carb:45, fat:32},
+    steps: ["猪肉处理成适口大小，豌豆切好。","热油下猪肉炒至变色盛出。","下豌豆炒熟，倒回猪肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r298", name: "秋葵炒牛肉", emoji: "🥘", cover: "linear-gradient(135deg,#eee3f5,#d7c3ec)",
+    ingredients: [{name:"秋葵",amount:"220g"},{name:"牛肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:479, protein:52, carb:18, fat:21},
+    steps: ["牛肉处理成适口大小，秋葵切好。","热油下牛肉炒至变色盛出。","下秋葵炒熟，倒回牛肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r299", name: "茄子炒鸡肉", emoji: "🥘", cover: "linear-gradient(135deg,#ffe9d1,#ffd0b0)",
+    ingredients: [{name:"茄子",amount:"220g"},{name:"鸡肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:368, protein:46, carb:14, fat:14},
+    steps: ["鸡肉处理成适口大小，茄子切好。","热油下鸡肉炒至变色盛出。","下茄子炒熟，倒回鸡肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
+  },
+  {
+    id: "r300", name: "菠菜炒猪肉", emoji: "🥘", cover: "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
+    ingredients: [{name:"菠菜",amount:"220g"},{name:"猪肉",amount:"180g"},{name:"大蒜",amount:"2瓣"}],
+    staples: [],
+    taste: ["家常","咸鲜"], goals: ["均衡","快手"], time: 18, difficulty: "简单",
+    nutrition: {kcal:513, protein:43, carb:12, fat:32},
+    steps: ["猪肉处理成适口大小，菠菜切好。","热油下猪肉炒至变色盛出。","下菠菜炒熟，倒回猪肉调味翻匀。"],
+    tip: "两种食材分别炒制，口感层次更好。"
   }
 ];
 
