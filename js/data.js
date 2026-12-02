@@ -117,19 +117,15 @@ const COMMON_INGREDIENTS = INGREDIENT_CATEGORIES.flatMap(cat => cat.items);
 const TASTE_OPTIONS = [
   { id: 'any', label: '不限', emoji: '🍀' },
   { id: '家常', label: '家常', emoji: '🏠' },
-  { id: '咸鲜', label: '咸鲜', emoji: '🧂' },
-  { id: '酸辣', label: '酸辣', emoji: '🌶️' },
   { id: '清淡', label: '清淡', emoji: '🍃' },
-  { id: '香辣', label: '香辣', emoji: '🔥' },
-  { id: '甜口', label: '甜口', emoji: '🍯' }
+  { id: '香辣', label: '香辣', emoji: '🔥' }
 ];
 
 const GOAL_OPTIONS = [
-  { id: 'any', label: '均衡饮食', emoji: '⚖️' },
-  { id: '减脂', label: '减脂塑形', emoji: '🏃' },
-  { id: '增肌', label: '增肌补充', emoji: '💪' },
-  { id: '素食', label: '素食友好', emoji: '🌱' },
-  { id: '快手', label: '快手简单', emoji: '⚡' }
+  { id: 'any', label: '均衡', emoji: '⚖️' },
+  { id: '减脂', label: '减脂', emoji: '🏃' },
+  { id: '增肌', label: '增肌', emoji: '💪' },
+  { id: '素食', label: '素食', emoji: '🌱' }
 ];
 
 /* 食谱数据结构说明：

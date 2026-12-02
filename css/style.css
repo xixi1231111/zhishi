@@ -205,9 +205,18 @@ button { cursor: pointer; border: none; background: none; }
 .clear-btn { margin-top: 16px; font-size: 12px; color: var(--ink-faint); text-decoration: underline; text-underline-offset: 3px; }
 .clear-btn:hover { color: var(--primary); }
 
-.pref-group { margin-bottom: 22px; }
+.pref-summary {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: -4px 0 20px; padding: 11px 13px; border-radius: var(--radius-sm);
+  background: var(--bg-alt); border: 1px solid var(--line);
+}
+.pref-summary-label { font-size: 11px; font-weight: 800; color: var(--ink-faint); letter-spacing: .3px; }
+.pref-summary-value { flex: 1; min-width: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.pref-reset { font-size: 12px; font-weight: 700; color: var(--primary); }
+.pref-reset:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pref-group { margin-bottom: 18px; }
 .pref-group:last-child { margin-bottom: 0; }
-.pref-group > label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+.pref-group > label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 9px; color: var(--ink-soft); }
 .pref-value { float: right; color: var(--primary); font-weight: 700; }
 .option-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .option-btn {

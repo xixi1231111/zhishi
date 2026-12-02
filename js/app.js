@@ -202,6 +202,7 @@
       { id: '30', label: '30 分钟内' }, { id: '60', label: '60 分钟内' }
     ].map(o => `<button class="filter-btn${o.id === state.libraryTime ? ' active' : ''}" data-filter="time" data-id="${o.id}">${o.label}</button>`).join('');
     renderAvoidOptions();
+    renderPrefSummary();
     renderLibrary();
     updateFavCount();
   }
@@ -214,6 +215,15 @@
     $('avoidOptions').innerHTML = AVOID_CANDIDATES.map(name =>
       `<button class="avoid-chip${state.avoid.includes(name) ? ' active' : ''}" data-avoid="${name}" title="点击切换忌口">${name}</button>`).join('');
     $('avoidCount').textContent = state.avoid.length + ' 种';
+  }
+
+  function renderPrefSummary() {
+    const taste = TASTE_OPTIONS.find(o => o.id === state.taste);
+    const goal = GOAL_OPTIONS.find(o => o.id === state.goal);
+    const tasteText = state.taste === 'any' ? '不限口味' : taste.label;
+    const goalText = state.goal === 'any' ? '均衡饮食' : goal.label;
+    const avoidText = state.avoid.length ? ` · 忌口 ${state.avoid.length} 种` : '';
+    $('prefSummaryText').textContent = `${tasteText} · ${goalText} · ${state.maxTime} 分钟${avoidText}`;
   }
 
   // ---------- 食材操作 ----------
@@ -1002,12 +1012,33 @@
         const type = btn.dataset.type;
         state[type] = btn.dataset.id;
         box.querySelectorAll('.option-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderPrefSummary();
       });
     });
 
     $('timeRange').addEventListener('input', e => {
       state.maxTime = Number(e.target.value);
       $('timeValue').textContent = state.maxTime + ' 分钟';
+      renderPrefSummary();
+    });
+
+    $('resetPrefsBtn').addEventListener('click', () => {
+      state.taste = 'any';
+      state.goal = 'any';
+      state.maxTime = 30;
+      state.avoid = [];
+      saveAvoid();
+      $('tasteOptions').querySelectorAll('.option-btn').forEach(b =>
+        b.classList.toggle('active', b.dataset.id === 'any'));
+      $('goalOptions').querySelectorAll('.option-btn').forEach(b =>
+        b.classList.toggle('active', b.dataset.id === 'any'));
+      $('timeRange').value = '30';
+      $('timeValue').textContent = '30 分钟';
+      renderAvoidOptions();
+      renderPrefSummary();
+      renderLibrary();
+      renderNutrition();
+      showToast('偏好已恢复默认');
     });
 
     $('generateBtn').addEventListener('click', generate);
@@ -1023,6 +1054,7 @@
       else state.avoid.push(name);
       saveAvoid();
       renderAvoidOptions();
+      renderPrefSummary();
       renderLibrary();
       renderNutrition();
       showToast(idx >= 0 ? '已取消忌口：' + name : '已设为忌口：' + name);

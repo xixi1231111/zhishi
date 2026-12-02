@@ -189,25 +189,31 @@
               <div class="panel-icon icon-green">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M3 12h18M5.6 5.6c3.3 3.3 3.3 9.5 0 12.8M18.4 5.6c-3.3 3.3-3.3 9.5 0 12.8"/></svg>
               </div>
-              <div><h3>我的口味与目标</h3><p>越了解你，推荐越精准</p></div>
+              <div><h3>我的口味与目标</h3><p>选几项常用偏好，推荐更贴合</p></div>
+            </div>
+
+            <div class="pref-summary" id="prefSummary">
+              <span class="pref-summary-label">当前偏好</span>
+              <span class="pref-summary-value" id="prefSummaryText">不限口味 · 均衡饮食 · 30 分钟</span>
+              <button class="pref-reset" id="resetPrefsBtn" type="button">恢复默认</button>
             </div>
 
             <div class="pref-group">
-              <label>口味偏好</label>
+              <label>口味</label>
               <div class="option-row" id="tasteOptions"></div>
             </div>
             <div class="pref-group">
-              <label>健康目标</label>
+              <label>目标</label>
               <div class="option-row" id="goalOptions"></div>
             </div>
             <div class="pref-group">
-              <label>可用时间 <span class="pref-value" id="timeValue">30 分钟</span></label>
+              <label>时间 <span class="pref-value" id="timeValue">30 分钟</span></label>
               <input type="range" id="timeRange" min="10" max="90" step="5" value="30" />
               <div class="range-labels"><span>10 分钟</span><span>90 分钟</span></div>
             </div>
             <div class="pref-group">
-              <label>忌口食材 <span class="pref-value" id="avoidCount">0 种</span></label>
-              <p class="pref-note">选中后推荐与图鉴将自动排除含这些食材的菜</p>
+              <label>忌口 <span class="pref-value" id="avoidCount">0 种</span></label>
+              <p class="pref-note">选中的食材会从推荐和图鉴中排除</p>
               <div class="avoid-row" id="avoidOptions"></div>
             </div>
           </div>
