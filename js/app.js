@@ -140,9 +140,18 @@
   }
 
   // ---------- 初始化选项 ----------
+  function renderQuickChips() {
+    $('quickChips').innerHTML = INGREDIENT_CATEGORIES.map(cat => `
+      <div class="ingredient-group">
+        <div class="ingredient-group-title"><span aria-hidden="true">${cat.icon}</span> ${cat.name}</div>
+        <div class="ingredient-group-chips">
+          ${cat.items.map(name => `<button class="quick-chip" data-name="${name}" title="添加${name}">＋ ${name}</button>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+
   function initOptions() {
-    $('quickChips').innerHTML = COMMON_INGREDIENTS.map(name =>
-      `<button class="quick-chip" data-name="${name}">＋ ${name}</button>`).join('');
+    renderQuickChips();
     $('tasteOptions').innerHTML = TASTE_OPTIONS.map(o =>
       `<button class="option-btn${o.id === state.taste ? ' active' : ''}" data-type="taste" data-id="${o.id}">${o.emoji} ${o.label}</button>`).join('');
     $('goalOptions').innerHTML = GOAL_OPTIONS.map(o =>
@@ -187,7 +196,7 @@
     const box = $('selectedChips');
     $('selectedCount').textContent = state.ingredients.length;
     if (!state.ingredients.length) {
-      box.innerHTML = '<p class="chips-empty">还没有添加食材，试试点击上方标签</p>';
+      box.innerHTML = '<p class="chips-empty">还没有添加食材，试试点击下方分类标签</p>';
       return;
     }
     box.innerHTML = state.ingredients.map(name =>
