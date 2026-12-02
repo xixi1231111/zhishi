@@ -192,15 +192,27 @@
     renderIngredients();
   }
 
+  function syncQuickChipStates() {
+    document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
+      const active = state.ingredients.includes(btn.dataset.name);
+      btn.classList.toggle('active', active);
+      btn.textContent = active ? `✓ ${btn.dataset.name}` : `＋ ${btn.dataset.name}`;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.title = active ? `已选中：${btn.dataset.name}，点击仍可移除` : `添加${btn.dataset.name}`;
+    });
+  }
+
   function renderIngredients() {
     const box = $('selectedChips');
     $('selectedCount').textContent = state.ingredients.length;
     if (!state.ingredients.length) {
       box.innerHTML = '<p class="chips-empty">还没有添加食材，试试点击下方分类标签</p>';
+      syncQuickChipStates();
       return;
     }
     box.innerHTML = state.ingredients.map(name =>
       `<span class="selected-chip">${name}<button data-remove="${name}" aria-label="移除${name}">×</button></span>`).join('');
+    syncQuickChipStates();
   }
 
   // ---------- 生成食谱 ----------
@@ -932,7 +944,15 @@
 
     $('quickChips').addEventListener('click', e => {
       const btn = e.target.closest('[data-name]');
-      if (btn) addIngredient(btn.dataset.name);
+      if (!btn) return;
+      const name = btn.dataset.name;
+      if (state.ingredients.includes(name)) {
+        state.ingredients = state.ingredients.filter(n => n !== name);
+        renderIngredients();
+        showToast('已取消「' + name + '」');
+      } else {
+        addIngredient(name);
+      }
     });
     $('selectedChips').addEventListener('click', e => {
       const btn = e.target.closest('[data-remove]');

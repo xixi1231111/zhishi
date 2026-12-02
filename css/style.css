@@ -130,12 +130,20 @@ button { cursor: pointer; border: none; background: none; }
 
 /* ---------------- AI 实验室 ---------------- */
 .lab-section { background: var(--bg); }
-.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.lab-grid {
+  display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(300px, 1fr);
+  gap: 24px; align-items: start;
+}
 .panel {
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 30px; box-shadow: var(--shadow-sm); transition: box-shadow .3s;
 }
 .panel:hover { box-shadow: var(--shadow-md); }
+#lab .panel:first-child { padding: 30px 32px; }
+#lab .panel:nth-child(2) { padding: 24px; }
+#lab .panel:nth-child(2) .panel-head { margin-bottom: 18px; }
+#lab .panel:nth-child(2) .pref-group { margin-bottom: 16px; }
+#lab .panel:nth-child(2) .option-btn { padding: 6px 12px; font-size: 12px; }
 .panel-head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
 .panel-head h3 { font-size: 18px; font-weight: 800; }
 .panel-head p { font-size: 12px; color: var(--ink-faint); margin-top: 2px; }
@@ -161,20 +169,25 @@ button { cursor: pointer; border: none; background: none; }
 }
 .selected-block .selected-label { margin-top: 0; }
 .selected-block .clear-btn { margin-top: 12px; }
-.quick-chips, .selected-chips, .ingredient-group-chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; }
+.quick-chips, .selected-chips, .ingredient-group-chips { display: flex; flex-wrap: wrap; gap: 9px; min-height: 34px; }
 .quick-chips { display: block; min-height: 0; }
-.ingredient-group { margin-bottom: 16px; }
+.ingredient-group { margin-bottom: 17px; }
 .ingredient-group:last-child { margin-bottom: 0; }
 .ingredient-group-title {
-  display: flex; align-items: center; gap: 6px; margin-bottom: 9px;
+  display: flex; align-items: center; gap: 6px; margin-bottom: 10px;
   font-size: 12px; font-weight: 800; color: var(--ink-soft);
 }
 .ingredient-group-title::after { content: ''; flex: 1; height: 1px; background: var(--line); margin-left: 4px; }
 .quick-chip {
-  padding: 6px 13px; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--line);
+  padding: 7px 14px; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--line);
   font-size: 13px; color: var(--ink-soft); transition: all .2s;
 }
 .quick-chip:hover { background: var(--primary-light); border-color: #ffd0b4; color: var(--primary-dark); transform: translateY(-1px); }
+.quick-chip.active {
+  background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, .22);
+}
+.quick-chip.active:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
 .selected-chip {
   display: inline-flex; align-items: center; gap: 7px; padding: 6px 8px 6px 13px; border-radius: 999px;
   background: var(--primary); color: #fff; font-size: 13px; font-weight: 600;
@@ -725,6 +738,7 @@ body.start-locked { overflow: hidden; }
   .hero-visual { order: -1; min-height: 320px; }
   .bowl-svg { width: 320px; }
   .lab-grid { grid-template-columns: 1fr; }
+  #lab .panel:first-child, #lab .panel:nth-child(2) { padding: 24px; }
   .nav-links { display: none; }
   .plan-box { grid-template-columns: 1fr; }
   .nutrition-grid { grid-template-columns: 1fr; }
@@ -738,6 +752,7 @@ body.start-locked { overflow: hidden; }
   .hero-stats { gap: 20px; }
   .stat strong { font-size: 20px; }
   .panel { padding: 22px; }
+  #lab .panel:first-child, #lab .panel:nth-child(2) { padding: 22px; }
   .btn-generate { padding: 15px 28px; font-size: 15px; }
   .nutrition { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .modal-body { padding: 20px; }
