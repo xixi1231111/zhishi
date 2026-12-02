@@ -12,7 +12,12 @@
     goal: 'any',
     maxTime: 30,
     results: [],
-    favorites: loadFavorites()
+    favorites: loadFavorites(),
+    libraryQuery: '',
+    libraryTaste: 'any',
+    libraryGoal: 'any',
+    libraryTime: 'any',
+    libraryLimit: 12
   };
 
   const $ = id => document.getElementById(id);
@@ -40,6 +45,7 @@
     saveFavorites();
     renderRecipes($('recipeGrid'), state.results);
     renderFavorites();
+    renderLibrary();
   }
 
   // ---------- 提示条 ----------
@@ -63,6 +69,15 @@
     $('statRecipes').textContent = RECIPES.length + '+';
     $('startStatRecipes').textContent = RECIPES.length + '+';
     $('startStatIngredients').textContent = COMMON_INGREDIENTS.length;
+    $('libraryTasteFilter').innerHTML = TASTE_OPTIONS.map(o =>
+      `<button class="filter-btn${o.id === state.libraryTaste ? ' active' : ''}" data-filter="taste" data-id="${o.id}">${o.label}</button>`).join('');
+    $('libraryGoalFilter').innerHTML = GOAL_OPTIONS.map(o =>
+      `<button class="filter-btn${o.id === state.libraryGoal ? ' active' : ''}" data-filter="goal" data-id="${o.id}">${o.label}</button>`).join('');
+    $('libraryTimeFilter').innerHTML = [
+      { id: 'any', label: '不限' }, { id: '15', label: '15 分钟内' },
+      { id: '30', label: '30 分钟内' }, { id: '60', label: '60 分钟内' }
+    ].map(o => `<button class="filter-btn${o.id === state.libraryTime ? ' active' : ''}" data-filter="time" data-id="${o.id}">${o.label}</button>`).join('');
+    renderLibrary();
     updateFavCount();
   }
 
@@ -121,6 +136,7 @@
         ? `根据你选择的 ${state.ingredients.length} 种食材，找到 ${results.length} 个匹配方案（按匹配度排序）`
         : '暂时没有找到合适食谱，换个食材组合试试';
 
+      renderPlan(results);
       if (!results.length) {
         $('emptyState').hidden = false;
         $('emptyState').querySelector('h3').textContent = '没有匹配的食谱';
@@ -128,6 +144,76 @@
         renderRecipes($('recipeGrid'), results);
       }
     }, 1200);
+  }
+
+  // ---------- 食谱图鉴 ----------
+  function getFilteredRecipes() {
+    const q = state.libraryQuery.trim();
+    return RECIPES.filter(r => {
+      if (state.libraryTaste !== 'any' && !r.taste.includes(state.libraryTaste)) return false;
+      if (state.libraryGoal !== 'any' && !r.goals.includes(state.libraryGoal)) return false;
+      if (state.libraryTime !== 'any' && r.time > Number(state.libraryTime)) return false;
+      if (q && !r.name.includes(q) && !r.ingredients.some(i => i.name.includes(q))) return false;
+      return true;
+    });
+  }
+
+  function renderLibrary() {
+    const list = getFilteredRecipes();
+    $('libraryCount').textContent = list.length;
+    renderRecipes($('libraryGrid'), list.slice(0, state.libraryLimit));
+    $('libraryMoreBtn').hidden = list.length <= state.libraryLimit;
+  }
+
+  // ---------- 三餐搭配与购物清单 ----------
+  function renderPlan(results) {
+    const box = $('planBox');
+    if (!results.length) { box.hidden = true; return; }
+    const candidates = results.slice().sort((a, b) => a.time - b.time);
+    const breakfastKeys = ['粥', '面', '粉', '米线', '蛋', '奶', '豆浆', '麦片', '吐司'];
+    const breakfast = candidates.find(r => breakfastKeys.some(k => r.name.includes(k))) || candidates[0];
+    const rest = candidates.filter(r => r.id !== breakfast.id);
+    const picks = [breakfast, rest[0], rest[1]].filter(Boolean);
+    const slots = ['早餐', '午餐', '晚餐'];
+    $('mealPlan').innerHTML = picks.map((r, i) => `
+      <div class="meal-item">
+        <span class="meal-slot">${slots[i]}</span>
+        <span class="meal-emoji">${r.emoji}</span>
+        <div class="meal-info"><strong>${r.name}</strong><small>约 ${r.nutrition.kcal} 千卡 · ${r.time} 分钟</small></div>
+      </div>`).join('');
+
+    const owned = new Set(state.ingredients);
+    const need = new Map();
+    picks.forEach(r => r.ingredients.forEach(i => {
+      const n = RecipeEngine.normalizeIngredient(i.name);
+      if (n && !owned.has(n)) need.set(n, i.amount);
+    }));
+    $('shoppingList').innerHTML = need.size
+      ? [...need].map(([name, amount]) =>
+          `<label class="shopping-item"><input type="checkbox" /><span>${name}</span><small>${amount}</small></label>`).join('')
+      : '<p class="plan-empty">食材都齐了，直接开做吧 🎉</p>';
+    box.hidden = false;
+  }
+
+  // ---------- 今日随机 ----------
+  function luckyPick() {
+    let pool = RECIPES;
+    if (state.ingredients.length) {
+      const matched = RecipeEngine.recommend(state.ingredients, {
+        taste: state.taste, goal: state.goal, maxTime: state.maxTime
+      });
+      if (matched.length >= 3) pool = matched.slice(0, 8);
+    }
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!pick) return;
+    state.results = [pick];
+    $('loadingBox').hidden = true;
+    $('emptyState').hidden = true;
+    renderRecipes($('recipeGrid'), state.results);
+    renderPlan(state.results);
+    $('resultSubtitle').textContent = '🎲 手气不错！为你抽到「' + pick.name + '」，点击查看完整做法';
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    showToast('今天吃：' + pick.name);
   }
 
   // ---------- 渲染食谱卡片 ----------
@@ -140,13 +226,13 @@
         r.isCreative ? '<span class="tag">AI 创意</span>' : '',
         `<span class="tag gray">${r.difficulty}</span>`
       ].join('');
-      const matched = r.matchedIngredients.length
+      const matched = r.matchedIngredients && r.matchedIngredients.length
         ? '已用食材：' + r.matchedIngredients.join('、')
-        : '可使用常备调料';
+        : (r.matchScore ? '可使用常备调料' : '点击查看完整食材清单');
       return `
         <article class="recipe-card" style="animation-delay:${i * 60}ms" data-id="${r.id}">
           <div class="card-cover" style="background:${r.cover}">
-            <span class="match-badge">✦ 匹配度 ${r.matchScore}%</span>
+            <span class="match-badge">${r.matchScore ? '✦ 匹配度 ' + r.matchScore + '%' : '✦ 精选食谱'}</span>
             <button class="fav-btn${faved ? ' active' : ''}" data-fav="${r.id}" title="${faved ? '取消收藏' : '收藏'}">${faved ? '♥' : '♡'}</button>
             <span class="cover-emoji">${r.emoji}</span>
           </div>
@@ -183,7 +269,9 @@
 
   // ---------- 详情弹窗 ----------
   function openModal(id) {
-    const r = state.results.find(x => x.id === id) || state.favorites.find(x => x.id === id);
+    const r = state.results.find(x => x.id === id)
+      || state.favorites.find(x => x.id === id)
+      || RECIPES.find(x => x.id === id);
     if (!r) return;
     const faved = isFavorite(r.id);
     const ingredientsHtml = r.ingredients.map(i => {
@@ -285,9 +373,32 @@
     });
 
     $('generateBtn').addEventListener('click', generate);
+    $('luckyBtn').addEventListener('click', luckyPick);
 
-    // 卡片事件委托（结果区与收藏区共用）
-    ['recipeGrid', 'favGrid'].forEach(id => {
+    // 食谱图鉴：搜索、筛选、加载更多
+    $('librarySearch').addEventListener('input', e => {
+      state.libraryQuery = e.target.value;
+      state.libraryLimit = 12;
+      renderLibrary();
+    });
+    ['libraryTasteFilter', 'libraryGoalFilter', 'libraryTimeFilter'].forEach(id => {
+      $(id).addEventListener('click', e => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        const key = 'library' + btn.dataset.filter.charAt(0).toUpperCase() + btn.dataset.filter.slice(1);
+        state[key] = btn.dataset.id;
+        $(id).querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        state.libraryLimit = 12;
+        renderLibrary();
+      });
+    });
+    $('libraryMoreBtn').addEventListener('click', () => {
+      state.libraryLimit += 12;
+      renderLibrary();
+    });
+
+    // 卡片事件委托（结果区、收藏区与图鉴区共用）
+    ['recipeGrid', 'favGrid', 'libraryGrid'].forEach(id => {
       $(id).addEventListener('click', e => {
         const favBtn = e.target.closest('[data-fav]');
         if (favBtn) { e.stopPropagation(); toggleFavoriteById(favBtn.dataset.fav); return; }
@@ -306,7 +417,8 @@
       const favBtn = e.target.closest('[data-modal-fav]');
       if (favBtn) {
         const r = state.results.find(x => x.id === favBtn.dataset.modalFav)
-          || state.favorites.find(x => x.id === favBtn.dataset.modalFav);
+          || state.favorites.find(x => x.id === favBtn.dataset.modalFav)
+          || RECIPES.find(x => x.id === favBtn.dataset.modalFav);
         if (r) { toggleFavorite(r); openModal(r.id); }
       }
     });
@@ -318,7 +430,9 @@
   }
 
   function toggleFavoriteById(id) {
-    const r = state.results.find(x => x.id === id) || state.favorites.find(x => x.id === id);
+    const r = state.results.find(x => x.id === id)
+      || state.favorites.find(x => x.id === id)
+      || RECIPES.find(x => x.id === id);
     if (r) toggleFavorite(r);
   }
 
