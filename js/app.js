@@ -37,10 +37,10 @@
   };
 
   // 常见忌口候选（过敏原 / 常见不吃食材）
-  const AVOID_CANDIDATES = [
-    '鸡蛋', '牛奶', '酸奶', '花生', '核桃', '芝麻', '虾', '鱿鱼', '蛤蜊', '带鱼', '三文鱼',
-    '猪肉', '牛肉', '羊肉', '鱼肉', '豆腐', '香菜', '干辣椒', '洋葱', '大蒜', '韭菜', '苦瓜', '菠萝'
-  ];
+  const AVOID_CANDIDATES = ['鸡蛋', '牛奶', '花生', '虾', '猪肉', '牛肉', '香菜', '干辣椒'];
+
+  // 清理历史版本遗留的非核心忌口，避免出现看不到却仍在生效的选项
+  state.avoid = state.avoid.filter(name => AVOID_CANDIDATES.includes(name));
 
   // 独立页面视图（对应 index.html 中的 id）
   const VIEW_IDS = ['top', 'lab', 'result', 'favorites', 'library', 'nutrition', 'kitchen', 'about'];
@@ -941,7 +941,7 @@
         state.favorites = loadFavorites();
         state.nutritionLog = loadNutritionLog();
         state.nutritionGoals = loadNutritionGoals();
-        state.avoid = loadAvoid();
+        state.avoid = loadAvoid().filter(name => AVOID_CANDIDATES.includes(name));
         state.cookLog = loadCookLog();
         renderAvoidOptions();
         renderFavorites();
