@@ -9,7 +9,42 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E" />
 </head>
-<body>
+<body class="start-locked">
+
+  <!-- ============ 启动页 ============ -->
+  <div class="start-screen" id="startScreen">
+    <div class="start-glow start-glow-1" aria-hidden="true"></div>
+    <div class="start-glow start-glow-2" aria-hidden="true"></div>
+    <div class="start-floats" aria-hidden="true">
+      <span class="start-float start-float-1">🥬</span>
+      <span class="start-float start-float-2">🍅</span>
+      <span class="start-float start-float-3">🥕</span>
+      <span class="start-float start-float-4">🍳</span>
+      <span class="start-float start-float-5">🥗</span>
+      <span class="start-float start-float-6">🍜</span>
+    </div>
+    <div class="start-inner">
+      <div class="start-badge"><span class="pulse-dot"></span> AI 驱动 · 智能营养搭配</div>
+      <div class="start-logo" aria-hidden="true">智</div>
+      <h1 class="start-title">智食<span class="brand-dot">.</span></h1>
+      <p class="start-subtitle">把冰箱里的食材，交给 AI 安排</p>
+      <p class="start-desc">输入手边已有的食材与口味偏好，<br />智能算法为你匹配食谱、估算营养、规划做法。</p>
+      <button class="start-btn" id="startBtn" type="button">
+        <span class="start-btn-label">开始探索</span>
+        <span class="start-btn-arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="start-hint">点击开始，进入食材与口味选择</p>
+      <div class="start-stats">
+        <div><strong id="startStatRecipes">300+</strong><span>精选食谱</span></div>
+        <div><strong id="startStatIngredients">88</strong><span>常见食材</span></div>
+        <div><strong>100%</strong><span>本地运行 · 隐私安全</span></div>
+      </div>
+    </div>
+    <div class="start-footer">《人工智能基础与应用》课程实验作品 · 所有计算均在浏览器本地完成</div>
+  </div>
+
+  <!-- ============ 主应用（点击进入后显示） ============ -->
+  <div id="app" hidden>
 
   <!-- ============ 导航栏 ============ -->
   <nav class="navbar" id="navbar">
@@ -272,6 +307,8 @@
       </div>
     </div>
   </footer>
+
+  </div><!-- /#app -->
 
   <!-- ============ 食谱详情弹窗 ============ -->
   <div class="modal" id="recipeModal" hidden>

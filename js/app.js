@@ -61,6 +61,8 @@
     $('goalOptions').innerHTML = GOAL_OPTIONS.map(o =>
       `<button class="option-btn${o.id === state.goal ? ' active' : ''}" data-type="goal" data-id="${o.id}">${o.emoji} ${o.label}</button>`).join('');
     $('statRecipes').textContent = RECIPES.length + '+';
+    $('startStatRecipes').textContent = RECIPES.length + '+';
+    $('startStatIngredients').textContent = COMMON_INGREDIENTS.length;
     updateFavCount();
   }
 
@@ -228,6 +230,17 @@
 
   // ---------- 事件绑定 ----------
   function bindEvents() {
+    // 启动页 → 进入食材与口味选择界面
+    $('startBtn').addEventListener('click', () => {
+      const screen = $('startScreen');
+      screen.classList.add('is-leaving');
+      document.body.classList.remove('start-locked');
+      $('app').hidden = false;
+      // 在启动页淡出期间完成定位，淡出后直接呈现食材与口味选择界面
+      $('lab').scrollIntoView({ behavior: 'instant', block: 'start' });
+      setTimeout(() => { screen.hidden = true; }, 550);
+    });
+
     $('addIngredientBtn').addEventListener('click', () => {
       addIngredient($('ingredientInput').value);
       $('ingredientInput').value = '';
