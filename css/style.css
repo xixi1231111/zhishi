@@ -155,7 +155,21 @@ button { cursor: pointer; border: none; background: none; }
 .chips-label, .selected-label { font-size: 12px; color: var(--ink-faint); font-weight: 700; margin-bottom: 10px; letter-spacing: .3px; }
 .selected-label { margin-top: 22px; }
 .selected-label span { color: var(--primary); }
-.quick-chips, .selected-chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; }
+.selected-block {
+  margin-bottom: 22px; padding: 14px; border: 1px dashed var(--line); border-radius: var(--radius-sm);
+  background: var(--bg-alt);
+}
+.selected-block .selected-label { margin-top: 0; }
+.selected-block .clear-btn { margin-top: 12px; }
+.quick-chips, .selected-chips, .ingredient-group-chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; }
+.quick-chips { display: block; min-height: 0; }
+.ingredient-group { margin-bottom: 16px; }
+.ingredient-group:last-child { margin-bottom: 0; }
+.ingredient-group-title {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 9px;
+  font-size: 12px; font-weight: 800; color: var(--ink-soft);
+}
+.ingredient-group-title::after { content: ''; flex: 1; height: 1px; background: var(--line); margin-left: 4px; }
 .quick-chip {
   padding: 6px 13px; border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--line);
   font-size: 13px; color: var(--ink-soft); transition: all .2s;
