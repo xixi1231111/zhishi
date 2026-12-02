@@ -5,6 +5,9 @@
 (function () {
   'use strict';
 
+  // 每日营养目标默认值
+  const DEFAULT_GOALS = { kcal: 2000, protein: 65, carb: 275, fat: 65 };
+
   // ---------- 状态 ----------
   const state = {
     ingredients: [],
@@ -17,7 +20,13 @@
     libraryTaste: 'any',
     libraryGoal: 'any',
     libraryTime: 'any',
-    libraryLimit: 12
+    libraryLimit: 12,
+    nutritionLog: loadNutritionLog(),
+    nutritionGoals: loadNutritionGoals(),
+    nutritionDate: todayStr(),
+    pickerQuery: '',
+    pickerRecipe: null,
+    pickerServings: 1
   };
 
   const $ = id => document.getElementById(id);
@@ -46,6 +55,41 @@
     renderRecipes($('recipeGrid'), state.results);
     renderFavorites();
     renderLibrary();
+  }
+
+  // ---------- 营养日记数据 ----------
+  function todayStr(d) {
+    const t = d || new Date();
+    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  }
+  function loadNutritionLog() {
+    try { return JSON.parse(localStorage.getItem('zhishi_nutrition_log') || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveNutritionLog() {
+    try { localStorage.setItem('zhishi_nutrition_log', JSON.stringify(state.nutritionLog)); }
+    catch (e) { /* 隐私模式下忽略 */ }
+  }
+  function loadNutritionGoals() {
+    try { return Object.assign({}, DEFAULT_GOALS, JSON.parse(localStorage.getItem('zhishi_nutrition_goals') || '{}')); }
+    catch (e) { return Object.assign({}, DEFAULT_GOALS); }
+  }
+  function saveNutritionGoals() {
+    try { localStorage.setItem('zhishi_nutrition_goals', JSON.stringify(state.nutritionGoals)); }
+    catch (e) { /* 隐私模式下忽略 */ }
+  }
+  function getDayEntries() {
+    return state.nutritionLog[state.nutritionDate] || [];
+  }
+  function calcTotals(entries) {
+    return entries.reduce((t, e) => {
+      const n = e.nutrition || {};
+      t.kcal += (n.kcal || 0) * e.servings;
+      t.protein += (n.protein || 0) * e.servings;
+      t.carb += (n.carb || 0) * e.servings;
+      t.fat += (n.fat || 0) * e.servings;
+      return t;
+    }, { kcal: 0, protein: 0, carb: 0, fat: 0 });
   }
 
   // ---------- 提示条 ----------
@@ -316,6 +360,199 @@
     document.body.style.overflow = '';
   }
 
+  // ---------- 营养日记 ----------
+  function renderNutrition() {
+    $('nutritionDate').value = state.nutritionDate;
+    const entries = getDayEntries();
+    const totals = calcTotals(entries);
+    const goals = state.nutritionGoals;
+
+    $('kcalValue').textContent = Math.round(totals.kcal);
+    $('kcalGoalText').textContent = goals.kcal;
+    $('kcalBar').style.width = Math.min(100, totals.kcal / goals.kcal * 100) + '%';
+    $('kcalBar').classList.toggle('over', totals.kcal > goals.kcal);
+
+    const macros = [
+      { key: 'protein', label: '蛋白质', cls: 'protein' },
+      { key: 'carb', label: '碳水', cls: 'carb' },
+      { key: 'fat', label: '脂肪', cls: 'fat' }
+    ];
+    $('macroGrid').innerHTML = macros.map(m => {
+      const pct = Math.min(100, totals[m.key] / goals[m.key] * 100);
+      const over = totals[m.key] > goals[m.key] ? ' over' : '';
+      return `<div class="macro-item ${m.cls}">
+        <div class="macro-label"><span>${m.label}</span><span>${Math.round(totals[m.key])} / ${goals[m.key]} g</span></div>
+        <strong>${Math.round(totals[m.key])} g</strong>
+        <div class="progress-track"><div class="progress-fill${over}" style="width:${pct}%"></div></div>
+      </div>`;
+    }).join('');
+
+    $('logCount').textContent = entries.length + ' 餐';
+    $('foodLog').innerHTML = entries.length ? entries.map((e, i) => `
+      <div class="food-item">
+        <span class="food-emoji">${e.emoji}</span>
+        <div class="food-info"><strong>${e.name}</strong><small>${e.time} · ${Math.round(e.nutrition.kcal)} 千卡 / 份</small></div>
+        <span class="servings-tag">×${e.servings}</span>
+        <button class="food-remove" data-remove-entry="${i}" aria-label="删除${e.name}">×</button>
+      </div>`).join('')
+      : '<div class="food-log-empty">这一天还没有记录，点击「记录一餐」开始 📝</div>';
+
+    let tip;
+    if (!entries.length) {
+      tip = '今天还没有记录，先添加一餐吧。';
+    } else if (totals.kcal > goals.kcal) {
+      tip = `热量已超出 ${Math.round(totals.kcal - goals.kcal)} 千卡，建议选择清淡低卡菜。`;
+    } else {
+      const gaps = macros.map(m => ({ name: m.label, key: m.key, val: goals[m.key] - totals[m.key] }))
+        .filter(g => g.val > 0).sort((a, b) => b.val / goals[b.key] - a.val / goals[a.key]);
+      tip = gaps.length
+        ? `还剩 ${Math.round(goals.kcal - totals.kcal)} 千卡额度，建议优先补充${gaps[0].name}。`
+        : '今日各项营养已达标，保持得很好！';
+    }
+    $('nutriTip').textContent = tip;
+
+    renderSuggestions(totals, entries);
+    renderTrend();
+  }
+
+  function suggestCard(r, reason) {
+    return `<div class="suggest-card">
+      <div class="suggest-top"><span class="suggest-emoji">${r.emoji}</span><h4>${r.name}</h4></div>
+      <span class="suggest-reason">${reason}</span>
+      <div class="suggest-nutrition">${r.nutrition.kcal} 千卡 · 蛋白 ${r.nutrition.protein}g · ${r.time} 分钟</div>
+      <button class="btn btn-primary" data-quick-add="${r.id}" type="button">＋ 记一餐</button>
+    </div>`;
+  }
+
+  function renderSuggestions(totals, entries) {
+    const goals = state.nutritionGoals;
+    const eaten = new Set(entries.map(e => e.id));
+    const remaining = goals.kcal - totals.kcal;
+    const directions = [
+      { label: '补充蛋白质', test: r => r.nutrition.protein >= 18, sortKey: r => r.nutrition.protein, urgency: (goals.protein - totals.protein) / goals.protein },
+      { label: '补充碳水', test: r => r.nutrition.carb >= 40, sortKey: r => r.nutrition.carb, urgency: (goals.carb - totals.carb) / goals.carb },
+      { label: '补充健康脂肪', test: r => r.nutrition.fat >= 12, sortKey: r => r.nutrition.fat, urgency: (goals.fat - totals.fat) / goals.fat },
+      { label: '补足能量', test: r => r.nutrition.kcal >= 350, sortKey: r => r.nutrition.kcal, urgency: remaining / goals.kcal },
+      { label: '低卡轻食', test: r => r.nutrition.kcal <= 220, sortKey: r => 300 - r.nutrition.kcal, urgency: remaining < 0 ? Math.min(1, -remaining / goals.kcal) : 0 }
+    ].filter(d => d.urgency > 0.08).sort((a, b) => b.urgency - a.urgency).slice(0, 2);
+
+    const grid = $('suggestGrid');
+    if (!directions.length) {
+      $('suggestHint').textContent = '今日营养已达标，以下是几道均衡小菜';
+      grid.innerHTML = RECIPES.filter(r => r.nutrition.kcal <= 250).slice(0, 3)
+        .map(r => suggestCard(r, '均衡小菜')).join('');
+      return;
+    }
+    $('suggestHint').textContent = '根据营养缺口生成，点击即可记入当日日记';
+    const picks = [];
+    for (const d of directions) {
+      const candidates = RECIPES.filter(r => !eaten.has(r.id) && d.test(r));
+      candidates.sort((a, b) => d.sortKey(b) - d.sortKey(a));
+      candidates.slice(0, 3).forEach(r => picks.push({ recipe: r, reason: d.label }));
+      if (picks.length >= 6) break;
+    }
+    const unique = [];
+    const seen = new Set();
+    picks.forEach(p => { if (!seen.has(p.recipe.id)) { seen.add(p.recipe.id); unique.push(p); } });
+    grid.innerHTML = unique.length
+      ? unique.slice(0, 6).map(p => suggestCard(p.recipe, p.reason)).join('')
+      : '<p class="nutri-tip">暂无合适的推荐，换个日期或调整目标试试。</p>';
+  }
+
+  function renderTrend() {
+    const base = new Date(state.nutritionDate + 'T00:00:00');
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(base);
+      d.setDate(d.getDate() - i);
+      const key = todayStr(d);
+      days.push({
+        label: (d.getMonth() + 1) + '/' + d.getDate(),
+        kcal: calcTotals(state.nutritionLog[key] || []).kcal
+      });
+    }
+    const max = Math.max(state.nutritionGoals.kcal, ...days.map(d => d.kcal)) * 1.1;
+    $('trendChart').innerHTML = days.map(d => {
+      const pct = d.kcal ? Math.max(6, d.kcal / max * 100) : 3;
+      const cls = !d.kcal ? 'empty' : (d.kcal > state.nutritionGoals.kcal ? ' over' : '');
+      return `<div class="trend-day">
+        <div class="trend-kcal">${d.kcal ? Math.round(d.kcal) : '—'}</div>
+        <div class="trend-bar-wrap"><div class="trend-bar ${cls}" style="height:${pct}%"></div></div>
+        <div class="trend-label">${d.label}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function shiftDate(delta) {
+    const d = new Date(state.nutritionDate + 'T00:00:00');
+    d.setDate(d.getDate() + delta);
+    state.nutritionDate = todayStr(d);
+    renderNutrition();
+  }
+
+  function openFoodPicker() {
+    state.pickerQuery = '';
+    state.pickerRecipe = null;
+    state.pickerServings = 1;
+    $('pickerSearch').value = '';
+    $('pickerServings').textContent = '1';
+    renderPickerList();
+    $('foodPickerModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => $('pickerSearch').focus(), 50);
+  }
+  function closeFoodPicker() {
+    $('foodPickerModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function renderPickerList() {
+    const q = state.pickerQuery.trim();
+    const list = RECIPES.filter(r => !q || r.name.includes(q) || r.ingredients.some(i => i.name.includes(q))).slice(0, 30);
+    $('pickerList').innerHTML = list.length ? list.map(r => `
+      <div class="picker-item${state.pickerRecipe && state.pickerRecipe.id === r.id ? ' selected' : ''}" data-pick="${r.id}">
+        <span class="p-emoji">${r.emoji}</span><span class="p-name">${r.name}</span><span class="p-kcal">${r.nutrition.kcal} kcal</span>
+      </div>`).join('') : '<div class="food-log-empty">没有找到相关食谱</div>';
+    $('pickerSelected').textContent = state.pickerRecipe
+      ? `已选：${state.pickerRecipe.name} ×${state.pickerServings}` : '尚未选择食谱';
+  }
+  function addFoodEntry(recipe, servings) {
+    if (!state.nutritionLog[state.nutritionDate]) state.nutritionLog[state.nutritionDate] = [];
+    state.nutritionLog[state.nutritionDate].push({
+      id: recipe.id, name: recipe.name, emoji: recipe.emoji,
+      time: new Date().toTimeString().slice(0, 5),
+      servings: servings,
+      nutrition: { ...recipe.nutrition }
+    });
+    saveNutritionLog();
+    renderNutrition();
+    showToast('已记录：' + recipe.name + ' ×' + servings);
+  }
+
+  function openGoalModal() {
+    const fields = [
+      { key: 'kcal', label: '热量（千卡）' }, { key: 'protein', label: '蛋白质（克）' },
+      { key: 'carb', label: '碳水（克）' }, { key: 'fat', label: '脂肪（克）' }
+    ];
+    $('goalFields').innerHTML = fields.map(f =>
+      `<div class="goal-field"><label>${f.label}</label><input type="number" min="1" max="10000" id="goal_${f.key}" value="${state.nutritionGoals[f.key]}" /></div>`).join('');
+    $('goalModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeGoalModal() {
+    $('goalModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+  function saveGoals() {
+    ['kcal', 'protein', 'carb', 'fat'].forEach(k => {
+      const v = Number($('goal_' + k).value);
+      if (v > 0 && v <= 10000) state.nutritionGoals[k] = v;
+    });
+    saveNutritionGoals();
+    closeGoalModal();
+    renderNutrition();
+    showToast('营养目标已更新');
+  }
+
   // ---------- 事件绑定 ----------
   function bindEvents() {
     // 启动页 → 进入食材与口味选择界面
@@ -397,6 +634,60 @@
       renderLibrary();
     });
 
+    // 营养日记：日期切换、添加记录、目标设置
+    $('prevDayBtn').addEventListener('click', () => shiftDate(-1));
+    $('nextDayBtn').addEventListener('click', () => shiftDate(1));
+    $('todayBtn').addEventListener('click', () => { state.nutritionDate = todayStr(); renderNutrition(); });
+    $('nutritionDate').addEventListener('change', e => {
+      if (e.target.value) { state.nutritionDate = e.target.value; renderNutrition(); }
+    });
+    $('addFoodBtn').addEventListener('click', openFoodPicker);
+    $('goalEditBtn').addEventListener('click', openGoalModal);
+    $('saveGoalBtn').addEventListener('click', saveGoals);
+
+    $('pickerSearch').addEventListener('input', e => {
+      state.pickerQuery = e.target.value;
+      renderPickerList();
+    });
+    $('pickerList').addEventListener('click', e => {
+      const item = e.target.closest('[data-pick]');
+      if (!item) return;
+      state.pickerRecipe = RECIPES.find(r => r.id === item.dataset.pick) || null;
+      renderPickerList();
+    });
+    document.querySelector('.picker-toolbar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-servings]');
+      if (!btn) return;
+      state.pickerServings = Math.max(1, Math.min(10, state.pickerServings + (btn.dataset.servings === '+' ? 1 : -1)));
+      $('pickerServings').textContent = state.pickerServings;
+      renderPickerList();
+    });
+    $('confirmFoodBtn').addEventListener('click', () => {
+      if (!state.pickerRecipe) { showToast('请先选择一道食谱'); return; }
+      addFoodEntry(state.pickerRecipe, state.pickerServings);
+      closeFoodPicker();
+    });
+    $('foodPickerModal').addEventListener('click', e => {
+      if (e.target.closest('[data-close-picker]')) closeFoodPicker();
+    });
+    $('goalModal').addEventListener('click', e => {
+      if (e.target.closest('[data-close-goal]')) closeGoalModal();
+    });
+    $('foodLog').addEventListener('click', e => {
+      const btn = e.target.closest('[data-remove-entry]');
+      if (!btn) return;
+      getDayEntries().splice(Number(btn.dataset.removeEntry), 1);
+      saveNutritionLog();
+      renderNutrition();
+      showToast('已删除记录');
+    });
+    $('suggestGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-quick-add]');
+      if (!btn) return;
+      const r = RECIPES.find(x => x.id === btn.dataset.quickAdd);
+      if (r) addFoodEntry(r, 1);
+    });
+
     // 卡片事件委托（结果区、收藏区与图鉴区共用）
     ['recipeGrid', 'favGrid', 'libraryGrid'].forEach(id => {
       $(id).addEventListener('click', e => {
@@ -422,7 +713,12 @@
         if (r) { toggleFavorite(r); openModal(r.id); }
       }
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      closeModal();
+      closeFoodPicker();
+      closeGoalModal();
+    });
 
     window.addEventListener('scroll', () => {
       $('navbar').classList.toggle('scrolled', window.scrollY > 30);
@@ -440,5 +736,6 @@
   initOptions();
   renderIngredients();
   renderFavorites();
+  renderNutrition();
   bindEvents();
 })();
