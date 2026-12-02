@@ -42,7 +42,41 @@
     '猪肉', '牛肉', '羊肉', '鱼肉', '豆腐', '香菜', '干辣椒', '洋葱', '大蒜', '韭菜', '苦瓜', '菠萝'
   ];
 
+  // 独立页面视图（对应 index.html 中的 id）
+  const VIEW_IDS = ['top', 'lab', 'result', 'favorites', 'library', 'nutrition', 'kitchen', 'about'];
+
   const $ = id => document.getElementById(id);
+
+  // ---------- 分页面视图切换 ----------
+  function viewFromHash() {
+    const id = (location.hash || '').replace(/^#/, '');
+    return VIEW_IDS.includes(id) ? id : 'lab';
+  }
+
+  function switchView(id, opts = {}) {
+    const target = VIEW_IDS.includes(id) ? id : 'lab';
+    VIEW_IDS.forEach(view => {
+      const el = $(view);
+      if (el) el.hidden = view !== target;
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      const active = link.getAttribute('href') === '#' + target;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    if (opts.updateHash !== false && location.hash !== '#' + target) {
+      try {
+        if (opts.replace) history.replaceState({ view: target }, '', '#' + target);
+        else history.pushState({ view: target }, '', '#' + target);
+      } catch (e) {
+        location.hash = target;
+      }
+    }
+    window.scrollTo(0, 0);
+  }
 
   // ---------- 忌口 / 下厨记录持久化 ----------
   function loadAvoid() {
@@ -225,6 +259,7 @@
     const btn = $('generateBtn');
     btn.disabled = true;
     btn.querySelector('.btn-label').textContent = 'AI 正在思考…';
+    switchView('result');
     $('loadingBox').hidden = false;
     $('emptyState').hidden = true;
     $('recipeGrid').innerHTML = '';
@@ -240,7 +275,6 @@
       btn.disabled = false;
       btn.querySelector('.btn-label').textContent = '重新生成食谱';
 
-      $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
       $('resultSubtitle').textContent = results.length
         ? `根据你选择的 ${state.ingredients.length} 种食材，找到 ${results.length} 个匹配方案（按匹配度排序）`
         : '暂时没有找到合适食谱，换个食材组合试试';
@@ -322,7 +356,7 @@
     renderRecipes($('recipeGrid'), state.results);
     renderPlan(state.results);
     $('resultSubtitle').textContent = '🎲 手气不错！为你抽到「' + pick.name + '」，点击查看完整做法';
-    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    switchView('result');
     showToast('今天吃：' + pick.name);
   }
 
@@ -920,8 +954,8 @@
       screen.classList.add('is-leaving');
       document.body.classList.remove('start-locked');
       $('app').hidden = false;
-      // 在启动页淡出期间完成定位，淡出后直接呈现食材与口味选择界面
-      $('lab').scrollIntoView({ behavior: 'instant', block: 'start' });
+      // 启动页淡出期间切换到目标视图（默认食材与口味选择页）
+      switchView(viewFromHash(), { replace: true });
       setTimeout(() => { screen.hidden = true; }, 550);
     });
 
@@ -1082,8 +1116,19 @@
       });
     });
 
-    $('navFavBtn').addEventListener('click', () =>
-      $('favorites').scrollIntoView({ behavior: 'smooth' }));
+    $('navFavBtn').addEventListener('click', () => switchView('favorites'));
+
+    // 页面内所有 #锚点 统一走视图切换；同时支持浏览器前进/后退
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link || link.closest('#startScreen')) return;
+      const id = link.getAttribute('href').slice(1);
+      if (!VIEW_IDS.includes(id)) return;
+      e.preventDefault();
+      switchView(id);
+    });
+    window.addEventListener('hashchange', () => switchView(viewFromHash(), { updateHash: false }));
+    window.addEventListener('popstate', () => switchView(viewFromHash(), { updateHash: false }));
 
     $('recipeModal').addEventListener('click', e => {
       if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
