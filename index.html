@@ -57,6 +57,7 @@
         <a href="#lab">AI 实验室</a>
         <a href="#result">生成结果</a>
         <a href="#library">食谱图鉴</a>
+        <a href="#nutrition">营养日记</a>
         <a href="#favorites">我的收藏</a>
         <a href="#about">关于智食</a>
       </div>
@@ -296,7 +297,65 @@
       </div>
     </section>
 
-    <!-- ============ 工作原理 ============ -->
+    <!-- ============ 营养日记 ============ -->
+    <section class="section nutrition-section" id="nutrition">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">DAILY NUTRITION</span>
+          <h2>每日营养日记</h2>
+          <p>记录每一餐，看清摄入与目标的差距，让 AI 帮你补齐营养</p>
+        </div>
+
+        <div class="nutrition-topbar">
+          <div class="date-nav">
+            <button class="date-arrow" id="prevDayBtn" aria-label="前一天">←</button>
+            <input type="date" id="nutritionDate" />
+            <button class="date-arrow" id="nextDayBtn" aria-label="后一天">→</button>
+            <button class="btn btn-ghost btn-sm" id="todayBtn">回到今天</button>
+          </div>
+          <button class="btn btn-primary" id="addFoodBtn">＋ 记录一餐</button>
+        </div>
+
+        <div class="nutrition-grid">
+          <div class="nutri-panel">
+            <div class="panel-head-simple">
+              <h3>📊 摄入概览</h3>
+              <button class="goal-edit-btn" id="goalEditBtn" type="button">目标设置 ⚙️</button>
+            </div>
+            <div class="nutri-calories">
+              <div><strong id="kcalValue">0</strong><span> / <span id="kcalGoalText">2000</span> 千卡</span></div>
+              <div class="progress-track"><div class="progress-fill" id="kcalBar"></div></div>
+            </div>
+            <div class="macro-grid" id="macroGrid"></div>
+            <p class="nutri-tip" id="nutriTip">今天还没有记录，先添加一餐吧。</p>
+          </div>
+
+          <div class="nutri-panel">
+            <div class="panel-head-simple">
+              <h3>🍽️ 当日饮食记录</h3>
+              <span class="nutri-count" id="logCount">0 餐</span>
+            </div>
+            <div class="food-log" id="foodLog"></div>
+          </div>
+        </div>
+
+        <div class="nutri-panel nutri-wide">
+          <div class="panel-head-simple">
+            <h3>💡 按营养缺口为你推荐</h3>
+            <span class="nutri-sub" id="suggestHint">记录饮食后自动生成建议</span>
+          </div>
+          <div class="suggest-grid" id="suggestGrid"></div>
+        </div>
+
+        <div class="nutri-panel nutri-wide">
+          <div class="panel-head-simple">
+            <h3>📈 近 7 日热量趋势</h3>
+            <span class="nutri-sub">虚线为每日目标，柱高为实际摄入</span>
+          </div>
+          <div class="trend-chart" id="trendChart"></div>
+        </div>
+      </div>
+    </section>
     <section class="section about-section" id="about">
       <div class="container">
         <div class="section-heading">
@@ -360,6 +419,50 @@
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" data-close-modal aria-label="关闭">×</button>
       <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ============ 记录一餐弹窗 ============ -->
+  <div class="modal" id="foodPickerModal" hidden>
+    <div class="modal-backdrop" data-close-picker></div>
+    <div class="modal-card picker-modal-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <button class="modal-close" data-close-picker aria-label="关闭">×</button>
+      <div class="picker-body">
+        <h2 id="pickerTitle">记录一餐</h2>
+        <p>从 300 道食谱中搜索选择，可调整份数</p>
+        <div class="picker-search">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="pickerSearch" placeholder="搜索菜名，如：番茄炒蛋、米粉…" maxlength="20" autocomplete="off" />
+        </div>
+        <div class="picker-toolbar">
+          <span>份数</span>
+          <button class="servings-btn" data-servings="-" aria-label="减少份数">−</button>
+          <strong id="pickerServings">1</strong>
+          <button class="servings-btn" data-servings="+" aria-label="增加份数">＋</button>
+        </div>
+        <div class="picker-list" id="pickerList"></div>
+        <div class="picker-footer">
+          <span id="pickerSelected">尚未选择食谱</span>
+          <button class="btn btn-primary" id="confirmFoodBtn" type="button">添加到日记</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 营养目标设置弹窗 ============ -->
+  <div class="modal" id="goalModal" hidden>
+    <div class="modal-backdrop" data-close-goal></div>
+    <div class="modal-card goal-modal-card" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
+      <button class="modal-close" data-close-goal aria-label="关闭">×</button>
+      <div class="goal-modal-body">
+        <h2 id="goalTitle">每日营养目标</h2>
+        <p>按自身情况设置，保存后自动用于摄入对比</p>
+        <div class="goal-fields" id="goalFields"></div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="saveGoalBtn" type="button">保存目标</button>
+          <button class="btn btn-ghost" data-close-goal>取消</button>
+        </div>
+      </div>
     </div>
   </div>
 
