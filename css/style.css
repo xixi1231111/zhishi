@@ -1363,13 +1363,19 @@ body.dark .cat-tab.active { border-color: rgba(255, 138, 91, .42); }
 }
 
 /* ---------------- 禁用脚本时的说明 ---------------- */
+/* 整层铺满并盖住启动页：没有脚本时页面本来就是不可用的，不该让用户以为可以点 */
+.noscript-mask {
+  position: fixed; inset: 0; z-index: 9500;
+  display: grid; place-items: center; padding: 24px;
+  background: var(--bg);
+}
 .noscript-note {
-  position: relative; z-index: 900; /* 高于启动页覆盖层，禁用脚本时也能看到 */
-  max-width: 560px; margin: 60px auto; padding: 20px 22px;
+  max-width: 520px; padding: 26px 28px;
   background: var(--white); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow-md);
-  color: var(--ink-soft); font-size: 14px; line-height: 1.8;
+  color: var(--ink-soft); font-size: 14px; line-height: 1.9;
 }
+.noscript-note strong { display: block; margin-bottom: 8px; color: var(--ink); font-size: 17px; }
 
 /* ---------------- 全局异常兜底层 ---------------- */
 .fatal-layer {
@@ -1378,7 +1384,7 @@ body.dark .cat-tab.active { border-color: rgba(255, 138, 91, .42); }
   background: rgba(43, 43, 43, .55); backdrop-filter: blur(4px);
 }
 .fatal-card {
-  width: min(460px, 94vw); padding: 28px 26px 22px;
+  width: min(500px, 94vw); padding: 30px 28px 24px;
   background: var(--white); border-radius: var(--radius);
   box-shadow: var(--shadow-lg); text-align: center;
 }

@@ -59,7 +59,7 @@
         <div class="fatal-card">
           <div class="fatal-icon" aria-hidden="true">⚠️</div>
           <h2>页面遇到未预期的问题</h2>
-          <p>你的收藏、营养日记等下厨数据都保存在本机浏览器里，不会因此丢失。</p>
+          <p>收藏、营养日记等下厨数据都保存在本机，不会因此丢失。</p>
           <p class="fatal-detail">${esc(String(detail && detail.message || detail || '未知错误')).slice(0, 200)}</p>
           <div class="fatal-actions">
             <button type="button" class="btn btn-primary" data-fatal-reload>重新加载页面</button>
