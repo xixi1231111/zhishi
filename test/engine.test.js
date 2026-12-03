@@ -84,3 +84,25 @@ test('推荐条数可按需放大，供一周备餐使用', () => {
   const weird = d.RecipeEngine.recommend(['鸡蛋'], prefs, -5);
   assert.ok(weird.length >= 1, '非法上限应回退到默认安全值');
 });
+
+test('偏好缺 maxTime 时按 90 分钟兜底，结果不为空', () => {
+  const partial = { taste: 'any', goal: 'any' };
+  const r = d.RecipeEngine.recommend(['紫薯', '糯米'], partial, 4);
+  assert.ok(r.length >= 1, '缺少时间偏好不应把全部菜谱过滤成空');
+  r.forEach(x => assert.ok(Number.isFinite(x.matchScore), '匹配分不应为 NaN'));
+  assert.ok(r.every(x => x.matchScore >= 0 && x.matchScore <= 100), '匹配分应落在 0–100');
+});
+
+test('新增食材能命中对应菜谱', () => {
+  const prefs = { taste: 'any', goal: 'any', maxTime: 90 };
+  const cases = [
+    [['紫薯', '糯米'], '紫薯糯米饼'],
+    [['腐乳', '空心菜'], '腐乳空心菜'],
+    [['芒果', '酸奶'], '芒果酸奶杯'],
+    [['五花肉', '蒜苔'], '五花肉炒蒜苔']
+  ];
+  cases.forEach(([ings, expect]) => {
+    const names = d.RecipeEngine.recommend(ings, prefs, 4).map(r => r.name);
+    assert.ok(names.includes(expect), `「${ings.join('+')}」应推荐「${expect}」，实际 ${names.join('/')}`);
+  });
+});

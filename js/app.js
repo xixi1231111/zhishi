@@ -376,9 +376,11 @@
       return;
     }
     const tab = ING_TABS.find(t => t.id === state.ingCat) || ING_TABS[0];
+    // 池子限高约 4 行，超过就要提示可滚动，否则用户以为只收录了这些
+    const overflow = tab.items.length > 32 ? ' · 上下滚动查看全部' : '';
     $('chipsFoot').textContent = state.ingCat === 'hot'
       ? `常备 ${HOT_INGREDIENTS.length} 种 · 按食谱使用频率排序，其余见上方分类`
-      : `共 ${tab.items.length} 种`;
+      : `共 ${tab.items.length} 种${overflow}`;
   }
 
   function initOptions() {

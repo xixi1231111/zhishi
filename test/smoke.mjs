@@ -96,13 +96,23 @@ async function main() {
   const chipCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
   check('食材分类按钮渲染', chipCount >= 24, `默认常备 ${chipCount} 个`);
 
-  // 分类页签：一屏只铺一类，避免 89 个食材平铺
+  // 分类页签：一屏只铺一类，数量与数据层分类保持一致（不硬编码，食材库扩充后自动跟随）
   await cdp.evaluate(`document.querySelector('#ingCatTabs [data-cat="蔬菜菌菇"]').click()`);
   const vegCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
-  check('食材分类页签切换', vegCount > 20 && vegCount < 40, `蔬菜菌菇 ${vegCount} 个`);
+  const vegExpected = await cdp.evaluate(`INGREDIENT_CATEGORIES.find(c => c.name === '蔬菜菌菇').items.length`);
+  check('食材分类页签切换', vegCount === vegExpected && vegCount > 20, `蔬菜菌菇 ${vegCount} 个`);
   await cdp.evaluate(`(() => { const i = document.getElementById('ingredientInput'); i.value = '豆腐'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   const searchCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
   check('搜索过滤食材池', searchCount >= 1 && searchCount < vegCount, `搜索「豆腐」命中 ${searchCount} 个`);
+  await cdp.evaluate(`(() => { const i = document.getElementById('ingredientInput'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+
+  // 全部页签：食材库规模与数据层一致，且新增食材能被搜到
+  await cdp.evaluate(`document.querySelector('#ingCatTabs [data-cat="all"]').click()`);
+  const allCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
+  const libCount = await cdp.evaluate(`COMMON_INGREDIENTS.length`);
+  check('全部页签覆盖食材库', allCount === libCount && allCount >= 150, `共 ${allCount} 种`);
+  await cdp.evaluate(`(() => { const i = document.getElementById('ingredientInput'); i.value = '紫薯'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  check('新增食材可搜索', await cdp.evaluate(`!!document.querySelector('#quickChips [data-name="紫薯"]')`));
   await cdp.evaluate(`(() => { const i = document.getElementById('ingredientInput'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await cdp.evaluate(`document.querySelector('#ingCatTabs [data-cat="hot"]').click()`);
 

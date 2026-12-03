@@ -37,6 +37,8 @@ const RecipeEngine = (() => {
   /** 计算一道食谱的综合评分 */
   function scoreRecipe(recipe, userSet, prefs) {
     const recipeNames = recipe.ingredients.map(i => normalizeIngredient(i.name)).filter(Boolean);
+    // 偏好缺字段时兜底，避免 maxTime 缺失算出 NaN 把全部结果filter掉
+    const maxTime = Number.isFinite(prefs.maxTime) ? prefs.maxTime : 90;
 
     // —— 食材覆盖率：兼顾「食谱覆盖率」与「用户食材利用率」——
     const matched = recipeNames.filter(name => userSet.has(name));
@@ -67,14 +69,14 @@ const RecipeEngine = (() => {
     }
 
     // —— 时间适配 ——
-    const timeScore = recipe.time <= prefs.maxTime
+    const timeScore = recipe.time <= maxTime
       ? 1
-      : Math.max(0, 1 - (recipe.time - prefs.maxTime) / 40);
+      : Math.max(0, 1 - (recipe.time - maxTime) / 40);
 
     // —— 难度适配 ——
     const difficultyMap = { '简单': 2, '中等': 1, '较难': 0 };
     const level = difficultyMap[recipe.difficulty];
-    const limit = prefs.maxTime <= 15 ? 2 : (prefs.maxTime <= 30 ? 1 : 0);
+    const limit = maxTime <= 15 ? 2 : (maxTime <= 30 ? 1 : 0);
     const difficultyScore = level >= limit ? 1 : (level === limit + 1 ? 0.6 : 0.4);
 
     // 微小扰动（基于食谱 id 的确定性哈希），让同分食谱有稳定但不同的排序

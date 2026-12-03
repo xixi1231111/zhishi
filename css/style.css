@@ -235,7 +235,8 @@ button { cursor: pointer; border: none; background: none; }
 .cat-tab.active { background: var(--primary-light); color: var(--primary-dark); border-color: #ffd2b8; }
 .cat-tab small { font-size: 11px; font-weight: 600; opacity: .55; margin-left: 3px; }
 .quick-chips {
-  flex: 0 0 auto; min-height: 0; max-height: 300px; overflow-y: auto;
+  /* 4 整行的高度：既能让分类页签下滚动查看，又不会把左右两栏拉开太大落差 */
+  flex: 0 0 auto; min-height: 0; max-height: 224px; overflow-y: auto;
   display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start;
   padding: 2px 6px 2px 2px; scrollbar-width: thin;
 }
@@ -940,7 +941,7 @@ body.start-locked { overflow: hidden; }
   .bowl-svg { width: 320px; }
   .lab-grid { grid-template-columns: 1fr; }
   .lab-ing, .lab-pref { padding: 24px; }
-  .quick-chips { max-height: 300px; }
+  .quick-chips { max-height: 240px; }
   /* 窄屏 7 个页签挤在一行会贴边，改为换行更清楚 */
   .cat-tabs { flex-wrap: wrap; overflow-x: visible; row-gap: 5px; }
   .navbar { position: sticky; }

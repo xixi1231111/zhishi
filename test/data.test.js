@@ -10,11 +10,32 @@ const sandbox = loadScripts('js/data.js', 'js/utils.js');
 const d = sandbox.__app;
 
 test('菜谱规模与唯一性', () => {
-  assert.ok(d.RECIPES.length >= 400, '菜谱数量不应少于 400 道');
+  assert.ok(d.RECIPES.length >= 460, '菜谱数量不应少于 460 道');
   const ids = d.RECIPES.map(r => r.id);
   const names = d.RECIPES.map(r => r.name);
   assert.equal(new Set(ids).size, ids.length, '菜谱 ID 必须唯一');
   assert.equal(new Set(names).size, names.length, '菜名必须唯一');
+});
+
+test('食材库规模与营养数据齐全', () => {
+  assert.ok(d.COMMON_INGREDIENTS.length >= 150, '食材库不应少于 150 种');
+  d.COMMON_INGREDIENTS.forEach(n => {
+    assert.ok(d.NUTRITION_DB[n], `食材「${n}」缺少营养数据`);
+  });
+});
+
+test('每种食材都能被菜谱用到（除纯常备项）', () => {
+  const used = new Set();
+  d.RECIPES.forEach(r => r.ingredients.forEach(i => used.add(d.normalizeIngredient(i.name))));
+  // 馒头、香菜在多数菜谱里只作常备调料出现，不强制被主料引用
+  const exempt = new Set(['馒头', '香菜']);
+  const unused = d.COMMON_INGREDIENTS.filter(n => !used.has(n) && !exempt.has(n));
+  assert.equal(unused.length, 0, `以下食材没有任何菜谱用到：${unused.join('、')}`);
+});
+
+test('食材名归一化自反（自身不应被别名改写成别的食材）', () => {
+  const broken = d.COMMON_INGREDIENTS.filter(n => d.normalizeIngredient(n) !== n);
+  assert.equal(broken.length, 0, `归一化后被改写：${broken.join('、')}`);
 });
 
 test('每道菜谱结构完整', () => {
