@@ -35,5 +35,30 @@ const ZhishiUtils = (() => {
   const isNutritionEntry = e => Boolean(e && typeof e === 'object' && typeof e.name === 'string' &&
     e.nutrition && typeof e.nutrition === 'object');
 
-  return { esc, safeCover, safeParse, isNutritionEntry, COVER_RE };
+  /**
+   * 本地存储体检：逐个检查 JSON 格式是否可解析。
+   * 损坏的条目先原样备份到 zhishi_corrupt_<key>_<时间戳> 再删除，
+   * 避免用户每次打开页面都重复踩同一个坏值，也保留现场便于排查。
+   * @returns {string[]} 被判定为损坏并已隔离的 key 列表
+   */
+  function auditStore(storage, keys) {
+    const corrupt = [];
+    keys.forEach(key => {
+      let raw;
+      try { raw = storage.getItem(key); } catch (e) { return; } // 存储被禁用，整体跳过
+      if (raw == null) return;
+      try {
+        JSON.parse(raw);
+      } catch (e) {
+        corrupt.push(key);
+        try {
+          storage.setItem('zhishi_corrupt_' + key + '_' + Date.now(), raw);
+          storage.removeItem(key);
+        } catch (e2) { /* 空间不足时放弃备份，至少不阻断启动 */ }
+      }
+    });
+    return corrupt;
+  }
+
+  return { esc, safeCover, safeParse, isNutritionEntry, auditStore, COVER_RE };
 })();

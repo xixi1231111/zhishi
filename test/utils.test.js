@@ -43,3 +43,28 @@ test('营养日记条目结构校验', () => {
   assert.equal(u.isNutritionEntry({ name: 'x' }), false);
   assert.equal(u.isNutritionEntry({ nutrition: {} }), false);
 });
+
+test('存储体检只隔离损坏项，正常项原样保留', () => {
+  sandbox.localStorage.setItem('zhishi_ok', '{"a":1}');
+  sandbox.localStorage.setItem('zhishi_bad', '{不是 JSON');
+  const corrupt = u.auditStore(sandbox.localStorage, ['zhishi_ok', 'zhishi_bad', 'zhishi_missing']);
+  assert.deepEqual([...corrupt], ['zhishi_bad']); // 展开为新数组：vm 沙箱内的数组原型与主上下文不同
+  assert.equal(sandbox.localStorage.getItem('zhishi_ok'), '{"a":1}');
+  assert.equal(sandbox.localStorage.getItem('zhishi_bad'), null);
+});
+
+test('存储体检为损坏项留下备份，便于事后排查', () => {
+  sandbox.localStorage.setItem('zhishi_cook_log', '[broken');
+  u.auditStore(sandbox.localStorage, ['zhishi_cook_log']);
+  const backup = sandbox.localStorage.keys().filter(k => k.startsWith('zhishi_corrupt_zhishi_cook_log_'));
+  assert.equal(backup.length, 1);
+  assert.equal(sandbox.localStorage.getItem(backup[0]), '[broken');
+});
+
+test('存储体检对全部正常的清单不做任何改动', () => {
+  sandbox.localStorage.clear();
+  sandbox.localStorage.setItem('zhishi_a', '[]');
+  sandbox.localStorage.setItem('zhishi_b', '"dark"');
+  assert.deepEqual([...u.auditStore(sandbox.localStorage, ['zhishi_a', 'zhishi_b'])], []);
+  assert.deepEqual(sandbox.localStorage.keys().sort(), ['zhishi_a', 'zhishi_b']);
+});

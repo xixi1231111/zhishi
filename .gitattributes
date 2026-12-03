@@ -1,0 +1,7 @@
+# 统一按 LF 存储，避免 Windows 本地提交把整份文件变成 CRLF
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.docx binary

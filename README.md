@@ -1,5 +1,9 @@
 # 智食 · 基于 AI 的智能食谱生成网页
 
+[![CI](https://github.com/xixi1231111/zhishi/actions/workflows/ci.yml/badge.svg)](https://github.com/xixi1231111/zhishi/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2e9e6b)](./LICENSE)
+![dependencies](https://img.shields.io/badge/dependencies-0-ff6b35)
+
 > 《人工智能基础与应用》课程实验作品
 > 一个完全运行在浏览器中的轻量级智能食谱推荐系统。输入手边已有的食材与口味偏好，即可获得定制食谱、营养估算与详细做法。
 
@@ -57,7 +61,12 @@
 | 推荐可解释性 | 结果卡片直接显示"已用几种食材 / 还缺什么"；详情页展示食材覆盖、口味、目标、时间、难度五维评分分解与推荐理由；结果区支持"全部 / 食材齐全 / 缺 1–2 样"筛选 |
 | 创意食谱合成 | 匹配不足时基于营养数据库实时生成新食谱 |
 | 数据安全 | 用户输入与导入数据写入页面前统一 HTML 转义；封面 CSS 白名单；本地存储与备份导入做结构校验和数量上限；清空食材/计划、删除下厨记录需二次确认 |
-| 自动化测试 | 43 项零依赖单元测试覆盖数据完整性、归一化边界、推荐排序与候选池扩量、用户画像、步骤拆分与标注、安全工具，可用 `npm test` 一键运行 |
+| 本地数据自愈 | 启动时逐项体检 localStorage，遇到无法解析的脏数据先原样备份到 `zhishi_corrupt_*` 再隔离，页面照常启动并提示修复条数；备份导出逐项容错，单项损坏不再拖垮整份导出 |
+| 异常兜底 | 未捕获的脚本异常会显示可操作的降级界面（重新加载 / 清除缓存重启），而不是留下一张白屏 |
+| 离线可用（PWA） | 注册 Service Worker 预缓存全部核心资源，可安装到桌面或手机主屏；断网后仍能打开页面并使用推荐、菜谱、周计划等全部本地功能 |
+| 分享卡片 | 配置 Open Graph / Twitter 卡片与 1200×630 封面，链接发到聊天工具时显示标题、摘要与配图 |
+| 无障碍 | 弹窗打开时背景设为 `inert`（读屏与键盘都无法进入）、Tab 焦点在弹窗内循环、关闭后焦点回到触发元素；食材页签采用 WAI-ARIA Tabs 模式（roving tabindex + 方向键/Home/End 切换）；另配跳转链接、焦点高亮与减少动画偏好 |
+| 自动化测试 | 46 项零依赖单元测试覆盖数据完整性、归一化边界、推荐排序与候选池扩量、用户画像、步骤拆分与标注、存储体检与安全工具；65 项浏览器冒烟检查覆盖交互、PWA 离线、无障碍与脏数据自愈，CI 自动执行 |
 | 营养分析 | 展示每份食谱的热量与三大营养素估算值 |
 | 食谱详情 | 弹窗展示食材清单、下锅前处理要点、分步做法（含火候/时长/判断标准/易错点）与烹饪技巧 |
 | 本地收藏 | 使用 localStorage 持久化，刷新后依然保留 |
@@ -71,11 +80,16 @@
 
 ```
 zhishi/
-├── index.html          # 页面结构（语义化 HTML5）
+├── index.html              # 页面结构（语义化 HTML5，含 SEO / 分享卡片元信息）
+├── manifest.webmanifest    # PWA 清单：应用名、图标、独立窗口显示
+├── sw.js                   # Service Worker：核心资源预缓存与离线回退
+├── 404.html                # GitHub Pages 自定义 404 页
+├── robots.txt / sitemap.xml # 搜索引擎收录配置
 ├── css/
-│   └── style.css       # 全部样式与响应式规则
+│   └── style.css           # 全部样式与响应式规则
+├── images/                 # 应用图标（SVG / PNG / maskable）与分享封面
 ├── js/
-│   ├── utils.js        # 纯函数工具：HTML 转义、CSS 白名单、存储容错（独立可测）
+│   ├── utils.js        # 纯函数工具：HTML 转义、CSS 白名单、存储容错与体检（独立可测）
 │   ├── data.js         # 知识库：食材别名词典、替代词典、466 道食谱、营养参考表
 │   ├── profile.js      # 用户画像：行为信号加权、偏好向量、个性化解释（独立可测）
 │   ├── engine.js       # 推荐引擎：评分函数、个性化加成、创意食谱合成、营养统计
@@ -87,10 +101,12 @@ zhishi/
 │   ├── engine.test.js  # 推荐引擎测试（归一化、排序、评分分解、创意兜底）
 │   ├── profile.test.js # 用户画像测试（冷启动、信号权重、归一化、加成上限）
 │   ├── steps.test.js   # 步骤细化测试（拆分不丢内容、时长解析、提示不越界）
-│   ├── utils.test.js   # 安全工具测试（转义、白名单、存储容错）
-│   └── smoke.mjs       # 浏览器冒烟验证（可选，需本机 Edge）
-├── package.json        # npm test / npm run check 脚本（零依赖）
+│   ├── utils.test.js   # 安全工具测试（转义、白名单、存储容错、脏数据隔离）
+│   └── smoke.mjs       # 浏览器冒烟验证（65 项，需本机 Edge）
+├── .github/workflows/ci.yml # 持续集成：语法检查 + 单元测试 + 浏览器冒烟
+├── package.json        # npm test / npm run check / npm run smoke（零依赖）
 ├── CHANGELOG.md        # 版本迭代记录
+├── LICENSE             # MIT 开源许可
 ├── 实验报告.docx        # 《人工智能基础与应用》实验报告
 └── README.md           # 本文件（制作与运行说明）
 ```
@@ -102,6 +118,8 @@ zhishi/
 ### 方式一：直接打开（最简单）
 
 双击 `index.html`，用任意现代浏览器（Chrome / Edge / Firefox / Safari）打开即可使用，无需安装任何依赖。
+
+> 注：以 `file://` 方式打开时浏览器安全策略会禁用 Service Worker，因此不具备离线缓存与安装能力，其余功能不受影响。
 
 ### 方式二：本地静态服务器（推荐）
 
@@ -115,7 +133,7 @@ python -m http.server 8000
 npx serve .
 ```
 
-然后浏览器访问 `http://localhost:8000`。
+然后浏览器访问 `http://localhost:8000`。此时页面会注册 Service Worker，可在浏览器地址栏右侧点击「安装」把它装成桌面应用，断网后依然可用。
 
 ### 方式三：在线访问
 
@@ -175,8 +193,10 @@ Score = min(1, 基础五维得分 + 扰动 + Boost)
 环境要求：Node.js ≥ 18（本项目在 v22 下验证）。
 
 ```bash
-npm run check   # 语法检查：utils.js / data.js / profile.js / engine.js / app.js
-npm test        # 运行 43 项单元测试
+npm run check   # 语法检查：utils.js / data.js / profile.js / engine.js / steps.js / app.js / sw.js
+npm test        # 运行 46 项单元测试
+npm run smoke   # 浏览器冒烟验证（65 项，需本机 Edge）
+npm run verify  # 依次执行以上三步
 ```
 
 测试覆盖以下方面：
@@ -186,13 +206,16 @@ npm test        # 运行 43 项单元测试
 | `test/data.test.js` | 466 道菜 ID/菜名唯一、字段完整、热量区间合理、食材全部可归一化且有营养数据、别名表无重复键、分类展开无重复、每种食材至少被一道菜用到 |
 | `test/engine.test.js` | 归一化边界（如"三文鱼"不被误切成"文鱼"）、结果数量与降序排序、五维评分暴露、偏好影响、创意菜兜底、权重和为 1 |
 | `test/profile.test.js` | 冷启动空画像、收藏与下厨信号形成标签、评分权重差异、维度归一化、脏数据忽略、加成上限 12 分、理由可解释 |
-| `test/utils.test.js` | HTML 转义五种危险字符、封面 CSS 白名单、localStorage 解析失败/类型不符兜底、营养条目结构校验 |
+| `test/steps.test.js` | 步骤拆分不丢原文、时长解析优先级、提示不越界与不重复 |
+| `test/utils.test.js` | HTML 转义五种危险字符、封面 CSS 白名单、localStorage 解析失败/类型不符兜底、营养条目结构校验、脏数据隔离与备份 |
 
-这些测试直接捕获过四个真实缺陷：量词正则吞掉"三文鱼"首字、推荐结果未暴露评分维度导致"为什么推荐"面板不显示、无效 id 的行为记录被计入画像、字段不全的收藏记录中断页面初始化。
+这些测试直接捕获过五个真实缺陷：量词正则吞掉"三文鱼"首字、推荐结果未暴露评分维度导致"为什么推荐"面板不显示、无效 id 的行为记录被计入画像、字段不全的收藏记录中断页面初始化、缺省筛选时长导致候选池被清空。
 
 ### 浏览器端验证
 
-本机装有 Microsoft Edge 时可运行 `node test/smoke.mjs`，自动验证启动页、食材分类页签与搜索、生成推荐、画像冷启动与形成、个性化加成、缺料替代、热量筛选与排序、详情弹窗与评分分解、烹饪语音开关、周计划备料配置与生成、采购清单「已有」标记、视图切换、参考摄入量、深色模式、脏数据兼容及运行时错误共 51 项检查。
+本机装有 Microsoft Edge 时可运行 `node test/smoke.mjs`（或用 `EDGE_PATH` 指定其他 Chromium 内核浏览器），自动验证启动页、食材分类页签与搜索、生成推荐、画像冷启动与形成、个性化加成、缺料替代、热量筛选与排序、详情弹窗与评分分解、烹饪语音开关、周计划备料配置与生成、采购清单「已有」标记、视图切换、参考摄入量、深色模式、页签键盘导航、弹窗背景 inert、PWA 清单与图标、Service Worker 注册、断网后重新加载、脏数据自愈及运行时错误共 65 项检查。
+
+同一套命令由 GitHub Actions 在每次推送时自动执行（`.github/workflows/ci.yml`）：Ubuntu 跑语法检查与单元测试，Windows 跑需要真实浏览器的冒烟测试。
 
 此外在桌面与移动视口下手动验证：偏好切换、收藏、营养记录、周计划、刷新持久化等关键流程。
 
@@ -214,9 +237,11 @@ npm test        # 运行 43 项单元测试
 - HTML5 / CSS3（CSS 变量、Flexbox、Grid、动画）
 - 原生 JavaScript（ES6+，无框架、无第三方运行时依赖）
 - localStorage（客户端持久化）
+- Service Worker + Web App Manifest（离线缓存与可安装）
 - Node.js 内置测试运行器 `node:test`（仅开发期使用，零 npm 依赖）
+- GitHub Actions（持续集成）
 - GitHub Pages（静态站点托管）
 
 ---
 
-*© 2026 智食 · 《人工智能基础与应用》课程实验*
+*© 2026 智食 · 《人工智能基础与应用》课程实验 · 代码以 [MIT 许可](./LICENSE) 开源*

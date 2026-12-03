@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 单页应用，所有功能都在同一个地址下通过 hash 切换
+Sitemap: https://xixi1231111.github.io/zhishi/sitemap.xml

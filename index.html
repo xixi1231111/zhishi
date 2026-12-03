@@ -3,13 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="智食——基于人工智能的智能食谱生成网页。输入手上已有的食材，AI 为你定制健康美味的食谱。" />
+  <meta name="description" content="智食——基于人工智能的智能食谱生成网页。输入手上已有的食材与口味偏好，自动匹配 466+ 道菜谱、估算营养、生成新手可执行的做法，全部计算在浏览器本地完成。" />
   <meta name="theme-color" content="#ff6b35" />
+  <meta name="format-detection" content="telephone=no" />
   <title>智食 · AI 智能食谱生成器</title>
+
+  <!-- 分享卡片：链接发到聊天工具时显示标题、摘要与封面 -->
+  <link rel="canonical" href="https://xixi1231111.github.io/zhishi/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="智食" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="智食 · AI 智能食谱生成器" />
+  <meta property="og:description" content="把冰箱里的食材交给 AI 安排：匹配食谱、估算营养、规划一周备餐，全部在浏览器本地完成。" />
+  <meta property="og:url" content="https://xixi1231111.github.io/zhishi/" />
+  <meta property="og:image" content="https://xixi1231111.github.io/zhishi/images/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="智食 · 把冰箱里的食材，交给 AI 安排" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="智食 · AI 智能食谱生成器" />
+  <meta name="twitter:description" content="输入食材与口味，自动匹配 466+ 道菜谱、估算营养、生成新手可执行的做法。" />
+  <meta name="twitter:image" content="https://xixi1231111.github.io/zhishi/images/og-cover.png" />
+
+  <!-- 可安装为桌面 / 主屏应用，断网仍可使用 -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="images/icon-512.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="智食" />
+
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E" />
 </head>
 <body class="start-locked">
+
+  <noscript>
+    <div class="noscript-note">
+      智食的食谱匹配、营养计算与做法生成全部在你的浏览器里运行，需要启用 JavaScript。
+      请在浏览器设置中允许本页运行脚本后重新打开。
+    </div>
+  </noscript>
+
 
   <!-- ============ 启动页 ============ -->
   <div class="start-screen" id="startScreen">
@@ -35,8 +69,8 @@
       </button>
       <p class="start-hint">点击开始，进入食材与口味选择</p>
       <div class="start-stats">
-        <div><strong id="startStatRecipes">400+</strong><span>精选食谱</span></div>
-        <div><strong id="startStatIngredients">89</strong><span>常见食材</span></div>
+        <div><strong id="startStatRecipes">466+</strong><span>精选食谱</span></div>
+        <div><strong id="startStatIngredients">154</strong><span>常见食材</span></div>
         <div><strong>100%</strong><span>本地运行 · 隐私安全</span></div>
       </div>
     </div>
@@ -93,7 +127,7 @@
           <a href="#about" class="btn btn-ghost btn-lg">了解工作原理</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong id="statRecipes">400+</strong><span>精选食谱</span></div>
+          <div class="stat"><strong id="statRecipes">466+</strong><span>精选食谱</span></div>
           <div class="stat"><strong>6</strong><span>口味偏好</span></div>
           <div class="stat"><strong>100%</strong><span>本地运行 · 隐私安全</span></div>
         </div>
@@ -188,7 +222,7 @@
             </div>
 
             <div class="cat-tabs" id="ingCatTabs" role="tablist" aria-label="食材分类"></div>
-            <div class="quick-chips" id="quickChips"></div>
+            <div class="quick-chips" id="quickChips" role="tabpanel" aria-label="该分类下的食材"></div>
             <p class="chips-foot" id="chipsFoot"></p>
 
             <div class="lab-avoid">
@@ -325,14 +359,14 @@
 
           <div class="week-field">
             <div class="week-field-head">
-              <span class="week-field-title">🧺 本周有的食材 <small class="week-field-count" id="weekIngCount">共 89 种可选</small></span>
+              <span class="week-field-title">🧺 本周有的食材 <small class="week-field-count" id="weekIngCount">共 154 种可选</small></span>
               <div class="week-field-tools">
                 <button class="week-link" id="weekImportBtn" type="button" hidden>沿用实验室已选（0）</button>
                 <button class="week-link" id="weekClearIngBtn" type="button" hidden>清空</button>
               </div>
             </div>
             <div class="week-selected" id="weekSelected"></div>
-            <div class="week-cat-tabs" id="weekCatTabs"></div>
+            <div class="week-cat-tabs" id="weekCatTabs" role="tablist" aria-label="本周食材分类"></div>
             <div class="week-ing-chips" id="weekIngChips"></div>
             <div class="week-input-row">
               <input type="text" id="weekIngInput" maxlength="12" autocomplete="off"
@@ -405,7 +439,7 @@
         <div class="section-heading">
           <span class="eyebrow">RECIPE LIBRARY</span>
           <h2>食谱图鉴</h2>
-          <p>460+ 道家常菜随时查阅，搜菜名、找食材、按口味与目标筛选</p>
+          <p>466+ 道家常菜随时查阅，搜菜名、找食材、按口味与目标筛选</p>
         </div>
 
         <div class="library-toolbar">
@@ -633,7 +667,7 @@
       </div>
       <div class="footer-meta">
         <p>《人工智能基础与应用》课程实验作品</p>
-        <p>© 2026 智食团队 · 保留所有权利</p>
+        <p>© 2026 智食团队 · 代码基于 MIT 许可开源</p>
         <div class="data-tools">
           <button class="data-tool-btn" id="exportDataBtn" type="button">⬇ 备份我的数据</button>
           <button class="data-tool-btn" id="importDataBtn" type="button">⬆ 导入备份</button>
@@ -661,7 +695,7 @@
       <button class="modal-close" data-close-picker aria-label="关闭">×</button>
       <div class="picker-body">
         <h2 id="pickerTitle">记录一餐</h2>
-        <p>从 460+ 道食谱中搜索选择，可调整份数</p>
+        <p>从 466+ 道食谱中搜索选择，可调整份数</p>
         <div class="picker-search">
           <span aria-hidden="true">🔍</span>
           <input type="search" id="pickerSearch" placeholder="搜索菜名，如：番茄炒蛋、米粉…" maxlength="20" autocomplete="off" />

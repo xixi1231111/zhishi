@@ -1,0 +1,35 @@
+{
+  "name": "智食 · AI 智能食谱生成器",
+  "short_name": "智食",
+  "description": "输入手边食材与口味偏好，在浏览器本地完成食谱匹配、营养估算与做法生成。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#fffaf5",
+  "theme_color": "#ff6b35",
+  "categories": ["food", "health", "lifestyle", "education"],
+  "icons": [
+    {
+      "src": "images/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

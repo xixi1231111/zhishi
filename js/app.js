@@ -23,6 +23,7 @@
   const safeCover = ZhishiUtils.safeCover;
   const safeParse = ZhishiUtils.safeParse;
   const isNutritionEntry = ZhishiUtils.isNutritionEntry;
+  const auditStore = ZhishiUtils.auditStore;
   // 步骤细化层（步骤拆分 + 火候/时长/成熟判断）；缺失时降级为原始步骤，不影响主流程
   const Steps = (typeof window !== 'undefined' && window.ZhishiSteps) || null;
 
@@ -33,6 +34,62 @@
     }
     return Steps.plan(recipe);
   }
+
+  // ---------- 启动自检 ----------
+  // 必须在 state 初始化之前执行：先隔离损坏的本地数据，后续读取才能拿到干净值
+  const STORAGE_KEYS = ['zhishi_favorites', 'zhishi_nutrition_log', 'zhishi_nutrition_goals',
+    'zhishi_ref_profile', 'zhishi_avoid', 'zhishi_cook_log', 'zhishi_week_plan',
+    'zhishi_week_config', 'zhishi_personalize', 'zhishi_speech', 'zhishi_theme'];
+  let corruptKeys = [];
+  try { corruptKeys = auditStore(localStorage, STORAGE_KEYS); } catch (e) { corruptKeys = []; }
+  let pendingRepairNotice = corruptKeys.length;
+
+  // ---------- 全局错误兜底 ----------
+  // 未捕获异常会让页面「静悄悄地坏掉」，这里给出可操作的降级界面而不是白屏
+  let fatalShown = false;
+  function showFatalError(detail) {
+    if (fatalShown) return;
+    fatalShown = true;
+    try {
+      const layer = document.createElement('div');
+      layer.className = 'fatal-layer';
+      layer.setAttribute('role', 'alertdialog');
+      layer.setAttribute('aria-label', '页面运行异常');
+      layer.innerHTML = `
+        <div class="fatal-card">
+          <div class="fatal-icon" aria-hidden="true">⚠️</div>
+          <h2>页面遇到未预期的问题</h2>
+          <p>你的收藏、营养日记等下厨数据都保存在本机浏览器里，不会因此丢失。</p>
+          <p class="fatal-detail">${esc(String(detail && detail.message || detail || '未知错误')).slice(0, 200)}</p>
+          <div class="fatal-actions">
+            <button type="button" class="btn btn-primary" data-fatal-reload>重新加载页面</button>
+            <button type="button" class="btn btn-ghost" data-fatal-reset>清除本地缓存并重启</button>
+          </div>
+          <p class="fatal-hint">若反复出现，可先导出备份（厨房 → 数据备份），再清除缓存。</p>
+        </div>`;
+      document.body.appendChild(layer);
+      layer.addEventListener('click', ev => {
+        if (ev.target.closest('[data-fatal-reload]')) { location.reload(); return; }
+        if (!ev.target.closest('[data-fatal-reset]')) return;
+        if (!window.confirm('将清除本机保存的收藏、营养日记与下厨记录，确定继续？此操作不可撤销。')) return;
+        try {
+          STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
+          Object.keys(localStorage).filter(k => k.startsWith('zhishi_corrupt_')).forEach(k => localStorage.removeItem(k));
+        } catch (e) { /* 存储不可用时直接重启 */ }
+        location.reload();
+      });
+      const btn = layer.querySelector('[data-fatal-reload]');
+      if (btn) btn.focus();
+    } catch (e) {
+      // 连兜底界面都建不起来时，至少让原始错误可见
+      document.body.textContent = '页面加载失败，请刷新重试。';
+    }
+  }
+  window.addEventListener('error', e => {
+    if (e.target && e.target !== window && e.target.tagName) return; // 忽略图片等资源加载失败
+    showFatalError(e.error || e.message);
+  });
+  window.addEventListener('unhandledrejection', e => showFatalError(e.reason));
 
   // ---------- 状态 ----------
   const state = {
@@ -284,6 +341,12 @@
   const MODAL_IDS = ['recipeModal', 'foodPickerModal', 'goalModal', 'cookModal', 'cookNoteModal'];
   let lastFocused = null;
 
+  // 弹窗打开时把背后的整页设为 inert：键盘和读屏都无法进入背景内容
+  function setAppInert(on) {
+    const app = $('app');
+    if (app && 'inert' in app) app.inert = on;
+  }
+
   function rememberFocus() {
     if (!lastFocused || !document.activeElement || document.activeElement === document.body) {
       lastFocused = document.activeElement;
@@ -294,6 +357,9 @@
     if (target) setTimeout(() => target.focus(), 0);
   }
   function restoreFocus() {
+    // 仍有其他弹窗开着时保持背景 inert，否则先解除再回焦
+    const stillOpen = MODAL_IDS.some(id => { const m = $(id); return m && !m.hidden; });
+    if (!stillOpen) setAppInert(false);
     if (lastFocused && document.contains(lastFocused)) {
       try { lastFocused.focus(); } catch (e) { /* 元素已不可聚焦 */ }
     }
@@ -312,12 +378,12 @@
 
   // ---------- 提示条 ----------
   let toastTimer = null;
-  function showToast(text) {
+  function showToast(text, ms) {
     const el = $('toast');
     el.textContent = text;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2000);
   }
 
   // ---------- 初始化选项 ----------
@@ -348,9 +414,35 @@
   function renderIngCatTabs() {
     $('ingCatTabs').innerHTML = ING_TABS.map(t => {
       const active = state.ingCat === t.id;
+      // roving tabindex：整组页签在 Tab 顺序里只占一格，组内用方向键移动
       return `<button class="cat-tab${active ? ' active' : ''}" type="button" role="tab"
-        aria-selected="${active}" data-cat="${esc(t.id)}">${t.label}</button>`;
+        id="ingTab-${esc(t.id)}" aria-controls="quickChips" aria-selected="${active}"
+        tabindex="${active ? '0' : '-1'}" data-cat="${esc(t.id)}">${t.label}</button>`;
     }).join('');
+  }
+
+  // 页签组的方向键 / Home / End 导航（WAI-ARIA Tabs 模式）
+  function bindTablistKeys(container, selector) {
+    container.addEventListener('keydown', e => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (step == null && e.key !== 'Home' && e.key !== 'End') return;
+      const tabs = [...container.querySelectorAll(selector)];
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      let next = i;
+      if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      else next = (i + step + tabs.length) % tabs.length;
+      tabs[next].focus();
+      tabs[next].click(); // 焦点移动即选中，减少一次额外操作
+      // 切换会重建页签 DOM，按 data 标记把焦点还回同一个页签
+      const key = tabs[next].dataset.cat || tabs[next].dataset.weekCat;
+      if (key) {
+        const again = container.querySelector(`[data-cat="${key}"], [data-week-cat="${key}"]`);
+        if (again) again.focus();
+      }
+    });
   }
 
   function renderQuickChips() {
@@ -799,6 +891,7 @@
     renderModalContent();
     rememberFocus();
     $('recipeModal').hidden = false;
+    setAppInert(true);
     document.body.style.overflow = 'hidden';
     focusFirst($('recipeModal'));
   }
@@ -1125,6 +1218,7 @@
     renderPickerList();
     rememberFocus();
     $('foodPickerModal').hidden = false;
+    setAppInert(true);
     document.body.style.overflow = 'hidden';
     setTimeout(() => $('pickerSearch').focus(), 50);
   }
@@ -1171,6 +1265,7 @@
       `<div class="goal-field"><label>${f.label}</label><input type="number" min="1" max="10000" id="goal_${f.key}" value="${state.nutritionGoals[f.key]}" /></div>`).join('');
     rememberFocus();
     $('goalModal').hidden = false;
+    setAppInert(true);
     document.body.style.overflow = 'hidden';
     focusFirst($('goalModal'));
   }
@@ -1205,6 +1300,7 @@
     renderCookPrep(plan);
     rememberFocus();
     $('cookModal').hidden = false;
+    setAppInert(true);
     document.body.style.overflow = 'hidden';
     updateSpeakBtn();
     renderCookStep();
@@ -1468,6 +1564,7 @@
     renderRatingRow();
     rememberFocus();
     $('cookNoteModal').hidden = false;
+    setAppInert(true);
     document.body.style.overflow = 'hidden';
     focusFirst($('cookNoteModal'));
   }
@@ -1574,7 +1671,12 @@
     $('weekImportBtn').textContent = `沿用实验室已选（${importable.length}）`;
 
     $('weekCatTabs').innerHTML = [{ name: '全部', icon: '🍽️' }].concat(INGREDIENT_CATEGORIES)
-      .map(c => `<button class="week-tab${c.name === state.weekCat ? ' active' : ''}" type="button" data-week-cat="${esc(c.name)}">${c.icon} ${esc(c.name)}</button>`).join('');
+      .map(c => {
+        const active = c.name === state.weekCat;
+        return `<button class="week-tab${active ? ' active' : ''}" type="button" role="tab"
+          aria-selected="${active}" tabindex="${active ? '0' : '-1'}"
+          data-week-cat="${esc(c.name)}">${c.icon} ${esc(c.name)}</button>`;
+      }).join('');
 
     const cats = state.weekCat === '全部'
       ? INGREDIENT_CATEGORIES
@@ -1951,9 +2053,12 @@
 
   // ---------- 主题 ----------
   function loadTheme() {
+    // 新格式为 JSON 字符串；旧版本存的是裸 dark / light，先按 JSON 读，失败再按原文兼容
+    const parsed = safeParse('zhishi_theme', null, v => v === 'dark' || v === 'light');
+    if (parsed) return parsed;
     try {
-      const t = localStorage.getItem('zhishi_theme');
-      if (t === 'dark' || t === 'light') return t;
+      const legacy = localStorage.getItem('zhishi_theme');
+      if (legacy === 'dark' || legacy === 'light') return legacy;
     } catch (e) { /* 忽略 */ }
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
@@ -1964,7 +2069,8 @@
     btn.textContent = theme === 'dark' ? '☀️' : '🌙';
     btn.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
     if (persist) {
-      try { localStorage.setItem('zhishi_theme', theme); } catch (e) { /* 忽略 */ }
+      // 统一按 JSON 存储，导出备份时才能与其他字段一样被安全解析
+      try { localStorage.setItem('zhishi_theme', JSON.stringify(theme)); } catch (e) { /* 忽略 */ }
     }
   }
 
@@ -1974,10 +2080,18 @@
     showToast(next === 'dark' ? '已切换到深色模式' : '已切换到浅色模式');
   }
 
-  const DATA_KEYS = ['zhishi_favorites', 'zhishi_nutrition_log', 'zhishi_nutrition_goals', 'zhishi_ref_profile', 'zhishi_avoid', 'zhishi_cook_log', 'zhishi_week_plan', 'zhishi_theme'];
+  const DATA_KEYS = STORAGE_KEYS; // 与启动自检共用同一份清单，避免两处漏字段
   function exportData() {
-    const data = { app: 'zhishi', version: 1, exportedAt: new Date().toISOString() };
-    DATA_KEYS.forEach(k => { data[k] = JSON.parse(localStorage.getItem(k) || 'null'); });
+    const data = { app: 'zhishi', version: 2, exportedAt: new Date().toISOString() };
+    const skipped = [];
+    // 逐个容错：某一项损坏时只跳过该项，不能让整份备份导出失败
+    DATA_KEYS.forEach(k => {
+      let raw = null;
+      try { raw = localStorage.getItem(k); } catch (e) { return; }
+      if (raw == null) return;
+      try { data[k] = JSON.parse(raw); }
+      catch (e) { skipped.push(k); }
+    });
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -1987,7 +2101,7 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast('备份文件已下载');
+    showToast(skipped.length ? '备份已导出，' + skipped.length + ' 项损坏数据已跳过' : '备份文件已下载');
   }
   // 导入备份的字段级校验，避免结构损坏或恶意数据进入本地状态
   const IMPORT_VALIDATORS = {
@@ -2002,6 +2116,12 @@
     zhishi_cook_log: v => Array.isArray(v) && v.length <= 2000 &&
       v.every(x => x && typeof x.id === 'string' && typeof x.name === 'string'),
     zhishi_week_plan: v => v && Array.isArray(v.days) && v.days.length === 7,
+    zhishi_week_config: v => v && typeof v === 'object' && !Array.isArray(v) &&
+      Array.isArray(v.ingredients) && v.ingredients.length <= 20 &&
+      v.ingredients.every(x => typeof x === 'string') &&
+      typeof v.taste === 'string' && typeof v.goal === 'string',
+    zhishi_personalize: v => typeof v === 'boolean',
+    zhishi_speech: v => typeof v === 'boolean',
     zhishi_theme: v => v === 'dark' || v === 'light'
   };
   function importData(file) {
@@ -2054,6 +2174,13 @@
       // 启动页淡出期间切换到目标视图（默认食材与口味选择页）
       switchView(viewFromHash(), { replace: true });
       setTimeout(() => { screen.hidden = true; }, 550);
+      // 启动自检发现损坏数据时，等用户真正进入主界面再告知（启动页上提示看不到）
+      if (pendingRepairNotice) {
+        setTimeout(() => {
+          showToast('已自动修复 ' + pendingRepairNotice + ' 项损坏的本地数据（原始内容已备份）', 4200);
+          pendingRepairNotice = 0;
+        }, 700);
+      }
     });
 
     $('addIngredientBtn').addEventListener('click', () => {
@@ -2082,6 +2209,7 @@
       $('ingredientInput').value = '';
       renderQuickChips();
     });
+    bindTablistKeys($('ingCatTabs'), '[role="tab"]');
     $('clearIngredientsBtn').addEventListener('click', () => {
       if (!state.ingredients.length) { showToast('食材列表已经是空的'); return; }
       if (!window.confirm('确定清空全部已选食材吗？')) return;
@@ -2164,6 +2292,7 @@
       state.weekCat = btn.dataset.weekCat;
       renderWeekConfig();
     });
+    bindTablistKeys($('weekCatTabs'), '[role="tab"]');
     $('weekIngChips').addEventListener('click', e => {
       const btn = e.target.closest('[data-week-ing]');
       if (btn) toggleWeekIngredient(btn.dataset.weekIng);
@@ -2530,6 +2659,21 @@
       || RECIPES.find(x => x.id === id);
     if (r) toggleFavorite(r);
   }
+
+  // ---------- 离线可用（Service Worker） ----------
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => { /* 注册失败不影响主流程 */ });
+    });
+    // 首次访问时 controller 为空；已装过的页面收到 controllerchange 说明有新版本接管
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController) return;
+      showToast('已更新到新版本，刷新页面即可生效', 4000);
+    });
+  }
+  window.addEventListener('offline', () => showToast('网络已断开，本地功能仍可正常使用', 3500));
+  window.addEventListener('online', () => showToast('网络已恢复', 1800));
 
   // ---------- 启动 ----------
   applyTheme(loadTheme(), false);

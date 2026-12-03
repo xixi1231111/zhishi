@@ -4,22 +4,40 @@
 
 import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
+import { rmSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
-const EDGE = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
+// 允许用环境变量指定浏览器，否则按常见安装位置依次探测（本机 / GitHub Windows runner）
+const EDGE = process.env.EDGE_PATH || [
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+  'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe'
+].find(p => existsSync(p)) || '';
 const HTTP_PORT = 9333;
 const DEBUG_PORT = 9334;
 const BASE = `http://127.0.0.1:${HTTP_PORT}`;
+
+if (!EDGE) {
+  console.error('未找到 Microsoft Edge，请用 EDGE_PATH 环境变量指定浏览器可执行文件路径。');
+  process.exit(1);
+}
+// 每次用全新的用户目录：避免上一次运行遗留的 Service Worker 缓存返回旧版本代码
+const PROFILE_DIR = join(tmpdir(), 'zhishi-smoke-' + process.pid + '-' + Date.now());
 
 const server = spawn('python', ['-m', 'http.server', String(HTTP_PORT), '--bind', '127.0.0.1'], {
   cwd: process.cwd(), stdio: 'ignore'
 });
 const edge = spawn(EDGE, [
   '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-  `--remote-debugging-port=${DEBUG_PORT}`, '--user-data-dir=' + process.env.TEMP + '\\zhishi-smoke-edge',
+  `--remote-debugging-port=${DEBUG_PORT}`, '--user-data-dir=' + PROFILE_DIR,
   'about:blank'
 ], { stdio: 'ignore' });
 
-const cleanup = () => { try { edge.kill(); } catch {} try { server.kill(); } catch {} };
+const cleanup = () => {
+  try { edge.kill(); } catch {}
+  try { server.kill(); } catch {}
+  try { rmSync(PROFILE_DIR, { recursive: true, force: true }); } catch {}
+};
 process.on('exit', cleanup);
 
 async function waitFor(url, timeoutMs = 15000) {
@@ -326,6 +344,104 @@ async function main() {
   await cdp.evaluate(`document.getElementById('startBtn').click()`);
   await delay(700);
   check('不完整收藏数据不阻断启动', await cdp.evaluate(`!document.getElementById('app').hidden`));
+
+  // 无障碍：页签组的 roving tabindex 与方向键导航
+  check('页签组仅一个可 Tab 聚焦', await cdp.evaluate(`
+    [...document.querySelectorAll('#ingCatTabs [role="tab"]')].filter(t => t.tabIndex === 0).length === 1
+  `));
+  check('方向键切换页签并跟随焦点', await cdp.evaluate(`
+    (() => {
+      const tabs = [...document.querySelectorAll('#ingCatTabs [role="tab"]')];
+      const current = tabs.find(t => t.tabIndex === 0);
+      if (!current) return false;
+      current.focus();
+      const before = current.dataset.cat;
+      current.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      const focused = document.activeElement.dataset && document.activeElement.dataset.cat;
+      const selected = document.querySelector('#ingCatTabs [aria-selected="true"]').dataset.cat;
+      return !!focused && focused !== before && focused === selected;
+    })()
+  `));
+
+  // 无障碍：弹窗打开时背景页面应为 inert，关闭后恢复
+  await cdp.evaluate(`document.querySelector('.nav-links a[href="#library"]').click()`);
+  await delay(500);
+  await cdp.evaluate(`document.querySelector('#libraryGrid .recipe-card').click()`);
+  await delay(500);
+  check('弹窗打开时背景不可交互', await cdp.evaluate(`document.getElementById('app').inert === true`));
+  await cdp.evaluate(`document.querySelector('#recipeModal [data-close-modal]').click()`);
+  await delay(300);
+  check('关闭弹窗后恢复背景交互', await cdp.evaluate(`document.getElementById('app').inert === false`));
+
+  // PWA：可安装、可离线
+  const manifest = await (await fetch(BASE + '/manifest.webmanifest')).json();
+  check('manifest 可解析且配置完整',
+    manifest.display === 'standalone' && !!manifest.start_url && Array.isArray(manifest.icons) && manifest.icons.length >= 2,
+    `${manifest.icons.length} 个图标`);
+  const iconOk = (await Promise.all(manifest.icons.map(async i => (await fetch(BASE + '/' + i.src)).ok))).every(Boolean);
+  check('manifest 图标均可访问', iconOk);
+  check('分享封面可访问', (await fetch(BASE + '/images/og-cover.png')).ok);
+  check('404 与站点地图可访问', (await fetch(BASE + '/404.html')).ok && (await fetch(BASE + '/sitemap.xml')).ok);
+  check('Service Worker 已注册', await cdp.evaluate(`
+    (async () => {
+      if (!('serviceWorker' in navigator)) return false;
+      const reg = await navigator.serviceWorker.getRegistration();
+      return !!reg;
+    })()
+  `));
+  // 等待预缓存完成，才能真正验证断网可用
+  await cdp.evaluate(`
+    (async () => { if (navigator.serviceWorker) { const reg = await navigator.serviceWorker.ready; return !!reg.active; } return false; })()
+  `);
+
+  // 断开网络后重新打开：SW 应回退到缓存的首页与静态资源
+  await cdp.send('Network.enable');
+  const offMark = 'offline=' + Date.now();
+  await cdp.send('Network.emulateNetworkConditions', {
+    offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1
+  });
+  await cdp.send('Page.navigate', { url: BASE + '/index.html?' + offMark });
+  let offlineLoaded = false;
+  for (let i = 0; i < 40; i++) {
+    try {
+      offlineLoaded = await cdp.evaluate(`document.readyState === 'complete' && !!document.getElementById('startBtn')`);
+      if (offlineLoaded) break;
+    } catch { /* 上下文切换中 */ }
+    await delay(250);
+  }
+  check('断网后仍能打开页面', offlineLoaded);
+  if (offlineLoaded) {
+    await cdp.evaluate(`document.getElementById('startBtn').click()`);
+    await delay(700);
+    check('离线状态核心功能可用', await cdp.evaluate(`
+      document.querySelectorAll('#quickChips .quick-chip').length >= 24
+        && COMMON_INGREDIENTS.length >= 150
+    `));
+  }
+  await cdp.send('Network.emulateNetworkConditions', {
+    offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1
+  });
+
+  // 数据自愈：损坏的本地数据在启动时被隔离，页面照常可用
+  await cdp.evaluate(`localStorage.setItem('zhishi_favorites', '{坏掉的 JSON')`);
+  const mark2 = 'corrupt=' + Date.now();
+  await cdp.send('Page.navigate', { url: BASE + '/index.html?' + mark2 });
+  for (let i = 0; i < 60; i++) {
+    let ready = false;
+    try {
+      ready = await cdp.evaluate(`location.search.indexOf('${mark2}') >= 0 && document.readyState === 'complete' && !!document.getElementById('startBtn')`);
+    } catch { /* 上下文切换中 */ }
+    if (ready) break;
+    await delay(200);
+  }
+  await delay(300);
+  check('损坏数据被隔离清理', await cdp.evaluate(`localStorage.getItem('zhishi_favorites') === null`));
+  check('损坏数据留有原始备份', await cdp.evaluate(`
+    Object.keys(localStorage).some(k => k.startsWith('zhishi_corrupt_zhishi_favorites_'))
+  `));
+  await cdp.evaluate(`document.getElementById('startBtn').click()`);
+  await delay(600);
+  check('损坏数据不影响启动', await cdp.evaluate(`!document.getElementById('app').hidden`));
 
   check('无运行时错误', cdp.errors.length === 0, cdp.errors.slice(0, 3).join(' | '));
 

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # 纯逻辑：语法检查 + 单元测试（无浏览器依赖，跑得快）
+  unit:
+    name: 语法检查与单元测试
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 语法检查
+        run: npm run check
+      - name: 单元测试
+        run: npm test
+
+  # 端到端：真实浏览器里跑完整交互，覆盖推荐、烹饪、周计划、PWA 与无障碍
+  smoke:
+    name: 浏览器冒烟测试
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 准备静态服务器依赖
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 运行冒烟测试
+        run: node test/smoke.mjs
