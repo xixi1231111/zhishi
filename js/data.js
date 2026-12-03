@@ -3099,7 +3099,7 @@ const RECIPES = [
   {
     "id": "r61",
     "name": "红枣小米粥",
-    "emoji": "🍚",
+    "emoji": "🫘",
     "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
     "ingredients": [
       {
@@ -10537,7 +10537,7 @@ const RECIPES = [
   {
     "id": "r235",
     "name": "核桃粥",
-    "emoji": "🥣",
+    "emoji": "🫘",
     "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
     "ingredients": [
       {
@@ -10577,7 +10577,7 @@ const RECIPES = [
   {
     "id": "r236",
     "name": "花生粥",
-    "emoji": "🍚",
+    "emoji": "🫘",
     "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
     "ingredients": [
       {
@@ -10617,7 +10617,7 @@ const RECIPES = [
   {
     "id": "r237",
     "name": "红枣粥",
-    "emoji": "🍚",
+    "emoji": "🫘",
     "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
     "ingredients": [
       {
@@ -10857,7 +10857,7 @@ const RECIPES = [
   {
     "id": "r243",
     "name": "芝麻粥",
-    "emoji": "🍚",
+    "emoji": "🫘",
     "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
     "ingredients": [
       {
@@ -15241,7 +15241,7 @@ const RECIPES = [
   {
     "id": "r349",
     "name": "紫菜饭团",
-    "emoji": "🍚",
+    "emoji": "🍙",
     "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
     "ingredients": [
       {
@@ -16482,7 +16482,7 @@ const RECIPES = [
   {
     "id": "r379",
     "name": "红枣核桃粥",
-    "emoji": "🍚",
+    "emoji": "🫘",
     "cover": "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
     "ingredients": [
       {
