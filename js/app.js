@@ -116,6 +116,11 @@
     pickerRecipe: null,
     pickerServings: 1,
     pickerMeal: '早餐',
+    // 记录方式：食谱（整道菜） or 食材（单样东西按克重记，如蒸紫薯、水煮蛋、一杯牛奶）
+    pickerMode: 'recipe',
+    pickerFoodQuery: '',
+    pickerFood: null,
+    pickerGrams: 100,
     refProfile: loadRefProfile(),
     avoid: loadAvoid(),
     cookLog: loadCookLog(),
@@ -1147,13 +1152,20 @@
     renderMealSplit(entries, goals);
 
     $('logCount').textContent = entries.length + ' 餐';
-    $('foodLog').innerHTML = entries.length ? entries.map((e, i) => `
+    $('foodLog').innerHTML = entries.length ? entries.map((e, i) => {
+      // 食材条目按克重显示，菜谱条目按份数显示；热量统一显示这一条的合计
+      const isIng = e.kind === 'ingredient';
+      const serv = Number(e.servings) > 0 ? Number(e.servings) : 1;
+      const kcalTotal = Math.round((Number(e.nutrition && e.nutrition.kcal) || 0) * serv);
+      const amount = isIng ? `${Number(e.grams) || 0} 克` : `×${serv}`;
+      return `
       <div class="food-item">
         <span class="food-emoji">${esc(e.emoji)}</span>
-        <div class="food-info"><strong>${esc(e.name)}</strong><small>${esc(mealOf(e))} · ${esc(e.time)} · ${Math.round(e.nutrition.kcal)} 千卡 / 份</small></div>
-        <span class="servings-tag">×${e.servings}</span>
+        <div class="food-info"><strong>${esc(e.name)}</strong><small>${esc(mealOf(e))} · ${esc(e.time)} · ${kcalTotal} 千卡</small></div>
+        <span class="servings-tag">${esc(amount)}</span>
         <button class="food-remove" data-remove-entry="${i}" aria-label="删除${esc(e.name)}">×</button>
-      </div>`).join('')
+      </div>`;
+    }).join('')
       : '<div class="food-log-empty">这一天还没有记录，点击「记录一餐」开始 📝</div>';
 
     let tip;
@@ -1263,15 +1275,21 @@
     state.pickerRecipe = null;
     state.pickerServings = 1;
     state.pickerMeal = mealFromNow();
+    state.pickerMode = 'recipe';
+    state.pickerFoodQuery = '';
+    state.pickerFood = null;
+    state.pickerGrams = 100;
     $('pickerSearch').value = '';
+    $('ingredientSearch').value = '';
+    $('pickerGrams').value = 100;
     $('pickerServings').textContent = '1';
     renderPickerMeals();
-    renderPickerList();
+    renderPickerMode();
     rememberFocus();
     $('foodPickerModal').hidden = false;
     setAppInert(true);
     document.body.style.overflow = 'hidden';
-    setTimeout(() => $('pickerSearch').focus(), 50);
+    setTimeout(() => (state.pickerMode === 'recipe' ? $('pickerSearch') : $('ingredientSearch')).focus(), 50);
   }
   function closeFoodPicker() {
     if ($('foodPickerModal').hidden) return;
@@ -1283,15 +1301,126 @@
     document.querySelectorAll('#pickerMeals button').forEach(b =>
       b.classList.toggle('active', b.dataset.meal === state.pickerMeal));
   }
+  // ---------- 记录一餐：按食材 ----------
+  // 营养库里除纯调料外都可以当作「一顿里的某样东西」直接记录。
+  // 这样「一个水煮蛋 + 200g 蒸紫薯 + 一杯牛奶」不必先被写成一道菜谱才能进日记。
+  const PICKER_SEASONINGS = new Set(['大蒜', '蒜', '葱', '姜', '干辣椒', '香菜']);
+  const FOOD_EMOJI = {
+    鸡蛋: '🥚', 牛奶: '🥛', 酸奶: '🍶', 米饭: '🍚', 紫薯: '🍠', 红薯: '🍠', 玉米: '🌽',
+    南瓜: '🎃', 土豆: '🥔', 苹果: '🍎', 香蕉: '🍌', 梨: '🍐', 橙子: '🍊', 葡萄: '🍇',
+    草莓: '🍓', 西瓜: '🍉', 柠檬: '🍋', 猕猴桃: '🥝', 菠萝: '🍍', 牛油果: '🥑',
+    燕麦: '🥣', 全麦面包: '🍞', 吐司: '🍞', 豆腐: '🧊', 豆浆: '🥛', 鸡肉: '🍗',
+    牛肉: '🥩', 猪肉: '🥓', 虾: '🦐', 鱼肉: '🐟', 三文鱼: '🐟', 西兰花: '🥦',
+    西红柿: '🍅', 黄瓜: '🥒', 生菜: '🥬', 白菜: '🥬', 菠菜: '🥬', 胡萝卜: '🥕',
+    茄子: '🍆', 青椒: '🫑', 洋葱: '🧅', 蘑菇: '🍄', 香菇: '🍄', 山药: '🥔',
+    芋头: '🥔', 莲藕: '🪷', 核桃: '🌰', 花生: '🥜', 红枣: '🫘', 奶酪: '🧀',
+    黄油: '🧈', 蜂蜜: '🍯', 面条: '🍜', 馒头: '🍞', 藜麦: '🌾', 糙米: '🌾'
+  };
+  // 常用食材排在前面，省得每次都要往下翻
+  const FOOD_POPULAR = ['鸡蛋', '牛奶', '酸奶', '米饭', '紫薯', '红薯', '玉米', '南瓜',
+    '土豆', '燕麦', '全麦面包', '苹果', '香蕉', '豆腐', '豆浆', '鸡肉', '牛肉', '猪肉',
+    '虾', '西兰花', '西红柿', '黄瓜', '生菜', '山药', '芋头', '莲藕', '糙米', '藜麦', '核桃'];
+  const FOOD_INGREDIENTS = (() => {
+    const rank = n => { const i = FOOD_POPULAR.indexOf(n); return i < 0 ? 9999 : i; };
+    return Object.keys(NUTRITION_DB)
+      .filter(n => !PICKER_SEASONINGS.has(n))
+      .map(n => {
+        const d = NUTRITION_DB[n] || {};
+        return {
+          name: n,
+          kcal: Number(d.kcal) || 0,
+          protein: Number(d.protein) || 0,
+          carb: Number(d.carb) || 0,
+          fat: Number(d.fat) || 0
+        };
+      })
+      .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+  })();
+  const foodByName = n => FOOD_INGREDIENTS.find(f => f.name === n) || null;
+  // 空输入不能当 0 处理（Number('') === 0，会被钳成 1 克），回退到调用方给的值
+  const clampGrams = (g, fallback = 100) => {
+    const raw = String(g == null ? '' : g).trim();
+    const n = Number(raw);
+    if (raw === '' || !Number.isFinite(n) || n <= 0) return fallback;
+    return Math.min(2000, Math.max(1, Math.round(n)));
+  };
+  const foodEmoji = n => FOOD_EMOJI[n] || '🥣';
+
+  function renderPickerMode() {
+    const isRecipe = state.pickerMode === 'recipe';
+    document.querySelectorAll('.picker-tabs [data-picker-mode]').forEach(b => {
+      const on = b.dataset.pickerMode === state.pickerMode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('pickerRecipePane').hidden = !isRecipe;
+    $('pickerIngredientPane').hidden = isRecipe;
+    renderPickerSelection();
+    if (isRecipe) renderPickerList(); else renderIngredientList();
+  }
+
   function renderPickerList() {
     const q = state.pickerQuery.trim();
     const list = RECIPES.filter(r => !isAvoided(r) && (!q || r.name.includes(q) || r.ingredients.some(i => i.name.includes(q)))).slice(0, 30);
     $('pickerList').innerHTML = list.length ? list.map(r => `
       <div class="picker-item${state.pickerRecipe && state.pickerRecipe.id === r.id ? ' selected' : ''}" data-pick="${esc(r.id)}">
         <span class="p-emoji">${esc(r.emoji)}</span><span class="p-name">${esc(r.name)}</span><span class="p-kcal">${r.nutrition.kcal} kcal</span>
-      </div>`).join('') : '<div class="food-log-empty">没有找到相关食谱</div>';
-    $('pickerSelected').textContent = state.pickerRecipe
-      ? `已选：${state.pickerRecipe.name} ×${state.pickerServings}` : '尚未选择食谱';
+      </div>`).join('') : '<div class="food-log-empty">没有找到相关食谱，试试「按食材」直接记单个食材</div>';
+    renderPickerSelection();
+  }
+
+  function renderIngredientList() {
+    const q = state.pickerFoodQuery.trim();
+    const list = FOOD_INGREDIENTS.filter(f => !q || f.name.includes(q) || q.includes(f.name));
+    $('ingredientList').innerHTML = list.length ? list.slice(0, 60).map(f => `
+      <div class="picker-item${state.pickerFood === f.name ? ' selected' : ''}" data-food="${esc(f.name)}">
+        <span class="p-emoji">${foodEmoji(f.name)}</span><span class="p-name">${esc(f.name)}</span><span class="p-kcal">${f.kcal} kcal/100g</span>
+      </div>`).join('') : '<div class="food-log-empty">没有这个食材，可以换个说法试试</div>';
+    renderPickerSelection();
+  }
+
+  function renderPickerSelection() {
+    if (state.pickerMode === 'recipe') {
+      $('pickerSelected').textContent = state.pickerRecipe
+        ? `已选：${state.pickerRecipe.name} ×${state.pickerServings}` : '尚未选择食谱';
+      $('confirmFoodBtn').textContent = '添加到日记';
+      return;
+    }
+    const f = foodByName(state.pickerFood);
+    if (!f) { $('pickerSelected').textContent = '尚未选择食材'; $('confirmFoodBtn').textContent = '添加到日记'; return; }
+    const g = clampGrams(state.pickerGrams);
+    const total = roundNutrient(f.kcal * g / 100);
+    $('pickerSelected').textContent = `${f.name} ${g} 克 → ${total} 千卡`;
+    $('confirmFoodBtn').textContent = '记入 ' + state.pickerMeal;
+  }
+
+  // 营养素保留一位小数，热量取整：日记里不需要 0.30000000000000004
+  const roundNutrient = v => Math.round((Number(v) || 0) * 10) / 10;
+
+  function addIngredientEntry(food, grams, meal) {
+    const g = clampGrams(grams);
+    const ratio = g / 100;
+    if (!state.nutritionLog[state.nutritionDate]) state.nutritionLog[state.nutritionDate] = [];
+    state.nutritionLog[state.nutritionDate].push({
+      // 食材没有菜谱 id，用前缀区分，避免和 rXXX 撞车
+      id: 'ing:' + food.name,
+      kind: 'ingredient',
+      name: food.name,
+      emoji: foodEmoji(food.name),
+      meal: meal || mealFromNow(),
+      time: new Date().toTimeString().slice(0, 5),
+      servings: 1,
+      grams: g,
+      nutrition: {
+        kcal: Math.round(food.kcal * ratio),
+        protein: roundNutrient(food.protein * ratio),
+        carb: roundNutrient(food.carb * ratio),
+        fat: roundNutrient(food.fat * ratio)
+      }
+    });
+    saveNutritionLog();
+    renderNutrition();
+    showToast(`已记录：${food.name} ${g} 克`);
   }
   function addFoodEntry(recipe, servings, meal) {
     if (!state.nutritionLog[state.nutritionDate]) state.nutritionLog[state.nutritionDate] = [];
@@ -2538,6 +2667,16 @@
       if (!btn) return;
       state.pickerMeal = btn.dataset.meal;
       renderPickerMeals();
+      renderPickerSelection();
+    });
+
+    // 记录方式切换：整道菜 / 单样食材
+    document.querySelector('.picker-tabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-picker-mode]');
+      if (!btn || btn.dataset.pickerMode === state.pickerMode) return;
+      state.pickerMode = btn.dataset.pickerMode;
+      renderPickerMode();
+      setTimeout(() => (state.pickerMode === 'recipe' ? $('pickerSearch') : $('ingredientSearch')).focus(), 30);
     });
 
     $('pickerSearch').addEventListener('input', e => {
@@ -2550,14 +2689,52 @@
       state.pickerRecipe = RECIPES.find(r => r.id === item.dataset.pick) || null;
       renderPickerList();
     });
-    document.querySelector('.picker-toolbar').addEventListener('click', e => {
+
+    $('ingredientSearch').addEventListener('input', e => {
+      state.pickerFoodQuery = e.target.value;
+      renderIngredientList();
+    });
+    $('ingredientList').addEventListener('click', e => {
+      const item = e.target.closest('[data-food]');
+      if (!item) return;
+      state.pickerFood = item.dataset.food;
+      renderIngredientList();
+    });
+
+    // 克重：输入即算；清空时沿用上一次的有效值，失焦再规范成可读数字回填
+    $('pickerGrams').addEventListener('input', e => {
+      state.pickerGrams = clampGrams(e.target.value, state.pickerGrams);
+      renderPickerSelection();
+    });
+    $('pickerGrams').addEventListener('blur', e => {
+      state.pickerGrams = clampGrams(e.target.value, 100);
+      e.target.value = state.pickerGrams;
+      renderPickerSelection();
+    });
+    $('pickerGramsBar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-grams-step]');
+      if (!btn) return;
+      state.pickerGrams = clampGrams(state.pickerGrams + Number(btn.dataset.gramsStep));
+      $('pickerGrams').value = state.pickerGrams;
+      renderPickerSelection();
+    });
+
+    $('pickerServingsBar').addEventListener('click', e => {
       const btn = e.target.closest('[data-servings]');
       if (!btn) return;
       state.pickerServings = Math.max(1, Math.min(10, state.pickerServings + (btn.dataset.servings === '+' ? 1 : -1)));
       $('pickerServings').textContent = state.pickerServings;
       renderPickerList();
     });
+
     $('confirmFoodBtn').addEventListener('click', () => {
+      if (state.pickerMode === 'ingredient') {
+        const f = foodByName(state.pickerFood);
+        if (!f) { showToast('请先选择一个食材'); return; }
+        addIngredientEntry(f, state.pickerGrams, state.pickerMeal);
+        closeFoodPicker();
+        return;
+      }
       if (!state.pickerRecipe) { showToast('请先选择一道食谱'); return; }
       addFoodEntry(state.pickerRecipe, state.pickerServings, state.pickerMeal);
       closeFoodPicker();

@@ -771,6 +771,17 @@ body.start-locked { overflow: hidden; }
 
 /* ---------------- 选食与目标弹窗 ---------------- */
 .picker-modal-card { width: min(620px, 94vw); max-height: 88vh; overflow: hidden; display: flex; flex-direction: column; }
+/* 记录方式切换：整道菜 / 单样食材 */
+.picker-tabs { display: flex; gap: 4px; margin: 12px 0 10px; padding: 4px; background: var(--bg); border-radius: 11px; }
+.picker-tabs button { flex: 1; padding: 8px 12px; border: 0; border-radius: 8px; background: transparent; font-size: 13px; font-weight: 800; color: var(--ink-soft); cursor: pointer; transition: background .18s, color .18s; }
+.picker-tabs button:hover { color: var(--ink); }
+.picker-tabs button.active { background: var(--white); color: var(--primary); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.picker-hint { font-size: 12px; color: var(--ink-faint); margin: 4px 0 10px; line-height: 1.5; }
+/* 只有未隐藏的面板参与 flex 布局，否则 display:flex 会盖掉 [hidden] */
+.picker-body > [role="tabpanel"]:not([hidden]) { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.grams-input { width: 74px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 800; text-align: center; }
+.grams-input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.grams-unit { font-size: 12px; color: var(--ink-soft); }
 .picker-meals { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
 .picker-meals button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 12px; font-weight: 700; color: var(--ink-soft); }
 .picker-meals button.active { background: var(--primary); border-color: var(--primary); color: #fff; }

@@ -10,11 +10,23 @@ const sandbox = loadScripts('js/data.js', 'js/utils.js');
 const d = sandbox.__app;
 
 test('菜谱规模与唯一性', () => {
-  assert.ok(d.RECIPES.length >= 460, '菜谱数量不应少于 460 道');
+  assert.ok(d.RECIPES.length >= 1000, '菜谱数量不应少于 1000 道');
   const ids = d.RECIPES.map(r => r.id);
   const names = d.RECIPES.map(r => r.name);
   assert.equal(new Set(ids).size, ids.length, '菜谱 ID 必须唯一');
   assert.equal(new Set(names).size, names.length, '菜名必须唯一');
+});
+
+test('菜谱数组不能有空洞（多打一个逗号会造成 undefined 项）', () => {
+  // 批量追加菜谱时出现过 `},,` —— 数组长度是 1003，但下标 473 是空洞。
+  // forEach / map 会静默跳过空洞，所以常规遍历查不出来；而 find 会拿到 undefined 直接崩。
+  const holes = [];
+  for (let i = 0; i < d.RECIPES.length; i++) {
+    if (!(i in d.RECIPES) || !d.RECIPES[i] || typeof d.RECIPES[i] !== 'object') holes.push(i);
+  }
+  assert.equal(holes.length, 0, `菜谱数组存在空项，下标：${holes.slice(0, 10).join(', ')}`);
+  assert.equal(Object.keys(d.RECIPES).length, d.RECIPES.length, '菜谱数组存在稀疏空位');
+  assert.ok(d.RECIPES.every(r => r && r.id), '每道菜都必须有 id');
 });
 
 test('食材库规模与营养数据齐全', () => {
@@ -160,5 +172,31 @@ test('食用油克重折算的热量不得超过声明总热量，脂肪不得�
     if (oil * 9 > kcal) bad.push(`${r.id} ${r.name}：油 ${oil}g = ${oil * 9} kcal，却只声明 ${kcal} kcal`);
     if (fat < oil - 3) bad.push(`${r.id} ${r.name}：油 ${oil}g，脂肪却只有 ${fat}g`);
   });
+  assert.equal(bad.length, 0, bad.join('\n'));
+});
+
+test('单配料极简菜谱的热量必须与该食材克重折算一致', () => {
+  // 蒸紫薯、水煮西兰花只有一个配料，热量就应当等于「食材每 100g × 克重」。
+  // 这里只校验克重写成 g 的条目：按「个/根」计的无法用统一换算表校验，
+  // 硬套单位重量会引入假阳性。
+  const EPS = 0.18;
+  const bad = [];
+  let checked = 0;
+  d.RECIPES.forEach(r => {
+    if (r.ingredients.length !== 1) return;
+    const hasEnergy = (r.staples || []).some(i => /油|糖|蜂蜜/.test(d.normalizeIngredient(i.name)));
+    if (hasEnergy) return;
+    const m = String(r.ingredients[0].amount).match(/^([\d.]+)\s*g$/);
+    if (!m) return;
+    const name = d.normalizeIngredient(r.ingredients[0].name);
+    const db = d.NUTRITION_DB[name];
+    if (!db || !db.kcal) return;
+    checked++;
+    const expect = db.kcal * parseFloat(m[1]) / 100;
+    if (Math.abs(r.nutrition.kcal - expect) / expect > EPS) {
+      bad.push(`${r.id} ${r.name}：声明 ${r.nutrition.kcal}，按 ${name} ${m[1]} 折算为 ${Math.round(expect)}`);
+    }
+  });
+  assert.ok(checked >= 8, `只校验到 ${checked} 道单配料菜谱，覆盖不足`);
   assert.equal(bad.length, 0, bad.join('\n'));
 });

@@ -17,6 +17,13 @@ const RecipeEngine = (() => {
   // 刻意保持较小，保证「本次食材匹配」仍是主导因素，历史行为只做微调。
   const PERSONAL_MAX = 0.12;
 
+  // 「主食」不参与主料判定：蛋炒饭、扬州炒饭、腊肠焖饭的主料分别是鸡蛋、虾仁、腊肠，
+  // 米饭只是承载它们的载体。若把米饭当主料，一屏六道里能挤出三道炒饭，
+  // 名义上过了去重，实际仍是同一种菜。配额要落在那道菜真正的特征食材上。
+  const STAPLES = new Set(['米饭', '糙米', '小米', '面条', '挂面', '面粉', '粉丝', '米粉', '米线',
+    '河粉', '意面', '荞麦面', '馒头', '全麦面包', '年糕', '吐司', '面包']);
+  const isStaple = name => STAPLES.has(name);
+
   /**
    * 计算历史行为带来的个性化加成
    * 画像可能来自收藏、下厨评分与饮食记录，冷启动时 confidence 为 0，不产生影响。
@@ -207,24 +214,8 @@ const RecipeEngine = (() => {
     // 注意这是「同一主料的变体」去重，不是「同一对食材」去重：番茄炒蛋、番茄鸡蛋盖饭、
     // 番茄鸡蛋炒面 仍可能同时出现——它们的主料分别落在西红柿与鸡蛋上，且成型方式不同
     //（炒 / 盖饭 / 炒面），强行再压会换成用户没选食材的菜，反而更不相关。
-    const primaryKey = r => {
-      // 主料要以菜名为准：莴笋炒蛋的主料是莴笋，而不是配料表里排第一的鸡蛋。
-      // 否则「番茄鸡蛋盖饭」会按配料表首项算成米饭，四道番茄菜同时挤进前六。
-      const list = r.ingredients || [];
-      for (const i of list) {
-        if (i && i.name && r.name.includes(i.name)) return normalizeIngredient(i.name) || i.name;
-      }
-      // 菜名写别名的情况：番茄炒蛋的配料表写的是西红柿
-      for (const i of list) {
-        if (!i || !i.name) continue;
-        const n = normalizeIngredient(i.name);
-        if (!n) continue;
-        for (const alias of Object.keys(INGREDIENT_ALIASES)) {
-          if (alias.length >= 2 && r.name.includes(alias) && normalizeIngredient(alias) === n) return n;
-        }
-      }
-      return normalizeIngredient((list[0] || {}).name) || r.name;
-    };
+    // 主料的口径统一由 primaryIngredient() 给出，界面与测试都复用同一份实现。
+    const primaryKey = primaryIngredient;
     const perPrimary = new Map();
     const picked = [];
     const overflow = [];
@@ -280,5 +271,36 @@ const RecipeEngine = (() => {
     return { kcal: avg('kcal'), protein: avg('protein'), carb: avg('carb'), fat: avg('fat') };
   }
 
-  return { recommend, summarizeNutrition, normalizeIngredient, WEIGHTS };
+  /**
+   * 判定一道菜的「主料」，供推荐去重与结果页解释使用。
+   * 规则：菜名里点到（含别名）的第一个非主食食材 > 菜名点到的食材 > 配料表里第一个非主食 > 首项。
+   * 单列出来是为了让「主料」有唯一口径：去重、测试、界面上的「主料：莴笋」都调这一个函数。
+   */
+  function primaryIngredient(r) {
+    const list = (r && r.ingredients) || [];
+    const uniq = [];
+    for (const i of list) {
+      if (i && i.name && r.name.includes(i.name)) {
+        const n = normalizeIngredient(i.name) || i.name;
+        if (!uniq.includes(n)) uniq.push(n);
+      }
+    }
+    // 菜名写别名的情况：番茄炒蛋的配料表写的是西红柿
+    for (const i of list) {
+      if (!i || !i.name) continue;
+      const n = normalizeIngredient(i.name);
+      if (!n || uniq.includes(n)) continue;
+      for (const alias of Object.keys(INGREDIENT_ALIASES)) {
+        if (alias.length >= 2 && r.name.includes(alias) && normalizeIngredient(alias) === n) { uniq.push(n); break; }
+      }
+    }
+    const featured = uniq.find(n => !isStaple(n));
+    if (featured) return featured;
+    if (uniq.length) return uniq[0];
+    // 菜名里什么都没提到（蛋炒饭、咖喱饭这类）：取配料里第一个非主食的，再退化到首项
+    const all = list.map(i => normalizeIngredient(i && i.name)).filter(Boolean);
+    return all.find(n => !isStaple(n)) || all[0] || (r && r.name) || '';
+  }
+
+  return { recommend, summarizeNutrition, normalizeIngredient, primaryIngredient, WEIGHTS };
 })();

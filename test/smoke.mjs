@@ -175,6 +175,82 @@ async function main() {
   check('营养日记视图切换', await cdp.evaluate(`location.hash === '#nutrition'`));
   check('参考摄入量卡片渲染', await cdp.evaluate(`document.querySelectorAll('#referenceGrid .ref-card').length >= 4`));
 
+  // 记录一餐 · 按食材：蒸紫薯、水煮蛋这类没有独立菜谱条目的东西也要能进日记
+  await cdp.evaluate(`document.getElementById('addFoodBtn').click()`);
+  await delay(300);
+  check('记录弹窗默认在食谱模式', await cdp.evaluate(`
+    (() => {
+      const rp = document.getElementById('pickerRecipePane');
+      const ip = document.getElementById('pickerIngredientPane');
+      return !rp.hidden && ip.hidden;
+    })()
+  `));
+  await cdp.evaluate(`document.querySelector('.picker-tabs [data-picker-mode="ingredient"]').click()`);
+  await delay(250);
+  check('切换到按食材模式并列出食材', await cdp.evaluate(`
+    (() => {
+      const rp = document.getElementById('pickerRecipePane');
+      const ip = document.getElementById('pickerIngredientPane');
+      const rows = document.querySelectorAll('#ingredientList .picker-item').length;
+      return rp.hidden && !ip.hidden && rows > 10;
+    })()
+  `));
+
+  const pickText = await cdp.evaluate(`
+    (() => {
+      const el = [...document.querySelectorAll('#ingredientList .picker-item')].find(x => x.dataset.food === '紫薯');
+      if (!el) return null;
+      el.click();
+      const g = document.getElementById('pickerGrams');
+      g.value = '200';
+      g.dispatchEvent(new Event('input', { bubbles: true }));
+      return document.getElementById('pickerSelected').textContent;
+    })()
+  `);
+  check('食材按克重折算热量', pickText === '紫薯 200 克 → 212 千卡', String(pickText));
+
+  const kcalBefore = await cdp.evaluate(`Number(document.getElementById('kcalValue').textContent)`);
+  await cdp.evaluate(`document.getElementById('confirmFoodBtn').click()`);
+  await delay(400);
+  const kcalAfter = await cdp.evaluate(`Number(document.getElementById('kcalValue').textContent)`);
+  check('食材记录计入当日总热量', kcalAfter - kcalBefore === 212, `${kcalBefore} → ${kcalAfter}`);
+  check('日记条目按克重显示', await cdp.evaluate(`
+    (() => {
+      const rows = [...document.querySelectorAll('.food-item')];
+      const row = rows[rows.length - 1];
+      return !!row && row.innerText.includes('紫薯') && row.innerText.includes('200 克');
+    })()
+  `));
+
+  // 克重边界：清空、超上限都要纠正，不能让 NaN 或离谱数值进日记
+  await cdp.evaluate(`document.getElementById('addFoodBtn').click()`);
+  await delay(300);
+  await cdp.evaluate(`document.querySelector('.picker-tabs [data-picker-mode="ingredient"]').click()`);
+  await delay(200);
+  const clampRes = await cdp.evaluate(`
+    (() => {
+      const g = document.getElementById('pickerGrams');
+      g.value = '';
+      g.dispatchEvent(new Event('blur', { bubbles: true }));
+      const empty = g.value;
+      g.value = '99999';
+      g.dispatchEvent(new Event('blur', { bubbles: true }));
+      const huge = g.value;
+      return { empty, huge };
+    })()
+  `);
+  check('克重非法值被纠正', clampRes && clampRes.empty === '100' && clampRes.huge === '2000', JSON.stringify(clampRes));
+  await cdp.evaluate(`document.querySelector('[data-close-picker]').click()`);
+  await delay(200);
+  // 清掉刚记的这一条，避免污染后续断言
+  await cdp.evaluate(`
+    (() => {
+      const btns = [...document.querySelectorAll('[data-remove-entry]')];
+      if (btns.length) btns[btns.length - 1].click();
+    })()
+  `);
+  await delay(200);
+
   // 图鉴：热量筛选 + 排序
   await cdp.evaluate(`document.querySelector('a[href="#library"]').click()`);
   await delay(250);

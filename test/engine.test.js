@@ -101,14 +101,26 @@ test('创意菜在缺少 maxTime 时仍给出有效耗时', () => {
   assert.ok(Number.isFinite(creative.nutrition.kcal) && creative.nutrition.kcal > 0);
 });
 
+test('主料判定：认菜名、认别名、跳过主食', () => {
+  // 去重、界面上的「主料」文案都调这一个函数，所以先把规则本身钉死。
+  const P = r => d.RecipeEngine.primaryIngredient(r);
+  const mk = (name, names) => ({ name, ingredients: names.map(n => ({ name: n })) });
+  // 菜名点到的优先于配料表顺序：莴笋炒蛋的主料是莴笋，不是鸡蛋
+  assert.equal(P(mk('莴笋炒蛋', ['鸡蛋', '莴笋'])), '莴笋');
+  // 菜名写别名：番茄炒蛋 → 西红柿
+  assert.equal(P(mk('番茄炒蛋', ['西红柿', '鸡蛋'])), '西红柿');
+  // 主食只是载体：蛋炒饭的主料是鸡蛋，不是米饭
+  assert.equal(P(mk('蛋炒饭', ['米饭', '鸡蛋'])), '鸡蛋');
+  assert.equal(P(mk('腊肠焖饭', ['米饭', '腊肠'])), '腊肠');
+  // 纯主食菜（菜名只有米饭）退回主食本身
+  assert.equal(P(mk('糙米饭', ['糙米', '米饭'])), '糙米');
+});
+
 test('候选充足时限制同一主料的重复度', () => {
   // 蒜蓉莴笋 / 清炒莴笋 / 凉拌莴笋 这类变体不应占满整屏。
-  // 主料以菜名为准（莴笋炒蛋的主料是莴笋，而不是配料表里排第一的鸡蛋）。
-  const primaryOf = r => {
-    const list = r.ingredients || [];
-    const hit = list.find(i => i && i.name && r.name.includes(i.name));
-    return d.normalizeIngredient(hit ? hit.name : (list[0] || {}).name);
-  };
+  // 主料口径取引擎导出的 primaryIngredient（已被上一条测试钉住），
+  // 这里只验证「候选充足时每类主料不超过 2 道」这个行为。
+  const primaryOf = r => d.RecipeEngine.primaryIngredient(r);
   const cases = [
     ['鸡蛋', '西红柿', '土豆', '鸡肉'],
     ['鸡蛋', '西红柿', '米饭'],
