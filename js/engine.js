@@ -181,12 +181,14 @@ const RecipeEngine = (() => {
   /**
    * 主推荐函数
    * @param {string[]} ingredients 用户输入的食材（原始名称）
-   * @param {object} prefs { taste, goal, maxTime }
+   * @param {object} prefs { taste, goal, maxTime, profile }
+   * @param {number} [limit=6] 返回条数上限；一周备餐需要更大的候选池
    * @returns {Array} 推荐结果
    */
-  function recommend(ingredients, prefs) {
+  function recommend(ingredients, prefs, limit) {
     const normalized = [...new Set(ingredients.map(normalizeIngredient).filter(Boolean))];
     const userSet = new Set(normalized);
+    const take = Number.isFinite(limit) ? Math.max(1, Math.min(200, Math.floor(limit))) : 6;
 
     const scored = RECIPES.map(recipe => {
       const s = scoreRecipe(recipe, userSet, prefs);
@@ -194,7 +196,7 @@ const RecipeEngine = (() => {
     })
       .filter(item => item.coverage >= 0.22 && item.total >= 0.28)
       .sort((a, b) => b.total - a.total)
-      .slice(0, 6);
+      .slice(0, take);
 
     const results = scored.map(item => ({
       ...item.recipe,

@@ -306,12 +306,54 @@
         <div class="section-heading">
           <span class="eyebrow">WEEKLY MEAL PLAN</span>
           <h2>一周备餐计划</h2>
-          <p>按你的食材与偏好安排七天三餐，自动汇总一份采购清单</p>
+          <p>先选这周有的食材和想吃的口味，再安排七天三餐，自动汇总采购清单</p>
+        </div>
+
+        <div class="week-config" id="weekConfig">
+          <div class="week-config-head">
+            <div class="week-config-title">
+              <h3><span class="week-step">1</span> 先选这周的食材和口味</h3>
+              <p>勾选家里有的食材、挑一个想吃的口味，再生成菜单，排出来的七天三餐才吃得完、买得准</p>
+            </div>
+            <div class="week-config-badges">
+              <span class="week-badge" id="weekBadgeIng">食材 0 种</span>
+              <span class="week-badge" id="weekBadgeTaste">口味 不限</span>
+              <button class="week-edit-btn" id="weekEditBtn" type="button" hidden>✏️ 修改备料</button>
+            </div>
+          </div>
+
+          <div class="week-field">
+            <div class="week-field-head">
+              <span class="week-field-title">🧺 本周有的食材 <small class="week-field-count" id="weekIngCount">共 89 种可选</small></span>
+              <div class="week-field-tools">
+                <button class="week-link" id="weekImportBtn" type="button" hidden>沿用实验室已选（0）</button>
+                <button class="week-link" id="weekClearIngBtn" type="button" hidden>清空</button>
+              </div>
+            </div>
+            <div class="week-selected" id="weekSelected"></div>
+            <div class="week-cat-tabs" id="weekCatTabs"></div>
+            <div class="week-ing-chips" id="weekIngChips"></div>
+            <div class="week-input-row">
+              <input type="text" id="weekIngInput" maxlength="12" autocomplete="off"
+                     placeholder="没有列出来？输入食材名后回车添加" aria-label="添加本周食材" />
+              <button class="btn-add" id="weekIngAddBtn" type="button">添加</button>
+            </div>
+          </div>
+
+          <div class="week-field week-field-row">
+            <span class="week-field-title">😋 想吃的口味</span>
+            <div class="option-row" id="weekTasteOptions"></div>
+          </div>
+
+          <div class="week-field week-field-row">
+            <span class="week-field-title">🎯 健康目标</span>
+            <div class="option-row" id="weekGoalOptions"></div>
+          </div>
         </div>
 
         <div class="week-toolbar">
           <div class="week-toolbar-info">
-            <strong id="weekSourceHint">根据当前食材与偏好生成</strong>
+            <strong id="weekSourceHint">选好食材与口味后，点右侧生成</strong>
             <span id="weekDateRange"></span>
           </div>
           <div class="week-toolbar-actions">
@@ -324,7 +366,7 @@
         <div class="week-empty" id="weekEmpty">
           <div class="empty-illustration">🗓️</div>
           <h3>本周菜单还没安排</h3>
-          <p>点击「生成本周菜单」，智食会结合已选食材、口味目标和忌口，为七天安排早午晚三餐。</p>
+          <p>先在上面勾选本周食材、选一个口味，再点「生成本周菜单」。不选食材也可以生成，只是排菜会更随机。</p>
         </div>
 
         <div class="week-grid" id="weekGrid" hidden></div>

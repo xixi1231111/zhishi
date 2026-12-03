@@ -181,6 +181,76 @@ async function main() {
   await cdp.evaluate(`document.getElementById('themeToggleBtn').click()`);
   check('深色模式切换', await cdp.evaluate(`document.body.classList.contains('dark')`));
 
+  // 一周备餐计划：先选本周食材与口味，再生成菜单
+  await cdp.evaluate(`document.querySelector('a[href="#mealplan"]').click()`);
+  await delay(250);
+  check('周计划备料区渲染', await cdp.evaluate(`document.querySelectorAll('#weekIngChips .quick-chip').length > 10`));
+
+  check('食材分类切换生效', await cdp.evaluate(`
+    (() => {
+      const tabs = [...document.querySelectorAll('#weekCatTabs [data-week-cat]')];
+      const other = tabs.find(b => b.dataset.weekCat !== '全部');
+      if (!other) return false;
+      other.click();
+      const n = document.querySelectorAll('#weekIngChips .quick-chip').length;
+      document.querySelector('#weekCatTabs [data-week-cat="全部"]').click();
+      return n > 0 && n < 40;
+    })()
+  `));
+  await delay(150);
+
+  await cdp.evaluate(`['鸡蛋','西红柿','土豆'].forEach(n => {
+    const b = document.querySelector('#weekIngChips [data-week-ing="' + n + '"]');
+    if (b) b.click();
+  })`);
+  await delay(200);
+  const weekPicked = await cdp.evaluate(`document.querySelectorAll('#weekSelected .selected-chip').length`);
+  check('本周食材可勾选', weekPicked === 3, `已选 ${weekPicked} 种`);
+  check('食材徽标同步', await cdp.evaluate(`document.getElementById('weekBadgeIng').textContent.includes('3')`));
+
+  await cdp.evaluate(`document.querySelector('#weekTasteOptions [data-week-taste="清淡"]').click()`);
+  await delay(150);
+  check('本周口味可切换', await cdp.evaluate(`document.querySelector('#weekTasteOptions .option-btn.active').dataset.weekTaste === '清淡'`));
+  check('口味徽标同步', await cdp.evaluate(`document.getElementById('weekBadgeTaste').textContent.includes('清淡')`));
+
+  await cdp.evaluate(`(() => {
+    const inp = document.getElementById('weekIngInput');
+    inp.value = '香菇';
+    inp.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  })()`);
+  await delay(200);
+  check('自定义食材回车添加', await cdp.evaluate(`[...document.querySelectorAll('#weekSelected .selected-chip')].some(s => s.textContent.includes('香菇'))`));
+
+  await cdp.evaluate(`document.getElementById('generateWeekBtn').click()`);
+  await delay(700);
+  check('按所选条件生成 21 餐', await cdp.evaluate(`document.querySelectorAll('#weekGrid .week-meal').length === 21`),
+    await cdp.evaluate(`document.querySelectorAll('#weekGrid .week-meal').length + ' 餐'`));
+  check('周计划来源含食材数与口味', await cdp.evaluate(`
+    (() => { const t = document.getElementById('weekSourceHint').textContent;
+      return t.includes('本周食材') && t.includes('清淡'); })()
+  `), await cdp.evaluate(`document.getElementById('weekSourceHint').textContent`));
+  check('采购清单标记家中已有', await cdp.evaluate(`document.querySelectorAll('#weekShoppingList .shopping-pill.have').length > 0`));
+  check('已有食材不计入待购数量', await cdp.evaluate(`
+    (() => {
+      const tip = document.getElementById('weekShoppingProgress').textContent;
+      return tip.includes('家中已有') && tip.includes('需采购');
+    })()
+  `));
+  check('本周备料已持久化', await cdp.evaluate(`
+    (() => { try { const c = JSON.parse(localStorage.getItem('zhishi_week_config'));
+      return c && c.ingredients.length === 4 && c.taste === '清淡'; } catch (e) { return false; } })()
+  `));
+  check('生成后备料区自动收起', await cdp.evaluate(`
+    document.getElementById('weekConfig').classList.contains('collapsed')
+      && !document.getElementById('weekEditBtn').hidden
+  `));
+  await cdp.evaluate(`document.getElementById('weekEditBtn').click()`);
+  await delay(250);
+  check('可展开继续修改备料', await cdp.evaluate(`
+    !document.getElementById('weekConfig').classList.contains('collapsed')
+      && document.getElementById('weekEditBtn').hidden
+  `));
+
   // 回归：旧版本/手工编辑产生的不完整收藏记录，不应中断页面初始化
   await cdp.evaluate(`localStorage.setItem('zhishi_favorites', JSON.stringify([{ id: RECIPES[0].id, name: RECIPES[0].name }]))`);
   const mark = 'regression=' + Date.now();

@@ -965,6 +965,58 @@ body.start-locked { overflow: hidden; }
 }
 
 /* ---------------- 一周备餐计划 ---------------- */
+.week-config {
+  background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); padding: 20px 22px; margin-bottom: 16px;
+}
+.week-config-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.week-config-title h3 { font-size: 16px; display: flex; align-items: center; gap: 9px; }
+.week-step {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center;
+  background: var(--primary); color: #fff; font-size: 12px; font-weight: 900; flex: none;
+}
+.week-config-title p { font-size: 12px; color: var(--ink-soft); margin-top: 5px; max-width: 620px; line-height: 1.6; }
+.week-config-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.week-badge {
+  font-size: 12px; font-weight: 700; color: var(--primary-dark); background: var(--primary-light);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+}
+.week-edit-btn {
+  font-size: 12px; font-weight: 700; color: var(--primary-dark); background: var(--white);
+  border: 1px solid var(--primary); border-radius: 999px; padding: 4px 12px; white-space: nowrap;
+}
+.week-edit-btn:hover { background: var(--primary-light); }
+/* 生成后收起备料区，把首屏让给菜单；点「修改备料」再展开 */
+.week-config.collapsed .week-field { display: none; }
+.week-config.collapsed { padding-bottom: 18px; }
+.week-field { margin-top: 16px; padding-top: 15px; border-top: 1px dashed var(--line); }
+.week-field-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.week-field-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.week-field-title { font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.week-field-count { font-size: 11px; font-weight: 500; color: var(--ink-faint); margin-left: 4px; }
+.week-field-tools { display: flex; gap: 14px; }
+.week-link { font-size: 12px; color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.week-link:hover { color: var(--primary-dark); }
+.week-selected { display: flex; flex-wrap: wrap; gap: 8px; min-height: 30px; margin-bottom: 12px; }
+.week-cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.week-tab {
+  font-size: 12px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--bg-alt); color: var(--ink-soft); transition: all .2s;
+}
+.week-tab:hover { border-color: #ffd0b4; color: var(--primary-dark); }
+.week-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+.week-ing-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; max-height: 150px; overflow-y: auto; padding-right: 4px;
+}
+.week-ing-chips .quick-chip { font-size: 12.5px; padding: 6px 12px; }
+.week-input-row { display: flex; gap: 8px; margin-top: 12px; }
+.week-input-row input {
+  flex: 1; min-width: 0; padding: 9px 13px; border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--bg-alt); color: var(--ink); outline: none; font-size: 13px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.week-input-row input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(255,107,53,.10); }
+.week-input-row .btn-add { padding: 0 16px; font-size: 13px; }
 .week-toolbar {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   margin-bottom: 22px; padding: 16px 20px; background: var(--white);
@@ -1016,6 +1068,10 @@ body.start-locked { overflow: hidden; }
 .shopping-pill:hover { border-color: var(--primary); }
 .shopping-pill input { accent-color: var(--primary); }
 .shopping-pill.done { opacity: .5; text-decoration: line-through; }
+.shopping-pill.have {
+  border-style: dashed; border-color: var(--green); background: var(--green-light);
+}
+.shopping-pill .pill-tag { font-size: 10px; font-weight: 800; color: var(--green); }
 .week-shopping-tip { margin-top: 14px; font-size: 12px; color: var(--ink-faint); }
 
 /* ---------------- 饮食健康报告 ---------------- */
@@ -1158,6 +1214,14 @@ body.dark .score-track { background: rgba(255,255,255,.12); }
 @media (max-width: 600px) {
   .week-toolbar { align-items: stretch; }
   .week-toolbar-actions .btn { flex: 1; }
+  .week-config { padding: 16px 15px; }
+  .week-config-head { flex-direction: column; gap: 10px; }
+  .week-field-row { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .week-cat-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .week-cat-tabs::-webkit-scrollbar { height: 0; }
+  .week-tab { flex: none; }
+  .week-ing-chips { max-height: 176px; }
+  .week-input-row .btn-add { padding: 0 13px; }
   .week-grid { grid-template-columns: 1fr; }
   .week-shopping-groups { grid-template-columns: 1fr; }
   .achievement-grid { grid-template-columns: repeat(2, 1fr); }

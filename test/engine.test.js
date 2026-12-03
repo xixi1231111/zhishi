@@ -69,3 +69,18 @@ test('评分权重之和为 1', () => {
   const sum = Object.values(d.RecipeEngine.WEIGHTS).reduce((a, b) => a + b, 0);
   assert.ok(Math.abs(sum - 1) < 1e-9, `权重之和为 ${sum}`);
 });
+
+test('推荐条数可按需放大，供一周备餐使用', () => {
+  const prefs = { taste: 'any', goal: 'any', maxTime: 60 };
+  const def = d.RecipeEngine.recommend(['鸡蛋', '西红柿', '土豆'], prefs);
+  assert.ok(def.length <= 6, '默认仍是最多 6 条');
+
+  const many = d.RecipeEngine.recommend(['鸡蛋', '西红柿', '土豆'], prefs, 40);
+  assert.ok(many.length > 6, `放大上限后应返回更多候选，实际 ${many.length}`);
+  assert.ok(many.length <= 40, '不得超过指定上限');
+  for (let i = 1; i < many.length; i++) {
+    assert.ok(many[i - 1].matchScore >= many[i].matchScore, '放大候选池后仍应按匹配度降序');
+  }
+  const weird = d.RecipeEngine.recommend(['鸡蛋'], prefs, -5);
+  assert.ok(weird.length >= 1, '非法上限应回退到默认安全值');
+});
