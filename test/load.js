@@ -28,7 +28,8 @@ const EXPORT_SCRIPT = `
     normalizeIngredient: typeof normalizeIngredient !== 'undefined' ? normalizeIngredient : undefined,
     RecipeEngine: typeof RecipeEngine !== 'undefined' ? RecipeEngine : undefined,
     TasteProfile: typeof TasteProfile !== 'undefined' ? TasteProfile : undefined,
-    ZhishiUtils: typeof ZhishiUtils !== 'undefined' ? ZhishiUtils : undefined
+    ZhishiUtils: typeof ZhishiUtils !== 'undefined' ? ZhishiUtils : undefined,
+    ZhishiSteps: typeof ZhishiSteps !== 'undefined' ? ZhishiSteps : undefined
   };
 `;
 

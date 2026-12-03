@@ -486,6 +486,31 @@ input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer
 .step-list li { position: relative; padding-left: 40px; margin-bottom: 14px; font-size: 14px; color: var(--ink-soft); }
 .step-list li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
 .tip-box { background: var(--primary-light); border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0; padding: 13px 16px; font-size: 13px; color: #a04a1e; margin-top: 20px; }
+
+/* ---------------- 步骤细化：火候 / 时长 / 判断标准 / 易错点 ---------------- */
+.title-note { font-size: 11.5px; font-weight: 600; color: var(--ink-faint); margin-left: auto; }
+.prep-box {
+  margin-top: 14px; padding: 14px 16px; border: 1px dashed #ffc9ac; border-radius: var(--radius-sm);
+  background: #fffaf5;
+}
+.prep-box-title { font-size: 12.5px; font-weight: 800; color: #a04a1e; margin-bottom: 9px; }
+.prep-box ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.prep-box li { font-size: 12.5px; color: var(--ink-soft); line-height: 1.6; }
+.prep-box li b { color: var(--ink); margin-right: 6px; }
+.prep-warn { display: block; margin-top: 3px; font-style: normal; font-size: 11.5px; color: #c0392b; }
+
+.step-list.detailed li { margin-bottom: 16px; }
+.step-list.detailed .step-txt { display: block; line-height: 1.75; color: var(--ink); font-size: 14.5px; font-weight: 600; }
+.step-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.step-tag {
+  font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--bg-alt); color: var(--ink-soft); border: 1px solid var(--line);
+}
+.step-tag.heat { background: #fff1e6; color: #c2410c; border-color: #ffd9be; }
+.step-tag.time { background: var(--green-light); color: var(--green); border-color: #c9ebda; }
+.step-cue, .step-pit { display: block; margin-top: 7px; font-size: 12px; line-height: 1.65; padding-left: 8px; border-left: 2px solid; }
+.step-cue { color: #23795a; border-color: #9fd8bd; }
+.step-pit { color: #b45309; border-color: #f2c690; }
 .modal-actions { margin-top: 22px; display: flex; gap: 10px; }
 
 /* ---------------- 启动页 ---------------- */
@@ -873,7 +898,45 @@ body.start-locked { overflow: hidden; }
   flex: none; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
   background: var(--primary); color: #fff; font-size: 20px; font-weight: 900;
 }
+.cook-step-body { flex: 1; min-width: 0; }
 .cook-step-card p { font-size: 17px; line-height: 1.8; font-weight: 600; padding-top: 6px; }
+.cook-step-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cook-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid; font-family: inherit;
+}
+.cook-tag.heat { background: #fff1e6; color: #c2410c; border-color: #ffd9be; }
+.cook-tag.time { background: var(--green-light); color: var(--green); border-color: #c9ebda; }
+button.cook-tag.time { cursor: pointer; transition: all .2s; }
+button.cook-tag.time:hover { background: #d6f2e5; transform: translateY(-1px); }
+
+/* 判断标准 / 新手易错 */
+.cook-hints { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.cook-hint { padding: 13px 15px; border-radius: 14px; border: 1px solid; }
+.cook-hint b { display: block; font-size: 11.5px; font-weight: 800; margin-bottom: 6px; letter-spacing: .2px; }
+.cook-hint p { font-size: 12.5px; line-height: 1.7; }
+.cook-hint.cue { background: #f2fbf7; border-color: #c9ebda; color: #23795a; }
+.cook-hint.cue b { color: #1d7a55; }
+.cook-hint.pit { background: #fffaf0; border-color: #f6dfb4; color: #a35c07; }
+.cook-hint.pit b { color: #b45309; }
+
+/* 下锅前预处理清单（折叠） */
+.cook-prep {
+  margin-top: 14px; border: 1px dashed #ffc9ac; border-radius: 14px; background: #fffaf5;
+  padding: 0 16px;
+}
+.cook-prep summary {
+  cursor: pointer; list-style: none; padding: 12px 0; font-size: 12.5px; font-weight: 800;
+  color: #a04a1e;
+}
+.cook-prep summary::-webkit-details-marker { display: none; }
+.cook-prep summary::after { content: " ▾"; font-weight: 700; }
+.cook-prep[open] summary::after { content: " ▴"; }
+.cook-prep[open] summary { border-bottom: 1px dashed #ffd9be; margin-bottom: 10px; }
+.cook-prep-list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 13px; }
+.prep-item { font-size: 12.5px; line-height: 1.65; color: var(--ink-soft); }
+.prep-item b { color: var(--ink); margin-right: 7px; }
 .cook-a11y-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
 .cook-speak-btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -1004,6 +1067,7 @@ body.start-locked { overflow: hidden; }
   .cook-shell { padding: 26px 20px 22px; }
   .cook-step-card { padding: 20px; }
   .cook-step-card p { font-size: 15px; }
+  .cook-hints { grid-template-columns: 1fr; }
   .cook-timer-controls { margin-left: 0; }
   .cook-nav .btn { min-width: 0; flex: 1; }
   .note-modal-body { padding: 22px 20px; }
@@ -1242,6 +1306,27 @@ body.dark .card-badge,
 body.dark .card-fav { background: rgba(33, 28, 24, .92); color: var(--primary); }
 body.dark .mini-btn { background: var(--bg-alt); }
 body.dark .cook-speak-btn { background: rgba(255, 255, 255, .08); color: var(--ink-soft); border-color: var(--line); }
+body.dark .cook-shell { background: #1d1815; border: 1px solid var(--line); }
+body.dark .cook-step-card { background: var(--white); }
+body.dark .cook-close { color: var(--ink-faint); }
+body.dark .cook-kicker { color: #ffb98a; }
+body.dark .cook-a11y-hint { color: #ffb98a; opacity: .8; }
+body.dark .cook-tip { color: #f0c188; }
+body.dark .cook-hint.cue, body.dark .cook-hint.pit { background: rgba(255, 255, 255, .05); }
+body.dark .cook-prep, body.dark .prep-box { background: rgba(255, 255, 255, .04); border-color: #5a4436; }
+body.dark .cook-prep summary, body.dark .prep-box-title { color: #ffb98a; }
+body.dark .cook-prep[open] summary { border-bottom-color: #5a4436; }
+body.dark .prep-item b, body.dark .prep-box li b { color: var(--ink); }
+body.dark .prep-item, body.dark .prep-box li { color: var(--ink-soft); }
+body.dark .cook-tag.heat, body.dark .step-tag.heat { background: rgba(255, 148, 64, .16); color: #ffb98a; border-color: rgba(255, 148, 64, .32); }
+body.dark .cook-tag.time, body.dark .step-tag.time { background: rgba(46, 158, 107, .18); color: #6ed3a4; border-color: rgba(46, 158, 107, .34); }
+body.dark .cook-hint.cue { background: rgba(46, 158, 107, .12); border-color: rgba(46, 158, 107, .3); color: #8fdcb6; }
+body.dark .cook-hint.cue b { color: #8fdcb6; }
+body.dark .cook-hint.pit { background: rgba(255, 179, 71, .1); border-color: rgba(255, 179, 71, .28); color: #f0c188; }
+body.dark .cook-hint.pit b { color: #f0c188; }
+body.dark .step-cue { color: #8fdcb6; border-color: rgba(46, 158, 107, .45); }
+body.dark .step-pit { color: #f0c188; border-color: rgba(255, 179, 71, .45); }
+body.dark .step-tag { background: rgba(255, 255, 255, .06); border-color: #4a4a4a; color: var(--ink-soft); }
 body.dark .cook-speak-btn.active { background: var(--green); border-color: var(--green); color: #10231a; }
 body.dark .cook-a11y-hint { color: var(--ink-faint); }
 body.dark .input-row input { border-color: var(--line); }

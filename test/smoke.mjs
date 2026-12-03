@@ -188,6 +188,44 @@ async function main() {
   await cdp.evaluate(`document.querySelector('[data-cook-start]').click()`);
   await delay(250);
   check('烹饪模式打开', await cdp.evaluate(`!document.getElementById('cookModal').hidden`));
+
+  // 步骤细化：粗步骤被拆成小步，并标出火候/时长/判断标准
+  const plan = await cdp.evaluate(`
+    (() => {
+      const label = document.getElementById('cookStepLabel').textContent;
+      const nums = label.split('步骤 ')[1] || '';
+      const n = parseInt(nums.split(' / ')[1], 10) || 0;
+      return {
+        n,
+        text: document.getElementById('cookStepText').textContent,
+        label,
+        hasTags: !!document.getElementById('cookStepTags'),
+        hints: !document.getElementById('cookStepHints').hidden,
+        prep: !document.getElementById('cookPrepWrap').hidden,
+        prepText: document.getElementById('cookPrepSummary').textContent
+      };
+    })()
+  `);
+  check('步骤被拆细（≥4 步）', plan.n >= 4, `共 ${plan.n} 步`);
+  check('步骤标签显示全程时长', /全程约 \d+ 分钟/.test(plan.label), plan.label);
+  check('步骤卡片有火候/时长标签位', plan.hasTags);
+  check('出现判断标准或常见失误', plan.hints);
+  check('下锅前处理清单存在', plan.prep, plan.prepText);
+
+  // 点一下时长标签，应把本步时间灌进计时器
+  const timerSync = await cdp.evaluate(`
+    (() => {
+      const btn = document.querySelector('#cookStepTags [data-step-sec]');
+      if (!btn) return { skipped: true };
+      const sec = Number(btn.dataset.stepSec);
+      btn.click();
+      return { sec, shown: document.getElementById('cookTimerDisplay').textContent };
+    })()
+  `);
+  if (!timerSync.skipped) {
+    const expect = String(Math.floor(timerSync.sec / 60)).padStart(2, '0') + ':' + String(timerSync.sec % 60).padStart(2, '0');
+    check('时长标签一键计时', timerSync.shown === expect, `${timerSync.shown} / 期望 ${expect}`);
+  }
   const speak = await cdp.evaluate(`(() => { const b = document.getElementById('cookSpeakBtn'); return { exists: !!b, disabled: !!b && b.disabled }; })()`);
   check('语音朗读按钮存在', speak.exists, speak.disabled ? '当前浏览器不支持语音合成' : '可切换');
   await cdp.evaluate(`document.getElementById('cookSpeakBtn').click()`);

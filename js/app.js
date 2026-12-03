@@ -23,6 +23,16 @@
   const safeCover = ZhishiUtils.safeCover;
   const safeParse = ZhishiUtils.safeParse;
   const isNutritionEntry = ZhishiUtils.isNutritionEntry;
+  // 步骤细化层（步骤拆分 + 火候/时长/成熟判断）；缺失时降级为原始步骤，不影响主流程
+  const Steps = (typeof window !== 'undefined' && window.ZhishiSteps) || null;
+
+  function buildPlan(recipe) {
+    if (!Steps) {
+      const raw = (recipe && recipe.steps) || [];
+      return { steps: raw.map((t, i) => ({ no: i + 1, text: String(t), heat: null, minutes: null, sec: 0, cue: null, pitfall: null })), prep: [], total: recipe && recipe.time };
+    }
+    return Steps.plan(recipe);
+  }
 
   // ---------- 状态 ----------
   const state = {
@@ -798,6 +808,7 @@
     if (!r) return;
     const faved = isFavorite(r.id);
     const factor = state.modalServings;
+    const plan = buildPlan(r);
     const nu = {
       kcal: Math.round(r.nutrition.kcal * factor),
       protein: Math.round(r.nutrition.protein * factor),
@@ -873,8 +884,18 @@
         </div>
         <div class="modal-section-title">所需食材</div>
         <div class="ingredient-list">${ingredientsHtml}${staplesHtml}</div>
-        <div class="modal-section-title">制作步骤</div>
-        <ol class="step-list">${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+        ${plan.prep.length ? `<div class="prep-box">
+          <div class="prep-box-title">🔪 下锅前先处理（${plan.prep.length} 样）</div>
+          <ul>${plan.prep.map(x => `<li><b>${esc(x.name)}</b>${esc(x.method)}${x.warn ? `<em class="prep-warn">⚠ ${esc(x.warn)}</em>` : ''}</li>`).join('')}</ul>
+        </div>` : ''}
+        <div class="modal-section-title">制作步骤<small class="title-note">共 ${plan.steps.length} 步 · 约 ${r.time} 分钟</small></div>
+        <ol class="step-list detailed">${plan.steps.map(st => `
+          <li>
+            <span class="step-txt">${esc(st.text)}</span>
+            ${(st.heat || st.minutes) ? `<span class="step-tags">${st.heat ? `<i class="step-tag heat">🔥 ${esc(st.heat)}</i>` : ''}${st.minutes ? `<i class="step-tag time">⏱ ${esc(st.minutes)}</i>` : ''}</span>` : ''}
+            ${st.cue ? `<span class="step-cue">✅ ${esc(st.cue)}</span>` : ''}
+            ${st.pitfall ? `<span class="step-pit">⚠ ${esc(st.pitfall)}</span>` : ''}
+          </li>`).join('')}</ol>
         <div class="tip-box">💡 ${esc(r.tip)}</div>
         <div class="modal-actions">
           <button class="btn btn-primary" data-cook-start="${esc(r.id)}">🍳 进入烹饪模式</button>
@@ -1175,11 +1196,13 @@
     const r = RECIPES.find(x => x.id === id) || state.results.find(x => x.id === id)
       || state.favorites.find(x => x.id === id);
     if (!r) return;
-    state.cook = { recipe: r, step: 0 };
+    const plan = buildPlan(r);
+    state.cook = { recipe: r, step: 0, plan };
     resetTimer();
     $('cookEmoji').textContent = r.emoji;
     $('cookTitle').textContent = r.name;
     $('cookTipText').textContent = r.tip;
+    renderCookPrep(plan);
     rememberFocus();
     $('cookModal').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1213,8 +1236,13 @@
     if (!state.speech || !speechSupported()) return;
     const recipe = state.cook.recipe;
     if (!recipe) return;
+    const plan = state.cook.plan || buildPlan(recipe);
     const idx = state.cook.step;
-    const text = `第 ${idx + 1} 步，共 ${recipe.steps.length} 步。${recipe.steps[idx]}`;
+    const step = plan.steps[idx];
+    if (!step) return;
+    let text = `第 ${idx + 1} 步，共 ${plan.steps.length} 步。${step.text}`;
+    if (step.heat) text += `。火候${step.heat}`;
+    if (step.cue) text += `。判断标准：${step.cue}`;
     stopSpeaking();
     try {
       const utter = new window.SpeechSynthesisUtterance(text);
@@ -1238,15 +1266,52 @@
       : (state.speech ? '切换步骤会自动朗读当前步骤' : '做饭时手上有油？点左侧开启朗读');
   }
 
+  // 下锅前的切配/泡发清单：进厨房先看这一块，避免做到一半才发现木耳没泡
+  function renderCookPrep(plan) {
+    const wrap = $('cookPrepWrap');
+    const list = $('cookPrepList');
+    const items = plan.prep || [];
+    if (!items.length) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    $('cookPrepSummary').textContent = `🔪 下锅前先把这 ${items.length} 样处理好（点开看切配）`;
+    list.innerHTML = items.map(x => `
+      <div class="prep-item">
+        <b>${esc(x.name)}</b>
+        <span>${esc(x.method)}</span>
+        ${x.warn ? `<em class="prep-warn">⚠ ${esc(x.warn)}</em>` : ''}
+      </div>`).join('');
+  }
+
   function renderCookStep() {
     const r = state.cook.recipe;
     if (!r) return;
+    const plan = state.cook.plan || buildPlan(r);
     const idx = state.cook.step;
-    const total = r.steps.length;
-    $('cookStepText').textContent = r.steps[idx];
+    const step = plan.steps[idx];
+    if (!step) return;
+    const total = plan.steps.length;
+    $('cookStepText').textContent = step.text;
     $('cookStepNum').textContent = idx + 1;
-    $('cookStepLabel').textContent = `步骤 ${idx + 1} / ${total}`;
+    $('cookStepLabel').textContent = `步骤 ${idx + 1} / ${total} · 全程约 ${r.time} 分钟`;
     $('cookProgressFill').style.width = ((idx + 1) / total * 100) + '%';
+
+    // 火候 / 时长标签；时长标签点一下就把这一步的时间设进计时器
+    const tags = [];
+    if (step.heat) tags.push(`<span class="cook-tag heat">🔥 ${esc(step.heat)}</span>`);
+    if (step.minutes) {
+      tags.push(step.sec > 0
+        ? `<button class="cook-tag time" type="button" data-step-sec="${step.sec}" title="点一下把 ${esc(step.minutes)} 设进下方计时器">⏱ ${esc(step.minutes)} · 设置计时</button>`
+        : `<span class="cook-tag time">⏱ ${esc(step.minutes)}</span>`);
+    }
+    $('cookStepTags').innerHTML = tags.join('');
+
+    // 判断标准与常见失误：没有对应知识就整块收起，不写「注意火候」这类空话
+    $('cookCueBox').hidden = !step.cue;
+    if (step.cue) $('cookStepCue').textContent = step.cue;
+    $('cookPitBox').hidden = !step.pitfall;
+    if (step.pitfall) $('cookStepPitfall').textContent = step.pitfall;
+    $('cookStepHints').hidden = !step.cue && !step.pitfall;
+
     $('cookPrevBtn').disabled = idx === 0;
     $('cookNextBtn').innerHTML = idx === total - 1 ? '完成烹饪 ✓' : '下一步 →';
     speakStep(); // 仅在用户开启朗读时生效
@@ -1254,9 +1319,10 @@
   function stepCook(delta) {
     const r = state.cook.recipe;
     if (!r) return;
+    const total = (state.cook.plan || buildPlan(r)).steps.length;
     const next = state.cook.step + delta;
     if (next < 0) return;
-    if (next >= r.steps.length) {
+    if (next >= total) {
       markCooked(r);
       closeCook();
       return;
@@ -2356,6 +2422,13 @@
       if (e.target.closest('[data-close-cook]')) { closeCook(); return; }
       const preset = e.target.closest('[data-sec]');
       if (preset) { setTimer(Number(preset.dataset.sec)); return; }
+      // 步骤卡片上的「⏱ 8 分钟 · 设置计时」，一键把本步时长灌进计时器
+      const stepTime = e.target.closest('[data-step-sec]');
+      if (stepTime) {
+        setTimer(Number(stepTime.dataset.stepSec));
+        showToast('已把本步时长设进计时器，点「开始」计时');
+        return;
+      }
     });
     $('cookPrevBtn').addEventListener('click', () => stepCook(-1));
     $('cookNextBtn').addEventListener('click', () => stepCook(1));
