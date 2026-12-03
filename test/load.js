@@ -27,6 +27,7 @@ const EXPORT_SCRIPT = `
     GOAL_OPTIONS: typeof GOAL_OPTIONS !== 'undefined' ? GOAL_OPTIONS : undefined,
     normalizeIngredient: typeof normalizeIngredient !== 'undefined' ? normalizeIngredient : undefined,
     RecipeEngine: typeof RecipeEngine !== 'undefined' ? RecipeEngine : undefined,
+    TasteProfile: typeof TasteProfile !== 'undefined' ? TasteProfile : undefined,
     ZhishiUtils: typeof ZhishiUtils !== 'undefined' ? ZhishiUtils : undefined
   };
 `;

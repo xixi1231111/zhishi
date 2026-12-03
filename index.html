@@ -226,6 +226,22 @@
           </div>
         </div>
 
+        <!-- 个性化口味画像：随使用自动学习 -->
+        <div class="profile-strip" id="profileStrip">
+          <div class="profile-id">
+            <span class="profile-avatar" aria-hidden="true">🧠</span>
+            <div class="profile-id-text">
+              <strong>你的口味画像 <span class="profile-tag" id="profileLabel">尚未形成偏好</span></strong>
+              <small id="profileSummary">收藏、下厨或记录饮食后，智食会逐渐了解你的口味</small>
+            </div>
+          </div>
+          <div class="profile-metrics" id="profileMetrics" aria-live="polite"></div>
+          <label class="profile-toggle" title="关闭后仅按本次选择的食材与偏好推荐">
+            <input type="checkbox" id="personalizeToggle" checked />
+            <span>个性化推荐</span>
+          </label>
+        </div>
+
         <div class="generate-wrap">
           <button class="btn btn-generate" id="generateBtn">
             <span class="sparkle">✦</span>
@@ -358,10 +374,23 @@
             <div class="filter-group" id="libraryTasteFilter"></div>
             <div class="filter-group" id="libraryGoalFilter"></div>
             <div class="filter-group" id="libraryTimeFilter"></div>
+            <div class="filter-group" id="libraryKcalFilter"></div>
           </div>
         </div>
 
-        <div class="library-meta">共找到 <strong id="libraryCount">400</strong> 道食谱</div>
+        <div class="library-meta">
+          <span>共找到 <strong id="libraryCount">400</strong> 道食谱</span>
+          <label class="library-sort">
+            排序
+            <select id="librarySort" aria-label="食谱排序方式">
+              <option value="default">默认顺序</option>
+              <option value="time">耗时由短到长</option>
+              <option value="kcalAsc">热量由低到高</option>
+              <option value="kcalDesc">热量由高到低</option>
+              <option value="protein">蛋白质优先</option>
+            </select>
+          </label>
+        </div>
         <div class="recipe-grid" id="libraryGrid"></div>
         <div class="library-more">
           <button class="btn btn-ghost btn-lg" id="libraryMoreBtn" type="button">加载更多食谱 ↓</button>
@@ -653,6 +682,10 @@
         <span class="cook-step-num" id="cookStepNum">1</span>
         <p id="cookStepText">步骤内容</p>
       </div>
+      <div class="cook-a11y-row">
+        <button class="cook-speak-btn" id="cookSpeakBtn" type="button" aria-pressed="false" title="开启后切换步骤会自动朗读，适合手上沾油时使用">🔇 朗读关闭</button>
+        <span class="cook-a11y-hint" id="cookSpeakHint">做饭时手上有油？让智食念给你听</span>
+      </div>
       <div class="cook-timer-box">
         <div class="cook-timer-icon">⏱</div>
         <div class="cook-timer-main">
@@ -705,6 +738,7 @@
 
   <script src="js/utils.js"></script>
   <script src="js/data.js"></script>
+  <script src="js/profile.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/app.js"></script>
 </body>

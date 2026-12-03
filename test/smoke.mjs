@@ -72,7 +72,11 @@ async function main() {
   const cdp = await CDP.connect(tab.webSocketDebuggerUrl);
   await cdp.send('Runtime.enable');
   await cdp.send('Page.enable');
-  await delay(1200);
+  await delay(800);
+  // 清空历史数据并重载，保证每次冒烟都从干净的冷启动状态开始
+  await cdp.evaluate(`localStorage.clear()`);
+  await cdp.send('Page.reload');
+  await delay(1400);
   if (cdp.errors.length) console.log('页面初始化错误:', cdp.errors.slice(0, 5).join(' | '));
 
   const results = [];
@@ -103,6 +107,22 @@ async function main() {
   check('生成推荐结果', cardCount >= 3, `共 ${cardCount} 张卡片`);
   check('结果筛选条出现', await cdp.evaluate(`!document.getElementById('resultToolbar').hidden`));
 
+  // 个性化画像：冷启动为空，收藏后应形成画像并影响推荐
+  check('口味画像卡渲染', await cdp.evaluate(`!!document.getElementById('profileStrip') && !!document.getElementById('profileSummary').textContent`));
+  check('画像冷启动为空', await cdp.evaluate(`document.getElementById('profileMetrics').textContent.includes('画像为空')`));
+  check('替代词典可用', await cdp.evaluate(`typeof getSubstitutes === 'function' && getSubstitutes('猪肉').length > 0`));
+
+  for (let i = 0; i < 3; i++) {
+    await cdp.evaluate(`document.querySelectorAll('#recipeGrid .fav-btn')[${i}].click()`);
+    await delay(140);
+  }
+  check('收藏后画像形成', await cdp.evaluate(`document.getElementById('profileLabel').textContent !== '尚未形成偏好'`),
+    await cdp.evaluate(`document.getElementById('profileLabel').textContent`));
+
+  await cdp.evaluate(`document.getElementById('generateBtn').click()`);
+  await delay(1700);
+  check('结果卡展示个性化加成', await cdp.evaluate(`document.querySelectorAll('#recipeGrid .personal-chip').length > 0`));
+
   await cdp.evaluate(`document.querySelector('#recipeGrid .detail-link').click()`);
   await delay(200);
   check('详情弹窗打开', await cdp.evaluate(`!document.getElementById('recipeModal').hidden`));
@@ -116,8 +136,67 @@ async function main() {
   check('营养日记视图切换', await cdp.evaluate(`location.hash === '#nutrition'`));
   check('参考摄入量卡片渲染', await cdp.evaluate(`document.querySelectorAll('#referenceGrid .ref-card').length >= 4`));
 
+  // 图鉴：热量筛选 + 排序
+  await cdp.evaluate(`document.querySelector('a[href="#library"]').click()`);
+  await delay(250);
+  await cdp.evaluate(`document.querySelector('#libraryKcalFilter [data-id="light"]').click()`);
+  await delay(250);
+  check('热量筛选生效（<300 kcal）', await cdp.evaluate(`
+    (() => {
+      const metas = [...document.querySelectorAll('#libraryGrid .card-meta')];
+      if (!metas.length) return false;
+      return metas.every(m => { const hit = m.textContent.match(/🔥\\s*(\\d+)\\s*kcal/); return hit && Number(hit[1]) < 300; });
+    })()
+  `));
+  await cdp.evaluate(`(() => { const s = document.getElementById('librarySort'); s.value = 'kcalAsc'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await delay(250);
+  check('热量排序生效', await cdp.evaluate(`
+    (() => {
+      const vals = [...document.querySelectorAll('#libraryGrid .card-meta')]
+        .map(m => { const hit = m.textContent.match(/🔥\\s*(\\d+)\\s*kcal/); return hit ? Number(hit[1]) : NaN; })
+        .filter(n => !Number.isNaN(n));
+      return vals.length > 1 && vals.every((v, i) => i === 0 || vals[i - 1] <= v);
+    })()
+  `));
+
+  // 烹饪模式与语音播报
+  await cdp.evaluate(`document.querySelector('a[href="#result"]').click()`);
+  await delay(200);
+  await cdp.evaluate(`document.querySelector('#recipeGrid .detail-link').click()`);
+  await delay(200);
+  await cdp.evaluate(`document.querySelector('[data-cook-start]').click()`);
+  await delay(250);
+  check('烹饪模式打开', await cdp.evaluate(`!document.getElementById('cookModal').hidden`));
+  const speak = await cdp.evaluate(`(() => { const b = document.getElementById('cookSpeakBtn'); return { exists: !!b, disabled: !!b && b.disabled }; })()`);
+  check('语音朗读按钮存在', speak.exists, speak.disabled ? '当前浏览器不支持语音合成' : '可切换');
+  await cdp.evaluate(`document.getElementById('cookSpeakBtn').click()`);
+  await delay(150);
+  check('语音开关可切换', await cdp.evaluate(`
+    (() => { const b = document.getElementById('cookSpeakBtn'); return b.disabled || b.getAttribute('aria-pressed') === 'true'; })()
+  `));
+  await cdp.evaluate(`document.querySelector('#cookModal [data-close-cook]').click()`);
+  await delay(150);
+  check('烹饪模式关闭', await cdp.evaluate(`document.getElementById('cookModal').hidden`));
+
   await cdp.evaluate(`document.getElementById('themeToggleBtn').click()`);
   check('深色模式切换', await cdp.evaluate(`document.body.classList.contains('dark')`));
+
+  // 回归：旧版本/手工编辑产生的不完整收藏记录，不应中断页面初始化
+  await cdp.evaluate(`localStorage.setItem('zhishi_favorites', JSON.stringify([{ id: RECIPES[0].id, name: RECIPES[0].name }]))`);
+  const mark = 'regression=' + Date.now();
+  await cdp.send('Page.navigate', { url: BASE + '/index.html?' + mark });
+  for (let i = 0; i < 60; i++) {
+    let ready = false;
+    try {
+      ready = await cdp.evaluate(`location.search.indexOf('${mark}') >= 0 && document.readyState === 'complete' && !!document.getElementById('startBtn')`);
+    } catch { /* 上下文切换中 */ }
+    if (ready) break;
+    await delay(200);
+  }
+  await delay(300);
+  await cdp.evaluate(`document.getElementById('startBtn').click()`);
+  await delay(700);
+  check('不完整收藏数据不阻断启动', await cdp.evaluate(`!document.getElementById('app').hidden`));
 
   check('无运行时错误', cdp.errors.length === 0, cdp.errors.slice(0, 3).join(' | '));
 

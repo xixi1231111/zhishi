@@ -13,6 +13,27 @@ const RecipeEngine = (() => {
 
   const WEIGHTS = { coverage: 0.45, taste: 0.20, goal: 0.15, time: 0.10, difficulty: 0.10 };
 
+  // 个性化加成上限：最多 12 个百分点。
+  // 刻意保持较小，保证「本次食材匹配」仍是主导因素，历史行为只做微调。
+  const PERSONAL_MAX = 0.12;
+
+  /**
+   * 计算历史行为带来的个性化加成
+   * 画像可能来自收藏、下厨评分与饮食记录，冷启动时 confidence 为 0，不产生影响。
+   */
+  function personalScore(recipe, profile) {
+    if (!profile || !profile.signals || typeof TasteProfile === 'undefined') {
+      return { boost: 0, reasons: [] };
+    }
+    const aff = TasteProfile.affinity(recipe, profile);
+    // 口味 50% + 目标 30% + 常做食材 20%
+    const affTotal = 0.5 * aff.taste + 0.3 * aff.goal + 0.2 * aff.ingredient;
+    return {
+      boost: profile.confidence * affTotal * PERSONAL_MAX,
+      reasons: TasteProfile.reasons(recipe, profile)
+    };
+  }
+
   /** 计算一道食谱的综合评分 */
   function scoreRecipe(recipe, userSet, prefs) {
     const recipeNames = recipe.ingredients.map(i => normalizeIngredient(i.name)).filter(Boolean);
@@ -59,16 +80,21 @@ const RecipeEngine = (() => {
     // 微小扰动（基于食谱 id 的确定性哈希），让同分食谱有稳定但不同的排序
     const jitter = (hashString(recipe.id) % 7) / 1000;
 
+    const personal = personalScore(recipe, prefs.profile);
+
     const total = WEIGHTS.coverage * coverage
       + WEIGHTS.taste * tasteScore
       + WEIGHTS.goal * goalScore
       + WEIGHTS.time * timeScore
       + WEIGHTS.difficulty * difficultyScore
-      + jitter;
+      + jitter
+      + personal.boost;
 
     return {
       total: Math.min(1, total),
       coverage, tasteScore, goalScore, timeScore, difficultyScore,
+      personalBoost: personal.boost,
+      personalReasons: personal.reasons,
       matched,
       missing: recipeNames.filter(n => !userSet.has(n))
     };
@@ -178,6 +204,9 @@ const RecipeEngine = (() => {
       goalScore: item.goalScore,
       timeScore: item.timeScore,
       difficultyScore: item.difficultyScore,
+      // 个性化加成与理由：供结果卡展示「为你偏好加成」
+      personalBoost: item.personalBoost,
+      personalReasons: item.personalReasons || [],
       matchScore: Math.round(item.total * 100),
       matchedIngredients: item.matched,
       missingIngredients: item.missing,

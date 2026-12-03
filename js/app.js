@@ -37,6 +37,8 @@
     libraryTaste: 'any',
     libraryGoal: 'any',
     libraryTime: 'any',
+    libraryKcal: 'any',
+    librarySort: 'default',
     libraryLimit: 12,
     nutritionLog: loadNutritionLog(),
     nutritionGoals: loadNutritionGoals(),
@@ -51,6 +53,9 @@
     weekPlan: loadWeekPlan(),
     modalServings: 1,
     modalRecipe: null,
+    personalize: loadPersonalize(),
+    profile: null,
+    speech: loadSpeech(),
     cook: { recipe: null, step: 0 },
     timer: { total: 0, remain: 0, running: false, interval: null },
     note: { recipe: null, rating: 5, query: '' }
@@ -100,6 +105,26 @@
   function loadAvoid() {
     return safeParse('zhishi_avoid', [], v => Array.isArray(v) && v.every(x => typeof x === 'string'));
   }
+
+  // ---------- 个性化推荐开关 ----------
+  function loadPersonalize() {
+    const v = safeParse('zhishi_personalize', true, x => typeof x === 'boolean');
+    return v !== false;
+  }
+  function savePersonalize() {
+    try { localStorage.setItem('zhishi_personalize', JSON.stringify(state.personalize)); }
+    catch (e) { /* 隐私模式写入失败时静默降级 */ }
+  }
+
+  // ---------- 烹饪语音播报开关 ----------
+  function loadSpeech() {
+    const v = safeParse('zhishi_speech', false, x => typeof x === 'boolean');
+    return v === true; // 默认关闭，避免打开页面就突然出声
+  }
+  function saveSpeech() {
+    try { localStorage.setItem('zhishi_speech', JSON.stringify(state.speech)); }
+    catch (e) { /* 隐私模式下忽略 */ }
+  }
   function saveAvoid() {
     try { localStorage.setItem('zhishi_avoid', JSON.stringify(state.avoid)); }
     catch (e) { /* 隐私模式下忽略 */ }
@@ -111,6 +136,7 @@
   function saveCookLog() {
     try { localStorage.setItem('zhishi_cook_log', JSON.stringify(state.cookLog)); }
     catch (e) { /* 隐私模式下忽略 */ }
+    refreshProfile(); // 下厨与评分是画像最强的信号，保存后立即更新
   }
   // 忌口过滤：主料中含忌口食材的菜一律排除
   function isAvoided(r) {
@@ -121,13 +147,20 @@
 
   // ---------- 收藏持久化 ----------
   function loadFavorites() {
-    return safeParse('zhishi_favorites', [], v =>
+    const raw = safeParse('zhishi_favorites', [], v =>
       Array.isArray(v) && v.every(x => x && typeof x.id === 'string' && typeof x.name === 'string'));
+    // 以知识库最新数据为准重建收藏项：旧版本导出、手工编辑或字段缺失时也能正常渲染
+    return raw.map(item => {
+      const base = RECIPES.find(r => r.id === item.id);
+      if (!base) return null;
+      return Object.assign({}, base, { favedAt: item.favedAt || Date.now() });
+    }).filter(Boolean);
   }
   function saveFavorites() {
     try { localStorage.setItem('zhishi_favorites', JSON.stringify(state.favorites)); }
     catch (e) { /* 隐私模式下忽略 */ }
     updateFavCount();
+    refreshProfile();
   }
   function isFavorite(id) { return state.favorites.some(r => r.id === id); }
   function toggleFavorite(recipe) {
@@ -158,6 +191,7 @@
   function saveNutritionLog() {
     try { localStorage.setItem('zhishi_nutrition_log', JSON.stringify(state.nutritionLog)); }
     catch (e) { /* 隐私模式下忽略 */ }
+    refreshProfile();
   }
   function loadNutritionGoals() {
     const saved = safeParse('zhishi_nutrition_goals', {}, v => v && typeof v === 'object' && !Array.isArray(v));
@@ -299,6 +333,11 @@
       { id: 'any', label: '不限' }, { id: '15', label: '15 分钟内' },
       { id: '30', label: '30 分钟内' }, { id: '60', label: '60 分钟内' }
     ].map(o => `<button class="filter-btn${o.id === state.libraryTime ? ' active' : ''}" data-filter="time" data-id="${o.id}">${o.label}</button>`).join('');
+    // 热量区间：减脂人群按 300/500 kcal 分档最直观
+    $('libraryKcalFilter').innerHTML = [
+      { id: 'any', label: '不限' }, { id: 'light', label: '300 kcal 以下' },
+      { id: 'mid', label: '300–500 kcal' }, { id: 'high', label: '500 kcal 以上' }
+    ].map(o => `<button class="filter-btn${o.id === state.libraryKcal ? ' active' : ''}" data-filter="kcal" data-id="${o.id}">${o.label}</button>`).join('');
     renderAvoidOptions();
     renderPrefSummary();
     renderLibrary();
@@ -322,6 +361,52 @@
     const goalText = state.goal === 'any' ? '均衡饮食' : goal.label;
     const avoidText = state.avoid.length ? ` · 忌口 ${state.avoid.length} 种` : '';
     $('prefSummaryText').textContent = `${tasteText} · ${goalText} · ${state.maxTime} 分钟${avoidText}`;
+  }
+
+  // ---------- 个性化口味画像 ----------
+  function buildProfile() {
+    if (typeof TasteProfile === 'undefined') return null;
+    return TasteProfile.build({
+      favorites: state.favorites,
+      cookLog: state.cookLog,
+      nutritionLog: state.nutritionLog,
+      recipes: RECIPES
+    });
+  }
+
+  function renderProfile() {
+    const strip = $('profileStrip');
+    if (!strip) return;
+
+    const profile = buildProfile();
+    state.profile = profile;
+
+    $('personalizeToggle').checked = state.personalize;
+    strip.classList.toggle('off', !state.personalize);
+    $('profileLabel').textContent = profile && !profile.empty ? profile.label : '尚未形成偏好';
+    $('profileSummary').textContent = profile ? profile.summary : '画像模块未加载';
+
+    const box = $('profileMetrics');
+    if (!profile || profile.empty) {
+      box.innerHTML = '<span class="profile-empty">画像为空：收藏几道菜或完成一次烹饪，这里会出现你的口味分布</span>';
+      return;
+    }
+
+    const bars = profile.topTastes.slice(0, 3).map(t => {
+      const pct = Math.round((profile.tastes[t] || 0) * 100);
+      return `<span class="profile-bar" title="偏好度 ${pct}%">
+        <span class="profile-bar-label">${esc(t)}</span>
+        <span class="profile-bar-track"><span class="profile-bar-fill" style="width:${pct}%"></span></span>
+      </span>`;
+    }).join('');
+    const ings = profile.topIngredients.slice(0, 3)
+      .map(n => `<span class="profile-ing">${esc(n)}</span>`).join('');
+    box.innerHTML = bars + ings;
+  }
+
+  // 行为数据变化后刷新画像；DOM 未就绪时静默跳过
+  function refreshProfile() {
+    try { renderProfile(); } catch (e) { /* 忽略渲染期异常，不阻断主流程 */ }
   }
 
   // ---------- 食材操作 ----------
@@ -377,7 +462,13 @@
     messages.forEach((msg, i) => setTimeout(() => { $('loadingText').textContent = msg; }, i * 280));
 
     setTimeout(() => {
-      const prefs = { taste: state.taste, goal: state.goal, maxTime: state.maxTime };
+      const prefs = {
+        taste: state.taste,
+        goal: state.goal,
+        maxTime: state.maxTime,
+        // 个性化关闭时传 null，引擎退化为纯本次偏好推荐
+        profile: state.personalize ? buildProfile() : null
+      };
       const results = withoutAvoided(RecipeEngine.recommend(state.ingredients, prefs));
       state.results = results;
       $('loadingBox').hidden = true;
@@ -426,14 +517,30 @@
   // ---------- 食谱图鉴 ----------
   function getFilteredRecipes() {
     const q = state.libraryQuery.trim();
-    return RECIPES.filter(r => {
+    const list = RECIPES.filter(r => {
       if (isAvoided(r)) return false;
       if (state.libraryTaste !== 'any' && !r.taste.includes(state.libraryTaste)) return false;
       if (state.libraryGoal !== 'any' && !r.goals.includes(state.libraryGoal)) return false;
       if (state.libraryTime !== 'any' && r.time > Number(state.libraryTime)) return false;
+      if (state.libraryKcal !== 'any') {
+        const k = r.nutrition.kcal;
+        if (state.libraryKcal === 'light' && k >= 300) return false;
+        if (state.libraryKcal === 'mid' && (k < 300 || k > 500)) return false;
+        if (state.libraryKcal === 'high' && k <= 500) return false;
+      }
       if (q && !r.name.includes(q) && !r.ingredients.some(i => i.name.includes(q))) return false;
       return true;
     });
+
+    // 排序只在用户显式选择时生效，默认保留知识库原始顺序
+    const sorters = {
+      time: (a, b) => a.time - b.time,
+      kcalAsc: (a, b) => a.nutrition.kcal - b.nutrition.kcal,
+      kcalDesc: (a, b) => b.nutrition.kcal - a.nutrition.kcal,
+      protein: (a, b) => b.nutrition.protein - a.nutrition.protein
+    };
+    const sorter = sorters[state.librarySort];
+    return sorter ? list.sort(sorter) : list;
   }
 
   function renderLibrary() {
@@ -478,7 +585,8 @@
     let pool = withoutAvoided(RECIPES);
     if (state.ingredients.length) {
       const matched = withoutAvoided(RecipeEngine.recommend(state.ingredients, {
-        taste: state.taste, goal: state.goal, maxTime: state.maxTime
+        taste: state.taste, goal: state.goal, maxTime: state.maxTime,
+        profile: state.personalize ? buildProfile() : null
       }));
       if (matched.length >= 3) pool = matched.slice(0, 8);
     }
@@ -499,19 +607,31 @@
 
   // ---------- 渲染食谱卡片 ----------
   function renderRecipes(container, recipes) {
-    if (!recipes.length) { container.innerHTML = ''; return; }
-    container.innerHTML = recipes.map((r, i) => {
+    // 防御：缺字段的记录（旧版本数据/手工导入）不应让整个列表渲染中断
+    const list = (recipes || []).filter(r =>
+      r && r.nutrition && Array.isArray(r.taste) && Array.isArray(r.steps));
+    if (!list.length) { container.innerHTML = ''; return; }
+    container.innerHTML = list.map((r, i) => {
       const faved = isFavorite(r.id);
       const tags = [
         ...r.taste.slice(0, 2).map(t => `<span class="tag orange">${esc(t)}</span>`),
+        // 个性化加成只在推荐结果页展示，收藏快照中的旧加成不重复显示
+        (container.id === 'recipeGrid' && r.personalBoost >= 0.01)
+          ? `<span class="personal-chip" title="${esc((r.personalReasons || []).join('；'))}">✦ 偏好加成 +${Math.round(r.personalBoost * 100)}</span>`
+          : '',
         r.isCreative ? '<span class="tag">AI 创意</span>' : '',
         `<span class="tag gray">${esc(r.difficulty)}</span>`
       ].join('');
       const used = r.matchedIngredients || [];
       const missing = r.missingIngredients || [];
+      // 缺料时优先提示可替代食材，让「差一样」不再等于「做不了」
+      const missingText = missing.slice(0, 2).map(name => {
+        const subs = typeof getSubstitutes === 'function' ? getSubstitutes(name) : [];
+        return subs.length ? `${name}（可换${subs[0].name}）` : name;
+      }).join('、');
       const matched = r.matchScore
         ? (missing.length
-            ? `已用 ${used.length} 种 · 还缺 ${missing.slice(0, 2).map(esc).join('、')}${missing.length > 2 ? ` 等 ${missing.length} 种` : ''}`
+            ? `已用 ${used.length} 种 · 还缺 ${missingText}${missing.length > 2 ? ` 等 ${missing.length} 种` : ''}`
             : `已用 ${used.length} 种 · 食材齐全 ✓`)
         : '点击查看完整食材清单';
       return `
@@ -588,8 +708,15 @@
       fat: Math.round(r.nutrition.fat * factor)
     };
     const ingredientsHtml = r.ingredients.map(i => {
-      const used = r.matchedIngredients && r.matchedIngredients.includes(RecipeEngine.normalizeIngredient(i.name));
-      return `<span class="ingredient-item${used ? '' : ' extra'}">${esc(i.name)} · ${esc(scaleAmount(i.amount, factor))}${used ? ' ✓' : ''}</span>`;
+      const name = RecipeEngine.normalizeIngredient(i.name);
+      const used = r.matchedIngredients && r.matchedIngredients.includes(name);
+      // 只有来自推荐结果（有匹配信息）且确实缺少的食材，才提示可替代项
+      const subs = (!used && r.matchScore && typeof getSubstitutes === 'function')
+        ? getSubstitutes(name) : [];
+      const subLabel = subs.length
+        ? ` <span class="ingredient-sub" title="可用「${esc(subs[0].name)}」替代：${esc(subs[0].note)}">→ ${esc(subs[0].name)}</span>`
+        : '';
+      return `<span class="ingredient-item${used ? '' : ' extra'}">${esc(i.name)} · ${esc(scaleAmount(i.amount, factor))}${used ? ' ✓' : subLabel}</span>`;
     }).join('');
     const staplesHtml = (r.staples || []).map(i =>
       `<span class="ingredient-item extra">${esc(i.name)} · ${esc(scaleAmount(i.amount, factor))}</span>`).join('');
@@ -612,6 +739,13 @@
           const val = Math.round((r[d.key] || 0) * 100);
           return `<div class="score-row"><span>${d.label}</span><span class="score-track"><i style="width:${val}%"></i></span><b>${val}%</b></div>`;
         }).join('')}
+        ${r.personalBoost >= 0.01 ? (() => {
+          // 个性化加成上限 12 分，按比例填充进度条
+          const pct = Math.round(r.personalBoost / 0.12 * 100);
+          const reasons = (r.personalReasons || []).join(' · ');
+          return `<div class="score-row personal"><span>个性化偏好</span><span class="score-track"><i style="width:${pct}%"></i></span><b>+${Math.round(r.personalBoost * 100)}</b></div>
+            ${reasons ? `<div class="score-note personal-note">🧠 ${esc(reasons)}</div>` : ''}`;
+        })() : ''}
         <div class="score-note">${note}</div>
       </div>`;
     })() : '';
@@ -952,18 +1086,61 @@
     rememberFocus();
     $('cookModal').hidden = false;
     document.body.style.overflow = 'hidden';
+    updateSpeakBtn();
     renderCookStep();
     focusFirst($('cookModal'));
   }
   function closeCook() {
     if ($('cookModal').hidden) return;
     resetTimer();
+    stopSpeaking();
     $('cookModal').hidden = true;
     restoreFocus();
     if ($('recipeModal').hidden && $('foodPickerModal').hidden && $('cookNoteModal').hidden && $('goalModal').hidden) {
       document.body.style.overflow = '';
     }
   }
+  // ---------- 烹饪语音播报 ----------
+  function speechSupported() {
+    return typeof window !== 'undefined'
+      && 'speechSynthesis' in window
+      && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+
+  function stopSpeaking() {
+    if (!speechSupported()) return;
+    try { window.speechSynthesis.cancel(); } catch (e) { /* 忽略 */ }
+  }
+
+  function speakStep() {
+    if (!state.speech || !speechSupported()) return;
+    const recipe = state.cook.recipe;
+    if (!recipe) return;
+    const idx = state.cook.step;
+    const text = `第 ${idx + 1} 步，共 ${recipe.steps.length} 步。${recipe.steps[idx]}`;
+    stopSpeaking();
+    try {
+      const utter = new window.SpeechSynthesisUtterance(text);
+      utter.lang = 'zh-CN';
+      utter.rate = 1;
+      window.speechSynthesis.speak(utter);
+    } catch (e) { /* 缺少用户手势等情况静默降级，不影响烹饪流程 */ }
+  }
+
+  function updateSpeakBtn() {
+    const btn = $('cookSpeakBtn');
+    if (!btn) return;
+    const ok = speechSupported();
+    btn.disabled = !ok;
+    btn.classList.toggle('active', state.speech && ok);
+    btn.setAttribute('aria-pressed', state.speech && ok ? 'true' : 'false');
+    btn.textContent = !ok ? '🔇 不支持朗读' : (state.speech ? '🔊 朗读开启' : '🔇 朗读关闭');
+    btn.title = !ok ? '当前浏览器不支持语音合成' : '开启后切换步骤会自动朗读';
+    $('cookSpeakHint').textContent = !ok
+      ? '当前浏览器不支持语音，可继续按步骤操作'
+      : (state.speech ? '切换步骤会自动朗读当前步骤' : '做饭时手上有油？点左侧开启朗读');
+  }
+
   function renderCookStep() {
     const r = state.cook.recipe;
     if (!r) return;
@@ -975,6 +1152,7 @@
     $('cookProgressFill').style.width = ((idx + 1) / total * 100) + '%';
     $('cookPrevBtn').disabled = idx === 0;
     $('cookNextBtn').innerHTML = idx === total - 1 ? '完成烹饪 ✓' : '下一步 →';
+    speakStep(); // 仅在用户开启朗读时生效
   }
   function stepCook(delta) {
     const r = state.cook.recipe;
@@ -1660,6 +1838,14 @@
     // 深色模式
     $('themeToggleBtn').addEventListener('click', toggleTheme);
 
+    // 个性化开关：关闭后不再把历史画像注入推荐
+    $('personalizeToggle').addEventListener('change', e => {
+      state.personalize = e.target.checked;
+      savePersonalize();
+      renderProfile();
+      showToast(state.personalize ? '已开启个性化推荐' : '已关闭，仅按本次食材与偏好推荐');
+    });
+
     // 忌口食材：切换后过滤并刷新所有相关视图
     $('avoidOptions').addEventListener('click', e => {
       const btn = e.target.closest('[data-avoid]');
@@ -1682,7 +1868,7 @@
       state.libraryLimit = 12;
       renderLibrary();
     });
-    ['libraryTasteFilter', 'libraryGoalFilter', 'libraryTimeFilter'].forEach(id => {
+    ['libraryTasteFilter', 'libraryGoalFilter', 'libraryTimeFilter', 'libraryKcalFilter'].forEach(id => {
       $(id).addEventListener('click', e => {
         const btn = e.target.closest('.filter-btn');
         if (!btn) return;
@@ -1692,6 +1878,11 @@
         state.libraryLimit = 12;
         renderLibrary();
       });
+    });
+    $('librarySort').addEventListener('change', e => {
+      state.librarySort = e.target.value;
+      state.libraryLimit = 12;
+      renderLibrary();
     });
     $('libraryMoreBtn').addEventListener('click', () => {
       state.libraryLimit += 12;
@@ -1829,6 +2020,16 @@
     $('timerToggleBtn').addEventListener('click', toggleTimer);
     $('timerResetBtn').addEventListener('click', resetTimer);
 
+    // 烹饪语音播报开关
+    $('cookSpeakBtn').addEventListener('click', () => {
+      if (!speechSupported()) { showToast('当前浏览器不支持语音朗读'); return; }
+      state.speech = !state.speech;
+      saveSpeech();
+      updateSpeakBtn();
+      if (state.speech) speakStep();
+      else stopSpeaking();
+    });
+
     // 下厨记录：再做 / 写心得 / 删除
     $('addCookedBtn').addEventListener('click', () => openNoteModal());
     $('cookedList').addEventListener('click', e => {
@@ -1919,6 +2120,7 @@
   applyTheme(loadTheme(), false);
   initOptions();
   renderIngredients();
+  renderProfile();
   renderFavorites();
   renderNutrition();
   renderKitchen();
