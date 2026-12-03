@@ -539,10 +539,39 @@ body.start-locked { overflow: hidden; }
 .macro-item .macro-label { font-size: 12px; color: var(--ink-soft); display: flex; justify-content: space-between; }
 .macro-item strong { display: block; font-size: 18px; margin: 4px 0 8px; color: var(--ink); }
 .macro-item .progress-track { height: 6px; margin: 0; }
+.macro-gap { margin-top: 6px; font-size: 11px; color: var(--ink-faint); }
+.macro-gap.over { color: #d9483c; font-weight: 700; }
 .macro-item.protein .progress-fill { background: var(--green); }
 .macro-item.carb .progress-fill { background: #f5a623; }
 .macro-item.fat .progress-fill { background: #9b7ede; }
 .nutri-tip { margin-top: 16px; font-size: 12px; color: #a04a1e; background: var(--primary-light); border-radius: 10px; padding: 10px 12px; }
+
+/* 成人参考摄入量 */
+.reference-panel { background: var(--white); margin-bottom: 20px; }
+.reference-panel .panel-head-simple { align-items: flex-start; }
+.reference-panel .panel-head-simple p { margin-top: 6px; line-height: 1.6; max-width: 760px; }
+.reference-controls { display: flex; gap: 26px; flex-wrap: wrap; margin-bottom: 16px; }
+.ref-field { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.segmented { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-alt); }
+.segmented button { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.segmented button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(232, 106, 42, .3); }
+.reference-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ref-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: var(--bg-alt); }
+.ref-card .ref-label { font-size: 12px; color: var(--ink-faint); font-weight: 800; }
+.ref-card .ref-num { display: block; font-size: 22px; font-weight: 900; color: var(--primary-dark); margin: 6px 0 2px; }
+.ref-card .ref-range { font-size: 11px; color: var(--ink-soft); }
+.reference-notes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.reference-notes span { font-size: 11px; color: var(--ink-soft); background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; }
+.kcal-remain { font-size: 12px; color: var(--ink-soft); margin: -10px 0 16px; }
+.kcal-remain.over { color: #d9483c; font-weight: 700; }
+.meal-split { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; }
+.meal-split-title { font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+.meal-split-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 11px; color: var(--ink-soft); }
+.meal-split-row .m-name { width: 32px; font-weight: 800; }
+.meal-split-row .m-track { flex: 1; height: 7px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+.meal-split-row .m-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffb37a, var(--primary)); transition: width .4s ease; }
+.meal-split-row .m-fill.over { background: linear-gradient(90deg, #ff6b6b, #e74c3c); }
+.meal-split-row .m-val { width: 92px; text-align: right; }
 .food-log { display: flex; flex-direction: column; gap: 10px; max-height: 330px; overflow-y: auto; }
 .food-log-empty { text-align: center; color: var(--ink-faint); font-size: 13px; padding: 42px 10px; }
 .food-item { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--white); }
@@ -572,6 +601,9 @@ body.start-locked { overflow: hidden; }
 
 /* ---------------- 选食与目标弹窗 ---------------- */
 .picker-modal-card { width: min(620px, 94vw); max-height: 88vh; overflow: hidden; display: flex; flex-direction: column; }
+.picker-meals { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.picker-meals button { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.picker-meals button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 .picker-body { padding: 26px 28px; display: flex; flex-direction: column; min-height: 0; }
 .picker-body h2 { font-size: 22px; font-weight: 900; }
 .picker-body > p { font-size: 12px; color: var(--ink-faint); margin: 4px 0 16px; }
@@ -763,6 +795,8 @@ body.start-locked { overflow: hidden; }
   .nav-links a.active::after { bottom: 0; }
   .plan-box { grid-template-columns: 1fr; }
   .nutrition-grid { grid-template-columns: 1fr; }
+  .reference-grid { grid-template-columns: repeat(2, 1fr); }
+  .reference-panel .panel-head-simple { flex-direction: column; align-items: flex-start; }
   .suggest-grid { grid-template-columns: repeat(2, 1fr); }
   .kitchen-layout { grid-template-columns: 1fr; }
   .kitchen-stats { grid-template-columns: repeat(2, 1fr); }
