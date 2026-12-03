@@ -6,7 +6,16 @@
   'use strict';
 
   // 每日营养目标默认值
-  const DEFAULT_GOALS = { kcal: 2000, protein: 65, carb: 275, fat: 65 };
+  const DEFAULT_GOALS = { kcal: 2250, protein: 65, carb: 309, fat: 63 };
+
+  // 成人每日能量需要量（kcal），《中国居民膳食营养素参考摄入量（2023 版）》18–49 岁
+  const DRI_ENERGY = {
+    male: { light: 2250, moderate: 2600, heavy: 3000 },
+    female: { light: 1800, moderate: 2100, heavy: 2400 }
+  };
+  const DRI_PROTEIN = { male: 65, female: 55 };
+  const ACTIVITY_LABELS = { light: '轻体力', moderate: '中体力', heavy: '重体力' };
+  const MEALS = ['早餐', '午餐', '晚餐', '加餐'];
 
   // ---------- 状态 ----------
   const state = {
@@ -27,6 +36,8 @@
     pickerQuery: '',
     pickerRecipe: null,
     pickerServings: 1,
+    pickerMeal: '早餐',
+    refProfile: loadRefProfile(),
     avoid: loadAvoid(),
     cookLog: loadCookLog(),
     modalServings: 1,
@@ -148,6 +159,51 @@
   function saveNutritionGoals() {
     try { localStorage.setItem('zhishi_nutrition_goals', JSON.stringify(state.nutritionGoals)); }
     catch (e) { /* 隐私模式下忽略 */ }
+  }
+  function loadRefProfile() {
+    try {
+      const p = JSON.parse(localStorage.getItem('zhishi_ref_profile') || '{}');
+      return {
+        gender: p.gender === 'female' ? 'female' : 'male',
+        activity: DRI_ENERGY[p.gender === 'female' ? 'female' : 'male'][p.activity] ? p.activity : 'light'
+      };
+    } catch (e) { return { gender: 'male', activity: 'light' }; }
+  }
+  function saveRefProfile() {
+    try { localStorage.setItem('zhishi_ref_profile', JSON.stringify(state.refProfile)); }
+    catch (e) { /* 隐私模式下忽略 */ }
+  }
+  // 按性别与活动水平给出成人参考摄入量；碳水/脂肪按供能比中值换算为克
+  function getReference() {
+    const { gender, activity } = state.refProfile;
+    const kcal = DRI_ENERGY[gender][activity];
+    const protein = DRI_PROTEIN[gender];
+    const carb = Math.round(kcal * 0.55 / 4);
+    const fat = Math.round(kcal * 0.25 / 9);
+    return {
+      kcal, protein, carb, fat,
+      carbMin: Math.round(kcal * 0.50 / 4), carbMax: Math.round(kcal * 0.65 / 4),
+      fatMin: Math.round(kcal * 0.20 / 9), fatMax: Math.round(kcal * 0.30 / 9),
+      fiber: '25–30 g',
+      water: gender === 'male' ? '1700 ml' : '1500 ml',
+      oil: '25–30 g', salt: '＜5 g',
+      meals: { '早餐': Math.round(kcal * 0.3), '午餐': Math.round(kcal * 0.4), '晚餐': Math.round(kcal * 0.3) }
+    };
+  }
+  function mealOf(entry) {
+    if (MEALS.includes(entry.meal)) return entry.meal;
+    const h = Number((entry.time || '12:00').slice(0, 2));
+    if (h < 10) return '早餐';
+    if (h < 15) return '午餐';
+    if (h < 21) return '晚餐';
+    return '加餐';
+  }
+  function mealFromNow() {
+    const h = new Date().getHours();
+    if (h < 10) return '早餐';
+    if (h < 15) return '午餐';
+    if (h < 21) return '晚餐';
+    return '加餐';
   }
   function getDayEntries() {
     return state.nutritionLog[state.nutritionDate] || [];
@@ -503,16 +559,75 @@
   }
 
   // ---------- 营养日记 ----------
+  function renderReference() {
+    const ref = getReference();
+    document.querySelectorAll('#refGender button').forEach(b =>
+      b.classList.toggle('active', b.dataset.gender === state.refProfile.gender));
+    document.querySelectorAll('#refActivity button').forEach(b =>
+      b.classList.toggle('active', b.dataset.activity === state.refProfile.activity));
+
+    const cards = [
+      { label: '能量', num: ref.kcal + ' kcal', range: '三餐分配 ' + ref.meals['早餐'] + ' / ' + ref.meals['午餐'] + ' / ' + ref.meals['晚餐'] + ' kcal' },
+      { label: '蛋白质', num: ref.protein + ' g', range: 'RNI 推荐摄入量' },
+      { label: '碳水化合物', num: ref.carb + ' g', range: '供能比 50–65% · ' + ref.carbMin + '–' + ref.carbMax + ' g' },
+      { label: '脂肪', num: ref.fat + ' g', range: '供能比 20–30% · ' + ref.fatMin + '–' + ref.fatMax + ' g' }
+    ];
+    $('referenceGrid').innerHTML = cards.map(c =>
+      `<div class="ref-card"><span class="ref-label">${c.label}</span><strong class="ref-num">${c.num}</strong><span class="ref-range">${c.range}</span></div>`).join('');
+    $('referenceNotes').innerHTML = [
+      '膳食纤维 ' + ref.fiber, '饮水 ' + ref.water, '烹调油 ' + ref.oil,
+      '食盐 ' + ref.salt, '三餐能量比 3 : 4 : 3', '参考值不适用于孕期/哺乳期及疾病人群'
+    ].map(t => `<span>${t}</span>`).join('');
+  }
+
+  function applyReference() {
+    const ref = getReference();
+    state.nutritionGoals = { kcal: ref.kcal, protein: ref.protein, carb: ref.carb, fat: ref.fat };
+    saveNutritionGoals();
+    renderNutrition();
+    showToast('已应用 ' + (state.refProfile.gender === 'male' ? '男性' : '女性') + ' · ' + ACTIVITY_LABELS[state.refProfile.activity] + ' 推荐目标');
+  }
+
+  function renderMealSplit(entries, goals) {
+    const ref = getReference();
+    const actual = { '早餐': 0, '午餐': 0, '晚餐': 0, '加餐': 0 };
+    entries.forEach(e => {
+      const n = e.nutrition || {};
+      actual[mealOf(e)] += (n.kcal || 0) * (e.servings || 1);
+    });
+    const goalKcal = goals.kcal || ref.kcal;
+    const ratio = goalKcal / ref.kcal;
+    const rows = ['早餐', '午餐', '晚餐'].map(name => {
+      const target = Math.round(ref.meals[name] * ratio);
+      const val = Math.round(actual[name]);
+      const pct = target ? Math.min(100, val / target * 100) : 0;
+      return `<div class="meal-split-row">
+        <span class="m-name">${name}</span>
+        <span class="m-track"><span class="m-fill${val > target ? ' over' : ''}" style="width:${pct}%"></span></span>
+        <span class="m-val">${val} / ${target} kcal</span>
+      </div>`;
+    }).join('');
+    const snack = Math.round(actual['加餐']);
+    $('mealSplit').innerHTML = '<div class="meal-split-title">🍴 三餐热量分配（建议 3 : 4 : 3）</div>' + rows +
+      (snack ? `<div class="meal-split-row"><span class="m-name">加餐</span><span class="m-track"></span><span class="m-val">${snack} kcal</span></div>` : '');
+  }
+
   function renderNutrition() {
     $('nutritionDate').value = state.nutritionDate;
     const entries = getDayEntries();
     const totals = calcTotals(entries);
     const goals = state.nutritionGoals;
+    renderReference();
 
     $('kcalValue').textContent = Math.round(totals.kcal);
     $('kcalGoalText').textContent = goals.kcal;
     $('kcalBar').style.width = Math.min(100, totals.kcal / goals.kcal * 100) + '%';
     $('kcalBar').classList.toggle('over', totals.kcal > goals.kcal);
+    const kcalLeft = Math.round(goals.kcal - totals.kcal);
+    $('kcalRemain').textContent = kcalLeft >= 0
+      ? `今日还可摄入 ${kcalLeft} 千卡（已完成 ${Math.round(totals.kcal / goals.kcal * 100)}%）`
+      : `已超出目标 ${-kcalLeft} 千卡（已完成 ${Math.round(totals.kcal / goals.kcal * 100)}%）`;
+    $('kcalRemain').classList.toggle('over', kcalLeft < 0);
 
     const macros = [
       { key: 'protein', label: '蛋白质', cls: 'protein' },
@@ -522,18 +637,22 @@
     $('macroGrid').innerHTML = macros.map(m => {
       const pct = Math.min(100, totals[m.key] / goals[m.key] * 100);
       const over = totals[m.key] > goals[m.key] ? ' over' : '';
+      const gap = Math.round(goals[m.key] - totals[m.key]);
+      const gapText = gap >= 0 ? `还差 ${gap} g` : `超出 ${-gap} g`;
       return `<div class="macro-item ${m.cls}">
         <div class="macro-label"><span>${m.label}</span><span>${Math.round(totals[m.key])} / ${goals[m.key]} g</span></div>
         <strong>${Math.round(totals[m.key])} g</strong>
         <div class="progress-track"><div class="progress-fill${over}" style="width:${pct}%"></div></div>
+        <div class="macro-gap${over}">${gapText}</div>
       </div>`;
     }).join('');
+    renderMealSplit(entries, goals);
 
     $('logCount').textContent = entries.length + ' 餐';
     $('foodLog').innerHTML = entries.length ? entries.map((e, i) => `
       <div class="food-item">
         <span class="food-emoji">${e.emoji}</span>
-        <div class="food-info"><strong>${e.name}</strong><small>${e.time} · ${Math.round(e.nutrition.kcal)} 千卡 / 份</small></div>
+        <div class="food-info"><strong>${e.name}</strong><small>${mealOf(e)} · ${e.time} · ${Math.round(e.nutrition.kcal)} 千卡 / 份</small></div>
         <span class="servings-tag">×${e.servings}</span>
         <button class="food-remove" data-remove-entry="${i}" aria-label="删除${e.name}">×</button>
       </div>`).join('')
@@ -608,11 +727,19 @@
       const d = new Date(base);
       d.setDate(d.getDate() - i);
       const key = todayStr(d);
+      const entries = state.nutritionLog[key] || [];
       days.push({
         label: (d.getMonth() + 1) + '/' + d.getDate(),
-        kcal: calcTotals(state.nutritionLog[key] || []).kcal
+        kcal: calcTotals(entries).kcal,
+        recorded: entries.length > 0
       });
     }
+    const recorded = days.filter(d => d.recorded);
+    const inRange = recorded.filter(d => d.kcal >= state.nutritionGoals.kcal * 0.9 && d.kcal <= state.nutritionGoals.kcal * 1.1).length;
+    const avg = recorded.length ? Math.round(recorded.reduce((s, d) => s + d.kcal, 0) / recorded.length) : 0;
+    $('trendSummary').textContent = recorded.length
+      ? `已记录 ${recorded.length} 天 · 日均 ${avg} 千卡 · ${inRange} 天在目标 ±10% 内`
+      : '近 7 天暂无记录，柱高为实际摄入';
     const max = Math.max(state.nutritionGoals.kcal, ...days.map(d => d.kcal)) * 1.1;
     $('trendChart').innerHTML = days.map(d => {
       const pct = d.kcal ? Math.max(6, d.kcal / max * 100) : 3;
@@ -636,8 +763,10 @@
     state.pickerQuery = '';
     state.pickerRecipe = null;
     state.pickerServings = 1;
+    state.pickerMeal = mealFromNow();
     $('pickerSearch').value = '';
     $('pickerServings').textContent = '1';
+    renderPickerMeals();
     renderPickerList();
     $('foodPickerModal').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -646,6 +775,10 @@
   function closeFoodPicker() {
     $('foodPickerModal').hidden = true;
     document.body.style.overflow = '';
+  }
+  function renderPickerMeals() {
+    document.querySelectorAll('#pickerMeals button').forEach(b =>
+      b.classList.toggle('active', b.dataset.meal === state.pickerMeal));
   }
   function renderPickerList() {
     const q = state.pickerQuery.trim();
@@ -657,10 +790,11 @@
     $('pickerSelected').textContent = state.pickerRecipe
       ? `已选：${state.pickerRecipe.name} ×${state.pickerServings}` : '尚未选择食谱';
   }
-  function addFoodEntry(recipe, servings) {
+  function addFoodEntry(recipe, servings, meal) {
     if (!state.nutritionLog[state.nutritionDate]) state.nutritionLog[state.nutritionDate] = [];
     state.nutritionLog[state.nutritionDate].push({
       id: recipe.id, name: recipe.name, emoji: recipe.emoji,
+      meal: meal || mealFromNow(),
       time: new Date().toTimeString().slice(0, 5),
       servings: servings,
       nutrition: { ...recipe.nutrition }
@@ -915,7 +1049,7 @@
   }
 
   // ---------- 数据备份与恢复 ----------
-  const DATA_KEYS = ['zhishi_favorites', 'zhishi_nutrition_log', 'zhishi_nutrition_goals', 'zhishi_avoid', 'zhishi_cook_log'];
+  const DATA_KEYS = ['zhishi_favorites', 'zhishi_nutrition_log', 'zhishi_nutrition_goals', 'zhishi_ref_profile', 'zhishi_avoid', 'zhishi_cook_log'];
   function exportData() {
     const data = { app: 'zhishi', version: 1, exportedAt: new Date().toISOString() };
     DATA_KEYS.forEach(k => { data[k] = JSON.parse(localStorage.getItem(k) || 'null'); });
@@ -941,6 +1075,7 @@
         state.favorites = loadFavorites();
         state.nutritionLog = loadNutritionLog();
         state.nutritionGoals = loadNutritionGoals();
+        state.refProfile = loadRefProfile();
         state.avoid = loadAvoid().filter(name => AVOID_CANDIDATES.includes(name));
         state.cookLog = loadCookLog();
         renderAvoidOptions();
@@ -1092,6 +1227,27 @@
     $('addFoodBtn').addEventListener('click', openFoodPicker);
     $('goalEditBtn').addEventListener('click', openGoalModal);
     $('saveGoalBtn').addEventListener('click', saveGoals);
+    $('applyReferenceBtn').addEventListener('click', applyReference);
+    $('refGender').addEventListener('click', e => {
+      const btn = e.target.closest('[data-gender]');
+      if (!btn || btn.dataset.gender === state.refProfile.gender) return;
+      state.refProfile.gender = btn.dataset.gender;
+      saveRefProfile();
+      renderReference();
+    });
+    $('refActivity').addEventListener('click', e => {
+      const btn = e.target.closest('[data-activity]');
+      if (!btn || btn.dataset.activity === state.refProfile.activity) return;
+      state.refProfile.activity = btn.dataset.activity;
+      saveRefProfile();
+      renderReference();
+    });
+    $('pickerMeals').addEventListener('click', e => {
+      const btn = e.target.closest('[data-meal]');
+      if (!btn) return;
+      state.pickerMeal = btn.dataset.meal;
+      renderPickerMeals();
+    });
 
     $('pickerSearch').addEventListener('input', e => {
       state.pickerQuery = e.target.value;
@@ -1112,7 +1268,7 @@
     });
     $('confirmFoodBtn').addEventListener('click', () => {
       if (!state.pickerRecipe) { showToast('请先选择一道食谱'); return; }
-      addFoodEntry(state.pickerRecipe, state.pickerServings);
+      addFoodEntry(state.pickerRecipe, state.pickerServings, state.pickerMeal);
       closeFoodPicker();
     });
     $('foodPickerModal').addEventListener('click', e => {
