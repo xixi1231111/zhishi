@@ -56,16 +56,20 @@
       <div class="nav-links">
         <a href="#lab">AI 实验室</a>
         <a href="#result">生成结果</a>
+        <a href="#mealplan">一周计划</a>
         <a href="#library">食谱图鉴</a>
         <a href="#nutrition">营养日记</a>
         <a href="#kitchen">下厨记录</a>
         <a href="#favorites">我的收藏</a>
         <a href="#about">关于智食</a>
       </div>
-      <button class="nav-fav" id="navFavBtn" title="查看收藏">
-        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
-        <span id="navFavCount">0</span>
-      </button>
+      <div class="nav-tools">
+        <button class="nav-icon-btn" id="themeToggleBtn" title="切换深色 / 浅色模式" aria-label="切换深色或浅色模式">🌙</button>
+        <button class="nav-fav" id="navFavBtn" title="查看收藏">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+          <span id="navFavCount">0</span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -269,6 +273,49 @@
       </div>
     </section>
 
+    <!-- ============ 一周备餐计划 ============ -->
+    <section class="section mealplan-section" id="mealplan">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">WEEKLY MEAL PLAN</span>
+          <h2>一周备餐计划</h2>
+          <p>按你的食材与偏好安排七天三餐，自动汇总一份采购清单</p>
+        </div>
+
+        <div class="week-toolbar">
+          <div class="week-toolbar-info">
+            <strong id="weekSourceHint">根据当前食材与偏好生成</strong>
+            <span id="weekDateRange"></span>
+          </div>
+          <div class="week-toolbar-actions">
+            <button class="btn btn-primary" id="generateWeekBtn" type="button">✨ 生成本周菜单</button>
+            <button class="btn btn-ghost btn-sm" id="shuffleWeekBtn" type="button" hidden>🔄 换一批</button>
+            <button class="btn btn-ghost btn-sm" id="clearWeekBtn" type="button" hidden>清空计划</button>
+          </div>
+        </div>
+
+        <div class="week-empty" id="weekEmpty">
+          <div class="empty-illustration">🗓️</div>
+          <h3>本周菜单还没安排</h3>
+          <p>点击「生成本周菜单」，智食会结合已选食材、口味目标和忌口，为七天安排早午晚三餐。</p>
+        </div>
+
+        <div class="week-grid" id="weekGrid" hidden></div>
+
+        <div class="nutri-panel nutri-wide week-shopping" id="weekShoppingPanel" hidden>
+          <div class="panel-head-simple">
+            <div>
+              <h3>🛒 本周采购清单</h3>
+              <p class="nutri-sub">自动合并重复食材并按类别分组，勾选即可标记已购</p>
+            </div>
+            <span class="nutri-count" id="weekShoppingCount">0 项</span>
+          </div>
+          <div class="week-shopping-groups" id="weekShoppingList"></div>
+          <p class="week-shopping-tip" id="weekShoppingProgress">已购 0 / 0</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 收藏 ============ -->
     <section class="section favorites-section" id="favorites">
       <div class="container">
@@ -399,6 +446,17 @@
           </div>
           <div class="trend-chart" id="trendChart"></div>
         </div>
+
+        <div class="nutri-panel nutri-wide">
+          <div class="panel-head-simple">
+            <div>
+              <h3>🩺 近 7 日饮食健康报告</h3>
+              <p class="nutri-sub">综合热量达标、营养素结构与记录规律性，给出下一步建议</p>
+            </div>
+            <div class="health-score" id="healthScore">—</div>
+          </div>
+          <div class="health-report" id="healthReport"></div>
+        </div>
       </div>
     </section>
     <!-- ============ 下厨记录 ============ -->
@@ -427,6 +485,17 @@
             </div>
             <div class="top-dishes" id="topDishes"></div>
           </div>
+        </div>
+
+        <div class="nutri-panel nutri-wide achievement-panel">
+          <div class="panel-head-simple">
+            <div>
+              <h3>🎖️ 我的成就</h3>
+              <p class="nutri-sub">随着使用逐步解锁，记录每一步成长</p>
+            </div>
+            <span class="nutri-count" id="achievementCount">0 / 8</span>
+          </div>
+          <div class="achievement-grid" id="achievementGrid"></div>
         </div>
       </div>
     </section>
