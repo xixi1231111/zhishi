@@ -13551,10 +13551,10 @@ const RECIPES = [
     "time": 22,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 53,
-      "carb": 66,
-      "fat": 18
+      "kcal": 577,
+      "protein": 61,
+      "carb": 9,
+      "fat": 33
     },
     "steps": [
       "牛肉切好，豆芽处理成适口大小。",
@@ -13634,10 +13634,10 @@ const RECIPES = [
     "time": 31,
     "difficulty": "中等",
     "nutrition": {
-      "kcal": 680,
-      "protein": 48,
-      "carb": 36,
-      "fat": 36
+      "kcal": 456,
+      "protein": 29,
+      "carb": 22,
+      "fat": 28
     },
     "steps": [
       "猪肉提前处理干净，鸡蛋切片备用。",
@@ -13718,10 +13718,10 @@ const RECIPES = [
     "time": 22,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 47,
-      "carb": 68,
-      "fat": 21
+      "kcal": 775,
+      "protein": 74,
+      "carb": 14,
+      "fat": 47
     },
     "steps": [
       "鸡肉切好，干辣椒处理成适口大小。",
@@ -13881,10 +13881,10 @@ const RECIPES = [
     "time": 22,
     "difficulty": "中等",
     "nutrition": {
-      "kcal": 680,
-      "protein": 35,
-      "carb": 81,
-      "fat": 19
+      "kcal": 394,
+      "protein": 22,
+      "carb": 18,
+      "fat": 26
     },
     "steps": [
       "豆角切好，猪肉处理成适口大小。",
@@ -14006,10 +14006,10 @@ const RECIPES = [
     "time": 31,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 23,
-      "carb": 115,
-      "fat": 10
+      "kcal": 340,
+      "protein": 7,
+      "carb": 51,
+      "fat": 12
     },
     "steps": [
       "莲藕提前处理干净，干辣椒切片备用。",
@@ -14173,10 +14173,10 @@ const RECIPES = [
     "time": 31,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 55,
-      "carb": 11,
-      "fat": 45
+      "kcal": 750,
+      "protein": 57,
+      "carb": 9,
+      "fat": 54
     },
     "steps": [
       "猪肉提前处理干净，大蒜切片备用。",
@@ -14624,10 +14624,10 @@ const RECIPES = [
     "time": 32,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 54,
-      "carb": 34,
-      "fat": 36
+      "kcal": 365,
+      "protein": 28,
+      "carb": 16,
+      "fat": 21
     },
     "steps": [
       "山药处理干净，猪肉切块。",
@@ -15045,10 +15045,10 @@ const RECIPES = [
     "time": 26,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 34,
-      "carb": 86,
-      "fat": 19
+      "kcal": 619,
+      "protein": 35,
+      "carb": 59,
+      "fat": 27
     },
     "steps": [
       "面条准备好，猪肉切丁备用。",
@@ -15087,10 +15087,10 @@ const RECIPES = [
     "time": 29,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 57,
-      "carb": 60,
-      "fat": 23
+      "kcal": 692,
+      "protein": 58,
+      "carb": 61,
+      "fat": 24
     },
     "steps": [
       "面条加水煮熟或蒸熟，捞出备用。",
@@ -15163,10 +15163,10 @@ const RECIPES = [
     "time": 20,
     "difficulty": "中等",
     "nutrition": {
-      "kcal": 680,
-      "protein": 20,
-      "carb": 125,
-      "fat": 8
+      "kcal": 407,
+      "protein": 12,
+      "carb": 74,
+      "fat": 7
     },
     "steps": [
       "面粉准备好，葱切丁备用。",
@@ -15205,10 +15205,10 @@ const RECIPES = [
     "time": 23,
     "difficulty": "中等",
     "nutrition": {
-      "kcal": 680,
-      "protein": 35,
-      "carb": 80,
-      "fat": 24
+      "kcal": 444,
+      "protein": 22,
+      "carb": 44,
+      "fat": 20
     },
     "steps": [
       "米饭加水煮熟或蒸熟，捞出备用。",
@@ -15247,9 +15247,9 @@ const RECIPES = [
     "time": 29,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 26,
-      "carb": 109,
+      "kcal": 520,
+      "protein": 20,
+      "carb": 83,
       "fat": 12
     },
     "steps": [
@@ -15289,10 +15289,10 @@ const RECIPES = [
     "time": 20,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 33,
-      "carb": 88,
-      "fat": 19
+      "kcal": 632,
+      "protein": 31,
+      "carb": 82,
+      "fat": 20
     },
     "steps": [
       "面粉准备好，猪肉切丁备用。",
@@ -15331,10 +15331,10 @@ const RECIPES = [
     "time": 29,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 46,
-      "carb": 86,
-      "fat": 15
+      "kcal": 561,
+      "protein": 39,
+      "carb": 72,
+      "fat": 13
     },
     "steps": [
       "面粉加水煮熟或蒸熟，捞出备用。",
@@ -15374,10 +15374,10 @@ const RECIPES = [
     "time": 29,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 24,
-      "carb": 112,
-      "fat": 12
+      "kcal": 368,
+      "protein": 13,
+      "carb": 61,
+      "fat": 8
     },
     "steps": [
       "南瓜加水煮熟或蒸熟，捞出备用。",
@@ -15417,10 +15417,10 @@ const RECIPES = [
     "time": 29,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 21,
-      "carb": 121,
-      "fat": 10
+      "kcal": 444,
+      "protein": 14,
+      "carb": 79,
+      "fat": 8
     },
     "steps": [
       "红薯加水煮熟或蒸熟，捞出备用。",
@@ -15753,10 +15753,10 @@ const RECIPES = [
     "time": 29,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 38,
-      "carb": 117,
-      "fat": 8
+      "kcal": 478,
+      "protein": 26,
+      "carb": 80,
+      "fat": 6
     },
     "steps": [
       "米线加水煮熟或蒸熟，捞出备用。",
@@ -16739,10 +16739,10 @@ const RECIPES = [
     "time": 11,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 13,
-      "carb": 120,
-      "fat": 20
+      "kcal": 307,
+      "protein": 6,
+      "carb": 46,
+      "fat": 11
     },
     "steps": [
       "红枣洗净切块，核桃准备好。",
@@ -16867,10 +16867,10 @@ const RECIPES = [
     "time": 21,
     "difficulty": "中等",
     "nutrition": {
-      "kcal": 680,
-      "protein": 41,
-      "carb": 57,
-      "fat": 28
+      "kcal": 581,
+      "protein": 43,
+      "carb": 10,
+      "fat": 41
     },
     "steps": [
       "羊肉洗净沥干，用少许盐、生抽和姜片腌 15 分钟。",
@@ -16949,10 +16949,10 @@ const RECIPES = [
     "time": 21,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 65,
-      "carb": 55,
-      "fat": 20
+      "kcal": 765,
+      "protein": 68,
+      "carb": 58,
+      "fat": 29
     },
     "steps": [
       "鸡肉洗净沥干，用少许盐、生抽和姜片腌 15 分钟。",
@@ -17322,10 +17322,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 27,
-      "carb": 107,
-      "fat": 13
+      "kcal": 479,
+      "protein": 19,
+      "carb": 76,
+      "fat": 11
     },
     "steps": [
       "面粉与韭菜切好备用。",
@@ -17538,10 +17538,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 44,
-      "carb": 105,
-      "fat": 7
+      "kcal": 505,
+      "protein": 34,
+      "carb": 81,
+      "fat": 5
     },
     "steps": [
       "面粉与虾切好备用。",
@@ -17581,10 +17581,10 @@ const RECIPES = [
     "time": 18,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 680,
-      "protein": 41,
-      "carb": 52,
-      "fat": 34
+      "kcal": 416,
+      "protein": 27,
+      "carb": 32,
+      "fat": 20
     },
     "steps": [
       "皮蛋与猪肉切好备用。",

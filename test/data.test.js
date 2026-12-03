@@ -53,6 +53,23 @@ test('每道菜谱结构完整', () => {
   });
 });
 
+test('热量与三大营养素折算自洽（防止批量写死同一个数值）', () => {
+  // 4 kcal/g 蛋白与碳水、9 kcal/g 脂肪是营养学通用折算，允许 ±25% 的估算误差
+  const bad = d.RECIPES.filter(r => {
+    const n = r.nutrition;
+    const calc = n.protein * 4 + n.carb * 4 + n.fat * 9;
+    return Math.abs(n.kcal - calc) > Math.max(50, calc * 0.25);
+  }).map(r => `${r.id} ${r.name}：标称 ${r.nutrition.kcal}，折算 ${Math.round(r.nutrition.protein * 4 + r.nutrition.carb * 4 + r.nutrition.fat * 9)}`);
+  assert.equal(bad.length, 0, `热量与营养素明显不符：\n${bad.join('\n')}`);
+});
+
+test('热量取值不应出现大规模重复（批量脚本赋值的特征）', () => {
+  const counter = new Map();
+  d.RECIPES.forEach(r => counter.set(r.nutrition.kcal, (counter.get(r.nutrition.kcal) || 0) + 1));
+  const worst = [...counter.entries()].sort((a, b) => b[1] - a[1])[0];
+  assert.ok(worst[1] <= 8, `${worst[1]} 道菜共用 ${worst[0]} 千卡，疑似未按食材估算`);
+});
+
 test('所有菜谱食材都能归一化到食材库并有营养数据', () => {
   const known = new Set(d.COMMON_INGREDIENTS);
   d.RECIPES.forEach(r => r.ingredients.forEach(i => {
