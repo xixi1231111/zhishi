@@ -94,12 +94,23 @@ async function main() {
   check('默认落在实验室', await cdp.evaluate(`location.hash === '#lab'`));
 
   const chipCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
-  check('食材分类按钮渲染', chipCount >= 80, `共 ${chipCount} 个`);
+  check('食材分类按钮渲染', chipCount >= 30, `默认常备 ${chipCount} 个`);
+
+  // 分类页签：一屏只铺一类，避免 89 个食材平铺
+  await cdp.evaluate(`document.querySelector('#ingCatTabs [data-cat="蔬菜菌菇"]').click()`);
+  const vegCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
+  check('食材分类页签切换', vegCount > 20 && vegCount < 40, `蔬菜菌菇 ${vegCount} 个`);
+  await cdp.evaluate(`(() => { const i = document.getElementById('ingredientInput'); i.value = '豆腐'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  const searchCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
+  check('搜索过滤食材池', searchCount >= 1 && searchCount < vegCount, `搜索「豆腐」命中 ${searchCount} 个`);
+  await cdp.evaluate(`(() => { const i = document.getElementById('ingredientInput'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await cdp.evaluate(`document.querySelector('#ingCatTabs [data-cat="hot"]').click()`);
 
   await cdp.evaluate(`document.querySelector('#quickChips [data-name="鸡蛋"]').click()`);
   await cdp.evaluate(`document.querySelector('#quickChips [data-name="西红柿"]').click()`);
   const selected = await cdp.evaluate(`document.getElementById('selectedCount').textContent`);
   check('食材选择与高亮', selected === '2' && await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip.active').length`) === 2);
+  check('可做菜数提示', await cdp.evaluate(`/道菜/.test(document.getElementById('ctaReady').textContent)`));
 
   await cdp.evaluate(`document.getElementById('generateBtn').click()`);
   await delay(1700);
@@ -109,7 +120,7 @@ async function main() {
 
   // 个性化画像：冷启动为空，收藏后应形成画像并影响推荐
   check('口味画像卡渲染', await cdp.evaluate(`!!document.getElementById('profileStrip') && !!document.getElementById('profileSummary').textContent`));
-  check('画像冷启动为空', await cdp.evaluate(`document.getElementById('profileMetrics').textContent.includes('画像为空')`));
+  check('画像冷启动为空', await cdp.evaluate(`document.getElementById('profileMetrics').textContent.includes('暂无行为数据')`));
   check('替代词典可用', await cdp.evaluate(`typeof getSubstitutes === 'function' && getSubstitutes('猪肉').length > 0`));
 
   for (let i = 0; i < 3; i++) {

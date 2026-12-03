@@ -27,6 +27,8 @@
   // ---------- 状态 ----------
   const state = {
     ingredients: [],
+    ingCat: 'hot',        // 食材池当前分类页签：hot = 高频食材
+    ingQuery: '',         // 食材搜索关键词，与分类互斥
     taste: 'any',
     goal: 'any',
     maxTime: 30,
@@ -309,14 +311,74 @@
   }
 
   // ---------- 初始化选项 ----------
+
+  // 「常备」页签：按食材在食谱中的出现频次取前 30 个，自动贴合最常用的一批。
+  // 一屏内不滚动也能看全，避免 89 个食材铺满整页造成视觉噪音。
+  const HOT_INGREDIENTS = (() => {
+    const freq = new Map();
+    RECIPES.forEach(r => (r.ingredients || []).forEach(i => {
+      const name = typeof i === 'string' ? i : i.name;
+      freq.set(name, (freq.get(name) || 0) + 1);
+    }));
+    return [...freq.entries()]
+      .filter(([name]) => COMMON_INGREDIENTS.includes(name))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 30)
+      .map(([name]) => name);
+  })();
+
+  // 页签顺序：常备 → 各分类 → 全部；标签压到两个字，保证一行放得下
+  const CAT_SHORT = { '主食谷物': '主食', '肉蛋水产': '肉蛋', '豆奶坚果': '豆奶', '蔬菜菌菇': '蔬菜', '水果': '水果', '调味配菜': '调味' };
+  const ING_TABS = [
+    { id: 'hot', label: '🔥 常备', items: HOT_INGREDIENTS },
+    ...INGREDIENT_CATEGORIES.map(c => ({ id: c.name, label: `${c.icon} ${CAT_SHORT[c.name] || c.name}`, items: c.items })),
+    { id: 'all', label: '全部', items: COMMON_INGREDIENTS }
+  ];
+
+  function renderIngCatTabs() {
+    $('ingCatTabs').innerHTML = ING_TABS.map(t => {
+      const active = state.ingCat === t.id;
+      return `<button class="cat-tab${active ? ' active' : ''}" type="button" role="tab"
+        aria-selected="${active}" data-cat="${esc(t.id)}">${t.label}</button>`;
+    }).join('');
+  }
+
   function renderQuickChips() {
-    $('quickChips').innerHTML = INGREDIENT_CATEGORIES.map(cat => `
-      <div class="ingredient-group">
-        <div class="ingredient-group-title"><span aria-hidden="true">${cat.icon}</span> ${cat.name}</div>
-        <div class="ingredient-group-chips">
-          ${cat.items.map(name => `<button class="quick-chip" data-name="${name}" title="添加${name}">＋ ${name}</button>`).join('')}
-        </div>
-      </div>`).join('');
+    const q = state.ingQuery.trim();
+    let items;
+    let emptyText = '没有匹配的食材，点「添加」直接加入清单';
+    if (q) {
+      items = COMMON_INGREDIENTS.filter(n => n.includes(q) || q.includes(n));
+    } else {
+      const tab = ING_TABS.find(t => t.id === state.ingCat) || ING_TABS[0];
+      items = tab.items;
+      emptyText = '这一类还没有收录食材';
+    }
+    $('quickChips').innerHTML = items.length
+      ? items.map(name => `<button class="quick-chip" data-name="${esc(name)}" type="button">${esc(name)}</button>`).join('')
+      : `<p class="chips-empty">${emptyText}</p>`;
+    $('ingCatTabs').classList.toggle('is-searching', !!q);
+    renderIngCatTabs();    syncQuickChipStates();
+    renderChipsFoot();
+  }
+
+  function clearIngQuery() {
+    if (!state.ingQuery) return;
+    state.ingQuery = '';
+    renderQuickChips();
+  }
+
+  // 食材池底部的一行说明：告诉用户「现在在哪个范围里挑」
+  function renderChipsFoot() {
+    const q = state.ingQuery.trim();
+    if (q) {
+      $('chipsFoot').textContent = `搜索「${q}」· 回车可把「${q}」直接加入清单`;
+      return;
+    }
+    const tab = ING_TABS.find(t => t.id === state.ingCat) || ING_TABS[0];
+    $('chipsFoot').textContent = state.ingCat === 'hot'
+      ? `常备 ${HOT_INGREDIENTS.length} 种 · 按食谱使用频率排序，其余见上方分类`
+      : `共 ${tab.items.length} 种`;
   }
 
   function initOptions() {
@@ -391,7 +453,7 @@
 
     const box = $('profileMetrics');
     if (!profile || profile.empty) {
-      box.innerHTML = '<span class="profile-empty">画像为空：收藏几道菜或完成一次烹饪，这里会出现你的口味分布</span>';
+      box.innerHTML = '<span class="profile-empty">暂无行为数据 · 收藏或下厨后自动生成</span>';
       return;
     }
 
@@ -426,24 +488,54 @@
     document.querySelectorAll('#quickChips .quick-chip').forEach(btn => {
       const active = state.ingredients.includes(btn.dataset.name);
       btn.classList.toggle('active', active);
-      btn.textContent = active ? `✓ ${btn.dataset.name}` : `＋ ${btn.dataset.name}`;
+      // 文本始终是纯食材名，对勾由 CSS ::before 渲染，避免「＋ 名字」重复几十次的噪音
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      btn.title = active ? `已选中：${btn.dataset.name}，点击仍可移除` : `添加${btn.dataset.name}`;
-      // 快捷标签来自内置数据，用 textContent / setAttribute 天然安全，无需转义
+      btn.title = active ? `已选中：${btn.dataset.name}，点击移除` : `添加${btn.dataset.name}`;
     });
+  }
+
+  // 预计算每道菜主料的归一化集合，用于「现在就能做 N 道」的即时统计
+  const RECIPE_ING_SETS = RECIPES.map(r => new Set(
+    (r.ingredients || []).map(i => RecipeEngine.normalizeIngredient(i.name)).filter(Boolean)
+  ));
+
+  function renderCtaReady() {
+    const el = $('ctaReady');
+    if (!el) return;
+    if (!state.ingredients.length) {
+      el.textContent = '· 先选 1–2 种食材';
+      el.classList.add('is-empty');
+      return;
+    }
+    const picked = state.ingredients;
+    let ready = 0;
+    let hit = 0;
+    RECIPE_ING_SETS.forEach(s => {
+      if (s.size === 0) return;
+      const matched = picked.filter(n => s.has(n)).length;
+      if (!matched) return;
+      hit++;
+      if (matched === s.size) ready++;
+    });
+    el.classList.remove('is-empty');
+    el.textContent = ready ? `· ${ready} 道菜现在就能做` : `· ${hit} 道菜用得上这些食材`;
   }
 
   function renderIngredients() {
     const box = $('selectedChips');
     $('selectedCount').textContent = state.ingredients.length;
+    $('selectedBar').classList.toggle('is-empty', !state.ingredients.length);
+    $('clearIngredientsBtn').hidden = !state.ingredients.length;
     if (!state.ingredients.length) {
-      box.innerHTML = '<p class="chips-empty">还没有添加食材，试试点击下方分类标签</p>';
+      box.innerHTML = '<p class="chips-empty">还没有选食材，从下面挑几个，或直接输入名称</p>';
       syncQuickChipStates();
+      renderCtaReady();
       return;
     }
     box.innerHTML = state.ingredients.map(name =>
       `<span class="selected-chip">${esc(name)}<button data-remove="${esc(name)}" aria-label="移除${esc(name)}">×</button></span>`).join('');
     syncQuickChipStates();
+    renderCtaReady();
   }
 
   // ---------- 生成食谱 ----------
@@ -1899,13 +1991,28 @@
     $('addIngredientBtn').addEventListener('click', () => {
       addIngredient($('ingredientInput').value);
       $('ingredientInput').value = '';
+      clearIngQuery();
     });
     $('ingredientInput').addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
         addIngredient(e.target.value);
         e.target.value = '';
+        clearIngQuery();
       }
+    });
+    // 边输入边过滤食材池，等价于搜索；回车/点「添加」才真正入清单
+    $('ingredientInput').addEventListener('input', e => {
+      state.ingQuery = e.target.value;
+      renderQuickChips();
+    });
+    $('ingCatTabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.ingCat = btn.dataset.cat;
+      state.ingQuery = '';
+      $('ingredientInput').value = '';
+      renderQuickChips();
     });
     $('clearIngredientsBtn').addEventListener('click', () => {
       if (!state.ingredients.length) { showToast('食材列表已经是空的'); return; }

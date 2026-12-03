@@ -164,44 +164,47 @@
         </div>
 
         <div class="lab-grid">
-          <!-- 食材输入 -->
-          <div class="panel">
+          <!-- 食材选择 -->
+          <div class="panel lab-ing">
             <div class="panel-head">
               <div class="panel-icon icon-orange">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M9 11v5M15 11v5"/></svg>
               </div>
-              <div><h3>我有哪些食材</h3><p>支持中文名称，回车或点击添加</p></div>
+              <div class="panel-head-text"><h3>我有哪些食材</h3><p>先挑食材，再挑口味</p></div>
+              <span class="lab-count">已选 <b id="selectedCount">0</b><i>/12</i></span>
             </div>
 
-            <div class="selected-block">
-              <div class="selected-label">已选食材 <span id="selectedCount">0</span> 种</div>
+            <div class="lab-selected" id="selectedBar">
               <div class="selected-chips" id="selectedChips">
-                <p class="chips-empty">还没有添加食材，试试点击下方分类标签</p>
+                <p class="chips-empty">还没有选食材，从下面挑几个，或直接输入名称</p>
               </div>
-              <button class="clear-btn" id="clearIngredientsBtn">清空全部食材</button>
+              <button class="clear-btn" id="clearIngredientsBtn" type="button" hidden>清空</button>
             </div>
 
             <div class="input-row">
-              <input type="text" id="ingredientInput" placeholder="例如：鸡蛋、西红柿、米饭…" autocomplete="off" maxlength="20" />
-              <button class="btn btn-add" id="addIngredientBtn" title="添加食材">＋ 添加</button>
+              <span class="input-icon" aria-hidden="true">🔍</span>
+              <input type="text" id="ingredientInput" placeholder="搜索食材，回车直接添加" autocomplete="off" maxlength="20" />
+              <button class="btn btn-add" id="addIngredientBtn" title="添加食材">添加</button>
             </div>
 
-            <div class="chips-label">常见食材 · 按分类点击快速添加</div>
+            <div class="cat-tabs" id="ingCatTabs" role="tablist" aria-label="食材分类"></div>
             <div class="quick-chips" id="quickChips"></div>
+            <p class="chips-foot" id="chipsFoot"></p>
+
+            <div class="lab-avoid">
+              <label class="lab-avoid-label">这些不要 <span class="pref-value" id="avoidCount">0 种</span></label>
+              <p class="pref-note">选中的食材会被自动排除，不会出现在推荐里</p>
+              <div class="avoid-row" id="avoidOptions"></div>
+            </div>
           </div>
 
           <!-- 偏好设置 -->
-          <div class="panel">
+          <div class="panel lab-pref">
             <div class="panel-head">
               <div class="panel-icon icon-green">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18M3 12h18M5.6 5.6c3.3 3.3 3.3 9.5 0 12.8M18.4 5.6c-3.3 3.3-3.3 9.5 0 12.8"/></svg>
               </div>
-              <div><h3>我的口味与目标</h3><p>选几项常用偏好，推荐更贴合</p></div>
-            </div>
-
-            <div class="pref-summary" id="prefSummary">
-              <span class="pref-summary-label">当前偏好</span>
-              <span class="pref-summary-value" id="prefSummaryText">不限口味 · 均衡饮食 · 30 分钟</span>
+              <div class="panel-head-text"><h3>我的口味与目标</h3><p>选几项常用偏好，推荐更贴合</p></div>
               <button class="pref-reset" id="resetPrefsBtn" type="button">恢复默认</button>
             </div>
 
@@ -218,10 +221,18 @@
               <input type="range" id="timeRange" min="10" max="90" step="5" value="30" />
               <div class="range-labels"><span>10 分钟</span><span>90 分钟</span></div>
             </div>
-            <div class="pref-group">
-              <label>忌口 <span class="pref-value" id="avoidCount">0 种</span></label>
-              <p class="pref-note">选中后自动排除含该食材的菜谱</p>
-              <div class="avoid-row" id="avoidOptions"></div>
+
+            <div class="lab-cta">
+              <p class="cta-meta">
+                <span id="prefSummaryText">不限口味 · 均衡饮食 · 30 分钟</span>
+                <span class="cta-ready" id="ctaReady"></span>
+              </p>
+              <button class="btn btn-generate" id="generateBtn">
+                <span class="sparkle">✦</span>
+                <span class="btn-label">AI 智能生成食谱</span>
+                <span class="btn-arrow">→</span>
+              </button>
+              <button class="btn btn-lucky" id="luckyBtn" type="button">🎲 今天吃什么</button>
             </div>
           </div>
         </div>
@@ -240,16 +251,6 @@
             <input type="checkbox" id="personalizeToggle" checked />
             <span>个性化推荐</span>
           </label>
-        </div>
-
-        <div class="generate-wrap">
-          <button class="btn btn-generate" id="generateBtn">
-            <span class="sparkle">✦</span>
-            <span class="btn-label">AI 智能生成食谱</span>
-            <span class="btn-arrow">→</span>
-          </button>
-          <button class="btn btn-lucky" id="luckyBtn" type="button">🎲 今天吃什么</button>
-          <p class="generate-hint">点击生成，AI 将分析食材匹配度、营养结构与烹饪偏好；或点「今天吃什么」抽一道菜</p>
         </div>
       </div>
     </section>
