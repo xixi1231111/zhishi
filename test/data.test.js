@@ -70,6 +70,37 @@ test('热量取值不应出现大规模重复（批量脚本赋值的特征）',
   assert.ok(worst[1] <= 8, `${worst[1]} 道菜共用 ${worst[0]} 千卡，疑似未按食材估算`);
 });
 
+test('口味与目标标签不重复且非空', () => {
+  d.RECIPES.forEach(r => {
+    assert.ok(r.taste.length > 0 && r.goals.length > 0, `${r.id}: 缺少标签`);
+    assert.equal(new Set(r.taste).size, r.taste.length, `${r.id}: 口味重复 ${r.taste.join('/')}`);
+    assert.equal(new Set(r.goals).size, r.goals.length, `${r.id}: 目标重复 ${r.goals.join('/')}`);
+  });
+});
+
+test('菜名里提到的食材必须出现在配料表中', () => {
+  // 曾出现「麻酱拌面没有麻酱」「上汤娃娃菜用的是白菜」这类批量生成留下的错位
+  const vocab = [...new Set([...Object.keys(d.INGREDIENT_ALIASES), ...Object.keys(d.NUTRITION_DB)])]
+    .filter(k => k.length >= 2)
+    .sort((a, b) => b.length - a.length);
+  const bad = [];
+  d.RECIPES.forEach(r => {
+    const have = new Set(r.ingredients.concat(r.staples || []).map(i => d.normalizeIngredient(i.name)));
+    let name = r.name;
+    const missing = new Set();
+    vocab.forEach(k => {
+      const at = name.indexOf(k);
+      if (at < 0) return;
+      const target = d.INGREDIENT_ALIASES[k] || k;
+      if (!have.has(target)) missing.add(k);
+      // 用占位符盖住已命中片段，避免「胡萝卜」被更短的「萝卜」二次命中
+      name = name.slice(0, at) + '□'.repeat(k.length) + name.slice(at + k.length);
+    });
+    if (missing.size) bad.push(`${r.id} ${r.name}：缺 ${[...missing].join('、')}`);
+  });
+  assert.equal(bad.length, 0, bad.join('\n'));
+});
+
 test('所有菜谱食材都能归一化到食材库并有营养数据', () => {
   const known = new Set(d.COMMON_INGREDIENTS);
   d.RECIPES.forEach(r => r.ingredients.forEach(i => {
@@ -102,4 +133,32 @@ test('食材分类覆盖完整食材库且无重复', () => {
   const flat = d.INGREDIENT_CATEGORIES.flatMap(c => c.items);
   assert.equal(new Set(flat).size, flat.length, '分类中存在重复食材');
   assert.equal(flat.length, d.COMMON_INGREDIENTS.length, '分类展开数与食材库不一致');
+});
+
+test('食用油克重折算的热量不得超过声明总热量，脂肪不得少于用油量太多', () => {
+  // 曾出现蒜蓉娃娃菜写「食用油 2 勺（30g）」却只声明 124 kcal —— 光油就是 270 kcal。
+  // 这里不追求精确，只卡住「物理上不可能」的区间：油全算进热量、脂肪至少是油量减 3g
+  //（少量油会留在锅壁，允许小幅损耗）。
+  const OILS = new Set(['食用油', '橄榄油', '香油', '黄油', '猪油', '菜籽油', '花生油', '玉米油', '大豆油', '辣椒油', '芝麻油', '调和油']);
+  const grams = amount => {
+    const s = String(amount).trim();
+    const m = s.match(/^([\d.]+)\s*(g|ml|勺|小勺)?$/);
+    if (!m) return 0;                                  // 少许 / 适量 不计
+    const n = parseFloat(m[1]);
+    if (m[2] === '勺') return n * 15;
+    if (m[2] === '小勺') return n * 5;
+    return n;
+  };
+  const bad = [];
+  d.RECIPES.forEach(r => {
+    const oil = r.ingredients.concat(r.staples || []).reduce((s, i) => {
+      const n = d.normalizeIngredient(i.name);
+      return OILS.has(n) ? s + grams(i.amount) : s;
+    }, 0);
+    if (!oil) return;
+    const kcal = r.nutrition.kcal, fat = r.nutrition.fat;
+    if (oil * 9 > kcal) bad.push(`${r.id} ${r.name}：油 ${oil}g = ${oil * 9} kcal，却只声明 ${kcal} kcal`);
+    if (fat < oil - 3) bad.push(`${r.id} ${r.name}：油 ${oil}g，脂肪却只有 ${fat}g`);
+  });
+  assert.equal(bad.length, 0, bad.join('\n'));
 });

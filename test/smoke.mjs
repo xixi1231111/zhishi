@@ -443,6 +443,159 @@ async function main() {
   await delay(600);
   check('损坏数据不影响启动', await cdp.evaluate(`!document.getElementById('app').hidden`));
 
+  // ---------- 筛选覆盖与推荐质量 ----------
+  await cdp.evaluate(`document.querySelector('a[href="#library"]').click()`);
+  await delay(250);
+  const tasteChips = await cdp.evaluate(`[...document.querySelectorAll('#libraryTasteFilter .filter-btn')].map(b => b.textContent.trim())`);
+  check('图鉴口味覆盖数据里的全部标签', ['咸鲜', '甜口', '酸辣'].every(t => tasteChips.includes(t)), tasteChips.join(' / '));
+  const goalChips = await cdp.evaluate(`[...document.querySelectorAll('#libraryGoalFilter .filter-btn')].map(b => b.textContent.trim())`);
+  check('图鉴目标覆盖数据里的全部标签', ['快手', '均衡'].every(t => goalChips.includes(t)), goalChips.join(' / '));
+  // 四个筛选组各有一个「不限」，必须有分组语义 + aria-pressed，读屏才分得清
+  const groupLabels = await cdp.evaluate(`[...document.querySelectorAll('#library .filter-group')].map(g => g.getAttribute('aria-label'))`);
+  check('图鉴筛选组带分组语义', groupLabels.length === 4 && groupLabels.every(Boolean), groupLabels.join(' / '));
+  const pressed = await cdp.evaluate(`
+    (() => {
+      const btns = [...document.querySelectorAll('#libraryTasteFilter .filter-btn')];
+      return { total: btns.length, on: btns.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent.trim()) };
+    })()
+  `);
+  check('图鉴筛选中态对读屏可见', pressed.on.length === 1, `${pressed.total} 个按钮，选中 ${pressed.on.join('/') || '无'}`);
+  await cdp.evaluate(`document.querySelector('#libraryTasteFilter [data-id="咸鲜"]').click()`);
+  await delay(300);
+  const xianCount = await cdp.evaluate(`Number(document.getElementById('libraryCount').textContent)`);
+  check('咸鲜口味能筛出结果', xianCount > 100, `${xianCount} 道`);
+  const pressedAfter = await cdp.evaluate(`[...document.querySelectorAll('#libraryTasteFilter .filter-btn')].filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.textContent.trim())`);
+  check('切换筛选后 aria-pressed 跟随更新', pressedAfter.length === 1 && pressedAfter[0] === '咸鲜', pressedAfter.join('/') || '无');
+  await cdp.evaluate(`document.querySelector('#libraryTasteFilter [data-id="any"]').click()`);
+  await delay(200);
+
+  // 同一主料的变体（蒜蓉/清炒/凉拌）不应霸占推荐位。
+  // 单食材查询时全库候选不足，引擎会按设计回退到同主料候选，故此处用候选充足的多食材组合。
+  const diversity = await cdp.evaluate(`
+    (() => {
+      const list = RecipeEngine.recommend(['鸡蛋', '西红柿', '土豆', '鸡肉'], { taste: 'any', goal: 'any', maxTime: 60 }, 12);
+      const counts = {};
+      list.forEach(r => {
+        const hit = r.ingredients.find(i => i.name && r.name.includes(i.name));
+        const k = normalizeIngredient(hit ? hit.name : r.ingredients[0].name);
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      return { n: list.length, names: list.map(r => r.name), max: Math.max(...Object.values(counts)) };
+    })()
+  `);
+  check('推荐结果同一主料不超过 2 道', diversity.n >= 10 && diversity.max <= 2, `${diversity.n} 条，单主料最多 ${diversity.max} 道`);
+
+  // 缺 maxTime 时创意菜不能算出 NaN 时间
+  const creative = await cdp.evaluate(`
+    (() => {
+      const list = RecipeEngine.recommend(['柿子'], { taste: 'any', goal: 'any' }, 3);
+      const c = list.find(r => r.isCreative);
+      return c ? { time: c.time, kcal: c.nutrition.kcal } : null;
+    })()
+  `);
+  check('缺 maxTime 时创意菜时间有效', Boolean(creative) && Number.isFinite(creative.time) && creative.time >= 10, JSON.stringify(creative));
+
+  // ---------- 脏数据不再渲染出 NaN ----------
+  await cdp.evaluate(`
+    (() => {
+      const d = new Date();
+      const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      // 故意缺 servings 与 time
+      localStorage.setItem('zhishi_nutrition_log', JSON.stringify({ [key]: [
+        { id: 'r01', name: '番茄炒蛋', emoji: '🍅', nutrition: { kcal: 228, protein: 14, carb: 12, fat: 14 } }
+      ] }));
+    })()
+  `);
+  const mark3 = 'nutri=' + Date.now();
+  await cdp.send('Page.navigate', { url: BASE + '/index.html?' + mark3 });
+  for (let i = 0; i < 60; i++) {
+    let ready = false;
+    try { ready = await cdp.evaluate(`location.search.indexOf('${mark3}') >= 0 && !!document.getElementById('startBtn')`); } catch {}
+    if (ready) break;
+    await delay(200);
+  }
+  await cdp.evaluate(`document.getElementById('startBtn').click()`);
+  await delay(500);
+  await cdp.evaluate(`document.querySelector('a[href="#nutrition"]').click()`);
+  await delay(400);
+  const nutriText = await cdp.evaluate(`document.body.innerText`);
+  check('缺份数的饮食记录不产生 NaN', !/NaN|undefined 千卡/.test(nutriText));
+  check('缺份数时按 1 份统计', await cdp.evaluate(`document.getElementById('kcalValue').textContent === '228'`),
+    await cdp.evaluate(`document.getElementById('kcalValue').textContent`));
+
+  // 下厨记录缺 count / lastAt
+  await cdp.evaluate(`localStorage.setItem('zhishi_cook_log', JSON.stringify([{ id: 'r01', name: '番茄炒蛋' }]))`);
+  const mark4 = 'cook=' + Date.now();
+  await cdp.send('Page.navigate', { url: BASE + '/index.html?' + mark4 });
+  for (let i = 0; i < 60; i++) {
+    let ready = false;
+    try { ready = await cdp.evaluate(`location.search.indexOf('${mark4}') >= 0 && !!document.getElementById('startBtn')`); } catch {}
+    if (ready) break;
+    await delay(200);
+  }
+  await cdp.evaluate(`document.getElementById('startBtn').click()`);
+  await delay(500);
+  await cdp.evaluate(`document.querySelector('a[href="#kitchen"]').click()`);
+  await delay(300);
+  const kitchenText = await cdp.evaluate(`document.body.innerText`);
+  check('下厨记录缺字段不产生 NaN', !/NaN|Invalid Date/.test(kitchenText));
+
+  // 畸形一周计划（meals 里是对象）应被判定为无效而不是打崩页面
+  await cdp.evaluate(`
+    localStorage.setItem('zhishi_week_plan', JSON.stringify({
+      days: Array.from({ length: 7 }, (_, i) => ({ label: '周' + i, date: '1/' + i, meals: { '早餐': { x: 1 }, '午餐': null, '晚餐': null } }))
+    }))
+  `);
+  const mark5 = 'week=' + Date.now();
+  await cdp.send('Page.navigate', { url: BASE + '/index.html?' + mark5 });
+  for (let i = 0; i < 60; i++) {
+    let ready = false;
+    try { ready = await cdp.evaluate(`location.search.indexOf('${mark5}') >= 0 && !!document.getElementById('startBtn')`); } catch {}
+    if (ready) break;
+    await delay(200);
+  }
+  await cdp.evaluate(`document.getElementById('startBtn').click()`);
+  await delay(500);
+  await cdp.evaluate(`document.querySelector('a[href="#mealplan"]').click()`);
+  await delay(300);
+  check('畸形一周计划被拒绝', await cdp.evaluate(`document.getElementById('weekEmpty').hidden === false && document.getElementById('weekGrid').hidden === true`));
+
+  // 计划按食谱 id 持久化：旧版本存的 id 在知识库更新后可能已下线，
+  // 此时不能静默少一餐，要显示占位并允许移除。
+  await cdp.evaluate(`
+    (() => {
+      const days = Array.from({ length: 7 }, (_, i) => ({
+        label: '周' + (i + 1), date: '1/' + (i + 1),
+        meals: { '早餐': null, '午餐': null, '晚餐': null }
+      }));
+      days[0].meals['早餐'] = 'r999-removed';
+      localStorage.setItem('zhishi_week_plan', JSON.stringify({ days, source: [], taste: 'any', goal: 'any', bought: [] }));
+    })()
+  `);
+  const mark6 = 'gone=' + Date.now();
+  await cdp.send('Page.navigate', { url: BASE + '/index.html?' + mark6 });
+  for (let i = 0; i < 60; i++) {
+    let ready = false;
+    try { ready = await cdp.evaluate(`location.search.indexOf('${mark6}') >= 0 && !!document.getElementById('startBtn')`); } catch {}
+    if (ready) break;
+    await delay(200);
+  }
+  await cdp.evaluate(`document.getElementById('startBtn').click()`);
+  await delay(500);
+  await cdp.evaluate(`document.querySelector('a[href="#mealplan"]').click()`);
+  await delay(350);
+  const missing = await cdp.evaluate(`
+    (() => {
+      const items = [...document.querySelectorAll('#weekGrid .week-meal--missing')];
+      return { n: items.length, text: items.map(x => x.innerText).join(' ') };
+    })()
+  `);
+  check('已下线菜谱显示占位而不是静默消失', missing.n === 1 && /菜谱已更新/.test(missing.text), missing.text.trim().replace(/\s+/g, ' '));
+  await cdp.evaluate(`document.querySelector('#weekGrid [data-week-drop]').click()`);
+  await delay(300);
+  const afterDrop = await cdp.evaluate(`document.querySelectorAll('#weekGrid .week-meal--missing').length`);
+  check('可移除已下线的那一餐', afterDrop === 0, `剩余占位 ${afterDrop}`);
+
   check('无运行时错误', cdp.errors.length === 0, cdp.errors.slice(0, 3).join(' | '));
 
   cdp.ws.close();

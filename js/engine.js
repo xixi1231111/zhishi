@@ -113,6 +113,8 @@ const RecipeEngine = (() => {
   function createCreativeRecipe(userNames, prefs) {
     const names = userNames.slice(0, 6);
     const display = names.join('、');
+    // 与 scoreRecipe 同样的兜底：缺 maxTime 时按 30 分钟计，否则 Math.min(undefined, 20) 会算出 NaN
+    const maxTime = Number.isFinite(prefs.maxTime) ? prefs.maxTime : 30;
 
     let method, title, emoji, tasteTags, goals, steps, tip, cover;
     if (prefs.goal === '减脂' || prefs.taste === '清淡') {
@@ -171,7 +173,7 @@ const RecipeEngine = (() => {
       ingredients: names.map(name => ({ name, amount: '适量' })),
       staples: [],
       taste: tasteTags, goals,
-      time: Math.max(10, Math.min(prefs.maxTime, 20)),
+      time: Math.max(10, Math.min(maxTime, 20)),
       difficulty: '简单',
       nutrition: { kcal, protein, carb, fat },
       steps, tip,
@@ -192,13 +194,52 @@ const RecipeEngine = (() => {
     const userSet = new Set(normalized);
     const take = Number.isFinite(limit) ? Math.max(1, Math.min(200, Math.floor(limit))) : 6;
 
-    const scored = RECIPES.map(recipe => {
+    const ranked = RECIPES.map(recipe => {
       const s = scoreRecipe(recipe, userSet, prefs);
       return { recipe, ...s };
     })
       .filter(item => item.coverage >= 0.22 && item.total >= 0.28)
-      .sort((a, b) => b.total - a.total)
-      .slice(0, take);
+      .sort((a, b) => b.total - a.total);
+
+    // 主料去重：知识库里「蒜蓉莴笋 / 清炒莴笋 / 凉拌莴笋」这类同主料变体很多，
+    // 如果只按分数排序，前六名可能被同一棵菜占满。这里限制同一主料最多 2 道，
+    // 名额没用满时再用溢出的高分项补齐（候选池不够时宁可重复，也不返回空结果）。
+    // 注意这是「同一主料的变体」去重，不是「同一对食材」去重：番茄炒蛋、番茄鸡蛋盖饭、
+    // 番茄鸡蛋炒面 仍可能同时出现——它们的主料分别落在西红柿与鸡蛋上，且成型方式不同
+    //（炒 / 盖饭 / 炒面），强行再压会换成用户没选食材的菜，反而更不相关。
+    const primaryKey = r => {
+      // 主料要以菜名为准：莴笋炒蛋的主料是莴笋，而不是配料表里排第一的鸡蛋。
+      // 否则「番茄鸡蛋盖饭」会按配料表首项算成米饭，四道番茄菜同时挤进前六。
+      const list = r.ingredients || [];
+      for (const i of list) {
+        if (i && i.name && r.name.includes(i.name)) return normalizeIngredient(i.name) || i.name;
+      }
+      // 菜名写别名的情况：番茄炒蛋的配料表写的是西红柿
+      for (const i of list) {
+        if (!i || !i.name) continue;
+        const n = normalizeIngredient(i.name);
+        if (!n) continue;
+        for (const alias of Object.keys(INGREDIENT_ALIASES)) {
+          if (alias.length >= 2 && r.name.includes(alias) && normalizeIngredient(alias) === n) return n;
+        }
+      }
+      return normalizeIngredient((list[0] || {}).name) || r.name;
+    };
+    const perPrimary = new Map();
+    const picked = [];
+    const overflow = [];
+    for (const item of ranked) {
+      if (picked.length >= take) break;
+      const key = primaryKey(item.recipe);
+      const used = perPrimary.get(key) || 0;
+      if (used < 2) {
+        perPrimary.set(key, used + 1);
+        picked.push(item);
+      } else {
+        overflow.push(item);
+      }
+    }
+    const scored = picked.length >= take ? picked : picked.concat(overflow).slice(0, take);
 
     const results = scored.map(item => ({
       ...item.recipe,

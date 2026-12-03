@@ -202,8 +202,22 @@
     catch (e) { /* 隐私模式下忽略 */ }
   }
   function loadCookLog() {
-    return safeParse('zhishi_cook_log', [], v =>
-      Array.isArray(v) && v.every(x => x && typeof x.id === 'string' && typeof x.name === 'string'));
+    const raw = safeParse('zhishi_cook_log', [], v =>
+      Array.isArray(v) && v.length <= 2000 &&
+      v.every(x => x && typeof x.id === 'string' && typeof x.name === 'string'));
+    // 补齐字段：缺 count 会让「累计下厨次数」算成 NaN，缺 lastAt 会渲染出 Invalid Date
+    return raw.map(x => {
+      const count = Math.floor(Number(x.count));
+      const rating = Math.round(Number(x.rating));
+      const lastAt = Number(x.lastAt);
+      return Object.assign({}, x, {
+        count: Number.isFinite(count) && count > 0 ? Math.min(count, 999) : 1,
+        rating: Number.isFinite(rating) ? Math.max(0, Math.min(5, rating)) : 0,
+        lastAt: Number.isFinite(lastAt) && lastAt > 0 ? lastAt : Date.now(),
+        note: typeof x.note === 'string' ? x.note : '',
+        emoji: typeof x.emoji === 'string' ? x.emoji : '🍽️'
+      });
+    });
   }
   function saveCookLog() {
     try { localStorage.setItem('zhishi_cook_log', JSON.stringify(state.cookLog)); }
@@ -258,7 +272,23 @@
   function loadNutritionLog() {
     const isValid = v => v && typeof v === 'object' && !Array.isArray(v) &&
       Object.keys(v).every(k => /^\d{4}-\d{2}-\d{2}$/.test(k) && Array.isArray(v[k]) && v[k].every(isNutritionEntry));
-    return safeParse('zhishi_nutrition_log', {}, isValid);
+    const log = safeParse('zhishi_nutrition_log', {}, isValid);
+    // 单条记录补齐 servings 与四个营养字段：旧版本备份或手工编辑可能缺字段，
+    // 缺 servings 会让当天合计变成 NaN，缺 kcal 会渲染出「NaN 千卡」
+    const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
+    Object.keys(log).forEach(date => {
+      log[date] = log[date].map(e => Object.assign({}, e, {
+        servings: num(e.servings) > 0 ? num(e.servings) : 1,
+        time: typeof e.time === 'string' && /^\d{1,2}:\d{2}$/.test(e.time) ? e.time : '',
+        nutrition: {
+          kcal: num(e.nutrition && e.nutrition.kcal),
+          protein: num(e.nutrition && e.nutrition.protein),
+          carb: num(e.nutrition && e.nutrition.carb),
+          fat: num(e.nutrition && e.nutrition.fat)
+        }
+      }));
+    });
+    return log;
   }
   function saveNutritionLog() {
     try { localStorage.setItem('zhishi_nutrition_log', JSON.stringify(state.nutritionLog)); }
@@ -309,10 +339,12 @@
   }
   function mealOf(entry) {
     if (MEALS.includes(entry.meal)) return entry.meal;
-    const h = Number((entry.time || '12:00').slice(0, 2));
-    if (h < 10) return '早餐';
-    if (h < 15) return '午餐';
-    if (h < 21) return '晚餐';
+    // 兼容「9:05」这种一位数小时，切片取前两位会得到「9:」→ NaN → 全落到加餐
+    const h = parseInt(String(entry.time || '12:00').split(':')[0], 10);
+    const hour = Number.isFinite(h) ? h : 12;
+    if (hour < 10) return '早餐';
+    if (hour < 15) return '午餐';
+    if (hour < 21) return '晚餐';
     return '加餐';
   }
   function mealFromNow() {
@@ -328,10 +360,12 @@
   function calcTotals(entries) {
     return entries.reduce((t, e) => {
       const n = e.nutrition || {};
-      t.kcal += (n.kcal || 0) * e.servings;
-      t.protein += (n.protein || 0) * e.servings;
-      t.carb += (n.carb || 0) * e.servings;
-      t.fat += (n.fat || 0) * e.servings;
+      // servings 缺失或非法时按 1 份计，否则整天的合计会变成 NaN
+      const s = Number(e.servings) > 0 ? Number(e.servings) : 1;
+      t.kcal += (Number(n.kcal) || 0) * s;
+      t.protein += (Number(n.protein) || 0) * s;
+      t.carb += (Number(n.carb) || 0) * s;
+      t.fat += (Number(n.fat) || 0) * s;
       return t;
     }, { kcal: 0, protein: 0, carb: 0, fat: 0 });
   }
@@ -485,6 +519,22 @@
       : `共 ${tab.items.length} 种${overflow}`;
   }
 
+  // 图鉴的筛选按钮直接取自数据中真实出现的标签。
+  // 实验室的口味/目标选项刻意保持精简（四个），但数据里还有「咸鲜 / 甜口 / 酸辣 / 快手」，
+  // 若图鉴沿用同一份选项，这些菜只能靠「不限」翻页找到，等于没有入口。
+  function tagOptions(key) {
+    const count = new Map();
+    RECIPES.forEach(r => (r[key] || []).forEach(t => count.set(t, (count.get(t) || 0) + 1)));
+    const order = [...count.keys()].sort((a, b) => count.get(b) - count.get(a) || a.localeCompare(b, 'zh'));
+    return [{ id: 'any', label: '不限' }].concat(order.map(t => ({ id: t, label: t })));
+  }
+
+  // 图鉴四个筛选组各有一个「不限」，光看文字读屏分不清属于哪一组，
+  // 因此按钮补 aria-pressed 表示选中态，分组语境由容器的 aria-label 提供。
+  function filterBtn(filter, o, active) {
+    return `<button class="filter-btn${active ? ' active' : ''}" data-filter="${filter}" data-id="${esc(o.id)}" aria-pressed="${active ? 'true' : 'false'}">${esc(o.label)}</button>`;
+  }
+
   function initOptions() {
     renderQuickChips();
     $('tasteOptions').innerHTML = TASTE_OPTIONS.map(o =>
@@ -494,19 +544,17 @@
     $('statRecipes').textContent = RECIPES.length + '+';
     $('startStatRecipes').textContent = RECIPES.length + '+';
     $('startStatIngredients').textContent = COMMON_INGREDIENTS.length;
-    $('libraryTasteFilter').innerHTML = TASTE_OPTIONS.map(o =>
-      `<button class="filter-btn${o.id === state.libraryTaste ? ' active' : ''}" data-filter="taste" data-id="${o.id}">${o.label}</button>`).join('');
-    $('libraryGoalFilter').innerHTML = GOAL_OPTIONS.map(o =>
-      `<button class="filter-btn${o.id === state.libraryGoal ? ' active' : ''}" data-filter="goal" data-id="${o.id}">${o.label}</button>`).join('');
+    $('libraryTasteFilter').innerHTML = tagOptions('taste').map(o => filterBtn('taste', o, o.id === state.libraryTaste)).join('');
+    $('libraryGoalFilter').innerHTML = tagOptions('goals').map(o => filterBtn('goal', o, o.id === state.libraryGoal)).join('');
     $('libraryTimeFilter').innerHTML = [
       { id: 'any', label: '不限' }, { id: '15', label: '15 分钟内' },
       { id: '30', label: '30 分钟内' }, { id: '60', label: '60 分钟内' }
-    ].map(o => `<button class="filter-btn${o.id === state.libraryTime ? ' active' : ''}" data-filter="time" data-id="${o.id}">${o.label}</button>`).join('');
+    ].map(o => filterBtn('time', o, o.id === state.libraryTime)).join('');
     // 热量区间：减脂人群按 300/500 kcal 分档最直观
     $('libraryKcalFilter').innerHTML = [
       { id: 'any', label: '不限' }, { id: 'light', label: '300 kcal 以下' },
       { id: 'mid', label: '300–500 kcal' }, { id: 'high', label: '500 kcal 以上' }
-    ].map(o => `<button class="filter-btn${o.id === state.libraryKcal ? ' active' : ''}" data-filter="kcal" data-id="${o.id}">${o.label}</button>`).join('');
+    ].map(o => filterBtn('kcal', o, o.id === state.libraryKcal)).join('');
     renderAvoidOptions();
     renderPrefSummary();
     renderLibrary();
@@ -703,8 +751,11 @@
   }
   function renderVisibleResults() { renderRecipes($('recipeGrid'), getVisibleResults()); }
   function renderResultToolbar() {
-    document.querySelectorAll('#resultToolbar .filter-btn').forEach(b =>
-      b.classList.toggle('active', b.dataset.ready === state.resultReady));
+    document.querySelectorAll('#resultToolbar .filter-btn').forEach(b => {
+      const on = b.dataset.ready === state.resultReady;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
     const all = state.results;
     const missingOf = r => (r.missingIngredients || []).length;
     const scored = all.filter(r => typeof r.matchScore === 'number');
@@ -1611,10 +1662,16 @@
   const WEEK_SLOTS = ['早餐', '午餐', '晚餐'];
   const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 
+  // 一周计划的结构校验：除 7 天外，还要求每天都有 label/date 与三餐字段，
+  // 且每餐要么是菜谱 id 字符串、要么是 null，避免畸形备份把渲染打崩
+  function isValidWeekPlan(p) {
+    return Boolean(p) && Array.isArray(p.days) && p.days.length === 7 &&
+      p.days.every(d => d && typeof d.label === 'string' && typeof d.date === 'string' &&
+        d.meals && typeof d.meals === 'object' &&
+        ['早餐', '午餐', '晚餐'].every(slot => d.meals[slot] == null || typeof d.meals[slot] === 'string'));
+  }
   function loadWeekPlan() {
-    const valid = p => p && Array.isArray(p.days) && p.days.length === 7 &&
-      p.days.every(d => d && d.meals && typeof d.meals === 'object');
-    return safeParse('zhishi_week_plan', null, valid);
+    return safeParse('zhishi_week_plan', null, isValidWeekPlan);
   }
 
   function saveWeekPlan() {
@@ -1872,10 +1929,20 @@
 
     $('weekGrid').innerHTML = plan.days.map((day, i) => `
       <div class="week-day" style="animation-delay:${i * 35}ms">
-        <div class="week-day-head"><strong>${day.label}</strong><span>${day.date}</span></div>
+        <div class="week-day-head"><strong>${esc(day.label)}</strong><span>${esc(day.date)}</span></div>
         ${WEEK_SLOTS.map(slot => {
           const r = RECIPES.find(x => x.id === day.meals[slot]);
-          if (!r) return '';
+          if (!r) {
+            // 计划按食谱 id 持久化，知识库更新后旧 id 可能已下线。
+            // 这里明确告知并给出口子，避免这一餐凭空消失、用户以为程序出错。
+            if (!day.meals[slot]) return '';
+            return `<div class="week-meal week-meal--missing">
+              <div class="week-meal-emoji">🍽️</div>
+              <div class="week-meal-info"><strong>菜谱已更新</strong><small>当前版本已下线</small></div>
+              <span class="week-meal-tag">${slot}</span>
+              <button class="week-meal-btn" data-week-drop="${esc(slot)}" data-week-day="${i}" type="button" title="从计划中移除这一餐">移除</button>
+            </div>`;
+          }
           return `<div class="week-meal">
             <div class="week-meal-emoji">${esc(r.emoji)}</div>
             <div class="week-meal-info"><strong>${esc(r.name)}</strong><small>${r.nutrition.kcal} 千卡 · ${r.time} 分钟</small></div>
@@ -2115,7 +2182,7 @@
     zhishi_avoid: v => Array.isArray(v) && v.length <= 100 && v.every(x => typeof x === 'string'),
     zhishi_cook_log: v => Array.isArray(v) && v.length <= 2000 &&
       v.every(x => x && typeof x.id === 'string' && typeof x.name === 'string'),
-    zhishi_week_plan: v => v && Array.isArray(v.days) && v.days.length === 7,
+    zhishi_week_plan: v => isValidWeekPlan(v),
     zhishi_week_config: v => v && typeof v === 'object' && !Array.isArray(v) &&
       Array.isArray(v.ingredients) && v.ingredients.length <= 20 &&
       v.ingredients.every(x => typeof x === 'string') &&
@@ -2358,6 +2425,17 @@
       showToast('已清空本周计划');
     });
     $('weekGrid').addEventListener('click', e => {
+      const drop = e.target.closest('[data-week-drop]');
+      if (drop) {
+        const day = state.weekPlan && state.weekPlan.days[Number(drop.dataset.weekDay)];
+        if (day) {
+          day.meals[drop.dataset.weekDrop] = null;
+          saveWeekPlan();
+          renderWeekPlan();
+          showToast('已移除这一餐，可点「重新生成」换一版菜单');
+        }
+        return;
+      }
       const btn = e.target.closest('[data-week-recipe]');
       if (btn) openModal(btn.dataset.weekRecipe);
     });
@@ -2411,7 +2489,11 @@
         if (!btn) return;
         const key = 'library' + btn.dataset.filter.charAt(0).toUpperCase() + btn.dataset.filter.slice(1);
         state[key] = btn.dataset.id;
-        $(id).querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        $(id).querySelectorAll('.filter-btn').forEach(b => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
         state.libraryLimit = 12;
         renderLibrary();
       });

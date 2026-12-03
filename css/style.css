@@ -1167,6 +1167,10 @@ button.cook-tag.time:hover { background: #d6f2e5; transform: translateY(-1px); }
   border-radius: 999px; padding: 2px 8px; flex: none;
 }
 .week-meal-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+/* 食谱已下线时留下的占位：虚线框 + 弱化配色，一眼看出是「待处理」而不是加载失败 */
+.week-meal--missing .week-meal-emoji { background: transparent; border: 1px dashed var(--line); filter: grayscale(1); opacity: .7; }
+.week-meal--missing .week-meal-info strong { color: var(--ink-soft); }
+.week-meal--missing .week-meal-btn { color: var(--ink-soft); }
 .week-shopping-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
 .shopping-group h4 { font-size: 13px; margin-bottom: 10px; color: var(--ink-soft); }
 .shopping-group-items { display: flex; flex-wrap: wrap; gap: 8px; }

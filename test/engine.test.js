@@ -48,14 +48,41 @@ test('推荐结果带有五维评分分解，供可解释性展示', () => {
   });
 });
 
-test('清淡 + 减脂偏好的平均热量不高于不限偏好', () => {
+test('清淡 + 减脂偏好应显著提升标签命中率，并拉低整体热量', () => {
+  // 只拿「鸡肉 + 西兰花」一组做平均热量对比会失真：这类组合的候选池本来就几乎全是
+  // 清淡菜（基准前 6 条里 4 条已带标签），基准值已被压到底，没有下降空间。
+  // 口味与目标合计权重 0.35，是加权而非硬过滤，命中率不可能恒为 100%，
+  // 因此多组取样，分别考察「相对命中率提升」与「样本整体平均热量」。
+  const sets = [
+    ['鸡肉', '西兰花'],
+    ['鸡蛋', '西红柿', '米饭'],
+    ['豆腐', '青菜', '香菇'],
+    ['猪肉', '白菜', '胡萝卜', '香菇']
+  ];
+  const LIMIT = 12;
   const prefsBase = { taste: 'any', goal: 'any', maxTime: 90 };
   const prefsLight = { taste: '清淡', goal: '减脂', maxTime: 90 };
-  const base = d.RecipeEngine.recommend(['鸡肉', '西兰花'], prefsBase);
-  const light = d.RecipeEngine.recommend(['鸡肉', '西兰花'], prefsLight);
+  const tagged = r => r.taste.includes('清淡') || r.goals.includes('减脂');
   const avg = arr => arr.reduce((s, r) => s + r.nutrition.kcal, 0) / arr.length;
-  assert.ok(base.length && light.length);
-  assert.ok(avg(light) <= avg(base), '清淡减脂推荐的平均热量应更低');
+
+  let baseAll = [], lightAll = [];
+  sets.forEach(ings => {
+    const name = ings.join('+');
+    const base = d.RecipeEngine.recommend(ings, prefsBase, LIMIT);
+    const light = d.RecipeEngine.recommend(ings, prefsLight, LIMIT);
+    assert.ok(light.length, `「${name}」在清淡减脂偏好下不应返回空结果`);
+
+    const baseHits = base.filter(tagged).length / base.length;
+    const lightHits = light.filter(tagged).length / light.length;
+    assert.ok(lightHits > baseHits, `「${name}」清淡减脂命中率应提升：${lightHits.toFixed(2)} vs ${baseHits.toFixed(2)}`);
+
+    baseAll = baseAll.concat(base);
+    lightAll = lightAll.concat(light);
+  });
+
+  const lightRate = lightAll.filter(tagged).length / lightAll.length;
+  assert.ok(lightRate >= 0.9, `清淡减脂结果的整体命中率应不低于 90%，实际 ${(lightRate * 100).toFixed(1)}%`);
+  assert.ok(avg(lightAll) < avg(baseAll), `清淡减脂结果整体热量应更低：${avg(lightAll).toFixed(0)} vs ${avg(baseAll).toFixed(0)}`);
 });
 
 test('冷门食材组合可触发创意菜兜底', () => {
@@ -63,6 +90,77 @@ test('冷门食材组合可触发创意菜兜底', () => {
   assert.ok(results.length >= 1, '应有兜底结果');
   assert.ok(results.some(r => r.isCreative), '应包含创意菜');
   assert.ok(results.some(r => r.nutrition.kcal > 0), '创意菜应有营养估算');
+});
+
+test('创意菜在缺少 maxTime 时仍给出有效耗时', () => {
+  // 曾出现 Math.min(undefined, 20) → NaN，卡片显示「NaN 分钟」
+  const results = d.RecipeEngine.recommend(['柿子'], { taste: 'any', goal: 'any' }, 3);
+  const creative = results.find(r => r.isCreative);
+  assert.ok(creative, '冷门食材应触发创意菜');
+  assert.ok(Number.isFinite(creative.time) && creative.time >= 10, `耗时异常：${creative.time}`);
+  assert.ok(Number.isFinite(creative.nutrition.kcal) && creative.nutrition.kcal > 0);
+});
+
+test('候选充足时限制同一主料的重复度', () => {
+  // 蒜蓉莴笋 / 清炒莴笋 / 凉拌莴笋 这类变体不应占满整屏。
+  // 主料以菜名为准（莴笋炒蛋的主料是莴笋，而不是配料表里排第一的鸡蛋）。
+  const primaryOf = r => {
+    const list = r.ingredients || [];
+    const hit = list.find(i => i && i.name && r.name.includes(i.name));
+    return d.normalizeIngredient(hit ? hit.name : (list[0] || {}).name);
+  };
+  const cases = [
+    ['鸡蛋', '西红柿', '土豆', '鸡肉'],
+    ['鸡蛋', '西红柿', '米饭'],
+    ['猪肉', '白菜', '胡萝卜', '香菇']
+  ];
+  cases.forEach(ings => {
+    const results = d.RecipeEngine.recommend(ings, { taste: 'any', goal: 'any', maxTime: 60 }, 12);
+    assert.ok(results.length >= 10, `「${ings.join('+')}」候选充足，实际只返回 ${results.length} 条`);
+    const perPrimary = new Map();
+    results.forEach(r => {
+      const key = primaryOf(r);
+      perPrimary.set(key, (perPrimary.get(key) || 0) + 1);
+    });
+    [...perPrimary.entries()].forEach(([k, n]) => {
+      assert.ok(n <= 2, `「${ings.join('+')}」主料「${k}」出现 ${n} 次，超过 2 道上限`);
+    });
+  });
+});
+
+test('候选不足时宁可重复主料，也不返回用户没有的食材', () => {
+  // 单食材「莴笋」全库只有 7 道，去重后凑不满 6 条，此时应回退到同主料候选，
+  // 而不是拿别的东西凑数——用户手上只有莴笋。
+  const results = d.RecipeEngine.recommend(['莴笋'], { taste: 'any', goal: 'any', maxTime: 30 }, 6);
+  assert.ok(results.length >= 3, '应能给出多条结果');
+  results.forEach(r => {
+    const names = r.ingredients.map(i => d.normalizeIngredient(i.name));
+    assert.ok(names.includes('莴笋'), `结果「${r.name}」不含莴笋`);
+  });
+});
+
+test('同主料去重要认菜名里的别名：番茄炒蛋算西红柿而非鸡蛋', () => {
+  // 番茄炒蛋的菜名写「番茄」、配料表写「西红柿」；若只按配料表首项判定，
+  // 它会和番茄鸡蛋盖饭（首项是米饭）算成两种主料，去重形同虚设。
+  // 这里在候选充足的上限下校验：同一主料（含别名归一）最多 2 道。
+  const A = d.INGREDIENT_ALIASES;
+  const keyOf = r => {
+    for (const i of r.ingredients) {
+      if (r.name.includes(i.name)) return d.normalizeIngredient(i.name);
+    }
+    for (const i of r.ingredients) {
+      const n = d.normalizeIngredient(i.name);
+      for (const alias of Object.keys(A)) {
+        if (alias.length >= 2 && r.name.includes(alias) && d.normalizeIngredient(alias) === n) return n;
+      }
+    }
+    return d.normalizeIngredient(r.ingredients[0].name);
+  };
+  const results = d.RecipeEngine.recommend(['鸡蛋', '西红柿', '鸡肉'], { taste: 'any', goal: 'any', maxTime: 60 }, 12);
+  assert.ok(results.length >= 10, `候选应充足，实际 ${results.length} 条`);
+  const per = new Map();
+  results.forEach(r => per.set(keyOf(r), (per.get(keyOf(r)) || 0) + 1));
+  [...per.entries()].forEach(([k, n]) => assert.ok(n <= 2, `主料「${k}」出现 ${n} 次`));
 });
 
 test('评分权重之和为 1', () => {

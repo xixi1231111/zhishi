@@ -23,6 +23,7 @@ const EXPORT_SCRIPT = `
     COMMON_INGREDIENTS: typeof COMMON_INGREDIENTS !== 'undefined' ? COMMON_INGREDIENTS : undefined,
     INGREDIENT_CATEGORIES: typeof INGREDIENT_CATEGORIES !== 'undefined' ? INGREDIENT_CATEGORIES : undefined,
     INGREDIENT_ALIASES: typeof INGREDIENT_ALIASES !== 'undefined' ? INGREDIENT_ALIASES : undefined,
+    INGREDIENT_SUBSTITUTES: typeof INGREDIENT_SUBSTITUTES !== 'undefined' ? INGREDIENT_SUBSTITUTES : undefined,
     NUTRITION_DB: typeof NUTRITION_DB !== 'undefined' ? NUTRITION_DB : undefined,
     TASTE_OPTIONS: typeof TASTE_OPTIONS !== 'undefined' ? TASTE_OPTIONS : undefined,
     GOAL_OPTIONS: typeof GOAL_OPTIONS !== 'undefined' ? GOAL_OPTIONS : undefined,

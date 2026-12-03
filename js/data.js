@@ -67,7 +67,7 @@ const INGREDIENT_ALIASES = {
   '紫菜': '紫菜', '银耳': '银耳', '杏鲍菇': '杏鲍菇',
   '松花蛋': '皮蛋', '变蛋': '皮蛋', '皮蛋': '皮蛋',
   '火腿': '火腿', '香菜': '香菜', '芫荽': '香菜',
-  '芝麻': '芝麻', '红枣': '红枣', '蜂蜜': '蜂蜜', '秋葵': '秋葵',
+  '芝麻': '芝麻', '芝麻酱': '芝麻酱', '麻酱': '芝麻酱', '红枣': '红枣', '蜂蜜': '蜂蜜', '秋葵': '秋葵',
   '芦笋': '芦笋', '莴笋': '莴笋', '豌豆': '豌豆', '芋头': '芋头',
   '米线': '米线', '米粉': '米粉', '河粉': '河粉', '年糕': '年糕',
   '米粉丝': '米粉', '乾米粉': '米粉', '沙河粉': '河粉', '粉皮': '河粉',
@@ -337,7 +337,7 @@ const INGREDIENT_CATEGORIES = [
   },
   {
     name: '调味配菜', icon: '🧄',
-    items: ['大蒜', '葱', '姜', '干辣椒', '香菜', '蜂蜜', '虾皮', '榨菜', '酸菜', '泡菜', '豆豉', '腐乳']
+    items: ['大蒜', '葱', '姜', '干辣椒', '香菜', '蜂蜜', '芝麻酱', '虾皮', '榨菜', '酸菜', '泡菜', '豆豉', '腐乳']
   }
 ];
 
@@ -786,8 +786,8 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
     "ingredients": [
       {
-        "name": "鱼肉",
-        "amount": "1条"
+        "name": "鲈鱼",
+        "amount": "400g"
       },
       {
         "name": "葱",
@@ -816,10 +816,10 @@ const RECIPES = [
     "time": 20,
     "difficulty": "中等",
     "nutrition": {
-      "kcal": 210,
-      "protein": 36,
-      "carb": 2,
-      "fat": 6
+      "kcal": 486,
+      "protein": 77,
+      "carb": 4,
+      "fat": 18
     },
     "steps": [
       "鱼身两侧划刀，铺姜片葱段，水开后上锅蒸 8 分钟。",
@@ -1272,8 +1272,8 @@ const RECIPES = [
         "amount": "300g"
       },
       {
-        "name": "米饭",
-        "amount": "1碗"
+        "name": "小米",
+        "amount": "80g"
       }
     ],
     "staples": [
@@ -1294,15 +1294,15 @@ const RECIPES = [
     "time": 30,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 195,
-      "protein": 4,
-      "carb": 42,
-      "fat": 2
+      "kcal": 181,
+      "protein": 5,
+      "carb": 38,
+      "fat": 1
     },
     "steps": [
-      "南瓜去皮切小块。",
-      "锅中加水烧开，下米饭和南瓜。",
-      "小火熬 20 分钟至南瓜软烂、粥体浓稠。"
+      "南瓜去皮切小块，小米淘洗一遍。",
+      "锅中加水烧开，下小米煮 10 分钟至米粒开花。",
+      "放南瓜块转小火熬 20 分钟，煮到南瓜软烂、粥体浓稠即可。"
     ],
     "tip": "南瓜本身有甜味，无需额外加糖。"
   },
@@ -1418,8 +1418,8 @@ const RECIPES = [
         "amount": "150g"
       },
       {
-        "name": "胡萝卜",
-        "amount": "半根"
+        "name": "山药",
+        "amount": "200g"
       },
       {
         "name": "大蒜",
@@ -1444,15 +1444,15 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 142,
-      "protein": 4,
-      "carb": 24,
-      "fat": 4
+      "kcal": 276,
+      "protein": 6,
+      "carb": 36,
+      "fat": 12
     },
     "steps": [
-      "木耳泡发洗净，山药切片泡水防氧化。",
-      "蒜片爆香，下木耳和胡萝卜翻炒。",
-      "加山药片大火快炒，蚝油调味。"
+      "木耳泡发洗净撕小朵，山药去皮切片泡在清水里防氧化。",
+      "蒜片爆香，先下木耳翻炒 1 分钟。",
+      "下山药片大火快炒 2 分钟，蚝油调味，断生就出锅（久炒会糊）。"
     ],
     "tip": "山药切片后泡盐水可防止变黑。"
   },
@@ -1762,7 +1762,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#f7e7ee,#e9cbd9)",
     "ingredients": [
       {
-        "name": "白菜",
+        "name": "油菜",
         "amount": "300g"
       },
       {
@@ -1792,10 +1792,10 @@ const RECIPES = [
     "time": 12,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 108,
-      "protein": 5,
-      "carb": 14,
-      "fat": 4
+      "kcal": 212,
+      "protein": 8,
+      "carb": 18,
+      "fat": 12
     },
     "steps": [
       "青菜洗净切段，香菇切片。",
@@ -2148,7 +2148,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
     "ingredients": [
       {
-        "name": "豆角",
+        "name": "四季豆",
         "amount": "300g"
       },
       {
@@ -2174,10 +2174,10 @@ const RECIPES = [
     "time": 12,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 112,
-      "protein": 4,
-      "carb": 16,
-      "fat": 4
+      "kcal": 244,
+      "protein": 7,
+      "carb": 27,
+      "fat": 12
     },
     "steps": [
       "豆角去筋切段，沸水焯 2 分钟。",
@@ -3632,9 +3632,9 @@ const RECIPES = [
     "time": 3,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 95,
-      "protein": 0,
-      "carb": 25,
+      "kcal": 140,
+      "protein": 1,
+      "carb": 34,
       "fat": 0
     },
     "steps": [
@@ -3800,7 +3800,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
     "ingredients": [
       {
-        "name": "白菜",
+        "name": "娃娃菜",
         "amount": "1颗"
       },
       {
@@ -3830,10 +3830,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 225,
-      "protein": 5,
-      "carb": 42,
-      "fat": 4
+      "kcal": 380,
+      "protein": 4,
+      "carb": 64,
+      "fat": 12
     },
     "steps": [
       "粉丝泡软铺盘底，娃娃菜切条摆上。",
@@ -4812,7 +4812,7 @@ const RECIPES = [
         "amount": "120g"
       },
       {
-        "name": "白菜",
+        "name": "油菜",
         "amount": "150g"
       },
       {
@@ -4841,10 +4841,10 @@ const RECIPES = [
     "time": 18,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 465,
-      "protein": 20,
-      "carb": 68,
-      "fat": 13
+      "kcal": 542,
+      "protein": 21,
+      "carb": 83,
+      "fat": 14
     },
     "steps": [
       "米粉温水泡软，肉丝加生抽淀粉腌 10 分钟。",
@@ -5085,7 +5085,7 @@ const RECIPES = [
         "amount": "200g"
       },
       {
-        "name": "白菜",
+        "name": "油菜",
         "amount": "200g"
       },
       {
@@ -5114,10 +5114,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 385,
-      "protein": 8,
-      "carb": 82,
-      "fat": 3
+      "kcal": 770,
+      "protein": 15,
+      "carb": 155,
+      "fat": 10
     },
     "steps": [
       "年糕切片，白菜切段，香菇切片。",
@@ -10240,6 +10240,10 @@ const RECIPES = [
       {
         "name": "大蒜",
         "amount": "2瓣"
+      },
+      {
+        "name": "芝麻酱",
+        "amount": "20g"
       }
     ],
     "staples": [],
@@ -10254,10 +10258,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 444,
-      "protein": 14,
-      "carb": 76,
-      "fat": 10
+      "kcal": 546,
+      "protein": 17,
+      "carb": 79,
+      "fat": 18
     },
     "steps": [
       "面条煮熟过凉水，沥干。",
@@ -10283,6 +10287,10 @@ const RECIPES = [
       {
         "name": "大蒜",
         "amount": "2瓣"
+      },
+      {
+        "name": "鸡肉",
+        "amount": "100g"
       }
     ],
     "staples": [],
@@ -10297,10 +10305,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 444,
-      "protein": 14,
+      "kcal": 573,
+      "protein": 38,
       "carb": 76,
-      "fat": 10
+      "fat": 13
     },
     "steps": [
       "面条煮熟过凉水，沥干。",
@@ -10326,6 +10334,10 @@ const RECIPES = [
       {
         "name": "大蒜",
         "amount": "2瓣"
+      },
+      {
+        "name": "虾",
+        "amount": "120g"
       }
     ],
     "staples": [],
@@ -10340,8 +10352,8 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 444,
-      "protein": 14,
+      "kcal": 566,
+      "protein": 43,
       "carb": 76,
       "fat": 10
     },
@@ -10369,6 +10381,10 @@ const RECIPES = [
       {
         "name": "大蒜",
         "amount": "2瓣"
+      },
+      {
+        "name": "干辣椒",
+        "amount": "3个"
       }
     ],
     "staples": [],
@@ -10383,10 +10399,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 444,
-      "protein": 14,
-      "carb": 76,
-      "fat": 10
+      "kcal": 493,
+      "protein": 15,
+      "carb": 79,
+      "fat": 13
     },
     "steps": [
       "面条煮熟过凉水，沥干。",
@@ -10412,6 +10428,10 @@ const RECIPES = [
       {
         "name": "大蒜",
         "amount": "2瓣"
+      },
+      {
+        "name": "西红柿",
+        "amount": "1个"
       }
     ],
     "staples": [],
@@ -10426,10 +10446,10 @@ const RECIPES = [
     "time": 15,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 444,
-      "protein": 14,
-      "carb": 76,
-      "fat": 10
+      "kcal": 469,
+      "protein": 15,
+      "carb": 82,
+      "fat": 9
     },
     "steps": [
       "面条煮熟过凉水，沥干。",
@@ -10449,7 +10469,7 @@ const RECIPES = [
         "amount": "250g"
       },
       {
-        "name": "白菜",
+        "name": "油菜",
         "amount": "150g"
       },
       {
@@ -10469,10 +10489,10 @@ const RECIPES = [
     "time": 20,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 445,
-      "protein": 14,
-      "carb": 76,
-      "fat": 10
+      "kcal": 471,
+      "protein": 16,
+      "carb": 77,
+      "fat": 11
     },
     "steps": [
       "青菜处理好，煮成汤底。",
@@ -12879,49 +12899,6 @@ const RECIPES = [
     "tip": "两种食材分别炒制，口感层次更好。"
   },
   {
-    "id": "r287",
-    "name": "木耳炒猪肉",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
-    "ingredients": [
-      {
-        "name": "木耳",
-        "amount": "220g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 520,
-      "protein": 39,
-      "carb": 16,
-      "fat": 32
-    },
-    "steps": [
-      "猪肉处理成适口大小，木耳切好。",
-      "热油下猪肉炒至变色盛出。",
-      "下木耳炒熟，倒回猪肉调味翻匀。"
-    ],
-    "tip": "两种食材分别炒制，口感层次更好。"
-  },
-  {
     "id": "r288",
     "name": "菜花炒虾",
     "emoji": "🥦",
@@ -13090,49 +13067,6 @@ const RECIPES = [
       "鸡蛋处理成适口大小，丝瓜切好。",
       "热油下鸡蛋炒至变色盛出。",
       "下丝瓜炒熟，倒回鸡蛋调味翻匀。"
-    ],
-    "tip": "两种食材分别炒制，口感层次更好。"
-  },
-  {
-    "id": "r292",
-    "name": "苦瓜炒猪肉",
-    "emoji": "🥒",
-    "cover": "linear-gradient(135deg,#eef0fa,#d6dcf4)",
-    "ingredients": [
-      {
-        "name": "苦瓜",
-        "amount": "220g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 502,
-      "protein": 39,
-      "carb": 12,
-      "fat": 32
-    },
-    "steps": [
-      "猪肉处理成适口大小，苦瓜切好。",
-      "热油下猪肉炒至变色盛出。",
-      "下苦瓜炒熟，倒回猪肉调味翻匀。"
     ],
     "tip": "两种食材分别炒制，口感层次更好。"
   },
@@ -13817,7 +13751,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
     "ingredients": [
       {
-        "name": "白菜",
+        "name": "娃娃菜",
         "amount": "300g"
       },
       {
@@ -13839,56 +13773,14 @@ const RECIPES = [
     "time": 28,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 209,
-      "protein": 11,
-      "carb": 14,
-      "fat": 12
+      "kcal": 241,
+      "protein": 10,
+      "carb": 12,
+      "fat": 17
     },
     "steps": [
       "白菜切好，香菇处理成适口大小。",
       "热锅下油，先炒白菜至变色，再加入香菇翻炒均匀。",
-      "加少许盐、生抽调味，大火收汁后出锅。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r310",
-    "name": "香辣干煸豆角",
-    "emoji": "🫛",
-    "cover": "linear-gradient(135deg,#fbe9e7,#f0ccc6)",
-    "ingredients": [
-      {
-        "name": "豆角",
-        "amount": "250g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "80g"
-      },
-      {
-        "name": "干辣椒",
-        "amount": "3个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "香辣"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 22,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 394,
-      "protein": 22,
-      "carb": 18,
-      "fat": 26
-    },
-    "steps": [
-      "豆角切好，猪肉处理成适口大小。",
-      "热锅下油，先炒豆角至变色，再加入猪肉翻炒均匀。",
       "加少许盐、生抽调味，大火收汁后出锅。"
     ],
     "tip": "食材沥干再下锅，炒出来更香也不易出水。"
@@ -13954,7 +13846,16 @@ const RECIPES = [
         "amount": "3瓣"
       }
     ],
-    "staples": [],
+    "staples": [
+      {
+        "name": "白醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "白糖",
+        "amount": "1小勺"
+      }
+    ],
     "taste": [
       "家常"
     ],
@@ -13964,15 +13865,16 @@ const RECIPES = [
     "time": 25,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 463,
-      "protein": 15,
-      "carb": 72,
-      "fat": 9
+      "kcal": 376,
+      "protein": 7,
+      "carb": 60,
+      "fat": 12
     },
     "steps": [
-      "土豆提前处理干净，干辣椒切片备用。",
-      "锅中少油爆香，下土豆煎炒至表面微焦。",
-      "倒入干辣椒，调味后快速翻匀即可。"
+      "土豆切细丝，清水冲两遍洗掉表面淀粉，泡 5 分钟后沥干。",
+      "热油爆香干辣椒段和蒜片，火别大，辣椒发黑就苦了。",
+      "倒入土豆丝大火快炒 1 分钟，沿锅边淋白醋，加盐和糖翻匀。",
+      "土豆丝变透明、还带一点脆就立刻出锅，炒久会发面。"
     ],
     "tip": "食材沥干再下锅，炒出来更香也不易出水。"
   },
@@ -14453,7 +14355,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -14572,7 +14473,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -14582,10 +14482,10 @@ const RECIPES = [
     "time": 41,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 323,
-      "protein": 6,
-      "carb": 85,
-      "fat": 1
+      "kcal": 104,
+      "protein": 2,
+      "carb": 24,
+      "fat": 0
     },
     "steps": [
       "银耳处理干净，红枣切块。",
@@ -14657,7 +14557,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -14782,7 +14681,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -14867,7 +14765,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -15516,7 +15413,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
     "ingredients": [
       {
-        "name": "全麦面包",
+        "name": "吐司",
         "amount": "2片"
       },
       {
@@ -15541,10 +15438,10 @@ const RECIPES = [
     "time": 26,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 291,
-      "protein": 11,
-      "carb": 17,
-      "fat": 20
+      "kcal": 468,
+      "protein": 14,
+      "carb": 40,
+      "fat": 28
     },
     "steps": [
       "全麦面包准备好，牛油果切丁备用。",
@@ -15560,7 +15457,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
     "ingredients": [
       {
-        "name": "全麦面包",
+        "name": "吐司",
         "amount": "2片"
       },
       {
@@ -15584,9 +15481,9 @@ const RECIPES = [
     "time": 29,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 474,
-      "protein": 20,
-      "carb": 29,
+      "kcal": 578,
+      "protein": 22,
+      "carb": 46,
       "fat": 34
     },
     "steps": [
@@ -15682,7 +15579,7 @@ const RECIPES = [
   },
   {
     "id": "r354",
-    "name": "番茄鸡蛋面",
+    "name": "番茄鸡蛋炒面",
     "emoji": "🍜",
     "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
     "ingredients": [
@@ -16108,7 +16005,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
     "ingredients": [
       {
-        "name": "全麦面包",
+        "name": "吐司",
         "amount": "2片"
       },
       {
@@ -16131,9 +16028,9 @@ const RECIPES = [
     "time": 16,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 336,
-      "protein": 12,
-      "carb": 24,
+      "kcal": 495,
+      "protein": 14,
+      "carb": 58,
       "fat": 23
     },
     "steps": [
@@ -16275,7 +16172,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -16318,7 +16214,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -16361,7 +16256,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -16385,7 +16279,7 @@ const RECIPES = [
   },
   {
     "id": "r371",
-    "name": "银耳雪梨羹",
+    "name": "银耳雪梨糊",
     "emoji": "🍮",
     "cover": "linear-gradient(135deg,#f5e6ef,#e5c8dc)",
     "ingredients": [
@@ -16404,7 +16298,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -16414,15 +16307,15 @@ const RECIPES = [
     "time": 14,
     "difficulty": "简单",
     "nutrition": {
-      "kcal": 319,
-      "protein": 5,
-      "carb": 84,
-      "fat": 1
+      "kcal": 120,
+      "protein": 2,
+      "carb": 28,
+      "fat": 0
     },
     "steps": [
-      "银耳洗净切块，梨准备好。",
-      "将银耳与梨放入料理机或锅中。",
-      "搅打或小火煮至细腻浓稠，按口味加少许蜂蜜即可。"
+      "银耳提前泡发，剪掉黄色根部，撕成小朵。",
+      "银耳、梨块、红枣一起放入破壁机或小锅。",
+      "加水没过食材，搅打成糊或小火煮 20 分钟至浓稠，放温后加蜂蜜调味。"
     ],
     "tip": "冷藏后风味更佳，糖尿病人群注意控制糖量。"
   },
@@ -16528,7 +16421,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -16567,7 +16459,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -16644,7 +16535,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -16729,7 +16619,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -17227,7 +17116,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -17397,7 +17285,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -17528,7 +17415,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -17571,7 +17457,6 @@ const RECIPES = [
     ],
     "staples": [],
     "taste": [
-      "清淡",
       "清淡"
     ],
     "goals": [
@@ -17663,7 +17548,7 @@ const RECIPES = [
     ingredients:[{name:'藜麦',amount:'50g'},{name:'鸡肉',amount:'120g'},{name:'生菜',amount:'100g'},{name:'西红柿',amount:'1个'}],
     staples:[{name:'橄榄油',amount:'1勺'},{name:'黑胡椒',amount:'少许'}],
     taste:['清淡','咸鲜'], goals:['减脂','增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:378,protein:34,carb:38,fat:9},
+    nutrition:{kcal:492,protein:37,carb:35,fat:23},
     steps:['藜麦冲洗后加水煮 12 分钟，看到白色小尾巴就熟了，沥干放凉。','鸡肉切条用少许盐和黑胡椒腌 5 分钟，平底锅煎熟。','生菜撕块、西红柿切角，与藜麦鸡肉拌在一起，淋橄榄油。'],
     tip:'藜麦煮前一定要搓洗，表面的皂苷会发苦。' },
   { id:'r405', name:'番茄肉酱意面', emoji:'🍝', cover:'linear-gradient(135deg,#fbe6de,#f0c4b3)',
@@ -17738,9 +17623,9 @@ const RECIPES = [
     tip:'煸出鸭油是这道菜不腥的关键，别急着加水。' },
   { id:'r415', name:'蒜蓉粉丝扇贝', emoji:'🐚', cover:'linear-gradient(135deg,#e8eff2,#c6d8de)',
     ingredients:[{name:'扇贝',amount:'6只'},{name:'粉丝',amount:'1把'},{name:'大蒜',amount:'1头'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'食用油',amount:'2勺'}],
+    staples:[{name:'生抽',amount:'1勺'},{name:'食用油',amount:'1勺'}],
     taste:['咸鲜','清淡'], goals:['增肌','减脂'], time:20, difficulty:'简单',
-    nutrition:{kcal:278,protein:22,carb:26,fat:8},
+    nutrition:{kcal:452,protein:15,carb:62,fat:16},
     steps:['粉丝温水泡软，剪短后卷成小团铺在扇贝壳上。','蒜末一半用油小火炒香，与另一半生蒜末、生抽拌成蒜蓉酱。','扇贝肉放上去，铺一勺蒜蓉酱，水开后大火蒸 6 分钟。'],
     tip:'一半生蒜一半熟蒜，香气有层次，全炒熟反而寡淡。' },
   { id:'r416', name:'鲈鱼豆腐煲', emoji:'🐟', cover:'linear-gradient(135deg,#e9f1f4,#c8dbe2)',
@@ -17794,9 +17679,9 @@ const RECIPES = [
     tip:'先焯根部再焯叶，成熟度才一致。' },
   { id:'r423', name:'蒜蓉娃娃菜', emoji:'🥬', cover:'linear-gradient(135deg,#f1f5e6,#d9e4c0)',
     ingredients:[{name:'娃娃菜',amount:'2棵'},{name:'大蒜',amount:'1头'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'食用油',amount:'2勺'}],
+    staples:[{name:'生抽',amount:'1勺'},{name:'食用油',amount:'1勺'}],
     taste:['清淡','咸鲜'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:124,protein:4,carb:12,fat:7},
+    nutrition:{kcal:235,protein:5,carb:20,fat:15},
     steps:['娃娃菜纵向切成四瓣，摆在盘中。','蒜末一半小火炒香，与生蒜末、生抽拌在一起铺在菜上。','水开后大火蒸 8 分钟，出锅淋一勺热油。'],
     tip:'蒸出来的菜汁是甜的，别倒掉，拌饭很好吃。' },
   { id:'r424', name:'手撕包菜', emoji:'🌶', cover:'linear-gradient(135deg,#eef3e0,#d3e2bb)',
@@ -17810,21 +17695,21 @@ const RECIPES = [
     ingredients:[{name:'紫甘蓝',amount:'200g'},{name:'苹果',amount:'1个'},{name:'柠檬',amount:'半个'}],
     staples:[{name:'橄榄油',amount:'1勺'},{name:'蜂蜜',amount:'1小勺'}],
     taste:['清淡','甜口'], goals:['减脂','素食'], time:8, difficulty:'简单',
-    nutrition:{kcal:136,protein:2,carb:24,fat:4},
+    nutrition:{kcal:331,protein:3,carb:46,fat:15},
     steps:['紫甘蓝切细丝，用少许盐抓匀腌 5 分钟，挤掉多余水分。','苹果去核切细条，泡一下柠檬水防氧化。','挤柠檬汁，加橄榄油和蜂蜜拌匀，冷藏 10 分钟风味更好。'],
     tip:'紫甘蓝遇酸会更紫，遇碱会发蓝，加柠檬汁颜色更好看。' },
   { id:'r426', name:'蒜蓉空心菜', emoji:'🥬', cover:'linear-gradient(135deg,#e9f4e2,#c9e0bd)',
     ingredients:[{name:'空心菜',amount:'300g'},{name:'大蒜',amount:'4瓣'}],
     staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
     taste:['清淡','咸鲜'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:96,protein:7,carb:8,fat:5},
+    nutrition:{kcal:235,protein:10,carb:15,fat:15},
     steps:['空心菜摘成段，梗和叶分开放。','热锅下油爆香蒜末，先下梗炒 30 秒。','再下叶子大火翻炒 30 秒，加盐出锅。'],
     tip:'梗叶分开下锅，叶子才不会炒烂。' },
   { id:'r427', name:'茼蒿炒鸡蛋', emoji:'🍳', cover:'linear-gradient(135deg,#f0f4e2,#d6e2bc)',
     ingredients:[{name:'茼蒿',amount:'200g'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'2勺'}],
+    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
     taste:['家常','清淡'], goals:['素食','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:214,protein:14,carb:8,fat:15},
+    nutrition:{kcal:389,protein:24,carb:8,fat:29},
     steps:['鸡蛋加少许盐打散，热锅炒到半凝固盛出。','同锅下茼蒿大火炒 1 分钟至变软。','倒回鸡蛋翻匀，调盐出锅。'],
     tip:'茼蒿有独特香气，不用加蒜和酱油抢味。' },
   { id:'r428', name:'西葫芦炒蛋', emoji:'🍳', cover:'linear-gradient(135deg,#eef4e4,#d2e2be)',
@@ -17850,9 +17735,9 @@ const RECIPES = [
     tip:'腊肠本身很咸，盐最后尝过再加。' },
   { id:'r431', name:'干煸四季豆', emoji:'🌶', cover:'linear-gradient(135deg,#f2f0dc,#ddd8b2)',
     ingredients:[{name:'四季豆',amount:'300g'},{name:'干辣椒',amount:'6个'}],
-    staples:[{name:'大蒜',amount:'4瓣'},{name:'生抽',amount:'1勺'},{name:'食用油',amount:'3勺'}],
+    staples:[{name:'大蒜',amount:'4瓣'},{name:'生抽',amount:'1勺'},{name:'食用油',amount:'2勺'}],
     taste:['香辣','家常'], goals:['素食'], time:20, difficulty:'中等',
-    nutrition:{kcal:196,protein:7,carb:16,fat:12},
+    nutrition:{kcal:434,protein:8,carb:33,fat:30},
     steps:['四季豆撕筋掰段，洗净后彻底擦干。','中火少油慢煸 6–8 分钟，煸到表皮起皱发白，盛出。','底油炒香蒜末和干辣椒，倒回四季豆，淋生抽翻炒均匀。'],
     tip:'四季豆必须彻底炒熟，半生的皂苷会引起不适，表皮起皱才算到位。' },
   { id:'r432', name:'扁豆焖面', emoji:'🍜', cover:'linear-gradient(135deg,#f4ede0,#dfd0b4)',
@@ -17866,7 +17751,7 @@ const RECIPES = [
     ingredients:[{name:'竹笋',amount:'300g'},{name:'葱',amount:'1根'}],
     staples:[{name:'生抽',amount:'2勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'2勺'}],
     taste:['咸鲜','家常'], goals:['素食'], time:20, difficulty:'简单',
-    nutrition:{kcal:152,protein:8,carb:14,fat:8},
+    nutrition:{kcal:366,protein:9,carb:15,fat:30},
     steps:['竹笋切滚刀块，冷水下锅煮 5 分钟去涩味，捞出沥干。','锅中放油，下笋块中火煸到边缘微黄。','加生抽、白糖和小半碗热水，小火焖 8 分钟收干汤汁，撒葱花。'],
     tip:'笋一定要先焯水，否则涩味会盖过鲜味。' },
   { id:'r434', name:'茭白炒肉丝', emoji:'🥘', cover:'linear-gradient(135deg,#f1f4e6,#d6e0c0)',
@@ -17906,9 +17791,9 @@ const RECIPES = [
     tip:'彩椒炒久了会软塌发黄，全程不超过 2 分钟。' },
   { id:'r439', name:'尖椒炒蛋', emoji:'🌶', cover:'linear-gradient(135deg,#f6f2dc,#e2d9ac)',
     ingredients:[{name:'尖椒',amount:'4个'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'2勺'}],
+    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
     taste:['香辣','家常'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:232,protein:14,carb:7,fat:17},
+    nutrition:{kcal:388,protein:21,carb:13,fat:28},
     steps:['尖椒去籽切圈，鸡蛋打散加少许盐。','热锅下尖椒干煸 1 分钟至断生、辣味散出。','倒入蛋液，等底部凝固后翻面炒散，出锅。'],
     tip:'尖椒先干煸能去生辣味，香味更足。' },
   { id:'r440', name:'蒜苔炒肉', emoji:'🥘', cover:'linear-gradient(135deg,#eef4e0,#d2e0b4)',
@@ -17920,9 +17805,9 @@ const RECIPES = [
     tip:'蒜苔焯过再炒，既保持翠绿又不会夹生。' },
   { id:'r441', name:'韭黄炒蛋', emoji:'🍳', cover:'linear-gradient(135deg,#f6f0da,#e4d8a8)',
     ingredients:[{name:'韭黄',amount:'200g'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'2勺'}],
+    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
     taste:['咸鲜','清淡'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:216,protein:14,carb:7,fat:15},
+    nutrition:{kcal:343,protein:24,carb:10,fat:23},
     steps:['韭黄切 4cm 段，鸡蛋加盐打散。','热油炒蛋到八成熟盛出。','下韭黄大火炒 40 秒，倒回鸡蛋拌匀立刻出锅。'],
     tip:'韭黄极嫩，下锅后数 40 秒就够，久了会软烂出水。' },
   { id:'r442', name:'黄豆焖鸡', emoji:'🍲', cover:'linear-gradient(135deg,#f3ecdc,#ddcbaa)',
@@ -18090,7 +17975,7 @@ const RECIPES = [
     ingredients:[{name:'空心菜',amount:'300g'},{name:'腐乳',amount:'1块'}],
     staples:[{name:'大蒜',amount:'3瓣'},{name:'食用油',amount:'1勺'}],
     taste:['咸鲜','家常'], goals:['素食','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:126,protein:8,carb:8,fat:7},
+    nutrition:{kcal:244,protein:11,carb:14,fat:16},
     steps:['腐乳加一勺腐乳汁压成糊。','热油爆香蒜末，下空心菜梗炒 30 秒。','下叶子大火翻炒，倒入腐乳糊拌匀立刻出锅。'],
     tip:'腐乳先压成糊再下锅，否则容易结块。' },
   { id:'r466', name:'橘子银耳羹', emoji:'🍊', cover:'linear-gradient(135deg,#fdf0d8,#f7d49a)',
@@ -18126,6 +18011,8 @@ const NUTRITION_DB = {
   '豆浆': {kcal:31, protein:3, carb:2, fat:2}, '牛奶': {kcal:54, protein:3, carb:5, fat:3},
   '酸奶': {kcal:72, protein:3, carb:10, fat:2}, '花生': {kcal:567, protein:26, carb:16, fat:49},
   '核桃': {kcal:646, protein:15, carb:14, fat:65}, '芝麻': {kcal:573, protein:18, carb:23, fat:50},
+  // 芝麻酱（麻酱）是常见拌面调料，此前只在食材表里出现却没有营养数据
+  '芝麻酱': {kcal:618, protein:17, carb:16, fat:52},
   '红枣': {kcal:264, protein:3, carb:68, fat:0},
   // 蔬菜菌菇
   '西红柿': {kcal:18, protein:1, carb:4, fat:0}, '青椒': {kcal:22, protein:1, carb:5, fat:0},
