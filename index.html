@@ -330,6 +330,35 @@
           <button class="btn btn-primary" id="addFoodBtn">＋ 记录一餐</button>
         </div>
 
+        <div class="nutri-panel nutri-wide reference-panel">
+          <div class="panel-head-simple">
+            <div>
+              <h3>🧭 成年人每日参考摄入量</h3>
+              <p class="nutri-sub">参考《中国居民膳食营养素参考摄入量（2023 版）》18–49 岁成人，按活动水平调整；孕期、哺乳期及疾病人群需另行评估</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="applyReferenceBtn" type="button">应用为我的目标</button>
+          </div>
+          <div class="reference-controls">
+            <div class="ref-field">
+              <span>性别</span>
+              <div class="segmented" id="refGender">
+                <button type="button" data-gender="male" class="active">男</button>
+                <button type="button" data-gender="female">女</button>
+              </div>
+            </div>
+            <div class="ref-field">
+              <span>活动水平</span>
+              <div class="segmented" id="refActivity">
+                <button type="button" data-activity="light" class="active">轻体力</button>
+                <button type="button" data-activity="moderate">中体力</button>
+                <button type="button" data-activity="heavy">重体力</button>
+              </div>
+            </div>
+          </div>
+          <div class="reference-grid" id="referenceGrid"></div>
+          <div class="reference-notes" id="referenceNotes"></div>
+        </div>
+
         <div class="nutrition-grid">
           <div class="nutri-panel">
             <div class="panel-head-simple">
@@ -337,10 +366,12 @@
               <button class="goal-edit-btn" id="goalEditBtn" type="button">目标设置 ⚙️</button>
             </div>
             <div class="nutri-calories">
-              <div><strong id="kcalValue">0</strong><span> / <span id="kcalGoalText">2000</span> 千卡</span></div>
+              <div><strong id="kcalValue">0</strong><span> / <span id="kcalGoalText">2250</span> 千卡</span></div>
               <div class="progress-track"><div class="progress-fill" id="kcalBar"></div></div>
+              <div class="kcal-remain" id="kcalRemain">—</div>
             </div>
             <div class="macro-grid" id="macroGrid"></div>
+            <div class="meal-split" id="mealSplit"></div>
             <p class="nutri-tip" id="nutriTip">今天还没有记录，先添加一餐吧。</p>
           </div>
 
@@ -364,7 +395,7 @@
         <div class="nutri-panel nutri-wide">
           <div class="panel-head-simple">
             <h3>📈 近 7 日热量趋势</h3>
-            <span class="nutri-sub">虚线为每日目标，柱高为实际摄入</span>
+            <span class="nutri-sub" id="trendSummary">柱高为实际摄入，按当前目标统计</span>
           </div>
           <div class="trend-chart" id="trendChart"></div>
         </div>
@@ -482,6 +513,13 @@
         <div class="picker-search">
           <span aria-hidden="true">🔍</span>
           <input type="search" id="pickerSearch" placeholder="搜索菜名，如：番茄炒蛋、米粉…" maxlength="20" autocomplete="off" />
+        </div>
+        <div class="picker-meals" id="pickerMeals">
+          <span>餐次</span>
+          <button type="button" data-meal="早餐">早餐</button>
+          <button type="button" data-meal="午餐">午餐</button>
+          <button type="button" data-meal="晚餐">晚餐</button>
+          <button type="button" data-meal="加餐">加餐</button>
         </div>
         <div class="picker-toolbar">
           <span>份数</span>
