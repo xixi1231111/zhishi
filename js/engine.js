@@ -172,6 +172,12 @@ const RecipeEngine = (() => {
 
     const results = scored.map(item => ({
       ...item.recipe,
+      // 暴露五维分数，供详情页展示「为什么推荐这道菜」
+      coverage: item.coverage,
+      tasteScore: item.tasteScore,
+      goalScore: item.goalScore,
+      timeScore: item.timeScore,
+      difficultyScore: item.difficultyScore,
       matchScore: Math.round(item.total * 100),
       matchedIngredients: item.matched,
       missingIngredients: item.missing,

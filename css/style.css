@@ -35,6 +35,15 @@ body {
 a { text-decoration: none; color: inherit; }
 button, input { font-family: inherit; font-size: inherit; }
 button { cursor: pointer; border: none; background: none; }
+
+/* 键盘用户专用：Tab 聚焦时出现的跳转链接 */
+.skip-link {
+  position: fixed; left: 12px; top: -60px; z-index: 9999;
+  background: var(--primary); color: #fff; padding: 10px 18px;
+  border-radius: 10px; font-size: 13px; font-weight: 700;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 12px; }
 [hidden] { display: none !important; }
 
 .container { width: min(1140px, 92vw); margin: 0 auto; }
@@ -259,6 +268,16 @@ input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer
 .empty-state h3 { font-size: 19px; margin-bottom: 8px; }
 .empty-state p { color: var(--ink-soft); font-size: 14px; margin-bottom: 20px; }
 
+/* 结果筛选条：让推荐理由透明、可按需筛选 */
+.result-toolbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 12px 16px; margin-bottom: 18px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+}
+.result-toolbar-label { font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-right: 4px; }
+.result-toolbar .filter-btn { padding: 7px 14px; font-size: 12px; }
+.result-toolbar-hint { margin-left: auto; font-size: 12px; color: var(--ink-faint); }
+
 .recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
 .recipe-card {
   background: #fff; border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden;
@@ -343,6 +362,19 @@ input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer
 .modal-nutrition div { background: var(--bg-alt); border-radius: 12px; padding: 12px; text-align: center; }
 .modal-nutrition strong { display: block; font-size: 17px; color: var(--primary-dark); }
 .modal-nutrition small { font-size: 11px; color: var(--ink-faint); }
+
+/* 推荐理由：五维评分分解 */
+.score-breakdown { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 22px; }
+.score-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.score-head strong { font-size: 14px; font-weight: 800; }
+.score-head small { font-size: 11px; color: var(--ink-faint); }
+.score-row { display: grid; grid-template-columns: 72px 1fr 36px; align-items: center; gap: 10px; margin: 7px 0; }
+.score-row > span:first-child { font-size: 12px; color: var(--ink-soft); }
+.score-row .score-track { height: 7px; border-radius: 4px; background: rgba(0,0,0,.07); overflow: hidden; }
+.score-row .score-track i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #ffb45c, var(--primary)); }
+.score-row b { font-size: 12px; text-align: right; color: var(--primary-dark); }
+.score-note { margin-top: 10px; font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+
 .modal-section-title { font-size: 15px; font-weight: 800; margin: 22px 0 12px; display: flex; align-items: center; gap: 8px; }
 .modal-section-title::before { content: ""; width: 4px; height: 16px; border-radius: 2px; background: var(--primary); }
 .ingredient-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1028,6 +1060,9 @@ body.dark .input-row input { border-color: var(--line); }
 body.dark .top-rank.gold { background: #4a3b18; color: #ffd97a; }
 body.dark .form-box,
 body.dark .formula-box { background: var(--bg-alt); }
+body.dark .result-toolbar { background-color: var(--white); }
+body.dark .result-toolbar .filter-btn.active { background: var(--primary); color: #fff; }
+body.dark .score-track { background: rgba(255,255,255,.12); }
 
 /* ---------------- 新增模块响应式 ---------------- */
 @media (max-width: 900px) {
