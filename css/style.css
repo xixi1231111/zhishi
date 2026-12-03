@@ -849,6 +849,202 @@ body.start-locked { overflow: hidden; }
   .cooked-item { flex-wrap: wrap; }
 }
 
+/* ---------------- 一周备餐计划 ---------------- */
+.week-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 22px; padding: 16px 20px; background: var(--white);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.week-toolbar-info { display: flex; flex-direction: column; gap: 2px; }
+.week-toolbar-info strong { font-size: 14px; }
+.week-toolbar-info span { font-size: 12px; color: var(--ink-faint); }
+.week-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.week-empty {
+  text-align: center; padding: 56px 20px; background: var(--white);
+  border: 1.5px dashed var(--line); border-radius: var(--radius);
+}
+.week-empty h3 { font-size: 18px; margin-bottom: 8px; }
+.week-empty p { color: var(--ink-soft); font-size: 13px; max-width: 520px; margin: 0 auto; }
+.week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.week-day {
+  background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px; box-shadow: var(--shadow-sm); animation: cardIn .4s ease backwards;
+}
+.week-day-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px; padding-bottom: 10px; border-bottom: 1px dashed var(--line);
+}
+.week-day-head strong { font-size: 14px; }
+.week-day-head span { font-size: 11px; color: var(--ink-faint); }
+.week-meal { display: flex; align-items: center; gap: 9px; padding: 8px 0; }
+.week-meal-emoji {
+  width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--bg-alt); font-size: 18px; flex: none;
+}
+.week-meal-info { min-width: 0; flex: 1; }
+.week-meal-info strong { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.week-meal-info small { display: block; font-size: 10.5px; color: var(--ink-faint); }
+.week-meal-tag { font-size: 10px; color: var(--primary); font-weight: 700; flex: none; }
+.week-meal-btn {
+  font-size: 11px; color: var(--primary); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 8px; flex: none;
+}
+.week-meal-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+.week-shopping-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.shopping-group h4 { font-size: 13px; margin-bottom: 10px; color: var(--ink-soft); }
+.shopping-group-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.shopping-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--bg-alt); font-size: 12px; cursor: pointer;
+  transition: opacity .2s, border-color .2s;
+}
+.shopping-pill:hover { border-color: var(--primary); }
+.shopping-pill input { accent-color: var(--primary); }
+.shopping-pill.done { opacity: .5; text-decoration: line-through; }
+.week-shopping-tip { margin-top: 14px; font-size: 12px; color: var(--ink-faint); }
+
+/* ---------------- 饮食健康报告 ---------------- */
+.health-score {
+  display: grid; place-items: center; align-content: center; width: 70px; height: 70px;
+  border-radius: 50%; background: linear-gradient(135deg, var(--primary), #ff9440);
+  color: #fff; font-size: 21px; font-weight: 900; line-height: 1; flex: none;
+}
+.health-score small { font-size: 9px; font-weight: 700; opacity: .92; margin-top: 3px; }
+.health-report { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.health-metric { background: var(--bg-alt); border-radius: 14px; padding: 14px; }
+.health-metric .hm-label { font-size: 11px; color: var(--ink-faint); font-weight: 700; }
+.health-metric .hm-value { font-size: 22px; font-weight: 900; margin: 4px 0; color: var(--ink); }
+.health-metric .hm-desc { font-size: 11px; color: var(--ink-soft); line-height: 1.5; }
+.health-advice { grid-column: 1 / -1; background: var(--primary-light); border-radius: 14px; padding: 16px 18px; }
+.health-advice h4 { font-size: 13px; margin-bottom: 8px; color: var(--primary-dark); }
+.health-advice ul { list-style: none; display: grid; gap: 6px; }
+.health-advice li { font-size: 12.5px; color: var(--ink-soft); padding-left: 18px; position: relative; }
+.health-advice li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+
+/* ---------------- 成就徽章 ---------------- */
+.achievement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 12px; }
+.achievement-card {
+  background: var(--bg-alt); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 12px; text-align: center; opacity: .5; filter: grayscale(1);
+  transition: opacity .25s, filter .25s, transform .25s, box-shadow .25s;
+}
+.achievement-card.unlocked {
+  opacity: 1; filter: none; background: var(--white); border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.achievement-card.unlocked:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.achievement-icon { font-size: 27px; line-height: 1; margin-bottom: 8px; }
+.achievement-card strong { display: block; font-size: 12.5px; }
+.achievement-card small { display: block; font-size: 10.5px; color: var(--ink-faint); margin-top: 3px; }
+.achievement-progress { height: 5px; border-radius: 99px; background: var(--line); margin-top: 9px; overflow: hidden; }
+.achievement-progress i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+
+/* ---------------- 导航工具 ---------------- */
+.nav-tools { display: flex; align-items: center; gap: 8px; }
+.nav-icon-btn {
+  width: 38px; height: 38px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--bg-alt); border: 1px solid var(--line); font-size: 16px; transition: all .2s;
+}
+.nav-icon-btn:hover { background: var(--primary-light); border-color: var(--primary); transform: rotate(-18deg); }
+
+/* ---------------- 键盘可访问性 ---------------- */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ---------------- 深色模式 ---------------- */
+body.dark {
+  --primary: #ff8a5b;
+  --primary-dark: #ff6b35;
+  --primary-light: rgba(255, 138, 91, .14);
+  --green: #4cc38a;
+  --green-light: rgba(76, 195, 138, .14);
+  --ink: #f2ece6;
+  --ink-soft: #b8aca3;
+  --ink-faint: #8a7e76;
+  --bg: #161310;
+  --bg-alt: #241f1b;
+  --white: #211c18;
+  --line: #3a312a;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, .22);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, .34);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .46);
+}
+body.dark .navbar { background: rgba(22, 19, 16, .88); }
+body.dark .hero {
+  background: radial-gradient(900px 480px at 85% 12%, rgba(255, 107, 53, .16) 0%, transparent 60%),
+              radial-gradient(700px 460px at 5% 80%, rgba(255, 138, 91, .10) 0%, transparent 60%),
+              linear-gradient(160deg, #1b1714 0%, #161310 100%);
+}
+body.dark .about-section { background: linear-gradient(180deg, #161310, #1d1815); }
+body.dark .start-screen {
+  background: radial-gradient(700px 520px at 14% 18%, rgba(255, 138, 91, .18) 0%, transparent 66%),
+              radial-gradient(620px 520px at 86% 84%, rgba(255, 107, 53, .14) 0%, transparent 66%),
+              linear-gradient(145deg, #1d1815 0%, #2a1c16 52%, #33201a 100%);
+}
+body.dark .start-logo,
+body.dark .input-row input,
+body.dark .modal-card,
+body.dark .btn-ghost,
+body.dark .btn-lucky,
+body.dark .empty-state,
+body.dark .week-empty,
+body.dark .fav-empty,
+body.dark .recipe-card,
+body.dark .feature-card,
+body.dark .panel,
+body.dark .nutri-panel,
+body.dark .kitchen-stat,
+body.dark .cooked-item,
+body.dark .ref-card,
+body.dark .suggest-card,
+body.dark .week-day,
+body.dark .achievement-card.unlocked,
+body.dark .health-metric,
+body.dark .health-advice,
+body.dark .data-tool-btn,
+body.dark .timer-preset,
+body.dark .cook-step-card,
+body.dark .cook-timer-box,
+body.dark .modal-close,
+body.dark .food-item,
+body.dark .trend-col,
+body.dark .option-btn,
+body.dark .avoid-chip,
+body.dark .filter-btn,
+body.dark .segmented,
+body.dark .picker-meals button,
+body.dark .library-search-wrap {
+  background-color: var(--white);
+  color: var(--ink);
+}
+body.dark .btn-ghost { background: var(--white); }
+body.dark .btn-ghost:hover { background: var(--bg-alt); }
+body.dark .eyebrow-pill,
+body.dark .hero .eyebrow-pill { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+body.dark .card-badge,
+body.dark .card-fav { background: rgba(33, 28, 24, .92); color: var(--primary); }
+body.dark .mini-btn { background: var(--bg-alt); }
+body.dark .input-row input { border-color: var(--line); }
+body.dark .top-rank.gold { background: #4a3b18; color: #ffd97a; }
+body.dark .form-box,
+body.dark .formula-box { background: var(--bg-alt); }
+
+/* ---------------- 新增模块响应式 ---------------- */
+@media (max-width: 900px) {
+  .week-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .week-shopping-groups { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .week-toolbar { align-items: stretch; }
+  .week-toolbar-actions .btn { flex: 1; }
+  .week-grid { grid-template-columns: 1fr; }
+  .week-shopping-groups { grid-template-columns: 1fr; }
+  .achievement-grid { grid-template-columns: repeat(2, 1fr); }
+  .health-report { grid-template-columns: repeat(2, 1fr); }
+  .health-advice { grid-column: 1 / -1; }
+  .nav-tools { gap: 6px; }
+}
+
 /* ---------------- 减少动画偏好 ---------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
