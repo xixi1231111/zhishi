@@ -312,8 +312,8 @@
 
   // ---------- 初始化选项 ----------
 
-  // 「常备」页签：按食材在食谱中的出现频次取前 30 个，自动贴合最常用的一批。
-  // 一屏内不滚动也能看全，避免 89 个食材铺满整页造成视觉噪音。
+  // 「常备」页签：按食材在食谱中的出现频次取前 24 个，自动贴合最常用的一批。
+  // 一屏内不滚动也能看全，数量与右侧偏好卡的高度相匹配，两栏底部自然对齐。
   const HOT_INGREDIENTS = (() => {
     const freq = new Map();
     RECIPES.forEach(r => (r.ingredients || []).forEach(i => {
@@ -323,7 +323,7 @@
     return [...freq.entries()]
       .filter(([name]) => COMMON_INGREDIENTS.includes(name))
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 30)
+      .slice(0, 24)
       .map(([name]) => name);
   })();
 

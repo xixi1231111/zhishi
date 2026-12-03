@@ -94,7 +94,7 @@ async function main() {
   check('默认落在实验室', await cdp.evaluate(`location.hash === '#lab'`));
 
   const chipCount = await cdp.evaluate(`document.querySelectorAll('#quickChips .quick-chip').length`);
-  check('食材分类按钮渲染', chipCount >= 30, `默认常备 ${chipCount} 个`);
+  check('食材分类按钮渲染', chipCount >= 24, `默认常备 ${chipCount} 个`);
 
   // 分类页签：一屏只铺一类，避免 89 个食材平铺
   await cdp.evaluate(`document.querySelector('#ingCatTabs [data-cat="蔬菜菌菇"]').click()`);
