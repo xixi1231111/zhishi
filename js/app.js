@@ -40,6 +40,7 @@
     refProfile: loadRefProfile(),
     avoid: loadAvoid(),
     cookLog: loadCookLog(),
+    weekPlan: loadWeekPlan(),
     modalServings: 1,
     modalRecipe: null,
     cook: { recipe: null, step: 0 },
@@ -54,7 +55,7 @@
   state.avoid = state.avoid.filter(name => AVOID_CANDIDATES.includes(name));
 
   // 独立页面视图（对应 index.html 中的 id）
-  const VIEW_IDS = ['top', 'lab', 'result', 'favorites', 'library', 'nutrition', 'kitchen', 'about'];
+  const VIEW_IDS = ['top', 'lab', 'result', 'mealplan', 'favorites', 'library', 'nutrition', 'kitchen', 'about'];
 
   const $ = id => document.getElementById(id);
 
@@ -674,6 +675,7 @@
 
     renderSuggestions(totals, entries);
     renderTrend();
+    renderHealthReport();
   }
 
   function suggestCard(r, reason) {
@@ -997,6 +999,8 @@
           </div>`;
         }).join('')
       : '<div class="k-empty">给做过的菜评分后，这里会生成你的拿手菜榜 🏆</div>';
+
+    renderAchievements();
   }
 
   function openNoteModal(id) {
@@ -1049,7 +1053,302 @@
   }
 
   // ---------- 数据备份与恢复 ----------
-  const DATA_KEYS = ['zhishi_favorites', 'zhishi_nutrition_log', 'zhishi_nutrition_goals', 'zhishi_ref_profile', 'zhishi_avoid', 'zhishi_cook_log'];
+  // ---------- 一周备餐计划 ----------
+  const WEEK_SLOTS = ['早餐', '午餐', '晚餐'];
+  const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+  function loadWeekPlan() {
+    try {
+      const p = JSON.parse(localStorage.getItem('zhishi_week_plan') || 'null');
+      return p && Array.isArray(p.days) && p.days.length === 7 ? p : null;
+    } catch (e) { return null; }
+  }
+
+  function saveWeekPlan() {
+    try {
+      if (state.weekPlan) localStorage.setItem('zhishi_week_plan', JSON.stringify(state.weekPlan));
+      else localStorage.removeItem('zhishi_week_plan');
+    } catch (e) { /* 隐私模式下忽略 */ }
+  }
+
+  function pickWeekRecipe(pool, used, targetKcal) {
+    let candidates = pool.filter(r => !used.has(r.id));
+    if (!candidates.length) return null;
+    if (targetKcal) {
+      candidates = candidates.slice().sort((a, b) =>
+        Math.abs(a.nutrition.kcal - targetKcal) - Math.abs(b.nutrition.kcal - targetKcal));
+      candidates = candidates.slice(0, Math.min(10, candidates.length));
+    }
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    used.add(pick.id);
+    return pick;
+  }
+
+  function generateWeekPlan() {
+    const pool = withoutAvoided(RECIPES);
+    if (!pool.length) { showToast('没有可用食谱，请检查忌口设置'); return; }
+
+    let preferred = [];
+    if (state.ingredients.length) {
+      preferred = withoutAvoided(RecipeEngine.recommend(state.ingredients, {
+        taste: state.taste, goal: state.goal, maxTime: state.maxTime
+      }));
+    }
+    const preferredIds = new Set(preferred.map(r => r.id));
+    const isBreakfast = r => /粥|面|粉|米线|馒头|包子|蛋|奶|豆浆|麦片|吐司|三明治|饭团|油条|饼|酸奶|水果/.test(r.name);
+    const breakfastPool = preferred.filter(isBreakfast)
+      .concat(pool.filter(r => !preferredIds.has(r.id) && isBreakfast(r)));
+    const otherPool = preferred.filter(r => !isBreakfast(r))
+      .concat(pool.filter(r => !preferredIds.has(r.id) && !isBreakfast(r)));
+    const lunchPool = otherPool.filter(r => r.time <= 60);
+    const dinnerPool = otherPool.filter(r => r.time <= 60);
+
+    const used = new Set();
+    const goals = state.nutritionGoals;
+    const targets = [goals.kcal * 0.3, goals.kcal * 0.4, goals.kcal * 0.3];
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const meals = {};
+      WEEK_SLOTS.forEach((slot, idx) => {
+        const slotPool = slot === '早餐' ? breakfastPool : (slot === '午餐' ? lunchPool : dinnerPool);
+        let r = pickWeekRecipe(slotPool, used, targets[idx]) || pickWeekRecipe(pool, used, targets[idx]);
+        meals[slot] = r ? r.id : null;
+      });
+      days.push({
+        label: WEEKDAY_LABELS[d.getDay()],
+        date: (d.getMonth() + 1) + '/' + d.getDate(),
+        meals
+      });
+    }
+    state.weekPlan = {
+      days, bought: [], createdAt: Date.now(), source: state.ingredients.slice()
+    };
+    saveWeekPlan();
+    renderWeekPlan();
+    renderAchievements();
+    showToast('本周菜单已生成，采购清单同步完成');
+  }
+
+  function renderWeekPlan() {
+    const plan = state.weekPlan;
+    const has = !!plan;
+    $('weekEmpty').hidden = has;
+    $('weekGrid').hidden = !has;
+    $('weekShoppingPanel').hidden = !has;
+    $('shuffleWeekBtn').hidden = !has;
+    $('clearWeekBtn').hidden = !has;
+    $('weekSourceHint').textContent = has && plan.source && plan.source.length
+      ? '基于你已选的 ' + plan.source.length + ' 种食材生成'
+      : (has ? '基于完整食谱库生成' : '根据当前食材与偏好生成');
+    if (!has) {
+      $('weekDateRange').textContent = '';
+      return;
+    }
+    const start = new Date();
+    const end = new Date();
+    end.setDate(end.getDate() + 6);
+    $('weekDateRange').textContent = (start.getMonth() + 1) + '/' + start.getDate()
+      + ' - ' + (end.getMonth() + 1) + '/' + end.getDate();
+
+    $('weekGrid').innerHTML = plan.days.map((day, i) => `
+      <div class="week-day" style="animation-delay:${i * 35}ms">
+        <div class="week-day-head"><strong>${day.label}</strong><span>${day.date}</span></div>
+        ${WEEK_SLOTS.map(slot => {
+          const r = RECIPES.find(x => x.id === day.meals[slot]);
+          if (!r) return '';
+          return `<div class="week-meal">
+            <div class="week-meal-emoji">${r.emoji}</div>
+            <div class="week-meal-info"><strong>${r.name}</strong><small>${r.nutrition.kcal} 千卡 · ${r.time} 分钟</small></div>
+            <span class="week-meal-tag">${slot}</span>
+            <button class="week-meal-btn" data-week-recipe="${r.id}" type="button" title="查看做法">看做法</button>
+          </div>`;
+        }).join('')}
+      </div>`).join('');
+    renderWeekShopping();
+  }
+
+  function renderWeekShopping() {
+    const plan = state.weekPlan;
+    if (!plan) return;
+    const need = new Map();
+    plan.days.forEach(day => WEEK_SLOTS.forEach(slot => {
+      const r = RECIPES.find(x => x.id === day.meals[slot]);
+      if (!r) return;
+      r.ingredients.forEach(i => {
+        const n = RecipeEngine.normalizeIngredient(i.name);
+        if (!n) return;
+        if (need.has(n)) need.get(n).count++;
+        else need.set(n, { name: n, count: 1 });
+      });
+    }));
+
+    const catMap = new Map();
+    INGREDIENT_CATEGORIES.forEach(c => c.items.forEach(n => catMap.set(n, c)));
+    const groups = new Map();
+    need.forEach(item => {
+      const cat = catMap.get(item.name) || { name: '其他', icon: '🧺' };
+      if (!groups.has(cat.name)) groups.set(cat.name, { icon: cat.icon, items: [] });
+      groups.get(cat.name).items.push(item);
+    });
+
+    const bought = new Set(plan.bought || []);
+    $('weekShoppingList').innerHTML = [...groups].map(([name, g]) => `
+      <div class="shopping-group">
+        <h4>${g.icon} ${name}</h4>
+        <div class="shopping-group-items">
+          ${g.items.map(item => `<label class="shopping-pill${bought.has(item.name) ? ' done' : ''}">
+            <input type="checkbox" data-buy="${item.name}" ${bought.has(item.name) ? 'checked' : ''} />
+            <span>${item.name}</span><small>×${item.count}</small>
+          </label>`).join('')}
+        </div>
+      </div>`).join('');
+    $('weekShoppingCount').textContent = need.size + ' 项';
+    $('weekShoppingProgress').textContent = '已购 ' + bought.size + ' / ' + need.size + ' · 数量为出现的菜谱份数，可按家庭人数调整';
+  }
+
+  // ---------- 饮食健康报告 ----------
+  function renderHealthReport() {
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const entries = state.nutritionLog[todayStr(d)] || [];
+      days.push({ entries, totals: calcTotals(entries) });
+    }
+    const logged = days.filter(d => d.entries.length);
+    const goals = state.nutritionGoals;
+    const avgKcal = logged.length ? logged.reduce((s, d) => s + d.totals.kcal, 0) / logged.length : 0;
+    const kcalPct = goals.kcal ? Math.round(avgKcal / goals.kcal * 100) : 0;
+
+    const sum = logged.reduce((s, d) => ({
+      protein: s.protein + d.totals.protein,
+      carb: s.carb + d.totals.carb,
+      fat: s.fat + d.totals.fat
+    }), { protein: 0, carb: 0, fat: 0 });
+    const energyP = sum.protein * 4, energyC = sum.carb * 4, energyF = sum.fat * 9;
+    const totalEnergy = energyP + energyC + energyF;
+    const ratio = totalEnergy ? {
+      p: energyP / totalEnergy * 100, c: energyC / totalEnergy * 100, f: energyF / totalEnergy * 100
+    } : null;
+
+    let streak = 0;
+    for (let i = 0; i < 7; i++) {
+      if ((state.nutritionLog[todayStr(new Date(Date.now() - i * 86400000))] || []).length) streak++;
+      else break;
+    }
+
+    let score = Math.round(logged.length / 7 * 30);
+    if (logged.length && goals.kcal) {
+      score += Math.max(0, Math.round(25 - Math.abs(avgKcal / goals.kcal - 1) * 45));
+    }
+    if (ratio) {
+      const pScore = ratio.p >= 10 && ratio.p <= 20 ? 12 : Math.max(0, 12 - Math.abs(ratio.p - 15));
+      const cScore = ratio.c >= 50 && ratio.c <= 65 ? 12 : Math.max(0, 12 - Math.abs(ratio.c - 57.5) * .8);
+      const fScore = ratio.f >= 20 && ratio.f <= 30 ? 11 : Math.max(0, 11 - Math.abs(ratio.f - 25));
+      score += Math.round(pScore + cScore + fScore);
+    }
+    score += Math.min(15, streak * 5);
+    score = Math.max(0, Math.min(100, score));
+    const level = score >= 85 ? '优秀' : score >= 70 ? '良好' : score >= 50 ? '尚可' : '待改善';
+    $('healthScore').innerHTML = logged.length
+      ? score + '<small>' + level + '</small>'
+      : '—<small>暂无数据</small>';
+
+    const advice = [];
+    if (!logged.length) {
+      advice.push('还没有饮食记录，先连续记录 3 天，报告会更有参考价值。');
+    } else {
+      if (logged.length < 3) advice.push('近 7 天只记录了 ' + logged.length + ' 天，尽量每天记一餐，趋势才更可信。');
+      if (kcalPct > 110) advice.push('日均摄入约为目标的 ' + kcalPct + '%，建议减少高油高糖菜品或适当减小份量。');
+      else if (kcalPct > 0 && kcalPct < 90) advice.push('日均摄入约为目标的 ' + kcalPct + '%，可在两餐之间补充酸奶、坚果等健康加餐。');
+      else if (kcalPct) advice.push('日均热量与目标是 ' + kcalPct + '%，保持当前节奏就好。');
+      if (ratio) {
+        if (ratio.p < 10) advice.push('蛋白质供能偏低（' + ratio.p.toFixed(0) + '%），建议增加鸡蛋、鱼肉、豆腐。');
+        if (ratio.c > 65) advice.push('碳水供能偏高（' + ratio.c.toFixed(0) + '%），可适当减少精制主食。');
+        if (ratio.f > 30) advice.push('脂肪供能偏高（' + ratio.f.toFixed(0) + '%），建议多用蒸煮、少油快炒。');
+        if (ratio.p >= 10 && ratio.c >= 50 && ratio.c <= 65 && ratio.f <= 30) advice.push('三大营养素供能比处于推荐区间，搭配结构不错。');
+      }
+      if (streak >= 3) advice.push('已连续记录 ' + streak + ' 天，坚持就是最好的营养管理。');
+    }
+
+    $('healthReport').innerHTML = [
+      { label: '记录天数', value: logged.length + ' / 7 天', desc: '近一周有饮食记录的天数' },
+      { label: '日均热量', value: Math.round(avgKcal) + ' kcal', desc: '目标 ' + goals.kcal + ' kcal · 达成 ' + (logged.length ? kcalPct : 0) + '%' },
+      { label: '蛋白质供能比', value: ratio ? ratio.p.toFixed(0) + '%' : '—', desc: '推荐 10%–20%' },
+      { label: '碳水 / 脂肪供能比', value: ratio ? ratio.c.toFixed(0) + '% / ' + ratio.f.toFixed(0) + '%' : '—', desc: '推荐 50%–65% / 20%–30%' },
+      { label: '连续记录', value: streak + ' 天', desc: '连续有记录的天数' }
+    ].map(m => `<div class="health-metric"><div class="hm-label">${m.label}</div><div class="hm-value">${m.value}</div><div class="hm-desc">${m.desc}</div></div>`).join('')
+      + `<div class="health-advice"><h4>💡 给你的下一步建议</h4><ul>${advice.map(a => '<li>' + a + '</li>').join('')}</ul></div>`;
+  }
+
+  // ---------- 成就徽章 ----------
+  const ACHIEVEMENTS = [
+    { icon: '🍳', name: '初出茅庐', desc: '累计下厨 1 次', value: m => m.cookTimes, goal: 1 },
+    { icon: '👨‍🍳', name: '厨房常客', desc: '累计下厨 10 次', value: m => m.cookTimes, goal: 10 },
+    { icon: '💛', name: '收藏达人', desc: '收藏 10 道食谱', value: m => m.favCount, goal: 10 },
+    { icon: '📔', name: '记录观察家', desc: '累计记录 7 天饮食', value: m => m.logDays, goal: 7 },
+    { icon: '🔥', name: '坚持不懈', desc: '连续记录 3 天', value: m => m.streak, goal: 3 },
+    { icon: '⭐', name: '五星大厨', desc: '拥有 1 道五星拿手菜', value: m => m.fiveStar, goal: 1 },
+    { icon: '🗓️', name: '规划达人', desc: '生成过一周备餐计划', value: m => m.hasPlan ? 1 : 0, goal: 1 },
+    { icon: '🧭', name: '美食探索者', desc: '做过 5 种不同的菜', value: m => m.uniqueCooked, goal: 5 }
+  ];
+
+  function renderAchievements() {
+    const cookTimes = state.cookLog.reduce((s, x) => s + x.count, 0);
+    const logDays = Object.keys(state.nutritionLog).filter(k => (state.nutritionLog[k] || []).length).length;
+    let streak = 0;
+    for (let i = 0; i < 30; i++) {
+      if ((state.nutritionLog[todayStr(new Date(Date.now() - i * 86400000))] || []).length) streak++;
+      else break;
+    }
+    const metrics = {
+      cookTimes, logDays, streak,
+      favCount: state.favorites.length,
+      fiveStar: state.cookLog.filter(x => x.rating === 5).length,
+      hasPlan: !!state.weekPlan,
+      uniqueCooked: state.cookLog.length
+    };
+    $('achievementGrid').innerHTML = ACHIEVEMENTS.map(a => {
+      const v = Math.min(a.goal, a.value(metrics));
+      const unlocked = v >= a.goal;
+      return `<div class="achievement-card${unlocked ? ' unlocked' : ''}" title="${a.desc}">
+        <div class="achievement-icon">${unlocked ? a.icon : '🔒'}</div>
+        <strong>${a.name}</strong>
+        <small>${a.desc}</small>
+        <div class="achievement-progress"><i style="width:${Math.round(v / a.goal * 100)}%"></i></div>
+      </div>`;
+    }).join('');
+    $('achievementCount').textContent = ACHIEVEMENTS.filter(a => a.value(metrics) >= a.goal).length + ' / ' + ACHIEVEMENTS.length;
+  }
+
+  // ---------- 主题 ----------
+  function loadTheme() {
+    try {
+      const t = localStorage.getItem('zhishi_theme');
+      if (t === 'dark' || t === 'light') return t;
+    } catch (e) { /* 忽略 */ }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme, persist) {
+    document.body.classList.toggle('dark', theme === 'dark');
+    const btn = $('themeToggleBtn');
+    btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', theme === 'dark' ? '切换到浅色模式' : '切换到深色模式');
+    if (persist) {
+      try { localStorage.setItem('zhishi_theme', theme); } catch (e) { /* 忽略 */ }
+    }
+  }
+
+  function toggleTheme() {
+    const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(next, true);
+    showToast(next === 'dark' ? '已切换到深色模式' : '已切换到浅色模式');
+  }
+
+  const DATA_KEYS = ['zhishi_favorites', 'zhishi_nutrition_log', 'zhishi_nutrition_goals', 'zhishi_ref_profile', 'zhishi_avoid', 'zhishi_cook_log', 'zhishi_week_plan', 'zhishi_theme'];
   function exportData() {
     const data = { app: 'zhishi', version: 1, exportedAt: new Date().toISOString() };
     DATA_KEYS.forEach(k => { data[k] = JSON.parse(localStorage.getItem(k) || 'null'); });
@@ -1078,10 +1377,13 @@
         state.refProfile = loadRefProfile();
         state.avoid = loadAvoid().filter(name => AVOID_CANDIDATES.includes(name));
         state.cookLog = loadCookLog();
+        state.weekPlan = loadWeekPlan();
+        applyTheme(loadTheme(), false);
         renderAvoidOptions();
         renderFavorites();
         renderNutrition();
         renderKitchen();
+        renderWeekPlan();
         renderLibrary();
         showToast('数据导入成功，共恢复 ' + state.favorites.length + ' 个收藏、' + state.cookLog.length + ' 条下厨记录');
       } catch (e) {
@@ -1178,6 +1480,34 @@
 
     $('generateBtn').addEventListener('click', generate);
     $('luckyBtn').addEventListener('click', luckyPick);
+
+    // 一周备餐计划
+    $('generateWeekBtn').addEventListener('click', generateWeekPlan);
+    $('shuffleWeekBtn').addEventListener('click', generateWeekPlan);
+    $('clearWeekBtn').addEventListener('click', () => {
+      state.weekPlan = null;
+      saveWeekPlan();
+      renderWeekPlan();
+      renderAchievements();
+      showToast('已清空本周计划');
+    });
+    $('weekGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-week-recipe]');
+      if (btn) openModal(btn.dataset.weekRecipe);
+    });
+    $('weekShoppingList').addEventListener('change', e => {
+      const box = e.target.closest('[data-buy]');
+      if (!box || !state.weekPlan) return;
+      const bought = new Set(state.weekPlan.bought || []);
+      if (box.checked) bought.add(box.dataset.buy);
+      else bought.delete(box.dataset.buy);
+      state.weekPlan.bought = [...bought];
+      saveWeekPlan();
+      renderWeekShopping();
+    });
+
+    // 深色模式
+    $('themeToggleBtn').addEventListener('click', toggleTheme);
 
     // 忌口食材：切换后过滤并刷新所有相关视图
     $('avoidOptions').addEventListener('click', e => {
@@ -1400,6 +1730,18 @@
       e.target.value = '';
     });
     document.addEventListener('keydown', e => {
+      // 按 / 快速跳转到食谱图鉴搜索
+      if (e.key === '/' && !$('app').hidden
+          && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        const modalOpen = ['recipeModal', 'foodPickerModal', 'goalModal', 'cookModal', 'cookNoteModal']
+          .some(id => !$(id).hidden);
+        if (!modalOpen) {
+          e.preventDefault();
+          switchView('library');
+          $('librarySearch').focus();
+        }
+        return;
+      }
       if (e.key !== 'Escape') return;
       closeModal();
       closeFoodPicker();
@@ -1421,10 +1763,12 @@
   }
 
   // ---------- 启动 ----------
+  applyTheme(loadTheme(), false);
   initOptions();
   renderIngredients();
   renderFavorites();
   renderNutrition();
   renderKitchen();
+  renderWeekPlan();
   bindEvents();
 })();
