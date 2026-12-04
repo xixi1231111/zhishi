@@ -1437,10 +1437,10 @@ body.dark .fatal-card p { color: #c4b6ab; }
 .food-item .food-emoji {
   display: inline-flex; align-items: center; justify-content: center;
   width: 28px; height: 28px; border-radius: 9px; flex: 0 0 auto;
-  background: hsl(var(--h, 30) 58% 91%);
+  background: hsl(var(--h, 30) 58% 89%);
   font-size: 18px; line-height: 1;
 }
 body.dark .picker-item .p-emoji,
 body.dark .food-item .food-emoji { background: hsl(var(--h, 30) 26% 33%); }
 .picker-item .p-emoji .food-art,
-.food-item .food-emoji .food-art { width: 22px; height: 22px; display: block; }
+.food-item .food-emoji .food-art { width: 24px; height: 24px; display: block; }

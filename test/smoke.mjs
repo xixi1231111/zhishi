@@ -361,6 +361,35 @@ async function main() {
   // 169 种食材减去只当调料、不值得记进日记的 5 样（大蒜/葱/姜/干辣椒/香菜）= 164
   check('全部分类列出全部食材', allRes && allRes.rows === 164, JSON.stringify(allRes && allRes.rows));
   check('没有食材掉到兜底图标', allRes && allRes.fallback === 0, JSON.stringify(allRes && allRes.fallback));
+
+  // 图标不能拿「长得像的别的东西」凑：豆腐曾借冰块 🧊、腐竹借筷子 🥢、红枣借樱桃 🍒、
+  // 海带紫菜借海浪 🌊、竹笋莴笋茭白借七夕竹 🎋。点哪个都指错东西，这些必须自己画。
+  const artRes = await cdp.evaluate(`
+    (() => {
+      const rows = [...document.querySelectorAll('#ingredientList .picker-item')];
+      const byName = new Map(rows.map(r => [r.dataset.food, r]));
+      const need = ['豆腐', '腐竹', '腐乳', '红枣', '木耳', '银耳', '白萝卜', '莲藕', '竹笋', '莴笋',
+        '茭白', '冬瓜', '南瓜', '紫甘蓝', '蒜苔', '海带', '紫菜', '秋葵', '腊肠', '猪肝', '皮蛋',
+        '酸奶', '黄豆', '红豆', '绿豆', '黑豆', '馒头', '饺子皮', '粉丝', '河粉',
+        '火龙果', '石榴', '柿子', '李子', '百香果'];
+      const BORROWED = ['🧊', '🥢', '🌊', '🎋', '🍥', '🍶', '🌭', '🫒', '🎃', '🍒', '🪷'];
+      return {
+        need: need.length,
+        missing: need.filter(n => { const r = byName.get(n); return !r || !r.querySelector('svg.food-art'); }),
+        borrowed: need.filter(n => {
+          const r = byName.get(n);
+          return r && BORROWED.includes(r.querySelector('.p-emoji').textContent.trim());
+        }),
+        arts: rows.filter(r => r.querySelector('svg.food-art')).length
+      };
+    })()
+  `);
+  check('豆腐腐竹红枣等 35 种食材各有专用图标', artRes && artRes.missing.length === 0,
+    (artRes ? artRes.missing.join('/') : 'null') || '全部就位');
+  check('不再借用指错东西的 emoji', artRes && artRes.borrowed.length === 0,
+    artRes ? artRes.borrowed.join('/') : 'null');
+  // 19 种坚果 + 35 种 emoji 里没有的食材，全部走手绘 SVG
+  check('手绘图标共 54 种', artRes && artRes.arts === 54, JSON.stringify(artRes && artRes.arts));
   await cdp.evaluate(`document.querySelector('[data-close-picker]').click()`);
   await delay(200);
   // 清掉刚记的这一条，避免污染后续断言
