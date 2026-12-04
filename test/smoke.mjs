@@ -429,6 +429,9 @@ async function main() {
         // 成品图不能整只照搬生食材手绘图（那正是上一版被否掉的样子）
         borrowed: RECIPES.filter(r => { const a = F.art[F.primary(r)]; return a && F.dishIcon(r).includes(a); }).length,
         blue: icons.filter(s => s.includes('hsla(196,')).length,
+        // 所有菜谱都必须用奶咖色陶器，不能有几道还留着上一版的白瓷盘
+        white: icons.filter(s => s.includes('#FEFDFB') || s.includes('#F7F4EF')).length,
+        latte: icons.filter(s => s.includes('#F1E5D0')).length,
         forms,
         samples: {
           '番茄炒蛋': sample('番茄炒蛋')?.form, '冬瓜排骨汤': sample('冬瓜排骨汤')?.form,
@@ -455,6 +458,8 @@ async function main() {
     JSON.stringify(dishRes && dishRes.borrowed));
   check('水产不再画成蓝色块/蓝盘子', dishRes && dishRes.blue === 0,
     JSON.stringify(dishRes && dishRes.blue));
+  check('全部菜谱都用奶咖色陶器、无白瓷盘残留', dishRes && dishRes.white === 0 && dishRes.latte === dishRes.total,
+    JSON.stringify(dishRes && { total: dishRes.total, white: dishRes.white, latte: dishRes.latte }));
   check('成菜形态覆盖汤面饭粥蒸拌炒炸烧甜点等 12 类', dishRes && dishRes.forms.length >= 10,
     dishRes ? dishRes.forms.join('/') : 'null');
   const FORM_EXPECT = {
