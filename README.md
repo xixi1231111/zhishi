@@ -194,7 +194,7 @@ Score = min(1, 基础五维得分 + 扰动 + Boost)
 
 ### 自动化测试（Node 内置测试运行器）
 
-环境要求：Node.js ≥ 18（本项目在 v22 下验证）。
+环境要求：Node.js ≥ 18（本项目在 v22 下验证）；浏览器冒烟测试通过 CDP 使用全局 `WebSocket`，需 Node.js ≥ 22，或在 Node 20.10+ 用 `--experimental-websocket` 启动。CI 两个 job 统一使用 Node 22。
 
 ```bash
 npm run check   # 语法检查：utils.js / data.js / profile.js / engine.js / steps.js / app.js / sw.js

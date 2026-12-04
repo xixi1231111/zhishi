@@ -21,6 +21,12 @@ if (!EDGE) {
   console.error('未找到 Microsoft Edge，请用 EDGE_PATH 环境变量指定浏览器可执行文件路径。');
   process.exit(1);
 }
+// CDP 通过全局 WebSocket 通信；Node 21 及更早默认没有它（Node 20.10+ 需 --experimental-websocket）。
+// 提前报出可操作的提示，避免 CI 用旧版 Node 时在 CDP.connect 里抛裸 ReferenceError。
+if (typeof WebSocket === 'undefined') {
+  console.error('当前 Node 没有全局 WebSocket：冒烟测试需要 Node.js ≥ 22，或在 Node 20.10+ 用 node --experimental-websocket 启动。');
+  process.exit(1);
+}
 // 每次用全新的用户目录：避免上一次运行遗留的 Service Worker 缓存返回旧版本代码
 const PROFILE_DIR = join(tmpdir(), 'zhishi-smoke-' + process.pid + '-' + Date.now());
 
