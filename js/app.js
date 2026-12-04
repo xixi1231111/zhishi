@@ -820,7 +820,7 @@
     $('mealPlan').innerHTML = picks.map((r, i) => `
       <div class="meal-item">
         <span class="meal-slot">${slots[i]}</span>
-        <span class="meal-emoji">${esc(r.emoji)}</span>
+        <span class="meal-emoji">${dishIcon(r)}</span>
         <div class="meal-info"><strong>${esc(r.name)}</strong><small>约 ${r.nutrition.kcal} 千卡 · ${r.time} 分钟</small></div>
       </div>`).join('');
 
@@ -896,7 +896,7 @@
           <div class="card-cover" style="background:${safeCover(r.cover)}">
             <span class="match-badge">${r.matchScore ? '✦ 匹配度 ' + r.matchScore + '%' : '✦ 精选食谱'}</span>
             <button class="fav-btn${faved ? ' active' : ''}" data-fav="${esc(r.id)}" title="${faved ? '取消收藏' : '收藏'}">${faved ? '♥' : '♡'}</button>
-            <span class="cover-emoji">${esc(r.emoji)}</span>
+            <span class="cover-emoji">${dishIcon(r)}</span>
           </div>
           <div class="card-body">
             <div class="card-top"><h3 class="card-title">${esc(r.name)}</h3></div>
@@ -1010,7 +1010,7 @@
     })() : '';
 
     $('modalContent').innerHTML = `
-      <div class="modal-hero" style="background:${safeCover(r.cover)}"><span>${esc(r.emoji)}</span></div>
+      <div class="modal-hero" style="background:${safeCover(r.cover)}"><span>${dishIcon(r)}</span></div>
       <div class="modal-body">
         <h2 id="modalTitle">${esc(r.name)}</h2>
         <div class="modal-tags">
@@ -1162,7 +1162,7 @@
       const amount = isIng ? `${Number(e.grams) || 0} 克` : `×${serv}`;
       return `
       <div class="food-item">
-        <span class="food-emoji" style="--h:${foodHue(e.name)}">${isIng ? foodIcon(e.name) : esc(e.emoji)}</span>
+        <span class="food-emoji" style="--h:${foodHue(e.name)}">${isIng ? foodIcon(e.name) : dishIconFor(e.id, e.emoji)}</span>
         <div class="food-info"><strong>${esc(e.name)}</strong><small>${esc(mealOf(e))} · ${esc(e.time)} · ${kcalTotal} 千卡</small></div>
         <span class="servings-tag">${esc(amount)}</span>
         <button class="food-remove" data-remove-entry="${i}" aria-label="删除${esc(e.name)}">×</button>
@@ -1191,7 +1191,7 @@
 
   function suggestCard(r, reason) {
     return `<div class="suggest-card">
-      <div class="suggest-top"><span class="suggest-emoji">${esc(r.emoji)}</span><h4>${esc(r.name)}</h4></div>
+      <div class="suggest-top"><span class="suggest-emoji">${dishIcon(r)}</span><h4>${esc(r.name)}</h4></div>
       <span class="suggest-reason">${esc(reason)}</span>
       <div class="suggest-nutrition">${r.nutrition.kcal} 千卡 · 蛋白 ${r.nutrition.protein}g · ${r.time} 分钟</div>
       <button class="btn btn-primary" data-quick-add="${esc(r.id)}" type="button">＋ 记一餐</button>
@@ -1341,6 +1341,15 @@
   // 腊肠借热狗 🌭、皮蛋借鸡蛋、四色豆子共用 🫘。借来的图标指的都是另一样东西，
   // 点「红枣」看到樱桃、点「腐竹」看到筷子，比没有图标更让人困惑，所以这些都自己画。
   const FOOD_ART = {
+    // 菌菇六种各分一形：emoji 只有一朵褐色圆盖蘑菇和一朵红伞，六种菇全挤在上面。
+    // 香菇是深褐圆盖带裂纹 + 粗白柄；口蘑是白圆盖短柄；平菇是偏灰的扇形耳片带菌褶；
+    // 杏鲍菇是粗白柱身配小褐盖；金针菇是一把细白杆顶小盖、根部扎成一束；茶树菇柄细长偏褐。
+    香菇: '<path d="M9.8 11.2h4.4l.5 6.6c.1 1.1-.8 1.8-2.7 1.8s-2.8-.7-2.7-1.8z" fill="#F1E3C6" stroke="#D3BE99" stroke-width=".7" stroke-linejoin="round"/><path d="M12 3.4c4.5 0 7.8 3.1 7.8 6.4 0 2.2-2.1 3.4-7.8 3.4S4.2 12 4.2 9.8c0-3.3 3.3-6.4 7.8-6.4z" fill="#7C5233"/><path d="M9.2 5.6l1.3 1.7M14.8 5.6l-1.3 1.7M12 3.9v2.2M6.7 7.9l1.7.9M17.3 7.9l-1.7.9" stroke="#A98056" stroke-width=".9" stroke-linecap="round" fill="none"/><path d="M4.6 10.2c2.6 1.5 12.2 1.5 14.8 0" stroke="#5F3D24" stroke-width=".9" fill="none"/>',
+    口蘑: '<path d="M10.2 12h3.6l.4 4.8c.1 1.2-.8 1.9-2.2 1.9s-2.3-.7-2.2-1.9z" fill="#F6EFDD" stroke="#D2C6AC" stroke-width=".7" stroke-linejoin="round"/><path d="M12 4.8c4.2 0 7.4 3.2 7.4 6.4 0 1.8-1.6 2.6-7.4 2.6s-7.4-.8-7.4-2.6c0-3.2 3.2-6.4 7.4-6.4z" fill="#FDFAF1" stroke="#D2C6AC" stroke-width=".8"/><path d="M6.2 10.4c1.8 1.1 9.8 1.1 11.6 0" stroke="#DCD0B6" stroke-width=".8" fill="none"/><path d="M9 6.6c.9-.8 1.9-1.2 3-1.3" stroke="#FFFDF8" stroke-width="1.3" stroke-linecap="round" fill="none"/>',
+    平菇: '<path d="M13.4 12.6c.2-3.4 2.9-6.2 6.3-6.6 1.8-.2 2.9.8 2.6 2.3-.3 2.2-2.5 4.2-5.5 5.2-.8.3-1.6.4-2.2.2z" fill="#DCD2CA" stroke="#B8A79D" stroke-width=".6"/><path d="M3.8 14.4c-.3-4.4 2.8-8.4 7.2-9.7 3.2-.9 5.6.5 5.9 2.9.3 2-1 3.8-3.3 5-2.4 1.3-5.4 2-7.8 2.1-1 .1-1.7 0-2-.3z" fill="#CFC0B6" stroke="#AE9D93" stroke-width=".7" stroke-linejoin="round"/><path d="M9.2 15.4c-.4 1.4-.3 2.6.2 3.6M15.6 13.6c.4 1.4.6 2.6.4 3.6" stroke="#C6B5AA" stroke-width="1.7" stroke-linecap="round" fill="none"/>',
+    杏鲍菇: '<path d="M9.8 9.4h4.4c.9 0 1.6.8 1.5 1.7l-.9 6.9c-.3 2.3-1.6 3.8-2.8 3.8s-2.5-1.5-2.8-3.8l-.9-6.9c-.1-.9.6-1.7 1.5-1.7z" fill="#FBF6EA" stroke="#D6CBB2" stroke-width=".8" stroke-linejoin="round"/><path d="M11.2 10.8c-.7 2.2-.9 4.8-.6 7.4" stroke="#FFFDF6" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M7.2 9.4c.3-3.4 2.2-5.6 5.2-5.6s4.9 2.2 5.2 5.6z" fill="#A97B4E"/><path d="M7.4 9.4c2.9.9 5.5.9 8.4 0" stroke="#EFE2C8" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M9.4 6.6c1.6-.8 3.3-.9 4.8-.4" stroke="#C2965F" stroke-width=".85" fill="none" stroke-linecap="round"/>',
+    金针菇: '<g stroke-linecap="round" fill="none"><path d="M9 16.6c-.3-3.8.1-7 1.2-9.8" stroke="#F1E9D4" stroke-width="1.1"/><path d="M10.8 17c-.1-4.2.4-7.6 1.7-10.6" stroke="#FBF5E4" stroke-width="1.1"/><path d="M12.8 17c.2-4.2.9-7.6 2.2-10.4" stroke="#F1E9D4" stroke-width="1.1"/><path d="M14.8 16.6c.4-3.8 1.2-6.8 2.4-9.4" stroke="#FBF5E4" stroke-width="1.1"/></g><g fill="#D9C69C" stroke="#C7B189" stroke-width=".5"><ellipse cx="10.1" cy="5.5" rx="1.9" ry="1.4"/><ellipse cx="12.6" cy="4.9" rx="2" ry="1.5"/><ellipse cx="15.3" cy="5.6" rx="1.9" ry="1.4"/><ellipse cx="17.4" cy="7.3" rx="1.7" ry="1.3"/></g><path d="M8.2 16.8c4-1.1 8-1.1 12 0" stroke="#DCC9A2" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+    茶树菇: '<g stroke-linecap="round" fill="none"><path d="M8 18c-1.2-4.4-.6-8.6 1.8-12.4" stroke="#B08056" stroke-width="1.5"/><path d="M11.4 19.4c-.8-5.2-.2-10 1.8-14.4" stroke="#C49264" stroke-width="1.5"/><path d="M15 19.2c.4-4.8 1.8-8.8 4.2-12" stroke="#B08056" stroke-width="1.5"/></g><g fill="#8A5F3B"><ellipse cx="9.6" cy="5.4" rx="2.6" ry="1.7" transform="rotate(-30 9.6 5.4)"/><ellipse cx="13.3" cy="4.9" rx="2.7" ry="1.8" transform="rotate(-6 13.3 4.9)"/><ellipse cx="19.4" cy="6.8" rx="2.5" ry="1.7" transform="rotate(28 19.4 6.8)"/></g><path d="M10.4 6.4c1.2-.5 2.5-.3 3.4.5" stroke="#A87A50" stroke-width=".8" fill="none" stroke-linecap="round"/>',
     // 豆制品：豆腐是白方块，腐竹是淡黄皱皮条，腐乳是红方块 + 一点辣椒
     豆腐: '<path d="M5.2 9.4l6.8-3 6.8 3-6.8 3z" fill="#FCF8EE" stroke="#D8C9A8" stroke-width=".7" stroke-linejoin="round"/><path d="M5.2 9.4v6.6l6.8 3v-6.6z" fill="#F2EADA" stroke="#D8C9A8" stroke-width=".7" stroke-linejoin="round"/><path d="M18.8 9.4v6.6l-6.8 3v-6.6z" fill="#E2D7BE" stroke="#D8C9A8" stroke-width=".7" stroke-linejoin="round"/>',
     腐竹: '<g transform="rotate(-16 12 12)"><rect x="3.8" y="7" width="16.4" height="3.2" rx="1.6" fill="#EFD48E"/><rect x="4.6" y="11.1" width="14.8" height="3.1" rx="1.55" fill="#E7C173"/><rect x="5.4" y="15.1" width="13.2" height="3" rx="1.5" fill="#DFB662"/><path d="M7.4 8.6h9.2M7.8 12.6h8.8M8.4 16.6h7.6" stroke="#C79B48" stroke-width=".8" stroke-linecap="round" fill="none"/></g>',
@@ -1349,7 +1358,21 @@
     红枣: '<path d="M12 6.4c3 0 5 2.6 5 6.2s-2 6.6-5 6.6-5-3-5-6.6 2-6.2 5-6.2z" fill="#8E2F2A"/><path d="M12 6.4c.2-1.4.9-2.4 2-3" stroke="#7E8F42" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M9.8 10.4c.8 2 .8 4.6 0 6.6M14.2 10.4c-.8 2-.8 4.6 0 6.6" stroke="#A64A40" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M12 8.2c-.7 3.4-.7 6.8 0 10" stroke="#6D211D" stroke-width=".8" fill="none"/>',
     木耳: '<path d="M11.8 3.8c4.6 0 8.2 3.2 8.2 7 0 2.2-1 4-2.8 5.2-1.2.8-1.8 1.4-1.8 2.6 0 .8.2 1.4.7 2-2-.2-3.4-1-4.3-2.4-1.8.6-3.6 0-4.7-1.6-1-1.4-.8-3.2.3-4.4-1.7-1.1-2.5-2.8-2.1-4.5.5-2.4 3.2-4.1 6.5-4.1z" fill="#3A2E29"/><path d="M7.6 9.6C8.6 6.9 10.4 5.2 12.6 5" stroke="#6B5648" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M9.6 8.6c2.5-1 5.1-.5 6.5 1.1 1.2 1.5.8 3.5-.7 4.7" stroke="#5C4A3F" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M13.4 15.2c.8 1 1.2 2 1.3 3.2" stroke="#2A211D" stroke-width="1" fill="none" stroke-linecap="round"/>',
     银耳: '<path d="M12 4.4c2.6 0 4.8 1.8 5.6 4.2.5 1.6.2 3-.9 4-1.2 1-1.2 2-1 3.4-1.1-.6-1.8-.4-2.6.2-.8.6-1.6.6-2.2 0-.8-.6-1.4-.8-2.6-.2.2-1.4.2-2.4-1-3.4-1.1-1-1.4-2.4-.9-4C7.2 6.2 9.4 4.4 12 4.4z" fill="#FBF3E2" stroke="#DCCBA8" stroke-width=".8"/><path d="M12 6.6c-1.4 1.8-2 4.2-1.6 6.8M12 6.6c1.4 1.8 2 4.2 1.6 6.8" stroke="#E4D3B0" stroke-width=".9" fill="none"/>',
-    // 根茎与水生菜：白萝卜是白长根，莲藕是带孔切片，竹笋/茭白一尖一圆
+    // 六种辛香绿叶：都挤在一根 🌿 上。韭菜深绿扁叶、韭黄同形但淡黄扎成一把、
+    // 葱是白葱头接两根空心绿管、芹菜三根带棱的梗顶小叶、香菜细梗配三片圆齿叶、茼蒿叶缘深锯
+    韭菜: '<g fill="none" stroke-linecap="round"><path d="M8.2 20.4c-.7-5 .4-9.4 3.1-13.4" stroke="#3F6B31" stroke-width="2.5"/><path d="M11.2 20.6c-.2-5.4.9-10 3.3-14" stroke="#4E7F3D" stroke-width="2.5"/><path d="M14.2 20.4c.7-4.8 1.9-8.8 4.1-12.2" stroke="#3F6B31" stroke-width="2.5"/></g><path d="M7.4 19.8c4.2 1 8.4 1 12.2-.2" stroke="#2E5224" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+    韭黄: '<g fill="none" stroke-linecap="round"><path d="M8.2 20.4c-.7-5 .4-9.4 3.1-13.4" stroke="#DFC96B" stroke-width="2.4"/><path d="M11.2 20.6c-.2-5.4.9-10 3.3-14" stroke="#EFDC93" stroke-width="2.4"/><path d="M14.2 20.4c.7-4.8 1.9-8.8 4.1-12.2" stroke="#DFC96B" stroke-width="2.4"/></g><path d="M7.6 15.6c4.1 1 8.1 1 12-.2" stroke="#C9AE52" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+    葱: '<g fill="none" stroke-linecap="round"><path d="M10.6 13.4c.7-3.8 1.5-6.9 2.6-9.6" stroke="#5C8C3A" stroke-width="2.2"/><path d="M13 13c.3-3.6.9-6.6 1.9-9.2" stroke="#6D9C48" stroke-width="2.2"/></g><path d="M10.9 20.8c-1 0-1.7-.8-1.6-1.8l.5-4.4c.1-.8.4-1.2 1-1.5h2.4c.6.3.9.7 1 1.5l.4 4.4c.1 1-.6 1.8-1.6 1.8z" fill="#F7F3E6" stroke="#D9D0B6" stroke-width=".8"/><path d="M9.4 15.4c1.7.6 3.5.6 5.2 0" stroke="#E4DBC2" stroke-width=".9" fill="none"/>',
+    芹菜: '<g fill="none" stroke-linecap="round"><path d="M8.8 20.4c-.6-4.6-.3-8.8 1-12.6" stroke="#8FBE62" stroke-width="2.1"/><path d="M12 20.6c-.2-4.9.2-9.3 1.3-13.2" stroke="#7FAE56" stroke-width="2.1"/><path d="M15.2 20.2c.4-4.4 1.4-8.2 2.9-11.6" stroke="#8FBE62" stroke-width="2.1"/></g><g fill="#5F8F3E"><path d="M9.4 8.4c-1.7-1.4-2-3-1-4.8 1.8.7 2.7 2.1 2.7 4.3z"/><path d="M13.6 7.8c1-1.9 2.5-2.8 4.3-2.6-.4 2-1.7 3.2-3.9 3.6z"/><path d="M18 10c1.7-1 3.1-.9 4.2.4-1.3 1.3-2.8 1.5-4.5.8z"/></g>',
+    香菜: '<path d="M12.2 20.6c-.2-4.4.2-8 1.4-11" stroke="#7FA84E" stroke-width="1.5" fill="none" stroke-linecap="round"/><g fill="#6E9A45"><path d="M13.4 9.6c-2.4-.4-3.6-1.6-3.8-3.8 2.2-.2 3.6.9 4.2 3.4z"/><path d="M13.6 9.4c1.6-1.8 3.4-2.3 5.2-1.4-1 1.9-2.7 2.6-5.2 2.4z"/><path d="M13 10c-1.9.8-3.5.5-4.6-1 1.6-1.1 3.2-.9 4.8.2z"/><path d="M13.6 11.4c1.2 1 1.8 2.3 1.7 4-1.7-.3-2.6-1.4-2.9-3.2z"/></g>',
+    茼蒿: '<path d="M12 20.6c-.1-4.5.1-8.2.9-11.2" stroke="#84A655" stroke-width="1.6" fill="none" stroke-linecap="round"/><g fill="#6E9A45"><path d="M12.4 9.6c-2-1.2-3-3-3-5.4 2.2.4 3.5 1.9 3.9 4.5zM12.6 9.4c1.6-1.9 3.4-2.7 5.4-2.3-.8 2-2.4 3.1-4.8 3.4zM12.2 10.2c-2.2-.3-3.8.5-4.6 2.3 2 .7 3.6.2 4.8-1.4z"/><path d="M12.6 11.6c1.4 1 2 2.4 1.8 4.2-1.8-.5-2.7-1.7-3-3.4z"/></g><g fill="#5B8438"><path d="M9.4 5.6l1.6 1.4M15.4 7.6l1.8-.8M8.6 12.6l1.8.4"/></g>',
+    // 四种叶菜：菠菜是深绿箭头叶带红根，生菜是浅绿荷叶边，油菜是厚梗圆叶，空心菜是长空梗窄叶
+    菠菜: '<g fill="#3F6E30"><path d="M12 9c-3 1.4-4.4 3.6-4.2 6.6.1 1.6 1 2.6 2.6 2.8l1.6-3.2-1.4-1.4z"/><path d="M12 9c3 1.4 4.4 3.6 4.2 6.6-.1 1.6-1 2.6-2.6 2.8l-1.6-3.2 1.4-1.4z"/><path d="M12 4.8c1.8 1.4 2.6 3.2 2.4 5.4-.1 1.4-1 2.4-2.4 2.8-1.4-.4-2.3-1.4-2.4-2.8-.2-2.2.6-4 2.4-5.4z"/></g><path d="M12 18c0 1.4-.3 2.6-1 3.6" stroke="#B65B4A" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M8.6 15.6c2.2.9 4.6.9 6.8 0" stroke="#5C8A42" stroke-width=".9" fill="none"/>',
+    生菜: '<path d="M12 4.4c1.9 0 3.4 1.1 3.8 2.8 1.8.2 3 1.4 3.2 3 .2 1.8-.8 3.2-2.4 3.9.2 1.6-.6 2.8-2 3.2-1.2.3-2.2-.2-2.9-1.2-.7 1-1.7 1.5-2.9 1.2-1.4-.4-2.2-1.6-2-3.2-1.6-.7-2.6-2.1-2.4-3.9.2-1.6 1.4-2.8 3.2-3C8.6 5.5 10.1 4.4 12 4.4z" fill="#A8CE7C" stroke="#8CB964" stroke-width=".7"/><path d="M12 5.6c-1.6.9-2.4 2.3-2.4 4.3 0 1.7.4 3.3 1.2 4.9M12 5.6c1.6.9 2.4 2.3 2.4 4.3 0 1.7-.4 3.3-1.2 4.9" fill="none" stroke="#93BC6A" stroke-width=".8"/>',
+    油菜: '<g fill="#7FB04E"><path d="M12 8.2c-2.4.2-4.4 1.4-5.8 3.6 2.2.6 4.2 0 5.8-1.8z"/><path d="M12 8.2c2.4.2 4.4 1.4 5.8 3.6-2.2.6-4.2 0-5.8-1.8z"/><path d="M12 5.4c1.6 1 2.4 2.2 2.4 3.8 0 1.4-.9 2.4-2.4 3-1.5-.6-2.4-1.6-2.4-3 0-1.6.8-2.8 2.4-3.8z"/></g><path d="M10.6 13.4h2.8l.6 5.6c.1.8-.5 1.3-2 1.3s-2.1-.5-2-1.3z" fill="#E8F2D2" stroke="#BBD39A" stroke-width=".7"/><path d="M12 13.6v6.6" stroke="#CDE2AC" stroke-width=".8"/>',
+    空心菜: '<g fill="none" stroke-linecap="round"><path d="M9.6 20.6c.6-4.4 1.8-7.8 3.6-10.2" stroke="#6E9A45" stroke-width="1.8"/><path d="M13 20.6c-.2-4.2.4-7.6 1.8-10.2" stroke="#7FA84E" stroke-width="1.8"/></g><g fill="#5F8F3E"><path d="M13.4 11.2c-2.4-1.4-3.6-3.4-3.6-6 2.4.4 3.9 2.1 4.4 5z"/><path d="M14 10.6c1.2-2.2 3-3.3 5.2-3.3-.4 2.3-1.8 3.8-4.2 4.4z"/><path d="M14.6 11.4c2.2.6 3.6 2 4.2 4-2.3.4-4-.4-5-2.4z"/></g>',
+    包菜: '<circle cx="12" cy="12.4" r="8.2" fill="#CFE0A8"/><path d="M12 4.2c4.5 0 8.2 3.7 8.2 8.2S16.5 20.6 12 20.6" fill="none" stroke="#A9C57D" stroke-width="1.5"/><path d="M12 6.6c3.2 0 5.8 2.6 5.8 5.8s-2.6 5.8-5.8 5.8" fill="none" stroke="#9EBB72" stroke-width="1.2"/><path d="M12 9c1.9 0 3.4 1.5 3.4 3.4S13.9 15.8 12 15.8" fill="none" stroke="#B3CE87" stroke-width="1"/><path d="M4 11.4c3.4-1.6 8.2-2 12.6-.6" stroke="#E4F0C6" stroke-width=".9" fill="none"/>',
+    娃娃菜: '<path d="M12 20.6c-3.6 0-5.4-2.4-5.2-6.4.2-3.4 1.6-6.2 4-8.4 1 .8 1.6 1.8 1.8 3 1.4-1.2 2.6-2.2 3.6-3 2.4 2.2 3.8 5 4 8.4.2 4-1.6 6.4-5.2 6.4z" fill="#EFF5DC" stroke="#C4D3A0" stroke-width=".8" stroke-linejoin="round"/><path d="M12 20.4c-1.6-3-2-6.4-1.2-10.2M12 20.4c1.6-3 2-6.4 1.2-10.2M8.2 14.4c2.4.8 5.2.8 7.6 0" stroke="#D6E4B8" stroke-width=".9" fill="none"/><path d="M9.4 8.2c1-1.2 2-1.8 3.2-1.8M14.6 8.2c-1-1.2-2-1.8-3.2-1.8" stroke="#9BC46C" stroke-width="1.1" fill="none" stroke-linecap="round"/>',
     白萝卜: '<path d="M11.9 6.4c1.9 0 3.1 1.1 3 2.5l-1 9.8c-.1 1.3-1 2.3-2 2.3s-1.9-1-2-2.3l-1-9.8c-.1-1.4 1.1-2.5 3-2.5z" fill="#F8F4E9" stroke="#DCD2BC" stroke-width=".8"/><path d="M10.6 12.4c-.5 2.4-.5 4.8 0 7.2M13.4 12.4c.5 2.4.5 4.8 0 7.2" stroke="#EBE3D0" stroke-width=".8" fill="none"/><path d="M11.6 6.2c-1.6-1.2-2.2-2.8-1.9-4.8 1.8.5 2.9 1.9 3.3 4" fill="#7FA84E"/><path d="M12.6 6.2c1.6-1.2 2.2-2.8 1.9-4.8-1.8.5-2.9 1.9-3.3 4" fill="#8FB85C"/>',
     莲藕: '<circle cx="12" cy="12" r="8.2" fill="#F3E6CD" stroke="#DCC9A6" stroke-width=".9"/><g fill="#D6C09B"><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="7.9" r="1.3"/><circle cx="15.6" cy="9.9" r="1.3"/><circle cx="15.6" cy="14.1" r="1.3"/><circle cx="12" cy="16.1" r="1.3"/><circle cx="8.4" cy="14.1" r="1.3"/><circle cx="8.4" cy="9.9" r="1.3"/></g>',
     竹笋: '<path d="M12 3.6c2.8 3.4 4.4 6.8 4.4 10 0 3.6-2 6.4-4.4 6.4s-4.4-2.8-4.4-6.4c0-3.2 1.6-6.6 4.4-10z" fill="#EEDFBC"/><path d="M8.1 11.6c2.4-1.1 5.4-1.1 7.8 0M9.4 15.4c1.7-.8 3.5-.8 5.2 0" stroke="#C8AE74" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M12 4.4c.9 2.6 1.3 5.4 1.2 8" stroke="#DCC793" stroke-width=".8" fill="none"/>',
@@ -1374,9 +1397,9 @@
     绿豆: '<g transform="rotate(-14 12 12)"><ellipse cx="9.6" cy="10.6" rx="2.9" ry="3.7" fill="#7FA84E"/><ellipse cx="14.4" cy="12.4" rx="2.7" ry="3.5" fill="#6E9642"/><ellipse cx="10.8" cy="16.2" rx="2.7" ry="3.4" fill="#89B257"/></g>',
     黑豆: '<g transform="rotate(-14 12 12)"><ellipse cx="9.6" cy="10.6" rx="2.9" ry="3.7" fill="#403A34"/><ellipse cx="14.4" cy="12.4" rx="2.7" ry="3.5" fill="#332E29"/><ellipse cx="10.8" cy="16.2" rx="2.7" ry="3.4" fill="#4A433B"/></g>',
     // 主食：馒头是圆顶白馍，饺子皮是摞起来的圆皮，粉丝是一把细丝，河粉是宽粉带
-    馒头: '<path d="M12 5.6c4.2 0 7.4 2.8 7.4 6.4 0 3.6-3.2 6.4-7.4 6.4s-7.4-2.8-7.4-6.4c0-3.6 3.2-6.4 7.4-6.4z" fill="#FBF6E9" stroke="#DFD4BE" stroke-width=".9"/><path d="M8.4 6.9c1-1 2.2-1.5 3.6-1.6" stroke="#EFE6D2" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M6.6 15.4c1.4 1.8 3.3 2.8 5.4 2.8s4-1 5.4-2.8" stroke="#E4D9C2" stroke-width=".9" fill="none"/>',
-    饺子皮: '<ellipse cx="11.2" cy="15.8" rx="7" ry="2.8" fill="#E4D6B6" stroke="#CDBB95" stroke-width=".6"/><ellipse cx="12.6" cy="13.2" rx="7" ry="2.8" fill="#F0E3C8" stroke="#CDBB95" stroke-width=".6"/><ellipse cx="11.8" cy="10.4" rx="7.4" ry="3" fill="#FBF4E2" stroke="#CDBB95" stroke-width=".7"/><g fill="#E3D4B2"><circle cx="9.4" cy="9.8" r=".5"/><circle cx="12.6" cy="11.4" r=".45"/><circle cx="14.4" cy="9.9" r=".5"/></g>',
-    粉丝: '<g fill="none" stroke-linecap="round"><path d="M8.4 5.4c-1.4 4.4-1.8 8.6-1 12.4" stroke="#DCC9A2" stroke-width="1.6"/><path d="M11 4.6c-.8 5-1 9.6-.3 13.6" stroke="#EBDCB8" stroke-width="1.6"/><path d="M13.6 4.8c.4 4.8.4 9.4.9 13.4" stroke="#DCC9A2" stroke-width="1.6"/></g><rect x="6.8" y="10.2" width="10.4" height="2.6" rx="1.3" fill="#C9B48B"/>',
+    馒头: '<path d="M4.8 16.4c0-4.4 3.2-7.6 7.2-7.6s7.2 3.2 7.2 7.6c0 1.6-3.2 2.8-7.2 2.8s-7.2-1.2-7.2-2.8z" fill="#FBF6E9" stroke="#DCD0B8" stroke-width=".9" stroke-linejoin="round"/><path d="M12 8.8c-.9 2.4-1.2 4.8-.9 7.6" stroke="#EADFC8" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M6.6 13.2c1.4-1.4 3.2-2.2 5.4-2.4" stroke="#FFFDF6" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M4.8 16.4c2.4 1 4.8 1.5 7.2 1.5s4.8-.5 7.2-1.5" stroke="#E4D9C2" stroke-width=".8" fill="none"/>',
+    饺子皮: '<path d="M12 4.6c4.4 0 7.8 3.4 7.8 7.6 0 3.4-2.2 6.2-5.2 7.2-1 .3-1.6.3-2.6 0-3-1-5.2-3.8-5.2-7.2 0-4.2 3.4-7.6 7.8-7.6z" fill="#FCF6E6" stroke="#D9C9A8" stroke-width=".9"/><path d="M6.6 15.6c1.2 1.8 3.1 2.9 5.4 2.9s4.2-1.1 5.4-2.9" fill="none" stroke="#E4D7B9" stroke-width="1"/><path d="M8.8 10c1-1 2.1-1.5 3.2-1.5s2.2.5 3.2 1.5" fill="none" stroke="#EFE4CC" stroke-width="1" stroke-linecap="round"/><g fill="#E9DCC0"><circle cx="9" cy="13.6" r=".7"/><circle cx="14.6" cy="12.8" r=".6"/><circle cx="12.4" cy="16.2" r=".5"/></g>',
+    粉丝: '<g fill="none" stroke-linecap="round"><path d="M7.4 4.4c-1.4 4.6-1.6 9.6-.6 14.8" stroke="#D6C09A" stroke-width="1.1"/><path d="M9.2 3.8c-1 5.2-1.1 10.4-.3 15.6" stroke="#F2E7CE" stroke-width="1.1"/><path d="M11 3.6c-.6 5.4-.7 10.8-.2 16" stroke="#E1D1AE" stroke-width="1.1"/><path d="M12.8 3.6c.3 5.4.4 10.8 0 16" stroke="#F5EBD7" stroke-width="1.1"/><path d="M14.6 3.8c.9 5.2 1 10.4.3 15.6" stroke="#E1D1AE" stroke-width="1.1"/><path d="M16.4 4.4c1.4 4.6 1.6 9.6.6 14.8" stroke="#D6C09A" stroke-width="1.1"/></g><path d="M7.2 10.6c3-1 6.4-1 9.6 0l-.4 2.6c-3-1-6-1-8.8 0z" fill="#C8B184" stroke="#A9926A" stroke-width=".6" stroke-linejoin="round"/>',
     河粉: '<g transform="rotate(-10 12 12)"><path d="M4.2 6.8c2.8-1.1 5.2-1.1 7.6 0 2.4 1.1 4.8 1.1 7.6 0v3c-2.8 1.1-5.2 1.1-7.6 0-2.4-1.1-4.8-1.1-7.6 0z" fill="#F7EFDC" stroke="#E0D3B5" stroke-width=".7"/><path d="M4.2 11c2.8-1.1 5.2-1.1 7.6 0 2.4 1.1 4.8 1.1 7.6 0v3c-2.8 1.1-5.2 1.1-7.6 0-2.4-1.1-4.8-1.1-7.6 0z" fill="#F2E8D1" stroke="#DCCEB0" stroke-width=".7"/><path d="M4.2 15.2c2.8-1.1 5.2-1.1 7.6 0 2.4 1.1 4.8 1.1 7.6 0v3c-2.8 1.1-5.2 1.1-7.6 0-2.4-1.1-4.8-1.1-7.6 0z" fill="#EDE2C9" stroke="#D8C9A9" stroke-width=".7"/></g>',
     // 水果：火龙果粉皮绿鳞，石榴带冠，柿子扁圆带蒂，李子紫圆，百香果紫褐带籽斑
     火龙果: '<ellipse cx="12" cy="13" rx="6" ry="7.4" fill="#D4497F"/><g fill="#8FBF5E"><path d="M12 5c1.6.4 2.8 1.4 3.4 2.8-1.7-.1-2.9-.9-3.4-2.8z"/><path d="M6.6 9.2c1.3-1 2.8-1.4 4.4-1-1 1.3-2.4 1.8-4.4 1z"/><path d="M17.4 9.2c-1.3-1-2.8-1.4-4.4-1 1 1.3 2.4 1.8 4.4 1z"/><path d="M6.2 14.4c1.5-.6 3-.6 4.4.2-1.2 1.2-2.7 1.4-4.4-.2z"/><path d="M17.8 14.4c-1.5-.6-3-.6-4.4.2 1.2 1.2 2.7 1.4 4.4-.2z"/><path d="M12 20.4c-1.5-.6-2.5-1.6-2.9-3 1.6.2 2.7 1.1 2.9 3z"/></g>',
@@ -1384,38 +1407,87 @@
     柿子: '<ellipse cx="12" cy="14" rx="7" ry="5.6" fill="#E8802F"/><path d="M12 9.4l-3.6-2.2 1.6 2.6-3 .3 2.8 1.2L12 13.8l2.2-2.5 2.8-1.2-3-.3 1.6-2.6z" fill="#7E9A45"/><path d="M7.6 13c-.4 1.8.4 3.4 2 4.2" stroke="#F5A65E" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
     李子: '<g transform="rotate(-8 12 12)"><ellipse cx="12" cy="13.2" rx="5.5" ry="6.7" fill="#6F4382"/><path d="M12 6.5c1.1.3 1.9.9 2.4 1.7" stroke="#6E9A45" stroke-width=".9" fill="none"/><path d="M12 6.6c.3-1.6 1.2-2.7 2.7-3.3.3 1.8-.6 3-2.7 3.3z" fill="#6E9A45"/><path d="M11.7 7.2c-.9 3.8-.9 7.6 0 11.4" stroke="#573266" stroke-width="1"/><path d="M8.4 10.8c-.7 2.2-.4 4.4 1 6" stroke="#9A70AB" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>',
     百香果: '<circle cx="12" cy="12" r="8" fill="#513547"/><circle cx="12" cy="12" r="6.2" fill="#EFBE4C"/><circle cx="12" cy="12" r="4.5" fill="#FBDE8C"/><g fill="#3B2A30"><ellipse cx="10.4" cy="10.4" rx=".9" ry="1.3" transform="rotate(-24 10.4 10.4)"/><ellipse cx="14" cy="10.6" rx=".85" ry="1.25" transform="rotate(18 14 10.6)"/><ellipse cx="11.6" cy="14.2" rx=".85" ry="1.25" transform="rotate(8 11.6 14.2)"/><ellipse cx="14.4" cy="14" rx=".8" ry="1.2" transform="rotate(-30 14.4 14)"/></g>',
+    // 四种瓜：黄瓜留 🥒，苦瓜带瘤、丝瓜细长带棱、西葫芦短胖带斑点
+    苦瓜: '<g transform="rotate(-10 12 12)"><path d="M10.1 3.4c1.9 0 3.1 1.3 3 3.2l-.6 12.4c-.1 1.9-1.1 3-2.7 3s-2.6-1.1-2.7-3l-.6-12.4c-.1-1.9 1.1-3.2 3.6-3.2z" fill="#A9C878" stroke="#88AE5A" stroke-width=".7"/><g fill="#93B566"><circle cx="9.4" cy="6.4" r="1.1"/><circle cx="11.4" cy="8.4" r="1"/><circle cx="9.2" cy="10.4" r="1.1"/><circle cx="11.4" cy="12.6" r="1"/><circle cx="9.4" cy="14.8" r="1.1"/><circle cx="11.2" cy="17" r="1"/></g></g>',
+    丝瓜: '<g transform="rotate(-14 12 12)"><path d="M11.5 3.4c1.9 0 3.1 1.3 3 3.2l-1 12.6c-.1 1.9-1.1 3-2.7 3s-2.6-1.1-2.7-3L7.1 6.6c-.1-1.9 1.1-3.2 3.4-3.2z" fill="#C6DCA0" stroke="#A3BE79" stroke-width=".7"/><path d="M9.6 5.8c-.4 4.6-.4 9.2 0 13.8M11.8 5.8c.4 4.6.4 9.2 0 13.8" stroke="#B2CD8A" stroke-width=".8" fill="none"/><path d="M11.8 3.2c.4-1.2 1.2-1.9 2.4-2.2" stroke="#7C9A45" stroke-width="1" fill="none" stroke-linecap="round"/></g>',
+    西葫芦: '<g transform="rotate(-14 12 12)"><ellipse cx="12" cy="12.6" rx="4.5" ry="7.8" fill="#B9D48F" stroke="#96B36C" stroke-width=".8"/><g fill="#A3C079"><circle cx="10.4" cy="9" r=".6"/><circle cx="13.4" cy="10.8" r=".55"/><circle cx="10.8" cy="13.6" r=".6"/><circle cx="13.6" cy="15.6" r=".55"/><circle cx="11.4" cy="17.6" r=".5"/></g><path d="M12 4.8c.4-1.3 1.3-2.1 2.6-2.4" stroke="#7C9A45" stroke-width=".9" fill="none" stroke-linecap="round"/></g>',
+    // 豆荚：豆角细长下垂、四季豆三根短粗、扁豆宽扁、荷兰豆薄透、毛豆鼓粒带毛
+    豆角: '<g fill="none" stroke-linecap="round"><path d="M7.6 3.6c3.1 3.9 4.6 8.3 4.4 13.1-.1 2.4-.6 4.2-1.4 5.4" stroke="#6E9A45" stroke-width="2.5"/><path d="M12.6 4.2c2.5 4 3.5 8.4 2.9 13-.3 2.1-.8 3.7-1.6 4.7" stroke="#7FA84E" stroke-width="2.5"/><path d="M16.8 6.6c1.5 3.8 1.9 7.6 1.1 11.2" stroke="#6E9A45" stroke-width="2.3"/></g><g fill="#5C8638"><circle cx="9.4" cy="7.8" r=".7"/><circle cx="10.4" cy="12.2" r=".7"/><circle cx="14" cy="8.8" r=".7"/><circle cx="17.4" cy="10.4" r=".65"/></g>',
+    四季豆: '<g fill="none" stroke-linecap="round"><path d="M5.8 18.6c1.9-5.6 5.5-10 10.9-12.7" stroke="#6FA243" stroke-width="4"/><path d="M9 20.2c1.2-5 4-8.8 8.4-11.3" stroke="#7FB04E" stroke-width="3.8"/><path d="M12.8 20c1-4 3-7 6.1-9.1" stroke="#6FA243" stroke-width="3.6"/></g><g fill="#527A32"><ellipse cx="9.8" cy="14.4" rx=".8" ry="1.2" transform="rotate(-32 9.8 14.4)"/><ellipse cx="12.6" cy="11.4" rx=".8" ry="1.2" transform="rotate(-32 12.6 11.4)"/><ellipse cx="12.4" cy="16.2" rx=".8" ry="1.2" transform="rotate(-32 12.4 16.2)"/></g>',
+    扁豆: '<g transform="rotate(-18 12 12)"><path d="M4.4 10.2c4.6-2.4 10-2.8 15.2-1.2v4.8c-5.2-1.6-10.6-1.2-15.2 1.2z" fill="#A9CE7C" stroke="#86AE5C" stroke-width=".8"/><path d="M4.4 10.2c4.6-1.2 10-1.4 15.2-.4" stroke="#C6E1A4" stroke-width=".9" fill="none"/><path d="M17.8 11.4c1-.4 1.8-.2 2.4.6" stroke="#86AE5C" stroke-width=".9" fill="none" stroke-linecap="round"/></g>',
+    荷兰豆: '<g transform="rotate(-22 12 12)"><path d="M3.8 11.4C9 8.6 15 8.2 20.2 10.6c.6.3.6 1.4 0 1.9-5.2 2.5-11 2.8-16.2.5-.6-.3-.6-1.3-.2-1.6z" fill="#BCDD92" stroke="#94BE68" stroke-width=".7"/><path d="M6.6 11.2c3.6-1 7.2-1 10.8 0" stroke="#D6EDB6" stroke-width="1" fill="none"/><path d="M20 11.8c.9-.4 1.6-.2 2 .6" stroke="#94BE68" stroke-width=".9" fill="none" stroke-linecap="round"/></g>',
+    毛豆: '<g transform="rotate(-16 12 12)"><path d="M4.6 12.4c1.6-3.4 5.2-5.4 9.2-4.8 3.4.5 5.8 2.9 5.8 5.8 0 2.5-2 4.2-4.6 4.2-4.6 0-9.4-2.4-10.4-5.2z" fill="#8FBF5E" stroke="#6E9A45" stroke-width=".7"/><g fill="#6FA045"><circle cx="9" cy="13.4" r="2.1"/><circle cx="13.6" cy="12.2" r="2.1"/><circle cx="16.4" cy="15.4" r="1.9"/></g><path d="M5.6 11.6c.9-1.6 2.2-2.7 3.8-3.3" stroke="#ACD184" stroke-width=".9" fill="none" stroke-linecap="round"/></g>',
+    // 根茎：土豆留 🥔，山药是细长白棍、芋头是带毛的褐色球茎
+    山药: '<g transform="rotate(-24 12 12)"><path d="M4.4 10.6c0-1.5 1.1-2.6 2.6-2.6l10.6.5c1.3.1 2.2 1 2.2 2.1s-.9 2-2.2 2.1l-10.6.5c-1.5 0-2.6-1.1-2.6-2.6z" fill="#E9DCC4" stroke="#CBBA9A" stroke-width=".8"/><path d="M8 8.4c.6 2.2.6 4.4 0 6.6M14.4 8.6c.6 2 .6 4 0 6" stroke="#D5C4A4" stroke-width=".8" fill="none"/><path d="M5 10.4c1.6.6 3.2.6 4.8 0" stroke="#F4ECD9" stroke-width=".9" fill="none"/></g>',
+    芋头: '<path d="M12 4c3.2 0 5.8 2.4 5.8 5.6 0 2-.9 3.5-2.4 4.4-1.4.9-2 1.6-2 2.8 0 1.4-.6 2.2-1.6 2.6-1-.4-1.7-1.2-1.7-2.6 0-1.2-.6-1.9-2-2.8-1.5-.9-2.4-2.4-2.4-4.4C5.7 6.4 8.8 4 12 4z" fill="#8B7457"/><path d="M9 7.2c1.2-1 2.6-1.5 4.2-1.5" stroke="#A08A6C" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M10 18.6c-.6 1-1.4 1.6-2.4 1.8M13.8 18.8c.6 1 1.4 1.6 2.4 1.8" stroke="#6B5741" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M7.4 8.4c1.4-1.4 3.2-2.2 5.2-2.2" stroke="#9E8768" stroke-width=".8" fill="none"/>',
+    // 谷物：面粉是纸袋、小米细密黄粒、糙米带麸线、藜麦是杂色小圆片
+    面粉: '<path d="M5.4 9h13.2l-1 10.2c-.1 1-1 1.7-2 1.7H8.4c-1 0-1.9-.7-2-1.7z" fill="#F6EFDF" stroke="#C8B894" stroke-width=".8" stroke-linejoin="round"/><path d="M5.6 8.4l1.2-1.6h10.4l1.2 1.6z" fill="#E9DCC0" stroke="#C8B894" stroke-width=".7"/><path d="M7 6.8l1-1.4h8l1 1.4" fill="#FBF5E8" stroke="#C8B894" stroke-width=".6"/><path d="M12 18.2v-6" stroke="#C9A65B" stroke-width=".9" fill="none" stroke-linecap="round"/><g fill="#D9B65E"><ellipse cx="10.8" cy="13.2" rx="1" ry="1.7" transform="rotate(-32 10.8 13.2)"/><ellipse cx="13.2" cy="13.2" rx="1" ry="1.7" transform="rotate(32 13.2 13.2)"/><ellipse cx="10.9" cy="15.4" rx="1" ry="1.6" transform="rotate(-32 10.9 15.4)"/><ellipse cx="13.1" cy="15.4" rx="1" ry="1.6" transform="rotate(32 13.1 15.4)"/></g>',
+    小米: '<path d="M4.4 17.2c0-3.3 3.4-6 7.6-6s7.6 2.7 7.6 6c0 1.4-3.4 2.2-7.6 2.2s-7.6-.8-7.6-2.2z" fill="#E7C349"/><g fill="#F1D269"><circle cx="8.2" cy="14.8" r="1"/><circle cx="11.2" cy="13.4" r="1"/><circle cx="14.4" cy="14.2" r="1"/><circle cx="9.8" cy="16.4" r="1"/><circle cx="13.2" cy="16.6" r="1"/><circle cx="16.2" cy="16" r=".9"/><circle cx="6.4" cy="16.6" r=".9"/></g><path d="M13.8 11.6c1.6-1.4 3.2-2.2 4.8-2.4-.8 1.8-2.2 3-4.2 3.6z" fill="#D3AC38"/>',
+    糙米: '<path d="M4.6 17c0-3.2 3.3-5.8 7.4-5.8s7.4 2.6 7.4 5.8c0 1.4-3.3 2.2-7.4 2.2s-7.4-.8-7.4-2.2z" fill="#C9A776"/><g fill="#B08D5C"><ellipse cx="8.4" cy="14.8" rx="1.5" ry="2.1" transform="rotate(-24 8.4 14.8)"/><ellipse cx="12" cy="13.6" rx="1.5" ry="2.1" transform="rotate(6 12 13.6)"/><ellipse cx="15.4" cy="15" rx="1.5" ry="2.1" transform="rotate(24 15.4 15)"/><ellipse cx="10.2" cy="16.8" rx="1.4" ry="2" transform="rotate(-10 10.2 16.8)"/><ellipse cx="13.8" cy="17" rx="1.4" ry="2" transform="rotate(14 13.8 17)"/></g><path d="M12 11.8c-.2 1.6-.2 3.2 0 4.6" stroke="#8E6C40" stroke-width=".7" fill="none"/>',
+    藜麦: '<path d="M4.4 17.2c0-3.3 3.4-6 7.6-6s7.6 2.7 7.6 6c0 1.4-3.4 2.2-7.6 2.2s-7.6-.8-7.6-2.2z" fill="#DCD0B4"/><g><circle cx="8.6" cy="15" r="1.6" fill="#EDE4CC"/><circle cx="12" cy="13.6" r="1.6" fill="#C98C6A"/><circle cx="15.4" cy="15" r="1.6" fill="#EDE4CC"/><circle cx="10.4" cy="17" r="1.6" fill="#5C4B44"/><circle cx="13.8" cy="17" r="1.6" fill="#C98C6A"/><circle cx="6.6" cy="17.2" r="1.5" fill="#5C4B44"/><circle cx="17.2" cy="17" r="1.5" fill="#EDE4CC"/></g><g fill="#FBF5E6"><circle cx="8.6" cy="15" r=".5"/><circle cx="15.4" cy="15" r=".5"/><circle cx="17.2" cy="17" r=".45"/></g>',
+    // 主食：面条留 🍜，米粉是扁白宽带、米线是极细丝、荞麦面是褐色细面扎成一束、黑米是黑紫短粒、吐司是方片
+    米粉: '<g fill="none" stroke-linecap="round"><path d="M6 7.6c3.4-.7 6.2 1 8 4.6M5.4 11.6c3.8-.5 6.8 1.3 8.6 5.2M7.2 16c3-.5 5.4.7 7 3.3" stroke="#F2EBD8" stroke-width="2.2"/><path d="M13.6 5.4c1.4 3 1.4 6 .2 8.8" stroke="#E6DCC2" stroke-width="2.2"/></g>',
+    米线: '<g fill="none" stroke-linecap="round"><path d="M5.4 8.2c3-1.6 5.8-.6 7.6 2.6M5.2 12.2c3.4-1.2 6.2.2 7.8 3.8M7 16.4c2.8-.8 5.2.2 6.8 2.6M13.6 5.6c1.2 3.2 1 6.2-.4 8.8" stroke="#F8F3E6" stroke-width="1"/><path d="M16.6 8.6c1 2.4.8 4.8-.4 6.8M10.6 5.4c.8 2.8.6 5.6-.6 8" stroke="#EFE7D4" stroke-width="1"/></g>',
+    荞麦面: '<path d="M4.4 12.4c.4 4.6 3.2 7.4 7.6 7.4s7.2-2.8 7.6-7.4z" fill="#E8DCC0" stroke="#C4B391" stroke-width=".8" stroke-linejoin="round"/><path d="M4.6 12.4c2.6-1.2 5-1.2 7.4 0 2.4 1.2 4.8 1.2 7.4 0" fill="none" stroke="#9C8560" stroke-width="1.4"/><g fill="none" stroke="#8B7554" stroke-width="1.1" stroke-linecap="round"><path d="M7.2 10.8c.6-2.4 1.6-4.4 3-6"/><path d="M9.9 10.4c.3-2.6 1-4.8 2.2-6.6"/><path d="M12.7 10.4c0-2.6.4-4.8 1.2-6.6"/><path d="M15.4 10.8c.6-2.4 1.2-4.4 2-6"/></g><path d="M4 19.8c5.3 1.3 10.7 1.3 16 0" stroke="#C4B391" stroke-width="1" fill="none" stroke-linecap="round"/>',
+    黑米: '<path d="M4.6 17.4c0-3.4 3.3-6.2 7.4-6.2s7.4 2.8 7.4 6.2c0 1.4-3.3 2.2-7.4 2.2s-7.4-.8-7.4-2.2z" fill="#3E3145" stroke="#2B2132" stroke-width=".6"/><g fill="#6B5470"><ellipse cx="8.4" cy="14.6" rx="1.1" ry="1.8" transform="rotate(-26 8.4 14.6)"/><ellipse cx="12" cy="13.4" rx="1.1" ry="1.8" transform="rotate(6 12 13.4)"/><ellipse cx="15.4" cy="14.8" rx="1.1" ry="1.8" transform="rotate(28 15.4 14.8)"/><ellipse cx="10.2" cy="16.8" rx="1" ry="1.7" transform="rotate(-10 10.2 16.8)"/><ellipse cx="13.8" cy="16.9" rx="1" ry="1.7" transform="rotate(14 13.8 16.9)"/></g><g fill="#8A6F91"><ellipse cx="6.8" cy="12.2" rx=".8" ry="1.3" transform="rotate(-30 6.8 12.2)"/><ellipse cx="17" cy="12.4" rx=".8" ry="1.3" transform="rotate(30 17 12.4)"/></g>',
+    吐司: '<g transform="rotate(-6 12 12)"><path d="M8.2 6.4c1.4-.7 2.9-1 4.4-1 1.6 0 3.1.3 4.4 1l.7 1c.6.9.9 1.9.9 3v6.4c0 1.3-1 2.3-2.3 2.3h-6.6c-1.3 0-2.3-1-2.3-2.3v-6.4c0-1.1.3-2.1.9-3z" fill="#F3DCB0" stroke="#D6B87E" stroke-width=".8"/><path d="M9.6 8.8c1.4-.8 3-1.2 4.8-1.2 1.4 0 2.6.3 3.6.8" stroke="#FBF0D8" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>',
+    // 肉蛋：鸡腿留 🍗，鸡肉是淡粉鱼柳状、鸡翅是两节翅；培根留 🥓，猪肉瘦、五花分层；
+    //       羊肉留 🍖，火腿是粉红火腿块；鹌鹑蛋是带斑小蛋
+    鸡肉: '<path d="M6.4 13.6c-.8-2.6.6-5.4 3.4-6.4 2.6-1 5.4-.2 6.8 1.8 1.2 1.8.8 4-1 5.4-1.6 1.2-2.6 2.6-3 4.2-.4 1.6-2 2.2-3.4 1.4-1.4-.8-2.2-3.4-2.8-6.4z" fill="#F4CDBC" stroke="#D8A794" stroke-width=".8"/><path d="M9.2 9.6c1.4 1 2.2 2.6 2.4 4.8" stroke="#E7B6A4" stroke-width=".9" fill="none" stroke-linecap="round"/>',
+    鸡翅: '<path d="M5.6 5.8c2-1.4 4.4-.8 5.2 1.2.5 1.3.2 2.6-.8 3.6l3.8 4.2c1.4 1.5 1.2 3.6-.4 4.6-1.4.9-3.2.2-4-1.5l-2.6-5.2c-1.7-.1-2.9-1.3-2.8-3 .1-1.6 1.1-2.9 2.6-4.3z" fill="#EEC6A4" stroke="#C9926E" stroke-width=".8" stroke-linejoin="round"/><circle cx="5.2" cy="7.2" r="1.5" fill="#F7E5D2" stroke="#C9926E" stroke-width=".7"/><path d="M10.2 10.6l3.4 3.8" stroke="#D8A781" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M8.2 8.2c1.2.6 2.4.7 3.6.3" stroke="#F8DFC6" stroke-width="1" fill="none" stroke-linecap="round"/>',
+    猪肉: '<path d="M4.6 9.4c1.2-2 3.4-3.2 6-3.4 3.2-.2 5.8 1 7.4 3.4 1.2 1.8 1 4.2-.6 5.8-1.8 1.8-4.2 2.8-7.2 2.8-3.4 0-5.8-1.4-6.6-4-.4-1.6-.2-3.2 1-4.6z" fill="#E9A6A2" stroke="#C47976" stroke-width=".8" stroke-linejoin="round"/><path d="M4.8 9c1.4-1.8 3.6-2.8 6.4-2.8 2.6 0 4.8 1 6.2 2.8-1.6-.6-3.4-.9-6.2-.9-2.8 0-4.8.3-6.4.9z" fill="#F7E4DE"/><path d="M7.2 12.8c2.2.9 5.2.9 7.4 0" stroke="#F3C1BC" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="14.8" cy="14.4" r="1.5" fill="#FBF1EC" stroke="#C47976" stroke-width=".6"/>',
+    五花肉: '<path d="M4.6 8.8c0-1.2 1-2.2 2.2-2.2h10.4c1.2 0 2.2 1 2.2 2.2v6.6c0 1.2-1 2.2-2.2 2.2H6.8c-1.2 0-2.2-1-2.2-2.2z" fill="#E49793" stroke="#C1706D" stroke-width=".8"/><path d="M4.6 10.4h14.8M4.6 12.8h14.8M4.6 15.2h14.8" stroke="#F9DFD4" stroke-width="1.5" fill="none"/>',
+    火腿: '<path d="M7.6 9c0-2 1.5-3.6 3.4-3.6h2c1.9 0 3.4 1.6 3.4 3.6v6c0 2-1.5 3.6-3.4 3.6h-2c-1.9 0-3.4-1.6-3.4-3.6z" fill="#E9958E" stroke="#C0706A" stroke-width=".8"/><path d="M7.6 14.4c3-.9 6.6-.9 9.6 0" stroke="#F8DFD8" stroke-width="1.2" fill="none"/><path d="M7.4 10.2h10" stroke="#8B4B46" stroke-width="1" fill="none"/><path d="M9.6 5.4c.5 4.6.5 9 0 13.2" stroke="#D07F78" stroke-width=".9" fill="none"/>',
+    鹌鹑蛋: '<ellipse cx="12" cy="12.6" rx="4.6" ry="5.9" fill="#F4EBD8" stroke="#D9CDB2" stroke-width=".8"/><g fill="#8A7355"><ellipse cx="10.4" cy="10" rx="1.3" ry=".9" transform="rotate(-20 10.4 10)"/><ellipse cx="14" cy="11.6" rx="1.1" ry=".8" transform="rotate(24 14 11.6)"/><ellipse cx="10.8" cy="14.6" rx="1.2" ry=".85" transform="rotate(-8 10.8 14.6)"/><ellipse cx="14.2" cy="15.4" rx=".9" ry=".65" transform="rotate(16 14.2 15.4)"/></g>',
+    // 水产：鲈鱼留 🐟，鱼肉是白鱼柳、三文鱼是橙色带白纹、带鱼是银白长条、扇贝是扇形壳
+    鱼肉: '<path d="M4.6 14.8c1.4-3 4.4-5.1 8-5.6 2-.3 3.6.1 4.7 1.1 1 1 1 2.4-.2 3.6-1.6 1.6-4 2.7-6.6 3.2-2.4.4-4.4 0-5.5-1-.6-.6-.8-1-.4-1.3z" fill="#FCF3EE" stroke="#DCC4BC" stroke-width=".8"/><path d="M8 12.6c1.9 1.7 3.2 3.6 3.6 5.6" stroke="#E7D2C9" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M17.2 10c.9.6 1.4 1.4 1.4 2.4" stroke="#E7D2C9" stroke-width=".8" fill="none"/>',
+    三文鱼: '<path d="M4.6 15.2c1.4-3 4.4-5.1 8-5.6 2-.3 3.6.1 4.7 1.1 1 1 1 2.4-.2 3.6-1.6 1.6-4 2.7-6.6 3.2-2.4.4-4.4 0-5.5-1-.6-.6-.8-1-.4-1.3z" fill="#EF8A5A" stroke="#CF6739" stroke-width=".8"/><path d="M7.4 12.4c2 1.4 3.4 3.3 4 5.6M10 11.2c1.8 1.6 3 3.5 3.6 5.7M12.8 10.6c1.6 1.6 2.6 3.4 3.2 5.4" stroke="#FCE2D0" stroke-width="1" fill="none" stroke-linecap="round"/>',
+    带鱼: '<path d="M3.4 13.4c4-2.6 9-3.4 14-2.2 1.6.4 2.6 1.2 3 2.4.4 1.2-.2 2.2-1.6 2.6-4.8 1.4-9.8 1-14.4-1.2-.8-.4-1.2-.8-1-1.6z" fill="#E6EAEE" stroke="#B9BFC8" stroke-width=".8"/><path d="M6.2 12.4c3.6-1.2 7.2-1.5 10.8-.7M5.6 15.4c3.4 1 6.8 1 10.2 0" stroke="#CCD2D9" stroke-width=".8" fill="none"/><path d="M17.6 11.4c.6-1.2 1.6-1.9 3-1.9" stroke="#B9BFC8" stroke-width=".9" fill="none" stroke-linecap="round"/>',
+    扇贝: '<path d="M12 4.2c4.4 0 8 3.6 8 8 0 4-3 6.4-8 6.4s-8-2.4-8-6.4c0-4.4 3.6-8 8-8z" fill="#EADDC7" stroke="#C8B394" stroke-width=".8"/><path d="M12 18.4c-3.6-1.4-6-4.4-6-8.2M12 18.4c3.6-1.4 6-4.4 6-8.2M12 18.4V6.6M12 18.4c-1.4-1.6-2.2-4-2.4-7.4M12 18.4c1.4-1.6 2.2-4 2.4-7.4" stroke="#D2BFA0" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M8.4 18.2h7.2" stroke="#C8B394" stroke-width="1.2" stroke-linecap="round"/>',
+    虾皮: '<g fill="#E2947C"><path d="M7 12.6c1.6-1.8 3.6-2 5-.8 1 1 1 2.4 0 3.4-1 1-2.4 1.2-3.6.6z"/><path d="M12.6 7.6c1.6-1.4 3.4-1.3 4.4.2.8 1.2.4 2.6-.8 3.2-1.2.6-2.4.2-3.2-.8z"/><path d="M13.4 15.6c1.4-.8 2.8-.6 3.6.6.6 1 .2 2-1 2.4-1.2.4-2.2-.2-2.8-1.2z"/></g><g fill="none" stroke="#C4705B" stroke-width="1.1" stroke-linecap="round"><path d="M9.6 13.4c.8.4 1.6.4 2.4 0"/><path d="M15 9c.6.3 1.2.3 1.8 0"/><path d="M14.6 16.8c.6.2 1.1.2 1.6 0"/></g>',
+    // 调味与饮品：大蒜留 🧄，蒜是单瓣；青椒留 🫑，彩椒是红椒；西兰花留 🥦，菜花是白花球；
+    //       豆芽留 🌱，芦笋是带鳞片尖笋；干辣椒留 🌶️，尖椒是绿细椒；牛奶留 🥛，豆浆是带吸管的杯
+    蒜: '<path d="M12 5.6c2.6 0 4.4 2.2 4.4 5.4 0 3.6-1.8 6.2-4.4 6.2s-4.4-2.6-4.4-6.2c0-3.2 1.8-5.4 4.4-5.4z" fill="#F5F1E4" stroke="#D8D0B8" stroke-width=".8"/><path d="M12 5.8c-.6-1.4-.2-2.6.8-3.4.9 1.2.8 2.4-.8 3.4z" fill="#C9BE96"/><path d="M10.2 11.2c1.2.6 2.4.6 3.6 0" stroke="#E3DAC2" stroke-width=".9" fill="none"/>',
+    彩椒: '<path d="M12 6.4c3.8 0 6.4 2.2 6.4 5.4 0 2.2-.8 4.4-2.2 6-.9 1-2 1.4-3.2 1-.7-.2-1.3-.2-2 0-1.2.4-2.3 0-3.2-1-1.4-1.6-2.2-3.8-2.2-6 0-3.2 2.6-5.4 6.4-5.4z" fill="#DE5646" stroke="#B93B2C" stroke-width=".7"/><path d="M12 6.6c-1.2 2.6-1.6 5.6-1.2 9M12 6.6c1.2 2.6 1.6 5.6 1.2 9" stroke="#BE3E2E" stroke-width="1" fill="none"/><path d="M6.4 15.6c1.8 1.2 3.6 1.8 5.6 1.8s3.8-.6 5.6-1.8" stroke="#F07A68" stroke-width="1" fill="none"/><path d="M12 6.4c-.7-1.4-.3-2.6.8-3.4.9 1 1 2.2.2 3.4z" fill="#5F8A3C"/>',
+    菜花: '<path d="M12 4.2c2 0 3.4 1.2 3.6 2.8 1.7-.4 2.9.4 3.1 2 .2 1.4-.6 2.5-2 2.9.4 1.4-.2 2.6-1.6 3-1.2.4-2.3 0-3.1-1-.8 1-1.9 1.4-3.1 1-1.4-.4-2-1.6-1.6-3-1.4-.4-2.2-1.5-2-2.9.2-1.6 1.4-2.4 3.1-2-.2-1.6 1.2-2.8 3.6-2.8z" fill="#FCF8EE" stroke="#DCD3BE" stroke-width=".8"/><path d="M8.6 12.8h6.8c-.2 2.6-1.4 4.6-3.4 6-2-1.4-3.2-3.4-3.4-6z" fill="#E4E5C8"/>',
+    芦笋: '<path d="M12 4.4c1.6 2.4 2.3 5.1 2.3 8.1 0 3.5-.8 6.4-2.3 8.7-1.5-2.3-2.3-5.2-2.3-8.7 0-3 .7-5.7 2.3-8.1z" fill="#9CC46A" stroke="#7EA84E" stroke-width=".7"/><path d="M12 4.4c.5-1 1.3-1.7 2.4-2-.1 1.6-.9 2.6-2.4 2z" fill="#7EA84E"/><path d="M10.2 8.2l1.5 1.1M13.8 8.2l-1.5 1.1M10 12.2l1.7 1.1M14 12.2l-1.7 1.1M10.4 16l1.3.9M13.6 16l-1.3.9" stroke="#7EA84E" stroke-width=".8" fill="none" stroke-linecap="round"/>',
+    尖椒: '<path d="M11.2 6.8c2.8 0 4.8 2.7 5 6.7.2 4.4-1.6 7.4-4.4 7.4-2.6 0-4.2-2.4-4.2-6 0-4.6 1.4-8.1 3.6-8.1z" fill="#5C9A3A"/><path d="M12.4 6.8c.4-1.4 1.2-2.4 2.4-3" stroke="#4A7E2E" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M9.6 11.6c-.4 2.8-.2 5.6.8 8" stroke="#4A7E2E" stroke-width=".9" fill="none" stroke-linecap="round"/>',
+    豆浆: '<path d="M7.4 8.4h9.2l-1.4 10.4c-.1 1.1-1 1.8-2.1 1.8h-2.2c-1.1 0-2-.7-2.1-1.8z" fill="#FCF8EE" stroke="#DBD2BE" stroke-width=".8"/><path d="M6.6 6.4h10.8c.6 0 1 .5 1 1.1s-.4 1.1-1 1.1H6.6c-.6 0-1-.5-1-1.1s.4-1.1 1-1.1z" fill="#E8DFC9"/><path d="M9.4 13.6c1.7.6 3.5.6 5.2 0" stroke="#EDE4CE" stroke-width="1" fill="none"/><path d="M16.6 5.2l2.2-3.2" stroke="#C9BFA6" stroke-width="1.6" stroke-linecap="round"/>',
+    芝麻酱: '<path d="M4.8 11.6h14.4c0 4-3.2 7.2-7.2 7.2s-7.2-3.2-7.2-7.2z" fill="#DFD3BB" stroke="#BDAF92" stroke-width=".8"/><path d="M6.6 12.2c1.5-.8 3-1 4.6-.6 1.6.4 3.2.2 4.8-.6 1.2-.6 2.2-.4 2.8.3" stroke="#C79E5C" stroke-width="1.7" fill="none" stroke-linecap="round"/><g fill="#F4EAD2"><ellipse cx="9.2" cy="13.6" rx=".9" ry=".6"/><ellipse cx="13.2" cy="14.2" rx=".9" ry=".6"/></g><path d="M17 7.2l2.4-2.6" stroke="#C3B79C" stroke-width="2.1" stroke-linecap="round"/>',
+    // 腌菜：榨菜是青绿块茎、酸菜是淡黄菜丝、泡菜是裹了辣椒的红块
+    榨菜: '<path d="M5.6 8.2c.6-2.4 2.8-4 6.4-4s5.8 1.6 6.4 4c.4 1.6-.6 3-2.4 3.6l-1.2 7.8c-.2 1-1 1.6-2.8 1.6s-2.6-.6-2.8-1.6L8 11.8c-1.8-.6-2.8-2-2.4-3.6z" fill="#B9C86E" stroke="#8E9D48" stroke-width=".8" stroke-linejoin="round"/><g fill="none" stroke="#8E9D48" stroke-width=".9" stroke-linecap="round"><path d="M7.4 8.6c2.8-1 6.4-1 9.2 0"/><path d="M9 13c2 .7 4 .7 6 0"/><path d="M9.4 16.6c1.7.6 3.5.6 5.2 0"/></g><path d="M9.2 6c1.8-.7 3.8-.7 5.6 0" stroke="#DCE6A6" stroke-width="1" fill="none" stroke-linecap="round"/>',
+    酸菜: '<path d="M4.6 16.8c1.4-3.4 3.8-5.6 7.2-6.6 3.4 1 5.8 3.2 7.2 6.6-.8 1.4-3.4 2.2-7.2 2.2s-6.4-.8-7.2-2.2z" fill="#D9DD9B" stroke="#A9B473" stroke-width=".8" stroke-linejoin="round"/><g fill="none" stroke="#AEBB76" stroke-width="1.2" stroke-linecap="round"><path d="M5.8 15.6c2-1.6 4.2-2.4 6.6-2.4 2.2 0 4.2.8 5.8 2"/><path d="M6.6 18c1.8-1.4 3.8-2 6-2 2 0 3.8.6 5.2 1.8"/><path d="M9 12c1.6-.8 3.4-1 5.2-.6"/></g><path d="M9.6 9.4c.8-1.4 2-2.2 3.6-2.4" stroke="#9FB168" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+    泡菜: '<g transform="rotate(-8 12 12)"><path d="M6.2 9.4c1.6-2.2 3.8-3.4 6.4-3.4 2.2 0 4 1 5.2 2.8l-1.8 2.2c-.4 3-2 5-4.6 6-2.2.8-4 .2-5-1.6-.8-1.6-.4-3.4 1-5.2z" fill="#D6553F"/><path d="M7.6 8.6c2-1.4 4.4-1.8 6.8-1" stroke="#EE8A70" stroke-width="1.1" fill="none" stroke-linecap="round"/><g fill="#B23A2A"><circle cx="9.6" cy="12.4" r=".7"/><circle cx="12.8" cy="10.8" r=".6"/><circle cx="11.6" cy="15.4" r=".65"/></g><path d="M15.4 12.6c1.2-1 2.4-1.2 3.6-.6" stroke="#A9B76C" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>',
+    // 水果：橘子留 🍊，橙子圆而带脐、柚子梨形厚皮、紫薯是紫色长薯
+    橙子: '<circle cx="12" cy="13" r="7.4" fill="#EE8A2C"/><g fill="#D97420"><circle cx="9.4" cy="10.4" r=".55"/><circle cx="12.4" cy="8.6" r=".5"/><circle cx="15" cy="11.4" r=".55"/><circle cx="8.6" cy="14" r=".5"/><circle cx="15.6" cy="15" r=".55"/><circle cx="11.6" cy="17.2" r=".5"/></g><path d="M12 5.8c.2-1.4.9-2.4 2-3 .5 1.6-.1 2.6-2 3z" fill="#6E9A45"/><path d="M10.6 19.4c.9.4 1.9.4 2.8 0" stroke="#D97420" stroke-width=".9" fill="none" stroke-linecap="round"/>',
+    柚子: '<path d="M12 4.4c3.4 0 6.2 3 6.2 6.7 0 4.2-2.8 7.3-6.2 7.3s-6.2-3.1-6.2-7.3c0-3.7 2.8-6.7 6.2-6.7z" fill="#D8D97C"/><path d="M8.4 9.2c1.6-1.9 4-2.7 6.6-2.3" stroke="#EFEFAF" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M12 4.6c.2-1.4.9-2.4 2-3 .5 1.6-.1 2.6-2 3z" fill="#6E9A45"/><g fill="#C3C468"><circle cx="10" cy="12.6" r=".5"/><circle cx="13.8" cy="14" r=".5"/><circle cx="12.4" cy="10.2" r=".5"/></g>',
+    紫薯: '<g transform="rotate(-28 12 12)"><path d="M4.4 12c0-2.4 3.2-4.4 7.2-4.4 3.6 0 6.4 1.6 7 3.8.5 2-2 4-6.4 4.6-4.4.6-7.8-1.2-7.8-4z" fill="#6E4478" stroke="#593468" stroke-width=".7"/><path d="M18.6 11.4c1.2-.2 1.8.2 1.8 1s-.8 1.4-2 1.4z" fill="#9A6BA5"/><path d="M7.2 10.6c1.8-.9 3.8-1.3 5.8-1.2" stroke="#8F6399" stroke-width=".9" fill="none" stroke-linecap="round"/><g fill="#5A3567"><circle cx="9.4" cy="13" r=".55"/><circle cx="13.4" cy="12.6" r=".5"/><circle cx="15.6" cy="13.6" r=".45"/></g></g>',
     // 秋葵：带棱的绿荚，顶上一个小尖
     秋葵: '<g transform="rotate(-18 12 12)"><path d="M12 3.4c2.4 2.4 3.5 5.4 3.5 8.6 0 4.4-1.6 7.6-3.5 8.6-1.9-1-3.5-4.2-3.5-8.6 0-3.2 1.1-6.2 3.5-8.6z" fill="#84AC46"/><path d="M9.6 8.6c-.6 3.4-.6 7.2 0 10.4M12 6.2c-.4 4-.4 9 0 13.2M14.4 8.6c.6 3.4.6 7.2 0 10.4" stroke="#638A2F" stroke-width=".9" fill="none"/><path d="M12 3.4c.6-1 1.4-1.6 2.4-1.8" stroke="#638A2F" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>'
   };
   const ICON_ART = Object.assign({}, NUT_ART, FOOD_ART);
   const FOOD_EMOJI = {
-    // 主食谷物
-    米饭: '🍚', 面条: '🍜', 面粉: '🌾', 小米: '🌾', 燕麦: '🥣', 玉米: '🌽',
-    红薯: '🍠', 紫薯: '🍠', 土豆: '🥔', 山药: '🥔', 芋头: '🥔',
-    米粉: '🍜', 米线: '🍜', 年糕: '🍡', 糯米: '🍙', 黑米: '🍙',
-    糙米: '🌾', 藜麦: '🌾', 意面: '🍝', 荞麦面: '🍝', 全麦面包: '🍞', 吐司: '🍞',
+    // 主食谷物（其余「emoji 里没有这个形状」的都改由 FOOD_ART 手绘）
+    米饭: '🍚', 面条: '🍜', 燕麦: '🥣', 玉米: '🌽',
+    红薯: '🍠', 土豆: '🥔',
+    年糕: '🍡', 糯米: '🍙',
+    意面: '🍝', 全麦面包: '🍞',
     // 肉蛋水产
-    鸡蛋: '🥚', 鹌鹑蛋: '🥚', 鸡肉: '🍗', 鸡腿: '🍗', 鸡翅: '🍗', 牛肉: '🥩',
-    猪肉: '🥓', 五花肉: '🥓', 培根: '🥓', 羊肉: '🍖', 火腿: '🍖', 鸭肉: '🦆',
-    鱼肉: '🐟', 三文鱼: '🐟', 鲈鱼: '🐟', 带鱼: '🐟', 虾: '🦐', 虾皮: '🦐',
-    鱿鱼: '🦑', 蛤蜊: '🦪', 扇贝: '🦪', 螃蟹: '🦀',
-    // 豆奶制品（豆浆/牛奶都是一杯奶，豆腐腐竹酸奶等改由 FOOD_ART 手绘）
-    豆浆: '🥛', 牛奶: '🥛', 奶酪: '🧀', 黄油: '🧈',
+    鸡蛋: '🥚', 鸡腿: '🍗', 牛肉: '🥩',
+    培根: '🥓', 羊肉: '🍖', 鸭肉: '🦆',
+    鲈鱼: '🐟', 虾: '🦐',
+    鱿鱼: '🦑', 蛤蜊: '🦪', 螃蟹: '🦀',
+    // 豆奶制品
+    牛奶: '🥛', 奶酪: '🧀', 黄油: '🧈',
     // 蔬菜菌菇
-    西红柿: '🍅', 青椒: '🫑', 彩椒: '🫑', 尖椒: '🌶️', 胡萝卜: '🥕', 西兰花: '🥦', 菜花: '🥦',
-    香菇: '🍄‍🟫', 口蘑: '🍄‍🟫', 平菇: '🍄', 杏鲍菇: '🍄', 金针菇: '🍄', 茶树菇: '🍄',
-    黄瓜: '🥒', 苦瓜: '🥒', 丝瓜: '🥒', 西葫芦: '🥒', 茄子: '🍆',
-    白菜: '🥬', 包菜: '🥬', 娃娃菜: '🥬', 菠菜: '🍃', 油菜: '🍃', 空心菜: '🍃',
-    生菜: '🍃', 韭菜: '🌿', 韭黄: '🌿', 茼蒿: '🌿', 芹菜: '🌿',
-    豆角: '🫛', 四季豆: '🫛', 扁豆: '🫛', 豌豆: '🫛', 荷兰豆: '🫛',
-    毛豆: '🫛', 豆芽: '🌱', 芦笋: '🌱', 洋葱: '🧅',
+    西红柿: '🍅', 青椒: '🫑', 胡萝卜: '🥕', 西兰花: '🥦', 黄瓜: '🥒', 茄子: '🍆',
+    白菜: '🥬', 豌豆: '🫛', 豆芽: '🌱', 洋葱: '🧅',
     // 水果
-    苹果: '🍎', 香蕉: '🍌', 梨: '🍐', 橙子: '🍊', 橘子: '🍊', 柚子: '🍊',
+    苹果: '🍎', 香蕉: '🍌', 梨: '🍐', 橘子: '🍊',
     葡萄: '🍇', 草莓: '🍓', 蓝莓: '🫐', 樱桃: '🍒', 西瓜: '🍉', 哈密瓜: '🍈',
     柠檬: '🍋', 猕猴桃: '🥝', 菠萝: '🍍', 芒果: '🥭', 桃: '🍑', 牛油果: '🥑',
     // 调味配菜
-    大蒜: '🧄', 蒜: '🧄', 葱: '🌿', 姜: '🫚', 干辣椒: '🌶️', 香菜: '🌿', 芝麻酱: '🥣', 榨菜: '🫙',
-    酸菜: '🫙', 泡菜: '🫙', 豆豉: '🫘', 蜂蜜: '🍯'
+    大蒜: '🧄', 姜: '🫚', 干辣椒: '🌶️', 豆豉: '🫘', 蜂蜜: '🍯'
   };
   const CAT_ICON = {
     '主食谷物': '🌾', '肉蛋水产': '🍗', '豆奶制品': '🥛',
@@ -1522,6 +1594,135 @@
     return esc(foodChar(n));
   };
 
+  // ---------- 菜谱专属图标 ----------
+  // 1008 道菜此前只共用 83 个 emoji，光 🍽️ 就出现 177 次。
+  // 现在按每道菜自己的配料现画一盘：盘型跟做法走，主料摆在中间，其余配料分列两侧；
+  // 配色、摆位、点缀按菜谱 id 散列，两两不同，而且看得出这道菜是用什么做的。
+  const hash32 = str => {
+    const s = String(str);
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  };
+  const RECIPE_BY_ID = new Map(RECIPES.map(r => [r.id, r]));
+
+  function dishPlate(k, name) {
+    const hue = k % 360;
+    // 一半用更饱和的盘色，避免整页看过去都是同一圈淡粉
+    const deep = ((k >>> 6) & 1) === 1;
+    const soft = `hsl(${hue} ${deep ? 62 : 44}% ${deep ? 85 : 92}%)`;
+    const inner = `hsl(${hue} ${deep ? 44 : 38}% 97%)`;
+    const line = `hsl(${hue} ${deep ? 48 : 32}% ${deep ? 52 : 68}%)`;
+    const faint = `hsl(${hue} 30% 82%)`;
+    const rim = (k >>> 9) & 3;
+    const shape = (k >>> 22) % 3;
+    const dash = rim === 3 ? ' stroke-dasharray="5 3"' : (rim === 1 ? ' stroke-dasharray="3 3"' : '');
+    let base;
+    if (/汤|羹|粥|炖|煲|涮|煮|烩/.test(name)) {
+      base = `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${line}" stroke-width="2"/>`
+        + `<circle cx="32" cy="32" r="24" fill="${inner}" stroke="${faint}" stroke-width="1"/>`
+        + `<circle cx="32" cy="32" r="18" fill="none" stroke="${faint}" stroke-width="1.4"${dash}/>`;
+    } else if (/蒸/.test(name)) {
+      let bars = '';
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 8;
+        const x1 = (32 + Math.cos(a) * 22).toFixed(1), y1 = (32 + Math.sin(a) * 22).toFixed(1);
+        const x2 = (32 + Math.cos(a) * 28).toFixed(1), y2 = (32 + Math.sin(a) * 28).toFixed(1);
+        bars += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${line}" stroke-width="1.4"/>`;
+      }
+      base = `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${line}" stroke-width="2"/>${bars}`
+        + `<circle cx="32" cy="32" r="21" fill="${inner}"/>`;
+    } else if (/凉拌|沙拉|拌|腌/.test(name)) {
+      base = `<ellipse cx="32" cy="32" rx="30" ry="23" fill="${soft}" stroke="${line}" stroke-width="2"/>`
+        + `<ellipse cx="32" cy="32" rx="25" ry="18.5" fill="${inner}" stroke="${faint}" stroke-width="${rim === 2 ? 1.8 : 1}"/>`;
+    } else if (shape === 1) {
+      // 方盘
+      base = `<rect x="4" y="4" width="56" height="56" rx="17" fill="${soft}" stroke="${line}" stroke-width="2"${dash}/>`
+        + `<rect x="9.5" y="9.5" width="45" height="45" rx="13" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
+    } else if (shape === 2) {
+      // 八角盘：轮廓一眼就和圆盘分开
+      base = `<path d="M20 3.5h24L60.5 20v24L44 60.5H20L3.5 44V20z" fill="${soft}" stroke="${line}" stroke-width="2" stroke-linejoin="round"${dash}/>`
+        + `<path d="M22 9h20L55 22v20L42 55H22L9 42V22z" fill="${inner}" stroke="${faint}" stroke-width="1" stroke-linejoin="round"/>`;
+    } else {
+      base = `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${line}" stroke-width="2"${dash}/>`
+        + `<circle cx="32" cy="32" r="23.5" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
+    }
+    // 盘底一抹酱汁：同料不同菜也不会长一个样
+    const sauce = ((k >>> 25) & 1)
+      ? `<path d="M14 41c7 7 29 7 36 0" fill="none" stroke="hsl(${(hue + 40) % 360} 58% 60%)" stroke-width="${2 + ((k >>> 27) % 3)}" stroke-linecap="round" opacity=".45"/>` : '';
+    return base + sauce;
+  }
+
+  // 主料居中，另外两样配料一左一右；四套摆位 + 散列微调，避免同料不同菜长一个样
+  const DISH_LAYOUTS = [
+    [[32, 29, 1.68], [14, 45, 0.78], [50, 45, 0.78]],
+    [[27, 32, 1.62], [49, 24, 0.84], [47, 46, 0.7]],
+    [[33, 34, 1.72], [14, 26, 0.74], [50, 29, 0.74]],
+    [[36, 30, 1.62], [15, 45, 0.82], [16, 22, 0.64]]
+  ];
+
+  function dishPiece(n, cx, cy, s) {
+    const art = ICON_ART[n];
+    if (art) {
+      const x = (cx - 12 * s).toFixed(1), y = (cy - 12 * s).toFixed(1);
+      return `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
+    }
+    return `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${(23 * s).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${esc(foodChar(n))}</text>`;
+  }
+
+  function dishIcon(r) {
+    if (!r || !r.id) return '';
+    const k = hash32(r.id + '|' + (r.name || ''));
+    // 只收营养库里认得的食材；「食用油/生抽/食盐」这类调料不该变成盘里的主角
+    const names = [];
+    const add = raw => {
+      const n = RecipeEngine.normalizeIngredient(raw) || raw;
+      if (n && NUTRITION_DB[n] && !names.includes(n)) names.push(n);
+    };
+    (r.ingredients || []).forEach(i => add(i.name));
+    (r.staples || []).forEach(i => add(i.name || i));
+    const primary = RecipeEngine.primaryIngredient(r);
+    const picks = [];
+    if (primary && !picks.includes(primary)) picks.push(primary);
+    names.forEach(n => { if (picks.length < 3 && !picks.includes(n)) picks.push(n); });
+    // 只有一味主料的菜（白灼虾、清炒豆芽…）就摆三份同一食材，像一盘菜而不是一个空盘
+    while (picks.length < 3) picks.push(names[picks.length % Math.max(1, names.length)] || primary || '米饭');
+    const layout = DISH_LAYOUTS[(k >>> 4) % 4];
+    const jx = ((k >>> 12) % 7) - 3, jy = ((k >>> 16) % 7) - 3;
+    const pieces = picks.map((n, i) => dishPiece(n,
+      layout[i][0] + jx * (i ? 0.6 : 0.3),
+      layout[i][1] + jy * (i ? 0.6 : 0.3),
+      layout[i][2])).join('');
+    // 葱花、芝麻、辣椒碎一类的点缀，位置与颜色也按 id 散列
+    let seed = k || 1;
+    const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+    const dots = 3 + ((k >>> 20) % 3);
+    let garnish = '';
+    for (let i = 0; i < dots; i++) {
+      const a = rnd() * Math.PI * 2, rr = 11 + rnd() * 16;
+      const dx = (32 + Math.cos(a) * rr).toFixed(1), dy = (32 + Math.sin(a) * rr).toFixed(1);
+      const rad = (0.9 + rnd() * 1.2).toFixed(1);
+      garnish += `<circle cx="${dx}" cy="${dy}" r="${rad}" fill="hsl(${(k % 360 + 25 + i * 23) % 360} 62% 52%)" opacity=".8"/>`;
+    }
+    const steam = /汤|羹|粥|炖|煲|蒸|煮|烩/.test(r.name || '')
+      ? `<path d="M24 10c-2-3 2-4 0-7M32 9c-2-3 2-4 0-7M40 10c-2-3 2-4 0-7" stroke="hsl(${k % 360} 30% 70%)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>` : '';
+    return `<svg class="dish-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-k="${k}">`
+      + dishPlate(k, r.name || '') + garnish + pieces + steam + '</svg>';
+  }
+
+  // 日记里存的仍是纯字符 emoji（导出/导入不受影响）；渲染时按 id 回查菜谱画专属图标，
+  // 老数据或已下线菜谱回退到字符，不会显示空白。
+  const dishIconFor = (id, fallback) => {
+    const r = RECIPE_BY_ID.get(id);
+    return r ? dishIcon(r) : esc(fallback || '🍽️');
+  };
+  // 冒烟测试用的只读出口：批量核对 1008 道菜的图标两两不同、且都来自自身配料
+  window.ZhishiDish = {
+    dishIcon, hash32,
+    art: ICON_ART,
+    primary: r => RecipeEngine.primaryIngredient(r)
+  };
+
   function renderPickerMode() {
     const isRecipe = state.pickerMode === 'recipe';
     document.querySelectorAll('.picker-tabs [data-picker-mode]').forEach(b => {
@@ -1540,7 +1741,7 @@
     const list = RECIPES.filter(r => !isAvoided(r) && (!q || r.name.includes(q) || r.ingredients.some(i => i.name.includes(q)))).slice(0, 30);
     $('pickerList').innerHTML = list.length ? list.map(r => `
       <div class="picker-item${state.pickerRecipe && state.pickerRecipe.id === r.id ? ' selected' : ''}" data-pick="${esc(r.id)}">
-        <span class="p-emoji" style="--h:${foodHue(r.name)}">${esc(r.emoji)}</span><span class="p-name">${esc(r.name)}</span><span class="p-kcal">${r.nutrition.kcal} kcal</span>
+        <span class="p-emoji" style="--h:${foodHue(r.name)}">${dishIcon(r)}</span><span class="p-name">${esc(r.name)}</span><span class="p-kcal">${r.nutrition.kcal} kcal</span>
       </div>`).join('') : '<div class="food-log-empty">没有找到相关食谱，试试「按食材」直接记单个食材</div>';
     renderPickerSelection();
   }
@@ -1671,7 +1872,7 @@
     const plan = buildPlan(r);
     state.cook = { recipe: r, step: 0, plan };
     resetTimer();
-    $('cookEmoji').textContent = r.emoji;
+    $('cookEmoji').innerHTML = dishIcon(r);
     $('cookTitle').textContent = r.name;
     $('cookTipText').textContent = r.tip;
     renderCookPrep(plan);
@@ -1901,7 +2102,7 @@
           const dateStr = (d.getMonth() + 1) + '/' + d.getDate();
           const stars = x.rating ? '★'.repeat(x.rating) + '☆'.repeat(5 - x.rating) : '待评分';
           return `<div class="cooked-item">
-            <span class="cooked-emoji">${esc(x.emoji)}</span>
+            <span class="cooked-emoji">${dishIconFor(x.id, x.emoji)}</span>
             <div class="cooked-info"><strong>${esc(x.name)}</strong><small>${dateStr} · 做过 ${x.count} 次${x.note ? ' · ' + esc(x.note) : ''}</small></div>
             <span class="cooked-rating">${stars}</span>
             <div class="cooked-actions">
@@ -1919,7 +2120,7 @@
           const cls = ['gold', 'silver', 'bronze'][i] || '';
           return `<div class="top-dish">
             <span class="top-rank ${cls}">${i + 1}</span>
-            <span class="cooked-emoji">${esc(x.emoji)}</span>
+            <span class="cooked-emoji">${dishIconFor(x.id, x.emoji)}</span>
             <span class="top-dish-name">${esc(x.name)}<br><small style="color:var(--ink-faint);font-weight:400">做过 ${x.count} 次</small></span>
             <span class="top-dish-score">${'★'.repeat(x.rating)}</span>
           </div>`;
@@ -1958,7 +2159,7 @@
     const list = RECIPES.filter(r => !q || r.name.includes(q) || r.ingredients.some(i => i.name.includes(q))).slice(0, 24);
     $('notePickList').innerHTML = list.length
       ? list.map(r => `<div class="note-pick-item${state.note.recipe && state.note.recipe.id === r.id ? ' selected' : ''}" data-note-pick="${esc(r.id)}">
-          <span>${esc(r.emoji)}</span><span>${esc(r.name)}</span><span>${r.nutrition.kcal} kcal</span></div>`).join('')
+          <span>${dishIcon(r)}</span><span>${esc(r.name)}</span><span>${r.nutrition.kcal} kcal</span></div>`).join('')
       : '<div class="k-empty">没有找到相关食谱</div>';
   }
   function renderRatingRow() {
@@ -2270,7 +2471,7 @@
             </div>`;
           }
           return `<div class="week-meal">
-            <div class="week-meal-emoji">${esc(r.emoji)}</div>
+            <div class="week-meal-emoji">${dishIcon(r)}</div>
             <div class="week-meal-info"><strong>${esc(r.name)}</strong><small>${r.nutrition.kcal} 千卡 · ${r.time} 分钟</small></div>
             <span class="week-meal-tag">${slot}</span>
             <button class="week-meal-btn" data-week-recipe="${esc(r.id)}" type="button" title="查看做法">看做法</button>

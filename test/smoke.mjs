@@ -146,6 +146,19 @@ async function main() {
   check('生成推荐结果', cardCount >= 3, `共 ${cardCount} 张卡片`);
   check('结果筛选条出现', await cdp.evaluate(`!document.getElementById('resultToolbar').hidden`));
 
+  // 卡片封面真的换成了菜谱专属图形，而不是继续显示一个共用 emoji
+  const coverRes = await cdp.evaluate(`
+    (() => {
+      const cards = [...document.querySelectorAll('#recipeGrid .recipe-card')];
+      const svgs = cards.map(c => c.querySelector('.cover-emoji svg.dish-art'));
+      return { cards: cards.length, arts: svgs.filter(Boolean).length,
+        keys: new Set(svgs.filter(Boolean).map(s => s.dataset.k)).size };
+    })()
+  `);
+  check('推荐卡片封面全部使用专属图形', coverRes && coverRes.cards > 0 && coverRes.arts === coverRes.cards,
+    JSON.stringify(coverRes));
+  check('同屏菜谱封面图形互不相同', coverRes && coverRes.keys === coverRes.cards, JSON.stringify(coverRes));
+
   // 个性化画像：冷启动为空，收藏后应形成画像并影响推荐
   check('口味画像卡渲染', await cdp.evaluate(`!!document.getElementById('profileStrip') && !!document.getElementById('profileSummary').textContent`));
   check('画像冷启动为空', await cdp.evaluate(`document.getElementById('profileMetrics').textContent.includes('暂无行为数据')`));
@@ -388,8 +401,38 @@ async function main() {
     (artRes ? artRes.missing.join('/') : 'null') || '全部就位');
   check('不再借用指错东西的 emoji', artRes && artRes.borrowed.length === 0,
     artRes ? artRes.borrowed.join('/') : 'null');
-  // 19 种坚果 + 35 种 emoji 里没有的食材，全部走手绘 SVG
-  check('手绘图标共 54 种', artRes && artRes.arts === 54, JSON.stringify(artRes && artRes.arts));
+  // 19 种坚果 + 35 种 emoji 里没有的食材 + 本轮补齐的撞车食材，共 112 种走手绘 SVG
+  check('手绘图标共 112 种', artRes && artRes.arts === 112, JSON.stringify(artRes && artRes.arts));
+
+  // ---------- 菜谱专属图标 ----------
+  // 1008 道菜此前只共用 83 个 emoji（🍽️ 一个就出现 177 次）。
+  // 现在每道菜按自己的配料现画一盘，必须两两不同、且确实画的是这道菜的主料。
+  const dishRes = await cdp.evaluate(`
+    (() => {
+      const F = window.ZhishiDish;
+      if (!F) return null;
+      const icons = RECIPES.map(r => F.dishIcon(r));
+      const bodies = icons.map(s => s.replace(/data-k="\\d+"/, ''));
+      return {
+        total: RECIPES.length,
+        keys: new Set(icons.map(s => (s.match(/data-k="(\\d+)"/) || [])[1])).size,
+        unique: new Set(bodies).size,
+        empty: icons.filter(s => !s).length,
+        fallback: icons.filter(s => s.includes('🍽️')).length,
+        fromPrimary: RECIPES.filter(r => {
+          const a = F.art[F.primary(r)];
+          return a && !F.dishIcon(r).includes(a);
+        }).map(r => r.name)
+      };
+    })()
+  `);
+  check('1008 道菜各有菜谱图标', dishRes && dishRes.total === 1008 && dishRes.empty === 0,
+    JSON.stringify(dishRes && { total: dishRes.total, empty: dishRes.empty }));
+  check('菜谱图标两两不同', dishRes && dishRes.keys === 1008 && dishRes.unique === 1008,
+    JSON.stringify(dishRes && { keys: dishRes.keys, unique: dishRes.unique }));
+  check('菜谱图标不含兜底碗', dishRes && dishRes.fallback === 0, JSON.stringify(dishRes && dishRes.fallback));
+  check('菜谱图标画的是本菜主料', dishRes && dishRes.fromPrimary.length === 0,
+    (dishRes ? dishRes.fromPrimary.slice(0, 5).join('/') : 'null') || '全部命中');
   await cdp.evaluate(`document.querySelector('[data-close-picker]').click()`);
   await delay(200);
   // 清掉刚记的这一条，避免污染后续断言
