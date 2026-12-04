@@ -271,6 +271,43 @@ async function main() {
   `);
   check('搜索不受当前分类限制', crossRes.includes('苹果'), JSON.stringify(crossRes).slice(0, 80));
 
+  // 默认克重按「一份」：坚果一小把 25 克，鸡蛋一个 50 克，不该一上来就是 100 克
+  const nutDefault = await cdp.evaluate(`
+    (() => {
+      const el = [...document.querySelectorAll('#ingredientList .picker-item')].find(x => x.dataset.food === '开心果');
+      if (!el) return null;
+      el.click();
+      return { grams: document.getElementById('pickerGrams').value, text: document.getElementById('pickerSelected').textContent };
+    })()
+  `);
+  check('坚果默认一小把 25 克', nutDefault && nutDefault.grams === '25' &&
+    nutDefault.text === '开心果 25 克（一小把） → 141 千卡', JSON.stringify(nutDefault));
+
+  const stepUp = await cdp.evaluate(`
+    (() => {
+      document.querySelector('#pickerGramsBar [data-grams-dir="1"]').click();
+      const g = document.getElementById('pickerGrams');
+      return { grams: g.value, text: document.getElementById('pickerSelected').textContent };
+    })()
+  `);
+  check('小克重按 5 克步进', stepUp && stepUp.grams === '30' && stepUp.text === '开心果 30 克 → 169 千卡', JSON.stringify(stepUp));
+
+  const eggDefault = await cdp.evaluate(`
+    (() => {
+      const s = document.getElementById('ingredientSearch');
+      s.value = '鸡蛋';
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      const el = [...document.querySelectorAll('#ingredientList .picker-item')].find(x => x.dataset.food === '鸡蛋');
+      if (!el) return null;
+      el.click();
+      s.value = '';
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      return { grams: document.getElementById('pickerGrams').value, text: document.getElementById('pickerSelected').textContent };
+    })()
+  `);
+  check('鸡蛋默认一个 50 克', eggDefault && eggDefault.grams === '50' &&
+    eggDefault.text === '鸡蛋 50 克（一个） → 72 千卡', JSON.stringify(eggDefault));
+
   const nutText = await cdp.evaluate(`
     (() => {
       const el = [...document.querySelectorAll('#ingredientList .picker-item')].find(x => x.dataset.food === '开心果');

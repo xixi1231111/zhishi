@@ -1347,6 +1347,56 @@
       .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name, 'zh-Hans-CN'));
   })();
   const foodByName = n => FOOD_INGREDIENTS.find(f => f.name === n) || null;
+
+  // 「一份」参考量：选中食材时用它当默认克重。
+  // 100 克对坚果、奶酪、黄油这类完全不成立——一把杏仁 25 克就是 140 千卡，
+  // 按 100 克默认会把人吓一跳，也容易记错量。数字取家常的一份，不做精确称重。
+  const PORTIONS = {
+    // 主食：干重与熟重差得远，粉丝 30 克干 vs 200 克熟是同一碗
+    '米饭': { g: 150, hint: '一小碗' }, '面条': { g: 200, hint: '一碗' }, '馒头': { g: 100, hint: '一个' },
+    '面粉': { g: 100 }, '小米': { g: 50, hint: '煮粥一把' }, '燕麦': { g: 40, hint: '一份' },
+    '玉米': { g: 200, hint: '一根' }, '红薯': { g: 150, hint: '一个' }, '紫薯': { g: 150, hint: '一个' },
+    '南瓜': { g: 150 }, '土豆': { g: 150, hint: '一个' }, '粉丝': { g: 30, hint: '一把（干）' },
+    '全麦面包': { g: 60, hint: '两片' }, '吐司': { g: 60, hint: '两片' }, '米粉': { g: 100, hint: '一份（干）' },
+    '米线': { g: 100, hint: '一份（干）' }, '河粉': { g: 150 }, '年糕': { g: 100 }, '糯米': { g: 60 },
+    '黑米': { g: 50 }, '糙米': { g: 60 }, '意面': { g: 80, hint: '一份（干）' }, '荞麦面': { g: 80, hint: '一份（干）' },
+    '饺子皮': { g: 60 }, '藜麦': { g: 50 },
+    // 肉蛋水产
+    '鸡蛋': { g: 50, hint: '一个' }, '鹌鹑蛋': { g: 30, hint: '三四个' }, '皮蛋': { g: 60, hint: '一个' },
+    '火腿': { g: 30, hint: '两片' }, '培根': { g: 30, hint: '两片' }, '腊肠': { g: 50, hint: '半根' },
+    '鸡翅': { g: 120, hint: '三四个' }, '鸡腿': { g: 120, hint: '一个' },
+    // 豆奶：牛奶按杯、奶酪黄油按片
+    '牛奶': { g: 250, hint: '一杯' }, '豆浆': { g: 250, hint: '一杯' }, '酸奶': { g: 150, hint: '一杯' },
+    '奶酪': { g: 20, hint: '一片' }, '黄油': { g: 10, hint: '一小块' }, '豆腐': { g: 150, hint: '半块' },
+    '腐竹': { g: 30, hint: '一把（干）' }, '黄豆': { g: 50 }, '红豆': { g: 50 }, '绿豆': { g: 50 }, '黑豆': { g: 50 },
+    '红枣': { g: 30, hint: '五六颗' },
+    // 坚果：一小把 25 克，其它坚果同一量级（板栗是淀粉型，按颗算 50 克）
+    '板栗': { g: 50, hint: '五六颗' }, '芝麻': { g: 10, hint: '一小勺' },
+    // 水果
+    '香蕉': { g: 100, hint: '一根' }, '苹果': { g: 200, hint: '一个' }, '梨': { g: 200, hint: '一个' },
+    '橙子': { g: 200, hint: '一个' }, '橘子': { g: 100, hint: '两个' }, '葡萄': { g: 100 },
+    '草莓': { g: 150 }, '蓝莓': { g: 100 }, '樱桃': { g: 100 }, '西瓜': { g: 200 }, '哈密瓜': { g: 200 },
+    '柠檬': { g: 30 }, '猕猴桃': { g: 100, hint: '一个' }, '菠萝': { g: 150 }, '芒果': { g: 150 },
+    '桃': { g: 150, hint: '一个' }, '李子': { g: 100 }, '柚子': { g: 150 }, '火龙果': { g: 200 },
+    '柿子': { g: 150 }, '石榴': { g: 150 }, '百香果': { g: 50, hint: '两个' }, '牛油果': { g: 100, hint: '半个' },
+    // 调味配菜
+    '蜂蜜': { g: 15, hint: '一勺' }, '芝麻酱': { g: 15, hint: '一勺' }, '虾皮': { g: 5, hint: '一小撮' },
+    '榨菜': { g: 30 }, '酸菜': { g: 50 }, '泡菜': { g: 50 }, '豆豉': { g: 10, hint: '一小勺' }, '腐乳': { g: 15, hint: '一块' }
+  };
+  // 没单列的食材：按分类给个大致的一份
+  const CATEGORY_PORTIONS = {
+    '主食谷物': { g: 100 }, '肉蛋水产': { g: 100 }, '豆奶制品': { g: 100 },
+    '坚果种子': { g: 25, hint: '一小把' }, '蔬菜菌菇': { g: 150, hint: '一盘' },
+    '水果': { g: 150 }, '调味配菜': { g: 10 }
+  };
+  function portionFor(name) {
+    if (PORTIONS[name]) return PORTIONS[name];
+    const cat = FOOD_CAT.get(name);
+    return (cat && CATEGORY_PORTIONS[cat]) || { g: 100 };
+  }
+
+  // 步进跟着量级走：25 克一把坚果按 +50 点下去直接跳到 75，太粗
+  const gramsStepFor = g => (g <= 30 ? 5 : g < 100 ? 10 : 50);
   // 空输入不能当 0 处理（Number('') === 0，会被钳成 1 克），回退到调用方给的值
   const clampGrams = (g, fallback = 100) => {
     const raw = String(g == null ? '' : g).trim();
@@ -1417,7 +1467,11 @@
     const g = clampGrams(state.pickerGrams);
     // 热量取整：日记里存的也是整数，预览要是 112.4、记进去变成 112 就对不上了
     const total = Math.round(f.kcal * g / 100);
-    $('pickerSelected').textContent = `${f.name} ${g} 克 → ${total} 千卡`;
+    // 克重正好停在默认的一份时，补一句「一小把 / 一个 / 一杯」，说明这个数字怎么来的；
+    // 用户自己改过就不提，免得看起来像在纠正他的输入。
+    const portion = portionFor(f.name);
+    const hint = portion.hint && g === portion.g ? `（${portion.hint}）` : '';
+    $('pickerSelected').textContent = `${f.name} ${g} 克${hint} → ${total} 千卡`;
     $('confirmFoodBtn').textContent = '记入 ' + state.pickerMeal;
   }
 
@@ -2739,6 +2793,9 @@
       const item = e.target.closest('[data-food]');
       if (!item) return;
       state.pickerFood = item.dataset.food;
+      // 选中即套用「一份」参考量：坚果 25 克、鸡蛋 50 克、牛奶 250 克
+      state.pickerGrams = portionFor(state.pickerFood).g;
+      $('pickerGrams').value = state.pickerGrams;
       renderIngredientList();
     });
 
@@ -2753,9 +2810,11 @@
       renderPickerSelection();
     });
     $('pickerGramsBar').addEventListener('click', e => {
-      const btn = e.target.closest('[data-grams-step]');
+      const btn = e.target.closest('[data-grams-dir]');
       if (!btn) return;
-      state.pickerGrams = clampGrams(state.pickerGrams + Number(btn.dataset.gramsStep));
+      // 步进按当前量级：25 → 30 → 35（5 克），150 → 200（50 克）
+      const step = gramsStepFor(state.pickerGrams) * Number(btn.dataset.gramsDir);
+      state.pickerGrams = clampGrams(state.pickerGrams + step);
       $('pickerGrams').value = state.pickerGrams;
       renderPickerSelection();
     });

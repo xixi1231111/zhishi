@@ -719,7 +719,7 @@
         </div>
 
         <div id="pickerIngredientPane" role="tabpanel" aria-labelledby="tabIngredient" hidden>
-          <p class="picker-hint">蒸紫薯、水煮蛋、一杯牛奶、一把坚果都能记：选食材、填克重，自动折算营养</p>
+          <p class="picker-hint">蒸紫薯、水煮蛋、一把坚果都能记：选中食材会自动按「一份」给克重，再按需调整</p>
           <div class="picker-search">
             <span aria-hidden="true">🔍</span>
             <input type="search" id="ingredientSearch" placeholder="搜索食材，如：紫薯、开心果、榛子…" maxlength="12" autocomplete="off" />
@@ -727,10 +727,10 @@
           <div class="cat-tabs picker-cats" id="ingredientCats" aria-label="食材分类"></div>
           <div class="picker-toolbar" id="pickerGramsBar">
             <span>克重</span>
-            <button class="servings-btn" data-grams-step="-50" aria-label="减少 50 克">−</button>
-            <input class="grams-input" id="pickerGrams" type="number" inputmode="numeric" min="1" max="2000" step="10" value="100" aria-label="克重（克）" />
+            <button class="servings-btn" data-grams-dir="-1" aria-label="减少克重">−</button>
+            <input class="grams-input" id="pickerGrams" type="number" inputmode="numeric" min="1" max="2000" step="1" value="100" aria-label="克重（克）" />
             <span class="grams-unit">克</span>
-            <button class="servings-btn" data-grams-step="50" aria-label="增加 50 克">＋</button>
+            <button class="servings-btn" data-grams-dir="1" aria-label="增加克重">＋</button>
           </div>
           <div class="picker-list" id="ingredientList"></div>
         </div>
