@@ -7,7 +7,7 @@
    升级版本号即可让旧缓存在 activate 阶段被整体清理。
    ============================================================ */
 
-const VERSION = 'v1.30.0';
+const VERSION = 'v1.31.0';
 const CACHE = 'zhishi-' + VERSION;
 
 // 相对路径：仓库同时用于本地静态服务器与 GitHub Pages 子路径部署

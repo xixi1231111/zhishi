@@ -1596,8 +1596,8 @@
 
   // ---------- 菜谱专属图标 ----------
   // 近千道菜此前只共用 83 个 emoji，光 🍽️ 就出现 177 次。
-  // 现在按每道菜自己的配料现画一盘：盘型跟做法走，主料摆在中间，其余配料分列两侧；
-  // 配色、摆位、点缀按菜谱 id 散列，两两不同，而且看得出这道菜是用什么做的。
+  // 现在每道菜按自己「做熟之后的样子」现画：容器跟着做法走，盘里是裹着汤汁酱色的
+  // 熟料堆；配色、刀法、摆位、点缀按菜谱 id 散列，967 道两两不同。
   const hash32 = str => {
     const s = String(str);
     let h = 2166136261;
@@ -1606,8 +1606,8 @@
   };
   const RECIPE_BY_ID = new Map(RECIPES.map(r => [r.id, r]));
 
-  // 主料真实色系 → 盘底极淡色调。上一版按 id 随机取色，整页红一块紫一块，
-  // 现在只给白瓷盘一圈很轻的「温度」，颜色跟着食材走，不再互相撞。
+  // 主料真实色系 → 成品里熟料块的颜色。按食材本身的颜色取色相，
+  // 红烧/油炸/咖喱这类做法再统一覆一层酱色或金黄色（见 coatOf）。
   const TONE_RULES = [
     [/紫甘蓝|茄子|葡萄|蓝莓|李子|百香果|紫薯|紫米|洋葱/, 282],
     [/鱼|虾|蟹|鱿鱼|蛤蜊|扇贝|带鱼|三文鱼|鲈鱼|虾皮/, 196],
@@ -1622,61 +1622,172 @@
     return 40;
   };
 
-  // 盘型只跟做法走：汤羹粥炖用深碗、蒸用竹蒸笼、凉拌用浅盘，其余一律白瓷圆盘。
-  // 去掉了上一版的八角盘、方盘、虚线盘沿、彩色酱汁弧 —— 那些装饰堆在一起很廉价。
-  function dishPlate(k, name, hue) {
-    const soft = `hsl(${hue} 30% 95%)`;
-    const rim = `hsl(${hue} 20% 84%)`;
-    const faint = `hsl(${hue} 16% 91%)`;
-    const inner = '#FFFFFF';
-    if (/汤|羹|粥|炖|煲|涮|煮|烩/.test(name)) {
-      // 深碗：内圈带一点极淡的汤色，不用额外画热气（那两缕线在小尺寸下像吊环）
-      return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
-        + `<circle cx="32" cy="32" r="24" fill="hsl(${hue} 26% 97%)" stroke="${faint}" stroke-width="1"/>`
-        + `<circle cx="32" cy="32" r="19.5" fill="none" stroke="${faint}" stroke-width="1"/>`;
+  // ---------- 菜谱专属图标：这道菜做好之后端上桌的样子 ----------
+  // 上一版是「把生食材图形摆进盘子」，这一版画的是成菜本身：容器跟着做法走
+  // （汤碗 / 蒸笼 / 浅盘 / 圆盘 / 杯），里面是一摊裹着汤汁或酱色的熟料堆 ——
+  // 块、片、丝、条、蛋花、米粒、面条按主料和刀法混在一起，带焦边、油光，
+  // 最后撒葱花芝麻。料块数量/形状/摆位/角度/点缀都按 id 散列，967 道两两不同。
+  const hsla = (h, s, l, a) => `hsla(${Math.round(h)},${Math.round(s)}%,${Math.round(l)}%,${a})`;
+  const TONES = {
+    braise: { h: 18, s: 54, l: 39 }, fry: { h: 38, s: 74, l: 52 },
+    curry: { h: 42, s: 72, l: 49 }, tomato: { h: 6, s: 66, l: 50 },
+    egg: { h: 44, s: 84, l: 58 }, drink: null
+  };
+  // 白色系食材（豆腐、米饭、萝卜、菌菇…）不能按主色直接上 50% 亮度，会画成黄块
+  const PALE = /豆腐|腐竹|豆皮|豆干|香干|米饭|小米|糯米|黑米|燕麦|面条|面粉|粉丝|米粉|米线|河粉|年糕|馒头|吐司|面包|豆浆|牛奶|酸奶|奶酪|白萝卜|山药|芋头|莲藕|银耳|口蘑|平菇|杏鲍菇|金针菇|梨|土豆|冬瓜|白菜|包菜|娃娃菜|菜花|豆芽|茭白|竹笋|莴笋|粉丝|白糖|蛋白|馒头|面筋/;
+  function coatOf(form, name) {
+    if (form === 'braise') {
+      if (/咖喱/.test(name)) return TONES.curry;
+      if (/糖醋|番茄|西红柿/.test(name)) return TONES.tomato;
+      return TONES.braise;
     }
-    if (/蒸/.test(name)) {
-      let bars = '';
-      for (let i = 0; i < 6; i++) {
-        const a = (i * Math.PI) / 6;
-        const x1 = (32 + Math.cos(a) * 23).toFixed(1), y1 = (32 + Math.sin(a) * 23).toFixed(1);
-        const x2 = (32 + Math.cos(a) * 28).toFixed(1), y2 = (32 + Math.sin(a) * 28).toFixed(1);
-        bars += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="hsl(38 18% 82%)" stroke-width="1" opacity=".55"/>`;
-      }
-      return `<circle cx="32" cy="32" r="29" fill="hsl(38 28% 93%)" stroke="hsl(38 18% 82%)" stroke-width="1.6"/>${bars}`
-        + `<circle cx="32" cy="32" r="23" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
-    }
-    if (/凉拌|沙拉|拌|腌/.test(name)) {
-      return `<ellipse cx="32" cy="32" rx="30" ry="23.5" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
-        + `<ellipse cx="32" cy="32" rx="25.5" ry="19" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
-    }
-    return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
-      + `<circle cx="32" cy="32" r="24" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
+    if (form === 'fry') return TONES.fry;
+    if (/蛋|蛋羹|炒蛋|蛋花/.test(name) && /蛋/.test(name)) return TONES.egg;
+    return null;
+  }
+  const SEA = /鱼|鱿鱼|墨鱼|章鱼|海参|蛤蜊|扇贝|带子|蛏子|牡蛎|生蚝|鲍鱼|虾|蟹|虾皮/;
+  function colorOf(name, coat, side) {
+    if (coat) return { fill: hsla(coat.h, coat.s, coat.l, 1), edge: hsla(coat.h, coat.s + 8, coat.l - 15, 1), light: hsla(coat.h, coat.s - 12, coat.l + 22, 1) };
+    let h = toneOf(name);
+    // 水产在色相表里是「蓝」，但盘子里的熟鱼肉是米白、虾蟹贝是淡橙粉
+    if (SEA.test(name || '')) h = /虾|蟹/.test(name || '') ? 16 : 34;
+    // 洋葱/紫甘蓝在色相表里是紫，做熟后其实是半透明的浅黄褐
+    if (/洋葱|紫甘蓝/.test(name || '')) h = 34;
+    const pale = PALE.test(name || '') || SEA.test(name || '') || /洋葱/.test(name || '');
+    // 豆腐、冬瓜、藕片、粉丝这些浅色食材不能画成纯白：下锅后会带一点米黄焦边，
+    // 否则在浅汤浅盘里根本看不见，也不像「熟了」
+    let s = pale ? 34 : 60, l = pale ? 73 : 47;
+    // 配菜压低饱和、提亮，避免紫洋葱/红椒盖过主料，也让酱色菜里有层次
+    if (side) { s = Math.round(s * .68); l = Math.min(90, l + 14); }
+    return { fill: hsla(h, s, l, 1), edge: hsla(h, s + 8, l - 16, 1), light: hsla(h, s - 12, l + 14, 1) };
   }
 
-  // 主料居中放大，两样配菜分列两侧；四套摆位 + 散列微调和轻微旋转，让同料不同菜也不撞形。
-  // 主料比上一版收小（1.68 → 1.4），盘里留出白，食材不会挤成一团。
-  const DISH_LAYOUTS = [
-    [[32, 30, 1.42], [16, 45, 0.82], [48, 45, 0.82]],
-    [[28, 32, 1.38], [48, 26, 0.86], [47, 46, 0.76]],
-    [[34, 33, 1.46], [15, 27, 0.80], [50, 30, 0.80]],
-    [[36, 30, 1.40], [16, 46, 0.84], [17, 23, 0.72]]
-  ];
-
-  function dishPiece(n, cx, cy, s, rot) {
-    const art = ICON_ART[n];
-    if (art) {
-      // 先把 24×24 的图形平移到以原点为中心，再缩放/旋转/摆到盘上。
-      // art 字符串原样嵌入，冒烟测试据此核对「画的是本菜主料」。
-      return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot}) scale(${s}) translate(-12 -12)">${art}</g>`;
+  // 成菜形态：先看菜名里的做法与器皿词，再决定画碗、盘、笼还是杯
+  function dishForm(name) {
+    if (/奶昔|果汁|果茶|饮|布丁|慕斯|水果捞|酸奶|双皮奶|冰沙|豆浆|牛奶|奶茶|咖啡|奶冻|糖水|冰淇淋|水果杯|银耳羹/.test(name)) return { form: 'drink', vessel: 'cup' };
+    if (/凉拌|沙拉/.test(name)) return { form: 'cold', vessel: 'shallow' };
+    if (/粥|米糊|芝麻糊|豆花|豆腐脑|面茶/.test(name)) return { form: 'porridge', vessel: 'bowl' };
+    if (/蛋羹|蒸蛋|水蒸蛋|鸡蛋羹|蒸水蛋/.test(name)) return { form: 'custard', vessel: 'bowl' };
+    // 饼/包/饺/糕是「一整只面点」，不能按主料（葱、韭菜）画成一堆碎叶
+    if (/饼|包|饺|馒头|糕|馄饨|烧麦|春卷|锅贴|粽子|盒子|汤圆|团子/.test(name)
+        && !/面包|饭团|饺子皮|包菜|年糕|荷包蛋|肉饼|月饼/.test(name)) {
+      const steamed = !/煎|烙|烤|炸|贴|水煮/.test(name) && /蒸|笼|包|馒头|烧麦|糕|粽/.test(name);
+      return { form: 'pastry', vessel: steamed ? 'steamer' : 'plate' };
     }
-    return `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${(23 * s).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${esc(foodChar(n))}</text>`;
+    if (/面|米线|河粉|意面|拉面|挂面|方便面|粿条|粉丝|米粉/.test(name) && !/面包|面团|面粉/.test(name)) {
+      // 蒜蓉粉丝扇贝这类是蒸笼里的粉丝贝，不是一碗汤粉
+      if (/粉丝|米粉/.test(name) && /扇贝|蛤蜊|带子|蛏子|虾|蒜蓉/.test(name)) return { form: 'steam', vessel: 'steamer' };
+      return { form: 'noodle', vessel: 'bowl' };
+    }
+    if (/饭|盖浇|煲仔|抓饭|饭团|寿司|粢饭|烩饭/.test(name)) return { form: 'rice', vessel: 'bowl' };
+    if (/蒸|粉蒸|扣肉/.test(name)) return { form: 'steam', vessel: 'steamer' };
+    if (/汤|炖|煲|煮|烩|涮|火锅|砂锅|羹/.test(name)) return { form: 'soup', vessel: 'bowl' };
+    if (/炸|煎|烤|烙|酥|焗|烘|贴/.test(name)) return { form: 'fry', vessel: 'plate' };
+    if (/红烧|酱|卤|糖醋|鱼香|宫保|照烧|可乐|干锅|回锅|麻辣|水煮|辣子|红油|孜然|黑椒|咖喱|大盘鸡|啤酒/.test(name)) return { form: 'braise', vessel: 'plate' };
+    if (/拌|腌|泡菜|捞|皮冻|冻/.test(name)) return { form: 'cold', vessel: 'shallow' };
+    return { form: 'stir', vessel: 'plate' };
+  }
+  // 刀法跟着菜名和主料走：丝、片、丁、条、块、叶、蛋花、米粒、虾、鱼、菇…
+  function cutOf(name, dishName) {
+    const s = (name || '') + '|' + (dishName || '');
+    if (/荷包蛋|煎蛋|太阳蛋|溏心蛋/.test(s)) return 'egg';
+    if (/丝|鸡丝|肉丝|笋丝|海带丝/.test(s)) return 'shred';
+    if (/片|藕片|黄瓜片|肉片|土豆片/.test(s)) return 'slice';
+    if (/丸|球|圆子|汤圆|芋圆|鹌鹑蛋/.test(s)) return 'ball';
+    if (/条|段|柳|里脊|薯条/.test(s)) return 'strip';
+    if (/蛤蜊|扇贝|带子|蛏子|牡蛎|生蚝|鲍鱼/.test(name || '')) return 'shell';
+    if (/虾|鱿鱼|墨鱼|章鱼|海参|蟹/.test(name || '')) return 'shrimp';
+    if (/鱼/.test(name || '') && !/鱼香|鱼露/.test(name || '')) return 'fish';
+    if (/菇|木耳|银耳/.test(name || '')) return 'mushroom';
+    if (/蛋/.test(name || '')) return 'flake';
+    if (/青菜|菠菜|生菜|油菜|白菜|娃娃菜|茼蒿|空心菜|韭菜|韭黄|芹菜|香菜|豆苗|芦笋|秋葵|西兰花|菜花|莼菜/.test(name || '')) return 'leaf';
+    if (/腐竹|豆皮|豆角|四季豆|扁豆|荷兰豆|豇豆|蒜苔/.test(name || '')) return 'strip';
+    if (/豆腐|豆干|香干|面筋/.test(name || '')) return 'cube';
+    if (/番茄|西红柿|西瓜|苹果|梨|桃|芒果|菠萝|橙|橘|柚子/.test(name || '')) return 'wedge';
+    if (/黄瓜|萝卜|土豆|南瓜|红薯|山药|芋头|莲藕|茄子|冬瓜|西葫芦|苦瓜|丝瓜|莴笋|茭白|竹笋|洋葱|彩椒|青椒|尖椒|辣椒/.test(name || ''))
+      return /黄瓜|萝卜|土豆|山药|芋头|莲藕|茄子|红薯|南瓜|冬瓜/.test(name || '') ? 'slice' : 'cube';
+    if (/米饭|小米|黑米|糯米|燕麦|玉米|芝麻|花生|核桃|腰果|杏仁|板栗|莲子|绿豆|红豆|豌豆|毛豆/.test(name || '')) return 'grain';
+    if (/猪肉|牛肉|羊肉|鸡肉|鸭肉|排骨|猪肝|鸡翅|鸡腿|火腿|腊肠|培根|五花肉/.test(name || '')) return 'cube';
+    return 'cube';
+  }
+  // 每一块熟料：主体 + 焦边 + 一点油光高光，形状以原点为中心、标称 8–11px
+  function cutSVG(shape, c) {
+    const f = c.fill, e = c.edge, hi = c.light;
+    switch (shape) {
+      case 'slice':
+        return `<ellipse rx="5.2" ry="3.2" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<ellipse rx="3.3" ry="1.9" fill="none" stroke="${hi}" stroke-width=".65" opacity=".6"/>`
+          + `<ellipse cx="1" cy="-.9" rx="1.7" ry=".6" fill="#FFFFFF" opacity=".26"/>`;
+      case 'strip':
+        return `<rect x="-5.6" y="-2" width="11.2" height="4" rx="2" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<rect x="-4.6" y="-1.2" width="9.2" height="1.3" rx=".65" fill="#FFFFFF" opacity=".27"/>`;
+      case 'shred':
+        return `<path d="M-5.4 1.1 Q-2.6 -2.2 0 .2 T5.4 -1.4" fill="none" stroke="${f}" stroke-width="2.2" stroke-linecap="round"/>`
+          + `<path d="M-5.2 2.5 Q-2 -.8 .9 1.4 T5.2 -.2" fill="none" stroke="${e}" stroke-width=".7" stroke-linecap="round" opacity=".6"/>`;
+      case 'flake':
+        return `<path d="M-5 -1.6 Q-3.4 -4.6 -.2 -3.2 T4.6 -2 Q5.6 1.4 1.6 3 T-4.6 2.2Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<path d="M-3 -1.5 Q-.6 -2.9 1.6 -1.5" fill="none" stroke="#FFFFFF" stroke-width=".85" opacity=".33" stroke-linecap="round"/>`;
+      case 'leaf':
+        return `<path d="M-5.2 2.2 Q-4 -4.6 3.8 -3.4 Q5.4 1.6 -5.2 2.2Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<path d="M-4 1.5 Q0 -1 3 -2.5" fill="none" stroke="${hi}" stroke-width=".65" opacity=".75"/>`;
+      case 'ball':
+        return `<circle r="4.1" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<path d="M-2.4 -2 A3 3 0 0 1 1 -2.8" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".38" stroke-linecap="round"/>`;
+      case 'grain':
+        return `<ellipse rx="2.2" ry="1.4" fill="${f}" stroke="${e}" stroke-width=".5"/>`
+          + `<ellipse cx="-.5" cy="-.4" rx=".8" ry=".4" fill="#FFFFFF" opacity=".4"/>`;
+      case 'wedge':
+        return `<path d="M-4.6 3.2 L4.6 3.2 L.6 -4.2Z" fill="${f}" stroke="${e}" stroke-width=".7" stroke-linejoin="round"/>`
+          + `<path d="M-3 2.1 L3 2.1" stroke="${hi}" stroke-width=".7" opacity=".65"/>`;
+      case 'mushroom':
+        return `<path d="M-5 .6 A5 4.2 0 0 1 5 .6Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<rect x="-1.4" y=".4" width="2.8" height="3" rx="1" fill="${hi}" stroke="${e}" stroke-width=".5"/>`;
+      case 'shrimp':
+        return `<path d="M-3.8 2.6 A4.6 4.6 0 1 1 2.8 -2.6" fill="none" stroke="${f}" stroke-width="3.4" stroke-linecap="round"/>`
+          + `<path d="M2.6 -2.8 L5.2 -4.4 M2.6 -2.8 L4.8 -.6" stroke="${e}" stroke-width="1.1" stroke-linecap="round"/>`
+          + `<path d="M-3.4 3 A4.2 4.2 0 1 1 2.2 -2.2" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".32" stroke-linecap="round"/>`;
+      case 'fish':
+        return `<ellipse rx="5.2" ry="3.1" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<path d="M-2 -2 Q0 0 -2 2 M1 -2 Q3 0 1 2" fill="none" stroke="${hi}" stroke-width=".7" opacity=".7"/>`;
+      case 'shell':
+        return `<path d="M-5 2.6 Q-5 -4 0 -4 Q5 -4 5 2.6 Q0 4.4 -5 2.6Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<path d="M0 -3.6 L0 3.4 M-2.3 -3.2 L-1.4 3 M2.3 -3.2 L1.4 3" fill="none" stroke="${hi}" stroke-width=".6" opacity=".8"/>`
+          + `<path d="M-3.6 -1.6 Q-2.4 -3 -1 -2.4" fill="none" stroke="#FFFFFF" stroke-width=".7" opacity=".35" stroke-linecap="round"/>`;
+      case 'pancake':
+        return `<ellipse rx="8.5" ry="6.4" fill="${f}" stroke="${e}" stroke-width=".8"/>`
+          + `<ellipse rx="6.6" ry="4.8" fill="none" stroke="${hi}" stroke-width=".7" opacity=".8"/>`
+          + `<circle cx="-2.6" cy="-.9" r=".9" fill="#A96834" opacity=".42"/>`
+          + `<circle cx="2.9" cy="1.5" r=".75" fill="#A96834" opacity=".38"/>`
+          + `<circle cx="1" cy="-2.7" r=".6" fill="#FFFFFF" opacity=".3"/>`;
+      case 'bun':
+        // 包子是圆鼓带顶褶的，和半月形的饺子必须一眼分得开
+        return `<circle r="7.6" fill="${f}" stroke="${e}" stroke-width=".8"/>`
+          + `<path d="M-2.4 -6.2 Q0 -9 2.4 -6.2" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<path d="M0 -6.4 Q-1.6 -3.6 0 -1.4 M0 -6.4 Q1.6 -3.6 0 -1.4 M-3.6 -5 Q-3.2 -2.8 -1.8 -1.6 M3.6 -5 Q3.2 -2.8 1.8 -1.6" fill="none" stroke="${hi}" stroke-width=".6" opacity=".85"/>`
+          + `<path d="M-5 3.6 Q0 6 5 3.6" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".45"/>`;
+      case 'dumpling':
+        return `<path d="M-9 3.5 Q-6 -7 0 -7 Q6 -7 9 3.5 Q0 6.5 -9 3.5Z" fill="${f}" stroke="${e}" stroke-width=".8"/>`
+          + `<path d="M-6 1 Q-3 -2 -1 1 M-1 1 Q1.5 -2 4 1" fill="none" stroke="${hi}" stroke-width=".7" opacity=".85"/>`
+          + `<path d="M-9 3.5 Q0 6.5 9 3.5" fill="none" stroke="${e}" stroke-width=".7" opacity=".7"/>`;
+      case 'cake':
+        return `<rect x="-7" y="-6" width="14" height="12" rx="1.8" fill="${f}" stroke="${e}" stroke-width=".8"/>`
+          + `<rect x="-5.4" y="-4.4" width="10.8" height="3" rx="1" fill="#FFFFFF" opacity=".38"/>`
+          + `<circle cx="-2.4" cy="2" r="1" fill="#B4563C" opacity=".7"/>`
+          + `<circle cx="3" cy="2.6" r=".8" fill="#B4563C" opacity=".6"/>`;
+      case 'egg':
+        return `<path d="M-5.4 .4 Q-5 -3.6 -1.6 -4 Q1 -5 3.6 -2.8 Q6 -.6 4.8 2.4 Q2 4.6 -1.4 3.8 Q-4.6 3.4 -5.4 .4Z" fill="#FFF9EC" stroke="#E7D9B8" stroke-width=".7"/>`
+          + `<circle cx=".4" cy="-.6" r="2.7" fill="${f}" stroke="${e}" stroke-width=".6"/>`
+          + `<circle cx="-.4" cy="-1.4" r=".8" fill="#FFFFFF" opacity=".42"/>`;
+      default:
+        return `<rect x="-4.2" y="-4.2" width="8.4" height="8.4" rx="2.1" fill="${f}" stroke="${e}" stroke-width=".7"/>`
+          + `<rect x="-3.2" y="-3.2" width="6.4" height="2.2" rx="1.1" fill="#FFFFFF" opacity=".26"/>`;
+    }
   }
 
-  function dishIcon(r) {
-    if (!r || !r.id) return '';
-    const k = hash32(r.id + '|' + (r.name || ''));
-    // 只收营养库里认得的食材；「食用油/生抽/食盐」这类调料不该变成盘里的主角
+  function dishMeta(r) {
+    if (!r || !r.id) return null;
+    const name = r.name || '';
+    const k = hash32(r.id + '|' + name);
     const names = [];
     const add = raw => {
       const n = RecipeEngine.normalizeIngredient(raw) || raw;
@@ -1684,35 +1795,218 @@
     };
     (r.ingredients || []).forEach(i => add(i.name));
     (r.staples || []).forEach(i => add(i.name || i));
-    const primary = RecipeEngine.primaryIngredient(r);
-    const picks = [];
-    if (primary && !picks.includes(primary)) picks.push(primary);
-    names.forEach(n => { if (picks.length < 3 && !picks.includes(n)) picks.push(n); });
-    // 只有一味主料的菜（白灼虾、清炒豆芽…）就摆三份同一食材，像一盘菜而不是一个空盘
-    while (picks.length < 3) picks.push(names[picks.length % Math.max(1, names.length)] || primary || '米饭');
-    const hue = toneOf(primary || picks[0]);
-    const layout = DISH_LAYOUTS[(k >>> 4) % 4];
-    const jx = ((k >>> 12) % 7) - 3, jy = ((k >>> 16) % 7) - 3;
-    const pieces = picks.map((n, i) => dishPiece(n,
-      layout[i][0] + jx * (i ? 0.5 : 0.25),
-      layout[i][1] + jy * (i ? 0.5 : 0.25),
-      layout[i][2],
-      ((k >>> (18 + i * 3)) % 9) - 4)).join('');
-    // 点缀收敛成 2–3 粒同色系的葱花/芝麻，不再撒一把随机彩色糖粒
+    const primary = RecipeEngine.primaryIngredient(r) || names[0] || name;
+    const side = names.find(n => n !== primary) || primary;
+    const { form, vessel } = dishForm(name);
+    const coat = coatOf(form, name);
+    const mainCut = cutOf(primary, name);
+    let sideCut = cutOf(side, name);
+    if (sideCut === mainCut) sideCut = mainCut === 'cube' ? 'slice' : 'cube';
+    const pastryShape = form === 'pastry'
+      ? (/糕/.test(name) ? 'cake' : /包|馒头|烧麦/.test(name) ? 'bun' : /饺|馄饨|锅贴|盒子/.test(name) ? 'dumpling' : /汤圆|团子|丸/.test(name) ? 'ball' : 'pancake')
+      : null;
+    const pastryColor = (pastryShape === 'bun' || pastryShape === 'dumpling' || pastryShape === 'cake')
+      ? colorOf('馒头', null) : pastryShape === 'pancake' ? colorOf('', TONES.fry) : null;
+    // 一盘/一碗做好的菜料要铺满盘心，不能只是几粒点缀；汤面、粥面另有一层底纹
+    const bits = form === 'custard' ? 2
+      : form === 'pastry' ? 3 + (k % 2)
+      : form === 'noodle' ? 4
+      : form === 'rice' ? 6
+      : form === 'porridge' || form === 'drink' ? 5
+      : 10 + (k % 5);
+    // 容器与汤底也别跟着色相表把水产画成蓝盘子
+    const hue = SEA.test(primary) ? (/虾|蟹/.test(primary) ? 16 : 34)
+      : /洋葱|紫甘蓝/.test(primary) ? 34 : toneOf(primary);
+    return {
+      k, form, vessel, primary, side, mainCut, sideCut, bits, coat, pastryShape, pastryColor,
+      mainColor: colorOf(primary, coat), sideColor: colorOf(side, null, true), hue
+    };
+  }
+
+  // 汤底 / 酱汁 / 芡汁的色相，按做法和菜名定；返回数值便于做渐变
+  function sauceOf(m, name) {
+    const h = m.hue;
+    switch (m.form) {
+      case 'drink': return { h, s: 52, l: 76, a: 1 };
+      case 'porridge':
+        return { h: /黑米|紫米|黑芝麻/.test(name) ? 280 : /南瓜|红薯|胡萝卜/.test(name) ? 34 : 40, s: 24, l: 86, a: 1 };
+      case 'custard': return { h: 44, s: 58, l: 76, a: 1 };
+      case 'rice': return { h: 38, s: 20, l: 88, a: 1 };
+      case 'noodle': return /拌面|干拌|炸酱|打卤|凉面/.test(name) ? { h: 30, s: 34, l: 78, a: 1 } : { h: 34, s: 38, l: 75, a: 1 };
+      case 'soup':
+        if (/番茄|西红柿|酸辣|麻辣|红油|水煮|罗宋/.test(name)) return { h: 10, s: 52, l: 54, a: 1 };
+        if (/奶|浓|骨汤|白汤/.test(name)) return { h: 38, s: 32, l: 83, a: 1 };
+        // 清汤跟着主料带一点色：菠菜汤偏绿、菌汤偏褐、冬瓜汤偏清
+        return { h: Math.round(h * .42 + 40 * .58), s: 30, l: 77, a: 1 };
+      case 'braise': return m.coat ? { h: m.coat.h, s: m.coat.s - 8, l: m.coat.l - 8, a: 1 } : { h: 18, s: 45, l: 34, a: 1 };
+      case 'cold': return /红油|辣|酸辣/.test(name) ? { h: 8, s: 58, l: 50, a: .5 } : { h, s: 30, l: 79, a: .68 };
+      case 'fry': return { h: 38, s: 36, l: 80, a: .68 };
+      case 'steam': return { h: 40, s: 30, l: 82, a: .7 };
+      case 'pastry': return { h: 38, s: 22, l: 86, a: .6 };
+      default: return { h, s: 38, l: 76, a: .8 };
+    }
+  }
+  // 一摊不规则的汤汁/菜堆形状，边缘随菜谱变化，不是规整的圆
+  function blobPath(rnd, rx, ry) {
+    const n = 8, pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2, rr = .78 + rnd() * .34;
+      pts.push([32 + Math.cos(a) * rx * rr, 32 + Math.sin(a) * ry * rr]);
+    }
+    let d = `M${((pts[0][0] + pts[n - 1][0]) / 2).toFixed(1)} ${((pts[0][1] + pts[n - 1][1]) / 2).toFixed(1)}`;
+    for (let i = 0; i < n; i++) {
+      const p = pts[i], q = pts[(i + 1) % n];
+      d += `Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`;
+    }
+    return d + 'Z';
+  }
+  function vesselSVG(v, k, hue, light, sauce) {
+    const rim = hsla(hue, 12, 78, 1), soft = hsla(hue, 16, 92, 1), line = hsla(hue, 10, 86, 1);
+    const inner = `url(#g${k})`;
+    if (v === 'shallow') {
+      return `<ellipse cx="32" cy="32" rx="30" ry="23" fill="${soft}" stroke="${rim}" stroke-width="1.5"/>`
+        + `<ellipse cx="32" cy="32" rx="25.5" ry="18.6" fill="#FBFAF7" stroke="${line}" stroke-width="1"/>`;
+    }
+    if (v === 'bowl') {
+      return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
+        + `<circle cx="32" cy="32" r="24" fill="#F2EFE9" stroke="${line}" stroke-width="1"/>`
+        + `<circle cx="32" cy="32" r="21.5" fill="${inner}"/>`
+        + `<path d="M13 27 A21.5 21.5 0 0 1 26 12" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".35" stroke-linecap="round"/>`;
+    }
+    if (v === 'steamer') {
+      let bars = '';
+      for (let i = 0; i < 9; i++) {
+        const a = (i * Math.PI) / 9;
+        const x1 = (32 + Math.cos(a) * 23).toFixed(1), y1 = (32 + Math.sin(a) * 23).toFixed(1);
+        const x2 = (32 + Math.cos(a) * 28).toFixed(1), y2 = (32 + Math.sin(a) * 28).toFixed(1);
+        bars += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="hsla(36,20%,72%,1)" stroke-width=".9" opacity=".6"/>`;
+      }
+      return `<circle cx="32" cy="32" r="29" fill="hsla(36,28%,88%,1)" stroke="hsla(36,20%,72%,1)" stroke-width="1.6"/>${bars}`
+        + `<circle cx="32" cy="32" r="22" fill="${inner}" stroke="hsla(36,18%,78%,1)" stroke-width="1"/>`;
+    }
+    if (v === 'cup') {
+      return `<circle cx="32" cy="32" r="27.5" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
+        + `<circle cx="32" cy="32" r="22" fill="${inner}" stroke="${line}" stroke-width="1"/>`
+        + `<path d="M14 26 A22 22 0 0 1 26 12" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>`;
+    }
+    return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
+      + `<circle cx="32" cy="32" r="24" fill="#FBFAF7" stroke="${line}" stroke-width="1"/>`;
+  }
+
+  function dishIcon(r) {
+    const m = dishMeta(r);
+    if (!m) return '';
+    const { k, form, vessel, bits, mainCut, sideCut, mainColor, sideColor, hue, pastryShape, pastryColor } = m;
+    const name = r.name || '';
+    const sauce = sauceOf(m, name);
+    const sauceStr = hsla(sauce.h, sauce.s, sauce.l, sauce.a);
+    const lightStr = hsla(sauce.h, Math.max(8, sauce.s - 8), Math.min(97, sauce.l + 13), 1);
     let seed = k || 1;
     const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-    const GARNISH = ['#8FB573', '#C9A87C', '#D98A6A'];
-    const gc = GARNISH[(k >>> 26) % 3];
-    const dots = 2 + ((k >>> 20) % 2);
-    let garnish = '';
-    for (let i = 0; i < dots; i++) {
-      const a = rnd() * Math.PI * 2, rr = 13 + rnd() * 13;
-      const dx = (32 + Math.cos(a) * rr).toFixed(1), dy = (32 + Math.sin(a) * rr).toFixed(1);
-      const rad = (0.8 + rnd() * 0.6).toFixed(1);
-      garnish += `<circle cx="${dx}" cy="${dy}" r="${rad}" fill="${gc}" opacity=".72"/>`;
+
+    // 容器 + 汤汁底：碗/笼/杯是整圈液面，盘/浅盘是一摊不规则酱汁或芡汁
+    let body = `<defs><radialGradient id="g${k}" cx="40%" cy="34%" r="72%">`
+      + `<stop offset="0" stop-color="${lightStr}"/><stop offset="1" stop-color="${sauceStr}"/></radialGradient></defs>`;
+    body += vesselSVG(vessel, k, hue, lightStr, sauceStr);
+    if (vessel === 'plate' || vessel === 'shallow') {
+      const rx = vessel === 'shallow' ? 20 : 18.5, ry = vessel === 'shallow' ? 13 : 14.5;
+      body += `<path d="${blobPath(rnd, rx, ry)}" fill="${sauceStr}" opacity=".92"/>`;
     }
-    return `<svg class="dish-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-k="${k}">`
-      + dishPlate(k, r.name || '', hue) + pieces + garnish + '</svg>';
+
+    // 面：先铺一层面条，再压浇头；饭：先铺一层米粒，再压菜；粥：稠底 + 米粒纹理
+    let base = '';
+    if (form === 'noodle') {
+      const nc = /荞麦|黑米|杂粮/.test(name) ? hsla(28, 28, 48, 1) : hsla(34, 54, 52, 1);
+      for (let i = 0; i < 12; i++) {
+        const y = (22.5 + i * 1.55 + rnd() * .9).toFixed(1);
+        const qx = (25 + rnd() * 12).toFixed(1), qy = (Number(y) - 3.5 + rnd() * 6).toFixed(1);
+        base += `<path d="M${(15 + rnd() * 2).toFixed(1)} ${y} Q${qx} ${qy} ${(49 - rnd() * 2).toFixed(1)} ${(Number(y) + rnd() * 1.8).toFixed(1)}" fill="none" stroke="${nc}" stroke-width="2.8" stroke-linecap="round" opacity=".95"/>`;
+      }
+    } else if (form === 'rice') {
+      const rc = /酱油|酱|卤|咖喱|炒饭/.test(name) ? hsla(34, 32, 74, 1) : hsla(42, 28, 90, 1);
+      for (let i = 0; i < 38; i++) {
+        const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 19;
+        const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .82).toFixed(1);
+        base += `<ellipse cx="${x}" cy="${y}" rx="${(1.9 + rnd() * .9).toFixed(1)}" ry="1.2" fill="${rc}" stroke="hsla(38,20%,68%,1)" stroke-width=".3" transform="rotate(${((rnd() * 70) - 35).toFixed(0)} ${x} ${y})"/>`;
+      }
+    } else if (form === 'porridge') {
+      // 稠粥不是一碗白水：先铺一层细米粒纹理，再点几样料
+      for (let i = 0; i < 30; i++) {
+        const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 18;
+        const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .82).toFixed(1);
+        base += `<ellipse cx="${x}" cy="${y}" rx="${(1.1 + rnd() * .7).toFixed(1)}" ry=".7" fill="${hsla(sauce.h, 18, 74, 1)}" opacity=".55" transform="rotate(${((rnd() * 80) - 40).toFixed(0)} ${x} ${y})"/>`;
+      }
+      for (let i = 0; i < 7; i++) {
+        const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 15;
+        const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .82).toFixed(1);
+        base += `<circle cx="${x}" cy="${y}" r="${(1 + rnd() * 1.2).toFixed(1)}" fill="${mainColor.fill}" opacity=".8"/>`;
+      }
+    } else if (form === 'drink') {
+      for (let i = 0; i < 9; i++) {
+        const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * 17;
+        const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .82).toFixed(1);
+        base += `<circle cx="${x}" cy="${y}" r="${(.8 + rnd() * 1.1).toFixed(1)}" fill="${mainColor.fill}" opacity=".72"/>`;
+      }
+    } else if (form === 'custard') {
+      // 蛋羹是平滑的一碗，不是散块：加一道淋酱和几粒葱花就够了
+      base += `<path d="M20 31 Q28 26 36 29 T45 32 Q39 38 31 36 T20 31Z" fill="hsla(30,48%,58%,1)" opacity=".22"/>`;
+    }
+    // 蒸/凉拌里的粉丝也要看得出是一把细丝，不能只画成几块料
+    if (form !== 'noodle' && /粉丝|米粉/.test(name)) {
+      for (let i = 0; i < 9; i++) {
+        const y = (24 + i * 1.9 + rnd()).toFixed(1);
+        const qx = (26 + rnd() * 11).toFixed(1), qy = (Number(y) - 3 + rnd() * 5).toFixed(1);
+        base += `<path d="M${(17 + rnd() * 2).toFixed(1)} ${y} Q${qx} ${qy} ${(47 - rnd() * 2).toFixed(1)} ${(Number(y) + rnd() * 1.4).toFixed(1)}" fill="none" stroke="${hsla(40, 28, 72, 1)}" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>`;
+      }
+    }
+    body += base;
+
+    // 熟料堆：主料占多数、配菜穿插，彼此自然叠压；每块带一点落影和高光
+    const PASTRY_POS = [[24, 26], [40, 26], [24, 39], [40, 39], [32, 33]];
+    let pieces = '';
+    for (let i = 0; i < bits; i++) {
+      let x, y;
+      if (pastryShape) {
+        const p = PASTRY_POS[i % 5];
+        x = p[0] + (rnd() - .5) * 2; y = p[1] + (rnd() - .5) * 2;
+      } else {
+        const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * (vessel === 'shallow' ? 15 : 13);
+        x = 32 + Math.cos(a) * rr; y = 32 + Math.sin(a) * rr * .78 + .6;
+      }
+      const s = pastryShape ? 1.15 + rnd() * .25 : form === 'noodle' ? .8 + rnd() * .35 : .98 + rnd() * .55;
+      const rot = (pastryShape ? (rnd() * 20 - 10) : (rnd() * 74 - 37)).toFixed(1);
+      // 酱色菜里一半用配菜本色，避免整盘糊成一坨深褐
+      const useSide = pastryShape || form === 'custard' ? false
+        : (form === 'braise' || form === 'soup' || form === 'cold' || form === 'porridge') ? i % 2 === 1
+        : i % 3 === 1;
+      const shape = pastryShape || (useSide ? sideCut : mainCut);
+      const col = pastryShape ? (pastryColor || mainColor) : (useSide ? sideColor : mainColor);
+      pieces += `<ellipse cx="${(x + .8).toFixed(1)}" cy="${(y + 1.2).toFixed(1)}" rx="${(4.3 * s).toFixed(1)}" ry="${(2.5 * s).toFixed(1)}" fill="#4A2E18" opacity=".14"/>`;
+      pieces += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s.toFixed(2)})">${cutSVG(shape, col)}</g>`;
+    }
+    body += pieces;
+
+    // 葱花 / 芝麻 / 辣椒圈；清炒绿叶菜少撒，酱色菜多一点，都在料堆范围内
+    const gn = 3 + ((k >>> 9) % 3);
+    let garnish = '';
+    for (let i = 0; i < gn; i++) {
+      const a = rnd() * Math.PI * 2, rr = 4 + rnd() * 13;
+      const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .8).toFixed(1);
+      const t = (k + i) % 4, rot = ((rnd() * 90) - 45).toFixed(0);
+      if (t === 0) garnish += `<ellipse cx="${x}" cy="${y}" rx="1.5" ry=".7" fill="#6EA85C" transform="rotate(${rot} ${x} ${y})"/>`;
+      else if (t === 1) garnish += `<circle cx="${x}" cy="${y}" r=".75" fill="#F7ECD3"/>`;
+      else if (t === 2) garnish += `<circle cx="${x}" cy="${y}" r="1.3" fill="none" stroke="#C9472F" stroke-width=".8"/>`;
+      else garnish += `<ellipse cx="${x}" cy="${y}" rx="1.2" ry=".6" fill="#8FB573" transform="rotate(${rot} ${x} ${y})"/>`;
+    }
+    body += garnish;
+    // 一点极淡的油光，落在料堆上；不是上一版那种彩色装饰弧
+    for (let i = 0; i < 2; i++) {
+      const a = rnd() * Math.PI * 2, rr = 5 + rnd() * 10;
+      const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .75).toFixed(1);
+      body += `<path d="M${x} ${y}q1.3 -1 2.6 0" fill="none" stroke="#FFFFFF" stroke-width=".9" opacity=".42" stroke-linecap="round"/>`;
+    }
+    return `<svg class="dish-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-k="${k}" data-form="${form}" data-vessel="${vessel}" data-bits="${bits}">`
+      + body + '</svg>';
   }
 
   // 日记里存的仍是纯字符 emoji（导出/导入不受影响）；渲染时按 id 回查菜谱画专属图标，
@@ -1721,9 +2015,9 @@
     const r = RECIPE_BY_ID.get(id);
     return r ? dishIcon(r) : esc(fallback || '🍽️');
   };
-  // 冒烟测试用的只读出口：批量核对全部菜谱的图标两两不同、且都来自自身配料
+  // 冒烟测试用的只读出口：核对全部菜谱的图标两两不同、成菜形态覆盖齐全
   window.ZhishiDish = {
-    dishIcon, hash32,
+    dishIcon, hash32, dishMeta,
     art: ICON_ART,
     primary: r => RecipeEngine.primaryIngredient(r)
   };
