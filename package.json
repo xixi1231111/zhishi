@@ -1,6 +1,6 @@
 {
   "name": "zhishi",
-  "version": "1.31.0",
+  "version": "1.31.1",
   "private": true,
   "description": "智食 · 基于 AI 的智能食谱生成网页（纯静态前端）",
   "scripts": {

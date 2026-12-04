@@ -1614,7 +1614,7 @@
     [/香菇|木耳|茶树菇|豆豉|腐乳|黑米|黑豆|黑芝麻|紫菜|咖啡|可可/, 26],
     [/西红柿|番茄|西瓜|草莓|红枣|樱桃|石榴|苹果|红椒|尖椒|辣椒|猪肉|猪肝|火腿|腊肠|牛肉|羊肉|鸭肉|红豆/, 8],
     [/胡萝卜|南瓜|红薯|玉米|橙子|橘子|柚子|柠檬|菠萝|芒果|香蕉|小米|鸡蛋|鹌鹑蛋|奶酪|黄油|花生|核桃|腰果|杏仁|板栗|白果|莲子|燕麦|松子|碧根果|夏威夷果|开心果|榛子|南瓜子|葵花籽|西瓜子|亚麻籽|奇亚籽|蜂蜜/, 38],
-    [/青菜|菠菜|油菜|生菜|韭菜|韭黄|茼蒿|芹菜|白菜|包菜|娃娃菜|莴笋|竹笋|茭白|豆角|四季豆|扁豆|豌豆|荷兰豆|毛豆|豆芽|芦笋|秋葵|西兰花|菜花|黄瓜|苦瓜|丝瓜|西葫芦|冬瓜|青椒|彩椒|蒜苔|海带|猕猴桃|牛油果|葱|香菜/, 108],
+    [/青菜|菠菜|油菜|生菜|韭菜|韭黄|茼蒿|芹菜|白菜|包菜|娃娃菜|莴笋|竹笋|茭白|豆角|四季豆|扁豆|豌豆|荷兰豆|毛豆|豆芽|芦笋|秋葵|西兰花|菜花|黄瓜|苦瓜|丝瓜|西葫芦|冬瓜|青椒|彩椒|蒜苔|海带|猕猴桃|牛油果|葱|香菜/, 112],
     [/米饭|面条|面粉|粉丝|米粉|米线|河粉|年糕|糯米|馒头|吐司|面包|豆腐|腐竹|豆浆|牛奶|酸奶|白萝卜|山药|芋头|莲藕|银耳|口蘑|平菇|杏鲍菇|金针菇|梨|土豆|白糖/, 44]
   ];
   const toneOf = n => {
@@ -1647,19 +1647,23 @@
   }
   const SEA = /鱼|鱿鱼|墨鱼|章鱼|海参|蛤蜊|扇贝|带子|蛏子|牡蛎|生蚝|鲍鱼|虾|蟹|虾皮/;
   function colorOf(name, coat, side) {
-    if (coat) return { fill: hsla(coat.h, coat.s, coat.l, 1), edge: hsla(coat.h, coat.s + 8, coat.l - 15, 1), light: hsla(coat.h, coat.s - 12, coat.l + 22, 1) };
+    if (coat) return { fill: hsla(coat.h, coat.s, coat.l, 1), edge: hsla(coat.h, coat.s + 6, coat.l - 12, 1), light: hsla(coat.h, Math.max(10, coat.s - 14), Math.min(92, coat.l + 18), 1) };
     let h = toneOf(name);
     // 水产在色相表里是「蓝」，但盘子里的熟鱼肉是米白、虾蟹贝是淡橙粉
     if (SEA.test(name || '')) h = /虾|蟹/.test(name || '') ? 16 : 34;
     // 洋葱/紫甘蓝在色相表里是紫，做熟后其实是半透明的浅黄褐
     if (/洋葱|紫甘蓝/.test(name || '')) h = 34;
     const pale = PALE.test(name || '') || SEA.test(name || '') || /洋葱/.test(name || '');
-    // 豆腐、冬瓜、藕片、粉丝这些浅色食材不能画成纯白：下锅后会带一点米黄焦边，
-    // 否则在浅汤浅盘里根本看不见，也不像「熟了」
-    let s = pale ? 34 : 60, l = pale ? 73 : 47;
-    // 配菜压低饱和、提亮，避免紫洋葱/红椒盖过主料，也让酱色菜里有层次
-    if (side) { s = Math.round(s * .68); l = Math.min(90, l + 14); }
-    return { fill: hsla(h, s, l, 1), edge: hsla(h, s + 8, l - 16, 1), light: hsla(h, s - 12, l + 14, 1) };
+    // 上一版为了「不撞色」把颜色压得太灰，像塑料模型。成菜应该鲜活一点：
+    // 主料提高饱和度与亮度，浅色食材保留一点米黄焦边，但不再是灰块。
+    let s = pale ? 38 : 66, l = pale ? 76 : 51;
+    // 绿叶菜要鲜绿，不能像被水煮褪色了一样发灰
+    if (/青菜|菠菜|油菜|生菜|韭菜|韭黄|茼蒿|芹菜|豆苗|芦笋|秋葵|西兰花|菜花|黄瓜|苦瓜|丝瓜|青椒|彩椒|葱|香菜/.test(name || '')) {
+      s = Math.max(s, 72); l = Math.min(l, 49);
+    }
+    // 配菜只轻微降饱和，仍然保留本色，让整盘有层次而不是一坨灰
+    if (side) { s = Math.round(s * .82); l = Math.min(92, l + 8); }
+    return { fill: hsla(h, s, l, 1), edge: hsla(h, Math.min(88, s + 6), l - 12, 1), light: hsla(h, Math.max(12, s - 16), Math.min(93, l + 13), 1) };
   }
 
   // 成菜形态：先看菜名里的做法与器皿词，再决定画碗、盘、笼还是杯
@@ -1703,84 +1707,99 @@
     if (/青菜|菠菜|生菜|油菜|白菜|娃娃菜|茼蒿|空心菜|韭菜|韭黄|芹菜|香菜|豆苗|芦笋|秋葵|西兰花|菜花|莼菜/.test(name || '')) return 'leaf';
     if (/腐竹|豆皮|豆角|四季豆|扁豆|荷兰豆|豇豆|蒜苔/.test(name || '')) return 'strip';
     if (/豆腐|豆干|香干|面筋/.test(name || '')) return 'cube';
+    if (/青椒|彩椒|尖椒|辣椒/.test(name || '')) return 'pepper';
     if (/番茄|西红柿|西瓜|苹果|梨|桃|芒果|菠萝|橙|橘|柚子/.test(name || '')) return 'wedge';
-    if (/黄瓜|萝卜|土豆|南瓜|红薯|山药|芋头|莲藕|茄子|冬瓜|西葫芦|苦瓜|丝瓜|莴笋|茭白|竹笋|洋葱|彩椒|青椒|尖椒|辣椒/.test(name || ''))
+    if (/黄瓜|萝卜|土豆|南瓜|红薯|山药|芋头|莲藕|茄子|冬瓜|西葫芦|苦瓜|丝瓜|莴笋|茭白|竹笋|洋葱/.test(name || ''))
       return /黄瓜|萝卜|土豆|山药|芋头|莲藕|茄子|红薯|南瓜|冬瓜/.test(name || '') ? 'slice' : 'cube';
     if (/米饭|小米|黑米|糯米|燕麦|玉米|芝麻|花生|核桃|腰果|杏仁|板栗|莲子|绿豆|红豆|豌豆|毛豆/.test(name || '')) return 'grain';
-    if (/猪肉|牛肉|羊肉|鸡肉|鸭肉|排骨|猪肝|鸡翅|鸡腿|火腿|腊肠|培根|五花肉/.test(name || '')) return 'cube';
+    if (/猪肉|牛肉|羊肉|鸡肉|鸭肉|排骨|猪肝|鸡翅|鸡腿|火腿|腊肠|培根|五花肉/.test(name || '')) return 'meat';
     return 'cube';
   }
-  // 每一块熟料：主体 + 焦边 + 一点油光高光，形状以原点为中心、标称 8–11px
+  // 每一块熟料：不再用规整矩形/椭圆拼「塑料模型」，而是带一点厚度、收边和油光。
+  // 形状以原点为中心、标称 8–11px；轮廓用 Q 曲线做轻微不规则，近看才觉得是食物。
   function cutSVG(shape, c) {
     const f = c.fill, e = c.edge, hi = c.light;
+    const shine = (d, w = .8, o = .3) => `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${w}" opacity="${o}" stroke-linecap="round"/>`;
     switch (shape) {
       case 'slice':
-        return `<ellipse rx="5.2" ry="3.2" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<ellipse rx="3.3" ry="1.9" fill="none" stroke="${hi}" stroke-width=".65" opacity=".6"/>`
-          + `<ellipse cx="1" cy="-.9" rx="1.7" ry=".6" fill="#FFFFFF" opacity=".26"/>`;
+        return `<ellipse cy=".9" rx="5.1" ry="2.9" fill="${e}" opacity=".32"/>`
+          + `<path d="M-5.2 .2 Q-4.9 -3.2 -.8 -3.5 Q3.8 -3.7 5.2 -.4 Q5.5 2.5 1.8 3.1 Q-3.5 3.6 -5.2 .2Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M-3.5 -.7 Q-.6 -2.4 3.3 -.9" fill="none" stroke="${hi}" stroke-width=".8" opacity=".7"/>`
+          + shine('M-1.8 -1.6 Q-.3 -2.2 1.4 -1.8', .7, .22);
       case 'strip':
-        return `<rect x="-5.6" y="-2" width="11.2" height="4" rx="2" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<rect x="-4.6" y="-1.2" width="9.2" height="1.3" rx=".65" fill="#FFFFFF" opacity=".27"/>`;
+        return `<path d="M-5.7 -.8 Q-3.2 -2.4 .3 -2 L5.4 -1.3 Q6.1 .2 5.3 1.8 Q2.1 2.5 -1.2 1.9 L-5.4 1.2 Q-6.2 .3 -5.7 -.8Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M-4.3 -.9 Q-.5 -1.5 4.2 -.8" fill="none" stroke="${hi}" stroke-width=".9" opacity=".7"/>`;
       case 'shred':
-        return `<path d="M-5.4 1.1 Q-2.6 -2.2 0 .2 T5.4 -1.4" fill="none" stroke="${f}" stroke-width="2.2" stroke-linecap="round"/>`
-          + `<path d="M-5.2 2.5 Q-2 -.8 .9 1.4 T5.2 -.2" fill="none" stroke="${e}" stroke-width=".7" stroke-linecap="round" opacity=".6"/>`;
+        return `<path d="M-5.5 1.2 Q-3.1 -2.6 -.3 -.2 T5.3 -1.2" fill="none" stroke="${e}" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>`
+          + `<path d="M-5.3 .7 Q-2.9 -2.8 -.1 -.5 T5.2 -1.6" fill="none" stroke="${f}" stroke-width="1.9" stroke-linecap="round"/>`
+          + shine('M-4.5 .2 Q-2.3 -1.8 -.2 -.2', .55, .26);
       case 'flake':
-        return `<path d="M-5 -1.6 Q-3.4 -4.6 -.2 -3.2 T4.6 -2 Q5.6 1.4 1.6 3 T-4.6 2.2Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<path d="M-3 -1.5 Q-.6 -2.9 1.6 -1.5" fill="none" stroke="#FFFFFF" stroke-width=".85" opacity=".33" stroke-linecap="round"/>`;
+        return `<path d="M-5.1 -.9 Q-3.7 -4.3 -.5 -3.4 Q2.1 -4.4 4.7 -1.9 Q6 1.1 3 2.8 Q.3 4 -2.7 2.9 Q-5.8 2.3 -5.1 -.9Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + shine('M-3.3 -1.3 Q-.8 -2.7 2.1 -1.6', .9, .28);
       case 'leaf':
-        return `<path d="M-5.2 2.2 Q-4 -4.6 3.8 -3.4 Q5.4 1.6 -5.2 2.2Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<path d="M-4 1.5 Q0 -1 3 -2.5" fill="none" stroke="${hi}" stroke-width=".65" opacity=".75"/>`;
+        return `<path d="M-5.4 2.3 Q-5.1 -3.8 -1.1 -4.5 Q2.8 -5.1 5.1 -1.4 Q5.7 2 1.6 3.2 Q-2.7 4.2 -5.4 2.3Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M-4.1 1.9 Q-.7 -.8 3.3 -2.8 M-.8 .9 L-.3 -2.8 M1 1.2 L3.1 -.7" fill="none" stroke="${hi}" stroke-width=".65" opacity=".72" stroke-linecap="round"/>`;
       case 'ball':
-        return `<circle r="4.1" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<path d="M-2.4 -2 A3 3 0 0 1 1 -2.8" fill="none" stroke="#FFFFFF" stroke-width="1" opacity=".38" stroke-linecap="round"/>`;
+        return `<circle cy=".7" r="4.1" fill="${e}" opacity=".3"/><circle r="4.1" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + shine('M-2.5 -1.9 A2.9 2.9 0 0 1 .9 -2.7', 1, .32);
       case 'grain':
-        return `<ellipse rx="2.2" ry="1.4" fill="${f}" stroke="${e}" stroke-width=".5"/>`
-          + `<ellipse cx="-.5" cy="-.4" rx=".8" ry=".4" fill="#FFFFFF" opacity=".4"/>`;
+        return `<ellipse cy=".4" rx="2.2" ry="1.4" fill="${e}" opacity=".35"/>`
+          + `<ellipse rx="2.2" ry="1.35" fill="${f}" stroke="${e}" stroke-width=".45"/>`
+          + `<ellipse cx="-.6" cy="-.4" rx=".8" ry=".35" fill="#FFFFFF" opacity=".38"/>`;
       case 'wedge':
-        return `<path d="M-4.6 3.2 L4.6 3.2 L.6 -4.2Z" fill="${f}" stroke="${e}" stroke-width=".7" stroke-linejoin="round"/>`
-          + `<path d="M-3 2.1 L3 2.1" stroke="${hi}" stroke-width=".7" opacity=".65"/>`;
+        return `<path d="M-4.8 3 Q-4.6 .2 -1.6 -3.6 Q.1 -5 1.3 -3.4 L4.8 2.9 Q1.1 4.1 -4.8 3Z" fill="${f}" stroke="${e}" stroke-width=".65" stroke-linejoin="round"/>`
+          + `<path d="M-3.2 1.8 L2.9 1.4" stroke="${hi}" stroke-width=".75" opacity=".65"/>`;
       case 'mushroom':
-        return `<path d="M-5 .6 A5 4.2 0 0 1 5 .6Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<rect x="-1.4" y=".4" width="2.8" height="3" rx="1" fill="${hi}" stroke="${e}" stroke-width=".5"/>`;
+        return `<path d="M-5.2 .8 Q-5 -4 -.3 -4.4 Q4.8 -4.3 5.2 .7 Q2.6 2.1 -.2 1.8 Q-3.5 2 -5.2 .8Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M-1.5 .8 L-1.2 3.5 Q0 4 1.3 3.4 L1.6 .7" fill="${hi}" stroke="${e}" stroke-width=".5"/>`
+          + shine('M-3.4 -1.1 Q-.8 -3.1 2.8 -1.6', .7, .24);
       case 'shrimp':
-        return `<path d="M-3.8 2.6 A4.6 4.6 0 1 1 2.8 -2.6" fill="none" stroke="${f}" stroke-width="3.4" stroke-linecap="round"/>`
-          + `<path d="M2.6 -2.8 L5.2 -4.4 M2.6 -2.8 L4.8 -.6" stroke="${e}" stroke-width="1.1" stroke-linecap="round"/>`
-          + `<path d="M-3.4 3 A4.2 4.2 0 1 1 2.2 -2.2" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".32" stroke-linecap="round"/>`;
+        return `<path d="M-3.9 2.8 A4.8 4.8 0 1 1 3 -2.7" fill="none" stroke="${e}" stroke-width="4" stroke-linecap="round" opacity=".5"/>`
+          + `<path d="M-3.8 2.3 A4.6 4.6 0 1 1 2.9 -2.7" fill="none" stroke="${f}" stroke-width="3.2" stroke-linecap="round"/>`
+          + `<path d="M2.7 -2.8 L5.4 -4.5 M2.7 -2.8 L5 -.5" stroke="${e}" stroke-width="1.1" stroke-linecap="round"/>`
+          + shine('M-3.5 2.2 A4.1 4.1 0 0 1 2.5 -2.4', .7, .27);
       case 'fish':
-        return `<ellipse rx="5.2" ry="3.1" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<path d="M-2 -2 Q0 0 -2 2 M1 -2 Q3 0 1 2" fill="none" stroke="${hi}" stroke-width=".7" opacity=".7"/>`;
+        return `<path d="M-5.4 1.8 Q-4.8 -2.8 -.6 -3.5 Q4 -3.8 5.4 -.6 Q5.6 2.4 2.1 3.2 Q-2.6 4 -5.4 1.8Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M-2.8 -2 Q-1.4 -.1 -2.5 2 M.2 -2.5 Q1.5 -.3 .4 2.6" fill="none" stroke="${hi}" stroke-width=".65" opacity=".6"/>`
+          + shine('M-3.6 -1.4 Q-.6 -2.8 3.2 -1.3', .7, .22);
       case 'shell':
-        return `<path d="M-5 2.6 Q-5 -4 0 -4 Q5 -4 5 2.6 Q0 4.4 -5 2.6Z" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<path d="M0 -3.6 L0 3.4 M-2.3 -3.2 L-1.4 3 M2.3 -3.2 L1.4 3" fill="none" stroke="${hi}" stroke-width=".6" opacity=".8"/>`
-          + `<path d="M-3.6 -1.6 Q-2.4 -3 -1 -2.4" fill="none" stroke="#FFFFFF" stroke-width=".7" opacity=".35" stroke-linecap="round"/>`;
+        return `<path d="M-5 2.5 Q-5.2 -4.1 -.1 -4.3 Q5 -4 5.1 2.4 Q2.6 4.2 -.2 3.9 Q-3.6 4 -5 2.5Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M0 -3.8 L0 3.5 M-2.5 -3.4 L-1.5 3 M2.5 -3.4 L1.5 3" fill="none" stroke="${hi}" stroke-width=".6" opacity=".75"/>`
+          + shine('M-3.7 -1.5 Q-2.5 -2.9 -.9 -2.3', .65, .26);
+      case 'pepper':
+        return `<path d="M-5.4 1.7 Q-4.3 -3.2 .4 -3.7 Q4.8 -3.9 5.6 -.8 Q5.9 1.6 2.9 2.8 Q-1.7 3.9 -5.4 1.7Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + shine('M-3.2 -.8 Q-.5 -2.6 3.8 -1.4', .8, .28);
+      case 'meat':
+        return `<path d="M-5.5 2.2 Q-5.9 -2 -2.2 -3.5 Q1.7 -4.4 5.3 -1.4 Q6.1 1.5 3.1 3.2 Q-1.3 4.4 -5.5 2.2Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M-3.2 -1.6 Q-.2 -.4 3.3 -1.3 M-2.8 .6 Q-.2 1.7 2.9 .9" fill="none" stroke="${hi}" stroke-width=".6" opacity=".42" stroke-linecap="round"/>`
+          + shine('M-2.8 -2.4 Q-.4 -3.1 2.3 -2.4', .7, .2);
       case 'pancake':
-        return `<ellipse rx="8.5" ry="6.4" fill="${f}" stroke="${e}" stroke-width=".8"/>`
-          + `<ellipse rx="6.6" ry="4.8" fill="none" stroke="${hi}" stroke-width=".7" opacity=".8"/>`
-          + `<circle cx="-2.6" cy="-.9" r=".9" fill="#A96834" opacity=".42"/>`
-          + `<circle cx="2.9" cy="1.5" r=".75" fill="#A96834" opacity=".38"/>`
-          + `<circle cx="1" cy="-2.7" r=".6" fill="#FFFFFF" opacity=".3"/>`;
+        return `<ellipse cy="1" rx="8.6" ry="6.2" fill="${e}" opacity=".38"/>`
+          + `<ellipse rx="8.5" ry="6.1" fill="${f}" stroke="${e}" stroke-width=".75"/>`
+          + `<ellipse rx="6.5" ry="4.5" fill="none" stroke="${hi}" stroke-width=".7" opacity=".55"/>`
+          + `<ellipse cx="-2.8" cy="-.6" rx="1.4" ry=".7" fill="#A96834" opacity=".32" transform="rotate(-18 -2.8 -.6)"/>`
+          + `<ellipse cx="3" cy="1.6" rx="1.2" ry=".6" fill="#A96834" opacity=".28" transform="rotate(22 3 1.6)"/>`;
       case 'bun':
-        // 包子是圆鼓带顶褶的，和半月形的饺子必须一眼分得开
-        return `<circle r="7.6" fill="${f}" stroke="${e}" stroke-width=".8"/>`
-          + `<path d="M-2.4 -6.2 Q0 -9 2.4 -6.2" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<path d="M0 -6.4 Q-1.6 -3.6 0 -1.4 M0 -6.4 Q1.6 -3.6 0 -1.4 M-3.6 -5 Q-3.2 -2.8 -1.8 -1.6 M3.6 -5 Q3.2 -2.8 1.8 -1.6" fill="none" stroke="${hi}" stroke-width=".6" opacity=".85"/>`
-          + `<path d="M-5 3.6 Q0 6 5 3.6" fill="none" stroke="#FFFFFF" stroke-width=".8" opacity=".45"/>`;
+        return `<ellipse cy="6.6" rx="6.8" ry="2" fill="${e}" opacity=".28"/>`
+          + `<path d="M-7.5 3.8 Q-8 -6.7 0 -7.1 Q8 -6.6 7.5 3.8 Q4.4 6.9 0 6.7 Q-4.5 6.9 -7.5 3.8Z" fill="${f}" stroke="${e}" stroke-width=".75"/>`
+          + `<path d="M0 -6.8 Q-1.8 -3.8 0 -1.2 M0 -6.8 Q1.8 -3.8 0 -1.2 M-3.7 -5.3 Q-3.1 -2.8 -1.7 -1.5 M3.7 -5.3 Q3.1 -2.8 1.7 -1.5" fill="none" stroke="${hi}" stroke-width=".65" opacity=".8"/>`
+          + shine('M-5 2.9 Q-2.8 5.3 1.2 5.1', .8, .3);
       case 'dumpling':
-        return `<path d="M-9 3.5 Q-6 -7 0 -7 Q6 -7 9 3.5 Q0 6.5 -9 3.5Z" fill="${f}" stroke="${e}" stroke-width=".8"/>`
-          + `<path d="M-6 1 Q-3 -2 -1 1 M-1 1 Q1.5 -2 4 1" fill="none" stroke="${hi}" stroke-width=".7" opacity=".85"/>`
-          + `<path d="M-9 3.5 Q0 6.5 9 3.5" fill="none" stroke="${e}" stroke-width=".7" opacity=".7"/>`;
+        return `<path d="M-9 3.7 Q-6.4 -6.7 -.2 -7 Q6 -6.5 9 3.5 Q5 6.4 -.1 6.1 Q-5.6 6.4 -9 3.7Z" fill="${f}" stroke="${e}" stroke-width=".75"/>`
+          + `<path d="M-6.7 1 Q-4.5 -2.4 -2.4 .8 M-2.4 .8 Q-.6 -2.6 1.1 .8 M1.1 .8 Q3.3 -2.4 5.6.8" fill="none" stroke="${hi}" stroke-width=".75" opacity=".85"/>`
+          + `<path d="M-8.2 3.6 Q-.2 6.8 8.2 3.5" fill="none" stroke="${e}" stroke-width=".7" opacity=".6"/>`
+          + shine('M-5.6 -1.7 Q-2.7 -4.4 -.2 -5.1', .7, .24);
       case 'cake':
-        return `<rect x="-7" y="-6" width="14" height="12" rx="1.8" fill="${f}" stroke="${e}" stroke-width=".8"/>`
-          + `<rect x="-5.4" y="-4.4" width="10.8" height="3" rx="1" fill="#FFFFFF" opacity=".38"/>`
-          + `<circle cx="-2.4" cy="2" r="1" fill="#B4563C" opacity=".7"/>`
-          + `<circle cx="3" cy="2.6" r=".8" fill="#B4563C" opacity=".6"/>`;
+        return `<path d="M-7 -5.4 Q-3.6 -6.3 0 -5.8 Q4.1 -6.3 7 -5.3 L6.6 5.4 Q2.8 6.4 -.4 5.9 Q-4.3 6.4 -6.7 5.3Z" fill="${f}" stroke="${e}" stroke-width=".75"/>`
+          + `<path d="M-5.6 -3.4 Q-2.5 -4.4 5.4 -3.6 L5 -1.2 Q0 -2 -5.7 -1.1Z" fill="#FFFFFF" opacity=".32"/>`
+          + `<path d="M-4.8 3.8 Q-.5 5 4.9 3.5" fill="none" stroke="${hi}" stroke-width=".7" opacity=".55"/>`;
       case 'egg':
-        return `<path d="M-5.4 .4 Q-5 -3.6 -1.6 -4 Q1 -5 3.6 -2.8 Q6 -.6 4.8 2.4 Q2 4.6 -1.4 3.8 Q-4.6 3.4 -5.4 .4Z" fill="#FFF9EC" stroke="#E7D9B8" stroke-width=".7"/>`
-          + `<circle cx=".4" cy="-.6" r="2.7" fill="${f}" stroke="${e}" stroke-width=".6"/>`
-          + `<circle cx="-.4" cy="-1.4" r=".8" fill="#FFFFFF" opacity=".42"/>`;
+        return `<path d="M-5.6 .6 Q-5.3 -3.8 -1.5 -4.2 Q1.2 -5.1 3.9 -2.8 Q6.1 -.4 4.8 2.6 Q2 4.8 -1.5 3.9 Q-4.8 3.4 -5.6 .6Z" fill="#FFF9EC" stroke="#E7D9B8" stroke-width=".7"/>`
+          + `<circle cx=".5" cy="-.5" r="2.8" fill="${e}" opacity=".3"/><circle cx=".4" cy="-.8" r="2.7" fill="${f}" stroke="${e}" stroke-width=".55"/>`
+          + `<circle cx="-.5" cy="-1.6" r=".85" fill="#FFFFFF" opacity=".4"/>`;
       default:
-        return `<rect x="-4.2" y="-4.2" width="8.4" height="8.4" rx="2.1" fill="${f}" stroke="${e}" stroke-width=".7"/>`
-          + `<rect x="-3.2" y="-3.2" width="6.4" height="2.2" rx="1.1" fill="#FFFFFF" opacity=".26"/>`;
+        return `<path d="M-4.2 -3.7 Q-1.2 -4.6 2.7 -3.9 L4.3 -1.1 L4 3.4 Q1.2 4.6 -2.8 3.9 L-4.3 1.2Z" fill="${f}" stroke="${e}" stroke-width=".65"/>`
+          + `<path d="M-3.1 -2.6 Q-.7 -3.4 2.7 -2.7" fill="none" stroke="${hi}" stroke-width=".8" opacity=".58"/>`;
     }
   }
 
@@ -1805,15 +1824,17 @@
     const pastryShape = form === 'pastry'
       ? (/糕/.test(name) ? 'cake' : /包|馒头|烧麦/.test(name) ? 'bun' : /饺|馄饨|锅贴|盒子/.test(name) ? 'dumpling' : /汤圆|团子|丸/.test(name) ? 'ball' : 'pancake')
       : null;
-    const pastryColor = (pastryShape === 'bun' || pastryShape === 'dumpling' || pastryShape === 'cake')
-      ? colorOf('馒头', null) : pastryShape === 'pancake' ? colorOf('', TONES.fry) : null;
+    const pastryColor = pastryShape === 'cake'
+      ? { fill: hsla(42, 30, 88, 1), edge: hsla(38, 22, 74, 1), light: hsla(44, 35, 95, 1) }
+      : (pastryShape === 'bun' || pastryShape === 'dumpling') ? colorOf('馒头', null)
+      : pastryShape === 'pancake' ? colorOf('', TONES.fry) : null;
     // 一盘/一碗做好的菜料要铺满盘心，不能只是几粒点缀；汤面、粥面另有一层底纹
     const bits = form === 'custard' ? 2
-      : form === 'pastry' ? 3 + (k % 2)
-      : form === 'noodle' ? 4
-      : form === 'rice' ? 6
-      : form === 'porridge' || form === 'drink' ? 5
-      : 10 + (k % 5);
+      : form === 'pastry' ? (pastryShape === 'bun' || pastryShape === 'cake' ? 2 : 3)
+      : form === 'noodle' ? 5
+      : form === 'rice' ? 7
+      : form === 'porridge' || form === 'drink' ? 6
+      : 12 + (k % 4);
     // 容器与汤底也别跟着色相表把水产画成蓝盘子
     const hue = SEA.test(primary) ? (/虾|蟹/.test(primary) ? 16 : 34)
       : /洋葱|紫甘蓝/.test(primary) ? 34 : toneOf(primary);
@@ -1827,23 +1848,23 @@
   function sauceOf(m, name) {
     const h = m.hue;
     switch (m.form) {
-      case 'drink': return { h, s: 52, l: 76, a: 1 };
+      case 'drink': return { h, s: 50, l: 78, a: 1 };
       case 'porridge':
-        return { h: /黑米|紫米|黑芝麻/.test(name) ? 280 : /南瓜|红薯|胡萝卜/.test(name) ? 34 : 40, s: 24, l: 86, a: 1 };
-      case 'custard': return { h: 44, s: 58, l: 76, a: 1 };
-      case 'rice': return { h: 38, s: 20, l: 88, a: 1 };
-      case 'noodle': return /拌面|干拌|炸酱|打卤|凉面/.test(name) ? { h: 30, s: 34, l: 78, a: 1 } : { h: 34, s: 38, l: 75, a: 1 };
+        return { h: /黑米|紫米|黑芝麻/.test(name) ? 280 : /南瓜|红薯|胡萝卜/.test(name) ? 34 : 40, s: 22, l: 88, a: 1 };
+      case 'custard': return { h: 44, s: 56, l: 79, a: 1 };
+      case 'rice': return { h: 38, s: 18, l: 90, a: 1 };
+      case 'noodle': return /拌面|干拌|炸酱|打卤|凉面/.test(name) ? { h: 30, s: 30, l: 80, a: 1 } : { h: 34, s: 34, l: 78, a: 1 };
       case 'soup':
-        if (/番茄|西红柿|酸辣|麻辣|红油|水煮|罗宋/.test(name)) return { h: 10, s: 52, l: 54, a: 1 };
-        if (/奶|浓|骨汤|白汤/.test(name)) return { h: 38, s: 32, l: 83, a: 1 };
-        // 清汤跟着主料带一点色：菠菜汤偏绿、菌汤偏褐、冬瓜汤偏清
-        return { h: Math.round(h * .42 + 40 * .58), s: 30, l: 77, a: 1 };
-      case 'braise': return m.coat ? { h: m.coat.h, s: m.coat.s - 8, l: m.coat.l - 8, a: 1 } : { h: 18, s: 45, l: 34, a: 1 };
-      case 'cold': return /红油|辣|酸辣/.test(name) ? { h: 8, s: 58, l: 50, a: .5 } : { h, s: 30, l: 79, a: .68 };
-      case 'fry': return { h: 38, s: 36, l: 80, a: .68 };
-      case 'steam': return { h: 40, s: 30, l: 82, a: .7 };
-      case 'pastry': return { h: 38, s: 22, l: 86, a: .6 };
-      default: return { h, s: 38, l: 76, a: .8 };
+        if (/番茄|西红柿|酸辣|麻辣|红油|水煮|罗宋/.test(name)) return { h: 10, s: 50, l: 56, a: 1 };
+        if (/奶|浓|骨汤|白汤/.test(name)) return { h: 38, s: 28, l: 85, a: 1 };
+        // 清汤更透亮，不再是一碗灰褐色的汤
+        return { h: Math.round(h * .42 + 40 * .58), s: 24, l: 81, a: 1 };
+      case 'braise': return m.coat ? { h: m.coat.h, s: Math.max(20, m.coat.s - 8), l: m.coat.l - 5, a: 1 } : { h: 18, s: 44, l: 38, a: 1 };
+      case 'cold': return /红油|辣|酸辣/.test(name) ? { h: 8, s: 56, l: 52, a: .5 } : { h, s: 26, l: 82, a: .62 };
+      case 'fry': return { h: 38, s: 32, l: 82, a: .6 };
+      case 'steam': return { h: 40, s: 26, l: 84, a: .64 };
+      case 'pastry': return { h: 38, s: 18, l: 88, a: .5 };
+      default: return { h, s: 32, l: 79, a: .76 };
     }
   }
   // 一摊不规则的汤汁/菜堆形状，边缘随菜谱变化，不是规整的圆
@@ -1861,36 +1882,37 @@
     return d + 'Z';
   }
   function vesselSVG(v, k, hue, light, sauce) {
-    const rim = hsla(hue, 12, 78, 1), soft = hsla(hue, 16, 92, 1), line = hsla(hue, 10, 86, 1);
+    // 盘沿更薄、更中性，不再像塑料玩具；浅盘做微椭圆，保留一点俯视透视
+    const rim = hsla(hue, 7, 82, 1), soft = hsla(hue, 9, 95, 1), line = hsla(hue, 6, 88, 1);
     const inner = `url(#g${k})`;
     if (v === 'shallow') {
-      return `<ellipse cx="32" cy="32" rx="30" ry="23" fill="${soft}" stroke="${rim}" stroke-width="1.5"/>`
-        + `<ellipse cx="32" cy="32" rx="25.5" ry="18.6" fill="#FBFAF7" stroke="${line}" stroke-width="1"/>`;
+      return `<ellipse cx="32" cy="32" rx="30" ry="20.5" fill="${soft}" stroke="${rim}" stroke-width="1.2"/>`
+        + `<ellipse cx="32" cy="32" rx="25.8" ry="16.7" fill="#FEFDFB" stroke="${line}" stroke-width=".85"/>`;
     }
     if (v === 'bowl') {
-      return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
-        + `<circle cx="32" cy="32" r="24" fill="#F2EFE9" stroke="${line}" stroke-width="1"/>`
-        + `<circle cx="32" cy="32" r="21.5" fill="${inner}"/>`
-        + `<path d="M13 27 A21.5 21.5 0 0 1 26 12" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".35" stroke-linecap="round"/>`;
+      return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.25"/>`
+        + `<circle cx="32" cy="32" r="24.2" fill="#F7F4EF" stroke="${line}" stroke-width=".85"/>`
+        + `<circle cx="32" cy="32" r="21.7" fill="${inner}"/>`
+        + `<path d="M13.4 26.8 A21.7 21.7 0 0 1 26 12.6" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity=".3" stroke-linecap="round"/>`;
     }
     if (v === 'steamer') {
       let bars = '';
-      for (let i = 0; i < 9; i++) {
-        const a = (i * Math.PI) / 9;
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 10;
         const x1 = (32 + Math.cos(a) * 23).toFixed(1), y1 = (32 + Math.sin(a) * 23).toFixed(1);
         const x2 = (32 + Math.cos(a) * 28).toFixed(1), y2 = (32 + Math.sin(a) * 28).toFixed(1);
-        bars += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="hsla(36,20%,72%,1)" stroke-width=".9" opacity=".6"/>`;
+        bars += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="hsla(36,18%,74%,1)" stroke-width=".75" opacity=".55"/>`;
       }
-      return `<circle cx="32" cy="32" r="29" fill="hsla(36,28%,88%,1)" stroke="hsla(36,20%,72%,1)" stroke-width="1.6"/>${bars}`
-        + `<circle cx="32" cy="32" r="22" fill="${inner}" stroke="hsla(36,18%,78%,1)" stroke-width="1"/>`;
+      return `<circle cx="32" cy="32" r="29" fill="hsla(36,22%,90%,1)" stroke="hsla(36,16%,76%,1)" stroke-width="1.25"/>${bars}`
+        + `<circle cx="32" cy="32" r="22.2" fill="${inner}" stroke="hsla(36,14%,80%,1)" stroke-width=".85"/>`;
     }
     if (v === 'cup') {
-      return `<circle cx="32" cy="32" r="27.5" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
-        + `<circle cx="32" cy="32" r="22" fill="${inner}" stroke="${line}" stroke-width="1"/>`
-        + `<path d="M14 26 A22 22 0 0 1 26 12" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".45" stroke-linecap="round"/>`;
+      return `<circle cx="32" cy="32" r="27.5" fill="${soft}" stroke="${rim}" stroke-width="1.25"/>`
+        + `<circle cx="32" cy="32" r="22.2" fill="${inner}" stroke="${line}" stroke-width=".85"/>`
+        + `<path d="M14.4 25.8 A22 22 0 0 1 26.2 12.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity=".38" stroke-linecap="round"/>`;
     }
-    return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
-      + `<circle cx="32" cy="32" r="24" fill="#FBFAF7" stroke="${line}" stroke-width="1"/>`;
+    return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.25"/>`
+      + `<circle cx="32" cy="32" r="24.2" fill="#FEFDFB" stroke="${line}" stroke-width=".85"/>`;
   }
 
   function dishIcon(r) {
@@ -1909,18 +1931,27 @@
       + `<stop offset="0" stop-color="${lightStr}"/><stop offset="1" stop-color="${sauceStr}"/></radialGradient></defs>`;
     body += vesselSVG(vessel, k, hue, lightStr, sauceStr);
     if (vessel === 'plate' || vessel === 'shallow') {
-      const rx = vessel === 'shallow' ? 20 : 18.5, ry = vessel === 'shallow' ? 13 : 14.5;
-      body += `<path d="${blobPath(rnd, rx, ry)}" fill="${sauceStr}" opacity=".92"/>`;
+      const rx = vessel === 'shallow' ? 20 : 18.5, ry = vessel === 'shallow' ? 12.5 : 14.5;
+      const saucePath = blobPath(rnd, rx, ry);
+      // 芡汁有一圈略深的油边和中央反光，不再是一块死板的纯色贴纸
+      body += `<path d="${saucePath}" fill="${hsla(sauce.h, Math.min(90, sauce.s + 6), Math.max(12, sauce.l - 9), sauce.a * .55)}" transform="translate(0 .9)"/>`;
+      body += `<path d="${saucePath}" fill="${sauceStr}" opacity=".95"/>`;
+      body += `<ellipse cx="28.5" cy="29.5" rx="8.5" ry="4.2" fill="${lightStr}" opacity=".2"/>`;
     }
 
     // 面：先铺一层面条，再压浇头；饭：先铺一层米粒，再压菜；粥：稠底 + 米粒纹理
     let base = '';
     if (form === 'noodle') {
       const nc = /荞麦|黑米|杂粮/.test(name) ? hsla(28, 28, 48, 1) : hsla(34, 54, 52, 1);
-      for (let i = 0; i < 12; i++) {
-        const y = (22.5 + i * 1.55 + rnd() * .9).toFixed(1);
-        const qx = (25 + rnd() * 12).toFixed(1), qy = (Number(y) - 3.5 + rnd() * 6).toFixed(1);
-        base += `<path d="M${(15 + rnd() * 2).toFixed(1)} ${y} Q${qx} ${qy} ${(49 - rnd() * 2).toFixed(1)} ${(Number(y) + rnd() * 1.8).toFixed(1)}" fill="none" stroke="${nc}" stroke-width="2.8" stroke-linecap="round" opacity=".95"/>`;
+      // 面条不是等距波浪线：几束主面 + 少量交叠细面，更像碗里挑起的一束
+      for (let i = 0; i < 9; i++) {
+        const y = (23 + i * 2.05 + rnd() * 1.1).toFixed(1);
+        const qx = (25 + rnd() * 12).toFixed(1), qy = (Number(y) - 3.8 + rnd() * 6.5).toFixed(1);
+        base += `<path d="M${(15 + rnd() * 2).toFixed(1)} ${y} Q${qx} ${qy} ${(49 - rnd() * 2).toFixed(1)} ${(Number(y) + rnd() * 1.8).toFixed(1)}" fill="none" stroke="${nc}" stroke-width="2.5" stroke-linecap="round" opacity=".95"/>`;
+      }
+      for (let i = 0; i < 3; i++) {
+        const x = (24 + rnd() * 16).toFixed(1);
+        base += `<path d="M${x} 20 Q${(Number(x) - 4 + rnd() * 8).toFixed(1)} 29 ${(Number(x) + 2 - rnd() * 4).toFixed(1)} 42" fill="none" stroke="${nc}" stroke-width="1.35" stroke-linecap="round" opacity=".72"/>`;
       }
     } else if (form === 'rice') {
       const rc = /酱油|酱|卤|咖喱|炒饭/.test(name) ? hsla(34, 32, 74, 1) : hsla(42, 28, 90, 1);
@@ -1961,49 +1992,53 @@
     }
     body += base;
 
-    // 熟料堆：主料占多数、配菜穿插，彼此自然叠压；每块带一点落影和高光
-    const PASTRY_POS = [[24, 26], [40, 26], [24, 39], [40, 39], [32, 33]];
+    // 熟料堆：中心密、边缘疏，大小错落，不再像把豆子均匀撒进盘子
+    const PASTRY_POS = (pastryShape === 'bun' || pastryShape === 'cake')
+      ? [[24.5, 29], [39.5, 28.5], [32, 39.5]]
+      : pastryShape === 'dumpling' ? [[23.5, 28.5], [40.5, 28], [32, 39]]
+      : [[24, 29], [40, 28.5], [32, 38.5]];
     let pieces = '';
     for (let i = 0; i < bits; i++) {
       let x, y;
       if (pastryShape) {
-        const p = PASTRY_POS[i % 5];
-        x = p[0] + (rnd() - .5) * 2; y = p[1] + (rnd() - .5) * 2;
+        const p = PASTRY_POS[i % PASTRY_POS.length];
+        x = p[0] + (rnd() - .5) * 1.2; y = p[1] + (rnd() - .5) * 1.2;
       } else {
-        const a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * (vessel === 'shallow' ? 15 : 13);
+        const a = rnd() * Math.PI * 2, rr = 2.5 + Math.sqrt(rnd()) * (vessel === 'shallow' ? 13.5 : 12.5);
         x = 32 + Math.cos(a) * rr; y = 32 + Math.sin(a) * rr * .78 + .6;
       }
-      const s = pastryShape ? 1.15 + rnd() * .25 : form === 'noodle' ? .8 + rnd() * .35 : .98 + rnd() * .55;
-      const rot = (pastryShape ? (rnd() * 20 - 10) : (rnd() * 74 - 37)).toFixed(1);
+      const s = pastryShape ? 1.04 + rnd() * .18 : form === 'noodle' ? .82 + rnd() * .32 : 1.0 + rnd() * .45;
+      const rot = (pastryShape ? (rnd() * 16 - 8) : (rnd() * 74 - 37)).toFixed(1);
       // 酱色菜里一半用配菜本色，避免整盘糊成一坨深褐
       const useSide = pastryShape || form === 'custard' ? false
         : (form === 'braise' || form === 'soup' || form === 'cold' || form === 'porridge') ? i % 2 === 1
         : i % 3 === 1;
       const shape = pastryShape || (useSide ? sideCut : mainCut);
       const col = pastryShape ? (pastryColor || mainColor) : (useSide ? sideColor : mainColor);
-      pieces += `<ellipse cx="${(x + .8).toFixed(1)}" cy="${(y + 1.2).toFixed(1)}" rx="${(4.3 * s).toFixed(1)}" ry="${(2.5 * s).toFixed(1)}" fill="#4A2E18" opacity=".14"/>`;
-      pieces += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s.toFixed(2)})">${cutSVG(shape, col)}</g>`;
+      pieces += `<ellipse cx="${(x + .6).toFixed(1)}" cy="${(y + 1.1).toFixed(1)}" rx="${(4.1 * s).toFixed(1)}" ry="${(2.3 * s).toFixed(1)}" fill="#4A2E18" opacity=".12"/>`;
+      // 生煎包/煎饺/锅贴只有底部带焦底，主体仍是白面皮，不会整个变成黄包子
+      const crust = pastryShape && /煎|贴|烙/.test(name)
+        ? `<ellipse cy="6.4" rx="7.1" ry="2" fill="#C58A3A" opacity=".6"/>` : '';
+      pieces += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot}) scale(${s.toFixed(2)})">${crust}${cutSVG(shape, col)}</g>`;
     }
     body += pieces;
 
-    // 葱花 / 芝麻 / 辣椒圈；清炒绿叶菜少撒，酱色菜多一点，都在料堆范围内
-    const gn = 3 + ((k >>> 9) % 3);
+    // 点缀只留细葱花：不再随机撒芝麻和辣椒圈，那些远看像彩色噪点
+    const gn = 2 + ((k >>> 9) % 2);
     let garnish = '';
     for (let i = 0; i < gn; i++) {
-      const a = rnd() * Math.PI * 2, rr = 4 + rnd() * 13;
-      const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .8).toFixed(1);
-      const t = (k + i) % 4, rot = ((rnd() * 90) - 45).toFixed(0);
-      if (t === 0) garnish += `<ellipse cx="${x}" cy="${y}" rx="1.5" ry=".7" fill="#6EA85C" transform="rotate(${rot} ${x} ${y})"/>`;
-      else if (t === 1) garnish += `<circle cx="${x}" cy="${y}" r=".75" fill="#F7ECD3"/>`;
-      else if (t === 2) garnish += `<circle cx="${x}" cy="${y}" r="1.3" fill="none" stroke="#C9472F" stroke-width=".8"/>`;
-      else garnish += `<ellipse cx="${x}" cy="${y}" rx="1.2" ry=".6" fill="#8FB573" transform="rotate(${rot} ${x} ${y})"/>`;
+      const a = rnd() * Math.PI * 2, rr = 2 + rnd() * 10.5;
+      const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .72).toFixed(1);
+      const rot = ((rnd() * 110) - 55).toFixed(0);
+      const green = i % 2 ? '#7FB264' : '#5F9B4E';
+      garnish += `<path d="M${x} ${y}q1.6 -.9 3.1 -.2" fill="none" stroke="${green}" stroke-width="1.05" stroke-linecap="round" transform="rotate(${rot} ${x} ${y})"/>`;
     }
     body += garnish;
-    // 一点极淡的油光，落在料堆上；不是上一版那种彩色装饰弧
-    for (let i = 0; i < 2; i++) {
-      const a = rnd() * Math.PI * 2, rr = 5 + rnd() * 10;
-      const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .75).toFixed(1);
-      body += `<path d="M${x} ${y}q1.3 -1 2.6 0" fill="none" stroke="#FFFFFF" stroke-width=".9" opacity=".42" stroke-linecap="round"/>`;
+    // 三点极淡油光，短而集中，模拟成菜表面的反光
+    for (let i = 0; i < 3; i++) {
+      const a = rnd() * Math.PI * 2, rr = 3 + rnd() * 9;
+      const x = (32 + Math.cos(a) * rr).toFixed(1), y = (32 + Math.sin(a) * rr * .72).toFixed(1);
+      body += `<path d="M${x} ${y}q1 -.8 2.1 -.1" fill="none" stroke="#FFFFFF" stroke-width=".75" opacity=".28" stroke-linecap="round"/>`;
     }
     return `<svg class="dish-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-k="${k}" data-form="${form}" data-vessel="${vessel}" data-bits="${bits}">`
       + body + '</svg>';
