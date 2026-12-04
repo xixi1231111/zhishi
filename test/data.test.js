@@ -200,3 +200,23 @@ test('单配料极简菜谱的热量必须与该食材克重折算一致', () =>
   assert.ok(checked >= 8, `只校验到 ${checked} 道单配料菜谱，覆盖不足`);
   assert.equal(bad.length, 0, bad.join('\n'));
 });
+
+test('坚果类营养数据落在合理区间（板栗是淀粉型，单独一档）', () => {
+  // 坚果是「抓一把就吃」的食材，克重小、热量密度高，数值错一位数不易被肉类菜谱的
+  // 自洽校验发现（比如把 600 kcal 写成 60）。这里按类别卡区间：
+  // 油脂型坚果 500–800 kcal/100g，板栗 150–250 kcal/100g。
+  const cat = d.INGREDIENT_CATEGORIES.find(c => c.name === '坚果种子');
+  assert.ok(cat, '缺少「坚果种子」分类');
+  assert.ok(cat.items.includes('开心果') && cat.items.includes('夏威夷果'), '坚果分类漏了常见坚果');
+  const bad = [];
+  cat.items.forEach(n => {
+    const db = d.NUTRITION_DB[n];
+    if (!db) { bad.push(`${n}：没有营养数据`); return; }
+    const lo = n === '板栗' ? 150 : 500;
+    const hi = n === '板栗' ? 250 : 800;
+    if (!(db.kcal >= lo && db.kcal <= hi)) bad.push(`${n}：热量 ${db.kcal} 不在 ${lo}–${hi}`);
+    if (!(db.fat >= 0 && db.fat <= 85)) bad.push(`${n}：脂肪 ${db.fat} 不合理`);
+    if (!(db.protein > 0 && db.protein <= 40)) bad.push(`${n}：蛋白 ${db.protein} 不合理`);
+  });
+  assert.equal(bad.length, 0, bad.join('\n'));
+});

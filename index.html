@@ -73,7 +73,7 @@
       <p class="start-hint">点击开始，进入食材与口味选择</p>
       <div class="start-stats">
         <div><strong id="startStatRecipes">1000+</strong><span>精选食谱</span></div>
-        <div><strong id="startStatIngredients">155</strong><span>常见食材</span></div>
+        <div><strong id="startStatIngredients">162</strong><span>常见食材</span></div>
         <div><strong>100%</strong><span>本地运行 · 隐私安全</span></div>
       </div>
     </div>
@@ -362,7 +362,7 @@
 
           <div class="week-field">
             <div class="week-field-head">
-              <span class="week-field-title">🧺 本周有的食材 <small class="week-field-count" id="weekIngCount">共 156 种可选</small></span>
+              <span class="week-field-title">🧺 本周有的食材 <small class="week-field-count" id="weekIngCount">共 162 种可选</small></span>
               <div class="week-field-tools">
                 <button class="week-link" id="weekImportBtn" type="button" hidden>沿用实验室已选（0）</button>
                 <button class="week-link" id="weekClearIngBtn" type="button" hidden>清空</button>
@@ -459,7 +459,7 @@
         </div>
 
         <div class="library-meta">
-          <span>共找到 <strong id="libraryCount">1001</strong> 道食谱</span>
+          <span>共找到 <strong id="libraryCount">1004</strong> 道食谱</span>
           <label class="library-sort">
             排序
             <select id="librarySort" aria-label="食谱排序方式">
@@ -704,7 +704,7 @@
         </div>
 
         <div id="pickerRecipePane" role="tabpanel" aria-labelledby="tabRecipe">
-          <p class="picker-hint">从 1001 道食谱中搜索选择，可调整份数</p>
+          <p class="picker-hint">从 1004 道食谱中搜索选择，可调整份数</p>
           <div class="picker-search">
             <span aria-hidden="true">🔍</span>
             <input type="search" id="pickerSearch" placeholder="搜索菜名，如：番茄炒蛋、米粉…" maxlength="20" autocomplete="off" />
@@ -719,11 +719,12 @@
         </div>
 
         <div id="pickerIngredientPane" role="tabpanel" aria-labelledby="tabIngredient" hidden>
-          <p class="picker-hint">蒸紫薯、水煮蛋、一杯牛奶都能记：选食材、填克重，自动折算营养</p>
+          <p class="picker-hint">蒸紫薯、水煮蛋、一杯牛奶、一把坚果都能记：选食材、填克重，自动折算营养</p>
           <div class="picker-search">
             <span aria-hidden="true">🔍</span>
-            <input type="search" id="ingredientSearch" placeholder="搜索食材，如：紫薯、鸡蛋、牛奶…" maxlength="12" autocomplete="off" />
+            <input type="search" id="ingredientSearch" placeholder="搜索食材，如：紫薯、开心果、榛子…" maxlength="12" autocomplete="off" />
           </div>
+          <div class="cat-tabs picker-cats" id="ingredientCats" aria-label="食材分类"></div>
           <div class="picker-toolbar" id="pickerGramsBar">
             <span>克重</span>
             <button class="servings-btn" data-grams-step="-50" aria-label="减少 50 克">−</button>

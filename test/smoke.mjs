@@ -240,6 +240,49 @@ async function main() {
     })()
   `);
   check('克重非法值被纠正', clampRes && clampRes.empty === '100' && clampRes.huge === '2000', JSON.stringify(clampRes));
+
+  // 坚果：这类零食以前只能靠搜索名猜，分类页签要能一次点到
+  const catRes = await cdp.evaluate(`
+    (() => {
+      const nut = [...document.querySelectorAll('#ingredientCats [data-foodcat]')].find(t => t.textContent.includes('坚果'));
+      if (!nut) return null;
+      nut.click();
+      return {
+        catCount: document.querySelectorAll('#ingredientCats [data-foodcat]').length,
+        foods: [...document.querySelectorAll('#ingredientList .picker-item')].map(x => x.dataset.food)
+      };
+    })()
+  `);
+  const NUTS = ['开心果', '榛子', '松子', '板栗', '南瓜子', '葵花籽', '夏威夷果'];
+  check('按食材有分类页签且含坚果', catRes && catRes.catCount === 8, JSON.stringify(catRes && catRes.catCount));
+  check('坚果分类列出全部坚果', catRes && NUTS.every(n => catRes.foods.includes(n)),
+    (catRes ? catRes.foods.join('/') : 'null').slice(0, 120));
+
+  const crossRes = await cdp.evaluate(`
+    (() => {
+      const s = document.getElementById('ingredientSearch');
+      s.value = '苹果';
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      const foods = [...document.querySelectorAll('#ingredientList .picker-item')].map(x => x.dataset.food);
+      s.value = '';
+      s.dispatchEvent(new Event('input', { bubbles: true }));
+      return foods;
+    })()
+  `);
+  check('搜索不受当前分类限制', crossRes.includes('苹果'), JSON.stringify(crossRes).slice(0, 80));
+
+  const nutText = await cdp.evaluate(`
+    (() => {
+      const el = [...document.querySelectorAll('#ingredientList .picker-item')].find(x => x.dataset.food === '开心果');
+      if (!el) return null;
+      el.click();
+      const g = document.getElementById('pickerGrams');
+      g.value = '20';
+      g.dispatchEvent(new Event('input', { bubbles: true }));
+      return document.getElementById('pickerSelected').textContent;
+    })()
+  `);
+  check('坚果按克重折算热量', nutText === '开心果 20 克 → 112 千卡', String(nutText));
   await cdp.evaluate(`document.querySelector('[data-close-picker]').click()`);
   await delay(200);
   // 清掉刚记的这一条，避免污染后续断言

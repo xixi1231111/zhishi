@@ -119,6 +119,7 @@
     // 记录方式：食谱（整道菜） or 食材（单样东西按克重记，如蒸紫薯、水煮蛋、一杯牛奶）
     pickerMode: 'recipe',
     pickerFoodQuery: '',
+    pickerFoodCat: 'all',
     pickerFood: null,
     pickerGrams: 100,
     refProfile: loadRefProfile(),
@@ -443,7 +444,8 @@
   })();
 
   // 页签顺序：常备 → 各分类 → 全部；标签压到两个字，保证一行放得下
-  const CAT_SHORT = { '主食谷物': '主食', '肉蛋水产': '肉蛋', '豆奶坚果': '豆奶', '蔬菜菌菇': '蔬菜', '水果': '水果', '调味配菜': '调味' };
+  // 页签标签统一压到两个字：7 个分类一行放得下，手机上也不会挤成两行
+  const CAT_SHORT = { '主食谷物': '主食', '肉蛋水产': '肉蛋', '豆奶制品': '豆奶', '坚果种子': '坚果', '蔬菜菌菇': '蔬菜', '水果': '水果', '调味配菜': '调味' };
   const ING_TABS = [
     { id: 'hot', label: '🔥 常备', items: HOT_INGREDIENTS },
     ...INGREDIENT_CATEGORIES.map(c => ({ id: c.name, label: `${c.icon} ${CAT_SHORT[c.name] || c.name}`, items: c.items })),
@@ -1277,6 +1279,7 @@
     state.pickerMeal = mealFromNow();
     state.pickerMode = 'recipe';
     state.pickerFoodQuery = '';
+    state.pickerFoodCat = 'all';
     state.pickerFood = null;
     state.pickerGrams = 100;
     $('pickerSearch').value = '';
@@ -1314,12 +1317,18 @@
     西红柿: '🍅', 黄瓜: '🥒', 生菜: '🥬', 白菜: '🥬', 菠菜: '🥬', 胡萝卜: '🥕',
     茄子: '🍆', 青椒: '🫑', 洋葱: '🧅', 蘑菇: '🍄', 香菇: '🍄', 山药: '🥔',
     芋头: '🥔', 莲藕: '🪷', 核桃: '🌰', 花生: '🥜', 红枣: '🫘', 奶酪: '🧀',
-    黄油: '🧈', 蜂蜜: '🍯', 面条: '🍜', 馒头: '🍞', 藜麦: '🌾', 糙米: '🌾'
+    黄油: '🧈', 蜂蜜: '🍯', 面条: '🍜', 馒头: '🍞', 藜麦: '🌾', 糙米: '🌾',
+    开心果: '🌰', 榛子: '🌰', 松子: '🌰', 板栗: '🌰', 南瓜子: '🌰', 葵花籽: '🌻', 夏威夷果: '🌰',
+    腰果: '🌰', 杏仁: '🌰', 芝麻: '🌰', 瓜子: '🌰'
   };
   // 常用食材排在前面，省得每次都要往下翻
   const FOOD_POPULAR = ['鸡蛋', '牛奶', '酸奶', '米饭', '紫薯', '红薯', '玉米', '南瓜',
     '土豆', '燕麦', '全麦面包', '苹果', '香蕉', '豆腐', '豆浆', '鸡肉', '牛肉', '猪肉',
     '虾', '西兰花', '西红柿', '黄瓜', '生菜', '山药', '芋头', '莲藕', '糙米', '藜麦', '核桃'];
+  // 食材 → 分类：和「推荐页的食材页签」共用同一份分类表，避免两处口径不一致
+  const FOOD_CAT = new Map();
+  INGREDIENT_CATEGORIES.forEach(c => c.items.forEach(n => FOOD_CAT.set(n, c.name)));
+  const FOOD_CATS = INGREDIENT_CATEGORIES.map(c => ({ id: c.name, label: `${c.icon} ${CAT_SHORT[c.name] || c.name}` }));
   const FOOD_INGREDIENTS = (() => {
     const rank = n => { const i = FOOD_POPULAR.indexOf(n); return i < 0 ? 9999 : i; };
     return Object.keys(NUTRITION_DB)
@@ -1328,6 +1337,7 @@
         const d = NUTRITION_DB[n] || {};
         return {
           name: n,
+          cat: FOOD_CAT.get(n) || '',
           kcal: Number(d.kcal) || 0,
           protein: Number(d.protein) || 0,
           carb: Number(d.carb) || 0,
@@ -1369,9 +1379,25 @@
     renderPickerSelection();
   }
 
+  function renderIngredientCats() {
+    const tabs = [{ id: 'all', label: '全部' }].concat(FOOD_CATS);
+    $('ingredientCats').innerHTML = tabs.map(t => {
+      const active = state.pickerFoodCat === t.id;
+      return `<button type="button" class="cat-tab${active ? ' active' : ''}" data-foodcat="${esc(t.id)}"
+        aria-pressed="${active}" tabindex="${active ? '0' : '-1'}">${esc(t.label)}</button>`;
+    }).join('');
+  }
+
   function renderIngredientList() {
     const q = state.pickerFoodQuery.trim();
-    const list = FOOD_INGREDIENTS.filter(f => !q || f.name.includes(q) || q.includes(f.name));
+    // 搜索时跨分类找：正在「水果」页签里搜「开心果」也应搜得到，
+    // 所以有关键词就忽略当前分类，同时把页签压暗提示「现在不受分类限制」。
+    const catFilter = q ? 'all' : state.pickerFoodCat;
+    const list = FOOD_INGREDIENTS.filter(f =>
+      (catFilter === 'all' || f.cat === catFilter) &&
+      (!q || f.name.includes(q) || q.includes(f.name)));
+    $('ingredientCats').classList.toggle('is-searching', !!q);
+    renderIngredientCats();
     $('ingredientList').innerHTML = list.length ? list.slice(0, 60).map(f => `
       <div class="picker-item${state.pickerFood === f.name ? ' selected' : ''}" data-food="${esc(f.name)}">
         <span class="p-emoji">${foodEmoji(f.name)}</span><span class="p-name">${esc(f.name)}</span><span class="p-kcal">${f.kcal} kcal/100g</span>
@@ -1389,7 +1415,8 @@
     const f = foodByName(state.pickerFood);
     if (!f) { $('pickerSelected').textContent = '尚未选择食材'; $('confirmFoodBtn').textContent = '添加到日记'; return; }
     const g = clampGrams(state.pickerGrams);
-    const total = roundNutrient(f.kcal * g / 100);
+    // 热量取整：日记里存的也是整数，预览要是 112.4、记进去变成 112 就对不上了
+    const total = Math.round(f.kcal * g / 100);
     $('pickerSelected').textContent = `${f.name} ${g} 克 → ${total} 千卡`;
     $('confirmFoodBtn').textContent = '记入 ' + state.pickerMeal;
   }
@@ -2693,6 +2720,20 @@
     $('ingredientSearch').addEventListener('input', e => {
       state.pickerFoodQuery = e.target.value;
       renderIngredientList();
+    });
+    // 分类页签：坚果、水果这些平时要往下翻半天的类目，一次点到位
+    $('ingredientCats').addEventListener('click', e => {
+      const tab = e.target.closest('[data-foodcat]');
+      if (!tab || tab.dataset.foodcat === state.pickerFoodCat) return;
+      state.pickerFoodCat = tab.dataset.foodcat;
+      // 切换分类时清掉关键词，否则会出现「点了坚果却还是水果的搜索结果」
+      if (state.pickerFoodQuery) {
+        state.pickerFoodQuery = '';
+        $('ingredientSearch').value = '';
+      }
+      renderIngredientList();
+      const list = $('ingredientList');
+      if (list) list.scrollTop = 0;
     });
     $('ingredientList').addEventListener('click', e => {
       const item = e.target.closest('[data-food]');
