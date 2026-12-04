@@ -1595,7 +1595,7 @@
   };
 
   // ---------- 菜谱专属图标 ----------
-  // 1008 道菜此前只共用 83 个 emoji，光 🍽️ 就出现 177 次。
+  // 近千道菜此前只共用 83 个 emoji，光 🍽️ 就出现 177 次。
   // 现在按每道菜自己的配料现画一盘：盘型跟做法走，主料摆在中间，其余配料分列两侧；
   // 配色、摆位、点缀按菜谱 id 散列，两两不同，而且看得出这道菜是用什么做的。
   const hash32 = str => {
@@ -1606,66 +1606,69 @@
   };
   const RECIPE_BY_ID = new Map(RECIPES.map(r => [r.id, r]));
 
-  function dishPlate(k, name) {
-    const hue = k % 360;
-    // 一半用更饱和的盘色，避免整页看过去都是同一圈淡粉
-    const deep = ((k >>> 6) & 1) === 1;
-    const soft = `hsl(${hue} ${deep ? 62 : 44}% ${deep ? 85 : 92}%)`;
-    const inner = `hsl(${hue} ${deep ? 44 : 38}% 97%)`;
-    const line = `hsl(${hue} ${deep ? 48 : 32}% ${deep ? 52 : 68}%)`;
-    const faint = `hsl(${hue} 30% 82%)`;
-    const rim = (k >>> 9) & 3;
-    const shape = (k >>> 22) % 3;
-    const dash = rim === 3 ? ' stroke-dasharray="5 3"' : (rim === 1 ? ' stroke-dasharray="3 3"' : '');
-    let base;
+  // 主料真实色系 → 盘底极淡色调。上一版按 id 随机取色，整页红一块紫一块，
+  // 现在只给白瓷盘一圈很轻的「温度」，颜色跟着食材走，不再互相撞。
+  const TONE_RULES = [
+    [/紫甘蓝|茄子|葡萄|蓝莓|李子|百香果|紫薯|紫米|洋葱/, 282],
+    [/鱼|虾|蟹|鱿鱼|蛤蜊|扇贝|带鱼|三文鱼|鲈鱼|虾皮/, 196],
+    [/香菇|木耳|茶树菇|豆豉|腐乳|黑米|黑豆|黑芝麻|紫菜|咖啡|可可/, 26],
+    [/西红柿|番茄|西瓜|草莓|红枣|樱桃|石榴|苹果|红椒|尖椒|辣椒|猪肉|猪肝|火腿|腊肠|牛肉|羊肉|鸭肉|红豆/, 8],
+    [/胡萝卜|南瓜|红薯|玉米|橙子|橘子|柚子|柠檬|菠萝|芒果|香蕉|小米|鸡蛋|鹌鹑蛋|奶酪|黄油|花生|核桃|腰果|杏仁|板栗|白果|莲子|燕麦|松子|碧根果|夏威夷果|开心果|榛子|南瓜子|葵花籽|西瓜子|亚麻籽|奇亚籽|蜂蜜/, 38],
+    [/青菜|菠菜|油菜|生菜|韭菜|韭黄|茼蒿|芹菜|白菜|包菜|娃娃菜|莴笋|竹笋|茭白|豆角|四季豆|扁豆|豌豆|荷兰豆|毛豆|豆芽|芦笋|秋葵|西兰花|菜花|黄瓜|苦瓜|丝瓜|西葫芦|冬瓜|青椒|彩椒|蒜苔|海带|猕猴桃|牛油果|葱|香菜/, 108],
+    [/米饭|面条|面粉|粉丝|米粉|米线|河粉|年糕|糯米|馒头|吐司|面包|豆腐|腐竹|豆浆|牛奶|酸奶|白萝卜|山药|芋头|莲藕|银耳|口蘑|平菇|杏鲍菇|金针菇|梨|土豆|白糖/, 44]
+  ];
+  const toneOf = n => {
+    for (const [re, hue] of TONE_RULES) if (re.test(n || '')) return hue;
+    return 40;
+  };
+
+  // 盘型只跟做法走：汤羹粥炖用深碗、蒸用竹蒸笼、凉拌用浅盘，其余一律白瓷圆盘。
+  // 去掉了上一版的八角盘、方盘、虚线盘沿、彩色酱汁弧 —— 那些装饰堆在一起很廉价。
+  function dishPlate(k, name, hue) {
+    const soft = `hsl(${hue} 30% 95%)`;
+    const rim = `hsl(${hue} 20% 84%)`;
+    const faint = `hsl(${hue} 16% 91%)`;
+    const inner = '#FFFFFF';
     if (/汤|羹|粥|炖|煲|涮|煮|烩/.test(name)) {
-      base = `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${line}" stroke-width="2"/>`
-        + `<circle cx="32" cy="32" r="24" fill="${inner}" stroke="${faint}" stroke-width="1"/>`
-        + `<circle cx="32" cy="32" r="18" fill="none" stroke="${faint}" stroke-width="1.4"${dash}/>`;
-    } else if (/蒸/.test(name)) {
-      let bars = '';
-      for (let i = 0; i < 8; i++) {
-        const a = (i * Math.PI) / 8;
-        const x1 = (32 + Math.cos(a) * 22).toFixed(1), y1 = (32 + Math.sin(a) * 22).toFixed(1);
-        const x2 = (32 + Math.cos(a) * 28).toFixed(1), y2 = (32 + Math.sin(a) * 28).toFixed(1);
-        bars += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${line}" stroke-width="1.4"/>`;
-      }
-      base = `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${line}" stroke-width="2"/>${bars}`
-        + `<circle cx="32" cy="32" r="21" fill="${inner}"/>`;
-    } else if (/凉拌|沙拉|拌|腌/.test(name)) {
-      base = `<ellipse cx="32" cy="32" rx="30" ry="23" fill="${soft}" stroke="${line}" stroke-width="2"/>`
-        + `<ellipse cx="32" cy="32" rx="25" ry="18.5" fill="${inner}" stroke="${faint}" stroke-width="${rim === 2 ? 1.8 : 1}"/>`;
-    } else if (shape === 1) {
-      // 方盘
-      base = `<rect x="4" y="4" width="56" height="56" rx="17" fill="${soft}" stroke="${line}" stroke-width="2"${dash}/>`
-        + `<rect x="9.5" y="9.5" width="45" height="45" rx="13" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
-    } else if (shape === 2) {
-      // 八角盘：轮廓一眼就和圆盘分开
-      base = `<path d="M20 3.5h24L60.5 20v24L44 60.5H20L3.5 44V20z" fill="${soft}" stroke="${line}" stroke-width="2" stroke-linejoin="round"${dash}/>`
-        + `<path d="M22 9h20L55 22v20L42 55H22L9 42V22z" fill="${inner}" stroke="${faint}" stroke-width="1" stroke-linejoin="round"/>`;
-    } else {
-      base = `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${line}" stroke-width="2"${dash}/>`
-        + `<circle cx="32" cy="32" r="23.5" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
+      // 深碗：内圈带一点极淡的汤色，不用额外画热气（那两缕线在小尺寸下像吊环）
+      return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
+        + `<circle cx="32" cy="32" r="24" fill="hsl(${hue} 26% 97%)" stroke="${faint}" stroke-width="1"/>`
+        + `<circle cx="32" cy="32" r="19.5" fill="none" stroke="${faint}" stroke-width="1"/>`;
     }
-    // 盘底一抹酱汁：同料不同菜也不会长一个样
-    const sauce = ((k >>> 25) & 1)
-      ? `<path d="M14 41c7 7 29 7 36 0" fill="none" stroke="hsl(${(hue + 40) % 360} 58% 60%)" stroke-width="${2 + ((k >>> 27) % 3)}" stroke-linecap="round" opacity=".45"/>` : '';
-    return base + sauce;
+    if (/蒸/.test(name)) {
+      let bars = '';
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 6;
+        const x1 = (32 + Math.cos(a) * 23).toFixed(1), y1 = (32 + Math.sin(a) * 23).toFixed(1);
+        const x2 = (32 + Math.cos(a) * 28).toFixed(1), y2 = (32 + Math.sin(a) * 28).toFixed(1);
+        bars += `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="hsl(38 18% 82%)" stroke-width="1" opacity=".55"/>`;
+      }
+      return `<circle cx="32" cy="32" r="29" fill="hsl(38 28% 93%)" stroke="hsl(38 18% 82%)" stroke-width="1.6"/>${bars}`
+        + `<circle cx="32" cy="32" r="23" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
+    }
+    if (/凉拌|沙拉|拌|腌/.test(name)) {
+      return `<ellipse cx="32" cy="32" rx="30" ry="23.5" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
+        + `<ellipse cx="32" cy="32" rx="25.5" ry="19" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
+    }
+    return `<circle cx="32" cy="32" r="29" fill="${soft}" stroke="${rim}" stroke-width="1.6"/>`
+      + `<circle cx="32" cy="32" r="24" fill="${inner}" stroke="${faint}" stroke-width="1"/>`;
   }
 
-  // 主料居中，另外两样配料一左一右；四套摆位 + 散列微调，避免同料不同菜长一个样
+  // 主料居中放大，两样配菜分列两侧；四套摆位 + 散列微调和轻微旋转，让同料不同菜也不撞形。
+  // 主料比上一版收小（1.68 → 1.4），盘里留出白，食材不会挤成一团。
   const DISH_LAYOUTS = [
-    [[32, 29, 1.68], [14, 45, 0.78], [50, 45, 0.78]],
-    [[27, 32, 1.62], [49, 24, 0.84], [47, 46, 0.7]],
-    [[33, 34, 1.72], [14, 26, 0.74], [50, 29, 0.74]],
-    [[36, 30, 1.62], [15, 45, 0.82], [16, 22, 0.64]]
+    [[32, 30, 1.42], [16, 45, 0.82], [48, 45, 0.82]],
+    [[28, 32, 1.38], [48, 26, 0.86], [47, 46, 0.76]],
+    [[34, 33, 1.46], [15, 27, 0.80], [50, 30, 0.80]],
+    [[36, 30, 1.40], [16, 46, 0.84], [17, 23, 0.72]]
   ];
 
-  function dishPiece(n, cx, cy, s) {
+  function dishPiece(n, cx, cy, s, rot) {
     const art = ICON_ART[n];
     if (art) {
-      const x = (cx - 12 * s).toFixed(1), y = (cy - 12 * s).toFixed(1);
-      return `<g transform="translate(${x} ${y}) scale(${s})">${art}</g>`;
+      // 先把 24×24 的图形平移到以原点为中心，再缩放/旋转/摆到盘上。
+      // art 字符串原样嵌入，冒烟测试据此核对「画的是本菜主料」。
+      return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${rot}) scale(${s}) translate(-12 -12)">${art}</g>`;
     }
     return `<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" font-size="${(23 * s).toFixed(1)}" text-anchor="middle" dominant-baseline="central">${esc(foodChar(n))}</text>`;
   }
@@ -1687,27 +1690,29 @@
     names.forEach(n => { if (picks.length < 3 && !picks.includes(n)) picks.push(n); });
     // 只有一味主料的菜（白灼虾、清炒豆芽…）就摆三份同一食材，像一盘菜而不是一个空盘
     while (picks.length < 3) picks.push(names[picks.length % Math.max(1, names.length)] || primary || '米饭');
+    const hue = toneOf(primary || picks[0]);
     const layout = DISH_LAYOUTS[(k >>> 4) % 4];
     const jx = ((k >>> 12) % 7) - 3, jy = ((k >>> 16) % 7) - 3;
     const pieces = picks.map((n, i) => dishPiece(n,
-      layout[i][0] + jx * (i ? 0.6 : 0.3),
-      layout[i][1] + jy * (i ? 0.6 : 0.3),
-      layout[i][2])).join('');
-    // 葱花、芝麻、辣椒碎一类的点缀，位置与颜色也按 id 散列
+      layout[i][0] + jx * (i ? 0.5 : 0.25),
+      layout[i][1] + jy * (i ? 0.5 : 0.25),
+      layout[i][2],
+      ((k >>> (18 + i * 3)) % 9) - 4)).join('');
+    // 点缀收敛成 2–3 粒同色系的葱花/芝麻，不再撒一把随机彩色糖粒
     let seed = k || 1;
     const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-    const dots = 3 + ((k >>> 20) % 3);
+    const GARNISH = ['#8FB573', '#C9A87C', '#D98A6A'];
+    const gc = GARNISH[(k >>> 26) % 3];
+    const dots = 2 + ((k >>> 20) % 2);
     let garnish = '';
     for (let i = 0; i < dots; i++) {
-      const a = rnd() * Math.PI * 2, rr = 11 + rnd() * 16;
+      const a = rnd() * Math.PI * 2, rr = 13 + rnd() * 13;
       const dx = (32 + Math.cos(a) * rr).toFixed(1), dy = (32 + Math.sin(a) * rr).toFixed(1);
-      const rad = (0.9 + rnd() * 1.2).toFixed(1);
-      garnish += `<circle cx="${dx}" cy="${dy}" r="${rad}" fill="hsl(${(k % 360 + 25 + i * 23) % 360} 62% 52%)" opacity=".8"/>`;
+      const rad = (0.8 + rnd() * 0.6).toFixed(1);
+      garnish += `<circle cx="${dx}" cy="${dy}" r="${rad}" fill="${gc}" opacity=".72"/>`;
     }
-    const steam = /汤|羹|粥|炖|煲|蒸|煮|烩/.test(r.name || '')
-      ? `<path d="M24 10c-2-3 2-4 0-7M32 9c-2-3 2-4 0-7M40 10c-2-3 2-4 0-7" stroke="hsl(${k % 360} 30% 70%)" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>` : '';
     return `<svg class="dish-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false" data-k="${k}">`
-      + dishPlate(k, r.name || '') + garnish + pieces + steam + '</svg>';
+      + dishPlate(k, r.name || '', hue) + pieces + garnish + '</svg>';
   }
 
   // 日记里存的仍是纯字符 emoji（导出/导入不受影响）；渲染时按 id 回查菜谱画专属图标，
@@ -1716,7 +1721,7 @@
     const r = RECIPE_BY_ID.get(id);
     return r ? dishIcon(r) : esc(fallback || '🍽️');
   };
-  // 冒烟测试用的只读出口：批量核对 1008 道菜的图标两两不同、且都来自自身配料
+  // 冒烟测试用的只读出口：批量核对全部菜谱的图标两两不同、且都来自自身配料
   window.ZhishiDish = {
     dishIcon, hash32,
     art: ICON_ART,

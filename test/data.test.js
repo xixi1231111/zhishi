@@ -10,7 +10,10 @@ const sandbox = loadScripts('js/data.js', 'js/utils.js');
 const d = sandbox.__app;
 
 test('菜谱规模与唯一性', () => {
-  assert.ok(d.RECIPES.length >= 1000, '菜谱数量不应少于 1000 道');
+  // 早期要求「1000+ 道」，后来为了清掉「换个叫法」的重复菜（胡萝卜炒鸡蛋 / 胡萝卜炒蛋、
+  // 小米南瓜粥 / 南瓜小米粥 等），用户明确表示「数量可以没有那么多，但不要出现明显的重复」。
+  // 因此允许为去重下调数量，这里只守住不至于大幅缩水的下限。
+  assert.ok(d.RECIPES.length >= 900, '菜谱数量不应少于 900 道');
   const ids = d.RECIPES.map(r => r.id);
   const names = d.RECIPES.map(r => r.name);
   assert.equal(new Set(ids).size, ids.length, '菜谱 ID 必须唯一');
@@ -221,4 +224,62 @@ test('坚果类营养数据落在合理区间（淀粉型与油籽型各一档�
     if (!(db.protein > 0 && db.protein <= 40)) bad.push(`${n}：蛋白 ${db.protein} 不合理`);
   });
   assert.equal(bad.length, 0, bad.join('\n'));
+});
+
+// ---------- 菜谱去重门禁 ----------
+// 「胡萝卜炒鸡蛋 / 胡萝卜炒蛋」「小米南瓜粥 / 南瓜小米粥」「海带豆腐汤 / 豆腐海带汤」
+// 这类同料同做法、只换个叫法的重复，肉眼扫列表很难发现。下面两条断言把去重规则
+// 固化下来，以后再批量扩充菜谱时会立刻红灯。
+// 注意「卷心菜 / 圆白菜 / 包心菜」归一到「包菜」而不是「白菜」——它们和白菜是
+// 两种不同蔬菜，归一化过宽会把「清炒白菜 / 清炒卷心菜」误判成重复。
+const NAME_SYNONYMS = [
+  [/鸡蛋/g, '蛋'], [/番茄/g, '西红柿'], [/马铃薯|洋芋/g, '土豆'], [/大白菜/g, '白菜'],
+  [/卷心菜|圆白菜|包心菜/g, '包菜'], [/红萝卜/g, '胡萝卜'], [/花菜/g, '菜花'],
+  [/刀豆|芸豆/g, '四季豆'], [/落花生/g, '花生'], [/青瓜/g, '黄瓜'],
+  [/鸡脯肉|鸡胸肉/g, '鸡肉'], [/苞谷|玉蜀黍/g, '玉米'], [/小葱|香葱/g, '葱']
+];
+const normDishName = n => {
+  let x = String(n).replace(/[（(].*?[)）]/g, '').replace(/[\s·、,，\-—]/g, '');
+  NAME_SYNONYMS.forEach(([a, b]) => { x = x.replace(a, b); });
+  return x;
+};
+const DISH_METHOD = /(红烧|干煸|宫保|鱼香|糖醋|麻辣|酸辣|清炒|蒜蓉|白灼|凉拌|香煎|油炸|爆炒|滑炒|软炸|油焖|酱烧|葱油|盐水|五香|蜜汁|拔丝|干锅|水煮|清蒸|粉蒸|翻炒|快炒|炒|炖|蒸|煮|烩|焖|煲|烤|炸|煎|拌|腌|卤|烧|汤|粥|羹|沙拉)/g;
+const dishMethod = n => (n.match(DISH_METHOD) || []).join('');
+const dishIngredients = r =>
+  [...new Set(r.ingredients.map(i => d.normalizeIngredient(i.name)))].sort().join('|');
+const dishBigrams = t => new Set([...t].slice(0, -1).map((c, i) => c + t[i + 1]));
+const dishBigramJaccard = (a, b) => {
+  const A = dishBigrams(a), B = dishBigrams(b);
+  let hit = 0;
+  A.forEach(x => { if (B.has(x)) hit++; });
+  return hit / new Set([...A, ...B]).size;
+};
+
+test('菜名归一化后不得重复（防止「胡萝卜炒鸡蛋」和「胡萝卜炒蛋」并存）', () => {
+  const seen = new Map();
+  d.RECIPES.forEach(r => {
+    const k = normDishName(r.name);
+    assert.ok(!seen.has(k), `「${r.name}」与「${seen.get(k)}」是同一道菜的不同叫法`);
+    seen.set(k, r.name);
+  });
+});
+
+test('同料同做法的菜名不得只是词序颠倒、简称或加个修饰词', () => {
+  const groups = new Map();
+  d.RECIPES.forEach(r => {
+    const k = dishIngredients(r) + '@@' + dishMethod(r.name);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  });
+  const bad = [];
+  groups.forEach(list => {
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = normDishName(list[i].name), b = normDishName(list[j].name);
+      const reversed = [...a].sort().join('') === [...b].sort().join(''); // 「小米南瓜粥 / 南瓜小米粥」
+      const contains = a.includes(b) || b.includes(a);                    // 「洋葱圈 / 香脆洋葱圈」
+      const similar = dishBigramJaccard(a, b) >= 0.7;                     // 「醋泡花生 / 老醋花生」
+      if (reversed || contains || similar) bad.push(`「${list[i].name}」与「${list[j].name}」`);
+    }
+  });
+  assert.equal(bad.length, 0, `以下菜谱疑似同一道菜换了叫法：\n${bad.join('\n')}`);
 });

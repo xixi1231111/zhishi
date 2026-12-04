@@ -405,7 +405,7 @@ async function main() {
   check('手绘图标共 112 种', artRes && artRes.arts === 112, JSON.stringify(artRes && artRes.arts));
 
   // ---------- 菜谱专属图标 ----------
-  // 1008 道菜此前只共用 83 个 emoji（🍽️ 一个就出现 177 次）。
+  // 近千道菜此前只共用 83 个 emoji（🍽️ 一个就出现 177 次）。
   // 现在每道菜按自己的配料现画一盘，必须两两不同、且确实画的是这道菜的主料。
   const dishRes = await cdp.evaluate(`
     (() => {
@@ -419,6 +419,8 @@ async function main() {
         unique: new Set(bodies).size,
         empty: icons.filter(s => !s).length,
         fallback: icons.filter(s => s.includes('🍽️')).length,
+        // 旧版图标的廉价装饰：虚线盘沿、八角盘、圆角方盘；新版统一白瓷盘后不该再出现
+        legacy: icons.filter(s => s.includes('stroke-dasharray') || s.includes('M20 3.5h24') || s.includes('rx="17"')).length,
         fromPrimary: RECIPES.filter(r => {
           const a = F.art[F.primary(r)];
           return a && !F.dishIcon(r).includes(a);
@@ -426,13 +428,30 @@ async function main() {
       };
     })()
   `);
-  check('1008 道菜各有菜谱图标', dishRes && dishRes.total === 1008 && dishRes.empty === 0,
+  // 数量会随去重调整，所以用「等于实际菜谱数」的相对断言，不写死某个数字
+  check('每道菜都有菜谱图标', dishRes && dishRes.total >= 900 && dishRes.empty === 0,
     JSON.stringify(dishRes && { total: dishRes.total, empty: dishRes.empty }));
-  check('菜谱图标两两不同', dishRes && dishRes.keys === 1008 && dishRes.unique === 1008,
-    JSON.stringify(dishRes && { keys: dishRes.keys, unique: dishRes.unique }));
+  check('菜谱图标两两不同', dishRes && dishRes.keys === dishRes.total && dishRes.unique === dishRes.total,
+    JSON.stringify(dishRes && { total: dishRes.total, keys: dishRes.keys, unique: dishRes.unique }));
   check('菜谱图标不含兜底碗', dishRes && dishRes.fallback === 0, JSON.stringify(dishRes && dishRes.fallback));
   check('菜谱图标画的是本菜主料', dishRes && dishRes.fromPrimary.length === 0,
     (dishRes ? dishRes.fromPrimary.slice(0, 5).join('/') : 'null') || '全部命中');
+  check('菜谱图标统一白瓷盘（无虚线盘沿/八角盘/方盘）', dishRes && dishRes.legacy === 0,
+    JSON.stringify(dishRes && dishRes.legacy));
+
+  // 「胡萝卜炒鸡蛋 / 胡萝卜炒蛋」这类同义词重复曾在库里并存；这里再卡一道回归。
+  const dupNames = await cdp.evaluate(`
+    (() => {
+      const norm = n => n.replace(/鸡蛋/g, '蛋').replace(/番茄/g, '西红柿')
+        .replace(/大白菜/g, '白菜').replace(/卷心菜|圆白菜|包心菜/g, '包菜')
+        .replace(/马铃薯|洋芋/g, '土豆').replace(/青瓜/g, '黄瓜');
+      const seen = new Set(), dup = [];
+      RECIPES.forEach(r => { const k = norm(r.name); if (seen.has(k)) dup.push(r.name); seen.add(k); });
+      return dup;
+    })()
+  `);
+  check('菜名归一化后没有重复（如胡萝卜炒鸡蛋 / 胡萝卜炒蛋）', dupNames && dupNames.length === 0,
+    dupNames ? dupNames.join('/') : 'null');
   await cdp.evaluate(`document.querySelector('[data-close-picker]').click()`);
   await delay(200);
   // 清掉刚记的这一条，避免污染后续断言
