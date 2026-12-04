@@ -247,9 +247,19 @@ async function main() {
       const nut = [...document.querySelectorAll('#ingredientCats [data-foodcat]')].find(t => t.textContent.includes('坚果'));
       if (!nut) return null;
       nut.click();
+      const items = [...document.querySelectorAll('#ingredientList .picker-item')];
       return {
         catCount: document.querySelectorAll('#ingredientCats [data-foodcat]').length,
-        foods: [...document.querySelectorAll('#ingredientList .picker-item')].map(x => x.dataset.food)
+        foods: items.map(x => x.dataset.food),
+        // 坚果用手绘 SVG；emoji 里只有 🥜 与 🌰 两个，十九种不能都挤在同一个上
+        arts: items.filter(x => x.querySelector('svg.food-art')).length,
+        shapes: new Set(items.map(x => {
+          const svg = x.querySelector('svg.food-art');
+          if (!svg) return 'emoji:' + x.querySelector('.p-emoji').textContent;
+          // 只比几何形状，不比颜色：芝麻与黑芝麻画法相同、配色不同
+          return svg.innerHTML.replace(/(fill|stroke)="[^"]*"/g, '');
+        })).size,
+        hues: new Set(items.map(x => x.querySelector('.p-emoji').style.getPropertyValue('--h'))).size
       };
     })()
   `);
@@ -257,6 +267,10 @@ async function main() {
   check('按食材有分类页签且含坚果', catRes && catRes.catCount === 8, JSON.stringify(catRes && catRes.catCount));
   check('坚果分类列出全部坚果', catRes && NUTS.every(n => catRes.foods.includes(n)),
     (catRes ? catRes.foods.join('/') : 'null').slice(0, 120));
+  check('坚果共 19 种', catRes && catRes.foods.length === 19, JSON.stringify(catRes && catRes.foods.length));
+  check('每种坚果都有手绘图标', catRes && catRes.arts === 19, JSON.stringify(catRes && catRes.arts));
+  check('坚果图标形状各不相同', catRes && catRes.shapes === 19, JSON.stringify(catRes && catRes.shapes));
+  check('坚果图标底色互不相同', catRes && catRes.hues === 19, JSON.stringify(catRes && catRes.hues));
 
   const crossRes = await cdp.evaluate(`
     (() => {
@@ -320,6 +334,33 @@ async function main() {
     })()
   `);
   check('坚果按克重折算热量', nutText === '开心果 20 克 → 112 千卡', String(nutText));
+
+  // 新补的坚果必须真的进了库、也能按份量折算，不然「加了 7 种」只是加了个名字
+  const pecanText = await cdp.evaluate(`
+    (() => {
+      const el = [...document.querySelectorAll('#ingredientList .picker-item')].find(x => x.dataset.food === '碧根果');
+      if (!el) return null;
+      el.click();
+      const g = document.getElementById('pickerGrams');
+      return { grams: g.value, text: document.getElementById('pickerSelected').textContent };
+    })()
+  `);
+  check('新增坚果按一份 25 克折算', pecanText && pecanText.grams === '25' &&
+    pecanText.text === '碧根果 25 克（一小把） → 173 千卡', JSON.stringify(pecanText));
+
+  // 全部分类要能翻到所有食材：以前只渲染前 60 条，新加的坚果永远翻不到
+  const allRes = await cdp.evaluate(`
+    (() => {
+      const all = document.querySelector('#ingredientCats [data-foodcat="all"]');
+      if (!all) return null;
+      all.click();
+      return { rows: document.querySelectorAll('#ingredientList .picker-item').length,
+        fallback: [...document.querySelectorAll('#ingredientList .p-emoji')].filter(x => x.textContent === '🍽️').length };
+    })()
+  `);
+  // 169 种食材减去只当调料、不值得记进日记的 5 样（大蒜/葱/姜/干辣椒/香菜）= 164
+  check('全部分类列出全部食材', allRes && allRes.rows === 164, JSON.stringify(allRes && allRes.rows));
+  check('没有食材掉到兜底图标', allRes && allRes.fallback === 0, JSON.stringify(allRes && allRes.fallback));
   await cdp.evaluate(`document.querySelector('[data-close-picker]').click()`);
   await delay(200);
   // 清掉刚记的这一条，避免污染后续断言

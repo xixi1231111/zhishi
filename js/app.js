@@ -1162,7 +1162,7 @@
       const amount = isIng ? `${Number(e.grams) || 0} 克` : `×${serv}`;
       return `
       <div class="food-item">
-        <span class="food-emoji">${esc(e.emoji)}</span>
+        <span class="food-emoji" style="--h:${foodHue(e.name)}">${isIng ? foodIcon(e.name) : esc(e.emoji)}</span>
         <div class="food-info"><strong>${esc(e.name)}</strong><small>${esc(mealOf(e))} · ${esc(e.time)} · ${kcalTotal} 千卡</small></div>
         <span class="servings-tag">${esc(amount)}</span>
         <button class="food-remove" data-remove-entry="${i}" aria-label="删除${esc(e.name)}">×</button>
@@ -1308,18 +1308,66 @@
   // 营养库里除纯调料外都可以当作「一顿里的某样东西」直接记录。
   // 这样「一个水煮蛋 + 200g 蒸紫薯 + 一杯牛奶」不必先被写成一道菜谱才能进日记。
   const PICKER_SEASONINGS = new Set(['大蒜', '蒜', '葱', '姜', '干辣椒', '香菜']);
+  // 图标分三层，按优先级取：
+  // 1) NUT_ART —— 坚果手绘 SVG。Unicode 里能表示坚果的只有 🥜 和 🌰 两个，
+  //    十九种坚果全挤在 🌰 上，一排看下来全是同一颗栗子，只能自己画。
+  // 2) FOOD_EMOJI —— 其余食材取最贴切的那个 emoji。
+  // 3) CAT_ICON —— 兜底按分类给，绝不再让所有没登记的食材一起变成同一个碗。
+  const NUT_ART = {
+    花生: '<path d="M12 3.2c2.9 0 4.8 2 4.8 4.6 0 1.6-.9 2.4-.9 3.6s.9 1.9.9 3.5c0 2.6-1.9 4.6-4.8 4.6s-4.8-2-4.8-4.6c0-1.6.9-2.3.9-3.5s-.9-2-.9-3.6C7.2 5.2 9.1 3.2 12 3.2z" fill="#D9A05B"/><path d="M9.5 7.4c1.4.4 1.4 2 0 2.4M14.5 7.4c-1.4.4-1.4 2 0 2.4M9.5 13.9c1.4.4 1.4 2 0 2.4M14.5 13.9c-1.4.4-1.4 2 0 2.4" stroke="#B67C3F" stroke-width="1.1" fill="none" stroke-linecap="round"/>',
+    核桃: '<circle cx="12" cy="12" r="8.4" fill="#A9743F"/><path d="M12 4.4v15.2" stroke="#7E5028" stroke-width="1.2" stroke-linecap="round"/><path d="M8.7 7.8c1.3 1.1 1.3 3.1 0 4.2M15.3 7.8c-1.3 1.1-1.3 3.1 0 4.2M8.7 13.4c1.3 1.1 1.3 3.1 0 4.2M15.3 13.4c-1.3 1.1-1.3 3.1 0 4.2" stroke="#C99B63" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+    腰果: '<path d="M18.2 4.3c1.3 1.5 1.8 3.5 1.5 5.8-.4 3.3-2.5 6.2-5.2 8.1-1.9 1.3-4 1.9-5.5 1.7-1.1-.1-1.8-.8-1.9-1.7-.1-1.2.8-2.3 2.3-3.2 1.6-.9 3.2-1.7 4.4-3 1.6-1.8 2.4-4.1 2.6-6.2.1-1 .6-1.5 1.8-1.5z" fill="#EBD3A6" stroke="#C7A46A" stroke-width=".9" stroke-linejoin="round"/>',
+    杏仁: '<path d="M12 3.1c3.5 3.3 5.3 7.1 5.3 10.5 0 4.1-2.3 6.9-5.3 6.9s-5.3-2.8-5.3-6.9c0-3.4 1.8-7.2 5.3-10.5z" fill="#CB9052"/><path d="M12 6.6c1.5 2.1 2.2 4.3 2.2 6.3 0 2.6-1 4.4-2.2 5.2" stroke="#E7C193" stroke-width="1.1" fill="none" stroke-linecap="round"/>',
+    开心果: '<ellipse cx="12" cy="12.4" rx="4.2" ry="5.6" fill="#8FAE4A"/><path d="M11.6 3.6c-3.4.7-5.8 4.3-5.8 8.7 0 4.4 2.4 8 5.8 8.7" stroke="#E3D2A6" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M12.4 3.6c3.4.7 5.8 4.3 5.8 8.7 0 4.4-2.4 8-5.8 8.7" stroke="#D3BE8D" stroke-width="3.2" fill="none" stroke-linecap="round"/>',
+    榛子: '<path d="M12 4.8c4 0 7 3.3 7 7.4s-3 7.4-7 7.4-7-3.3-7-7.4 3-7.4 7-7.4z" fill="#B5793C"/><path d="M5.6 8.9c1.8-1.3 4-2.1 6.4-2.1s4.6.8 6.4 2.1" stroke="#DFBF8F" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M12 4.9c-.6-1.2-.4-2.1.6-2.7" stroke="#8C5527" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+    松子: '<g transform="rotate(16 12 12)"><path d="M12 3.3c1.9 3.3 2.7 6.6 2.7 9.3 0 3.2-1 5.8-2.7 7.6-1.7-1.8-2.7-4.4-2.7-7.6 0-2.7.8-6 2.7-9.3z" fill="#E8D3A2"/><path d="M12 6.2c.9 2.2 1.2 4.7 1.2 6.8 0 2-.4 3.6-1.2 4.8" stroke="#D6C295" stroke-width=".9" fill="none" stroke-linecap="round"/></g>',
+    板栗: '<path d="M5.4 16.4c-.9-1.4-1.2-3.1-1-4.9C4.9 7.4 8.2 4.4 12 4.4s7.1 3 7.6 7.1c.2 1.8-.1 3.5-1 4.9z" fill="#8B4B2A"/><path d="M5.4 16.4h13.2c-.9 1.9-3.4 3.2-6.6 3.2s-5.7-1.3-6.6-3.2z" fill="#E2CDA9"/><path d="M12 4.5c.5-1.1 1.2-1.8 2.1-2.2" stroke="#8B4B2A" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+    白果: '<path d="M12 3.2c3.2 0 5.7 3.7 5.7 8.2 0 4.4-2.6 7.5-5.7 7.5s-5.7-3.1-5.7-7.5c0-4.5 2.5-8.2 5.7-8.2z" fill="#E7CD80"/><path d="M12 3.4c.2-1 .8-1.7 1.5-2.1" stroke="#C6A94F" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M12 5.6c-.7 4.2-.7 8.8 0 12.4" stroke="#C6A94F" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M9.4 9.4c-.5 2.2-.5 4.6 0 6.6" stroke="#D8BC5F" stroke-width=".8" fill="none" stroke-linecap="round"/>',
+    莲子: '<ellipse cx="12" cy="13.4" rx="4.9" ry="6.2" fill="#EDE0C3" stroke="#D8C8A2" stroke-width=".7"/><path d="M12 7.4c-.6-1.4-.4-2.5.5-3.3.9.8 1.1 1.9.5 3.3z" fill="#A9C08A"/><path d="M9.1 11.8c1.6.8 1.6 2.4 0 3.2" stroke="#DCCDB0" stroke-width=".9" fill="none" stroke-linecap="round"/>',
+    南瓜子: '<g transform="rotate(-14 12 12)"><ellipse cx="12" cy="12" rx="6.1" ry="7.9" fill="#F4ECDC"/><ellipse cx="12" cy="12" rx="4.3" ry="6.3" fill="#6E9A48"/><path d="M12 6c-1 3.4-1 8.6 0 12" stroke="#5C8639" stroke-width=".8" fill="none"/></g>',
+    葵花籽: '<path d="M12 3.3c3.4 3.1 4.9 6.9 4.9 9.8 0 3.7-2.1 6.6-4.9 8-2.8-1.4-4.9-4.3-4.9-8 0-2.9 1.5-6.7 4.9-9.8z" fill="#463829"/><path d="M9.7 8.1c-1 2.4-1.2 5.4-.3 7.8M12 6.2c-.7 3.6-.7 8.7 0 12.2M14.3 8.1c1 2.4 1.2 5.4.3 7.8" stroke="#F1E8D4" stroke-width="1" fill="none" stroke-linecap="round"/>',
+    夏威夷果: '<circle cx="12" cy="12" r="8.2" fill="#D6AF76"/><circle cx="12" cy="12" r="3" fill="#F3E5C8"/><path d="M6.6 8.3c1.4-1.9 3.3-3 5.4-3.2" stroke="#EACDA0" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
+    芝麻: '<g stroke="#D5BE92" stroke-width=".7"><ellipse cx="8.3" cy="8.5" rx="1.9" ry="2.7" fill="#F4E9D2" transform="rotate(-22 8.3 8.5)"/><ellipse cx="15.7" cy="9.6" rx="1.9" ry="2.7" fill="#E8DAB9" transform="rotate(20 15.7 9.6)"/><ellipse cx="9.6" cy="15.6" rx="1.9" ry="2.7" fill="#E8DAB9" transform="rotate(26 9.6 15.6)"/><ellipse cx="15.4" cy="16.2" rx="1.9" ry="2.7" fill="#F4E9D2" transform="rotate(-16 15.4 16.2)"/></g>',
+    黑芝麻: '<ellipse cx="8.3" cy="8.5" rx="1.9" ry="2.7" fill="#3E342A" transform="rotate(-22 8.3 8.5)"/><ellipse cx="15.7" cy="9.6" rx="1.9" ry="2.7" fill="#4A3E32" transform="rotate(20 15.7 9.6)"/><ellipse cx="9.6" cy="15.6" rx="1.9" ry="2.7" fill="#4A3E32" transform="rotate(26 9.6 15.6)"/><ellipse cx="15.4" cy="16.2" rx="1.9" ry="2.7" fill="#3E342A" transform="rotate(-16 15.4 16.2)"/>',
+    碧根果: '<g transform="rotate(-14 12 12)"><ellipse cx="12" cy="12" rx="5.3" ry="8.3" fill="#B87241"/><path d="M12 4c1.4 4.2 1.4 11.8 0 16" stroke="#8E5227" stroke-width="1.1" fill="none"/><path d="M9.2 6.6c-.9 3.5-.9 7.4 0 10.8M14.8 6.6c.9 3.5.9 7.4 0 10.8" stroke="#CE8E5C" stroke-width=".8" fill="none"/></g>',
+    西瓜子: '<g transform="rotate(14 12 12)"><path d="M12 3.4c2.9 2.4 4.3 5.2 4.3 8.6s-1.4 6.2-4.3 8.6c-2.9-2.4-4.3-5.2-4.3-8.6s1.4-6.2 4.3-8.6z" fill="#33302C"/><path d="M9.5 7.3c-1 2.6-1 7.1 0 9.7" stroke="#6E6862" stroke-width=".8" fill="none" stroke-linecap="round"/></g>',
+    亚麻籽: '<ellipse cx="8.7" cy="8.9" rx="2.4" ry="3.3" fill="#8A5230" transform="rotate(-26 8.7 8.9)"/><ellipse cx="15.6" cy="10.4" rx="2.4" ry="3.3" fill="#9C6238" transform="rotate(20 15.6 10.4)"/><ellipse cx="11.7" cy="16.1" rx="2.4" ry="3.3" fill="#7B4828" transform="rotate(6 11.7 16.1)"/>',
+    奇亚籽: '<ellipse cx="8.8" cy="9" rx="1.8" ry="2.4" fill="#57505E" transform="rotate(-18 8.8 9)"/><ellipse cx="15.4" cy="9.6" rx="1.8" ry="2.4" fill="#4B4453" transform="rotate(16 15.4 9.6)"/><ellipse cx="9.6" cy="15.8" rx="1.8" ry="2.4" fill="#4B4453" transform="rotate(22 9.6 15.8)"/><ellipse cx="15.2" cy="16.2" rx="1.8" ry="2.4" fill="#57505E" transform="rotate(-12 15.2 16.2)"/>'
+  };
   const FOOD_EMOJI = {
-    鸡蛋: '🥚', 牛奶: '🥛', 酸奶: '🍶', 米饭: '🍚', 紫薯: '🍠', 红薯: '🍠', 玉米: '🌽',
-    南瓜: '🎃', 土豆: '🥔', 苹果: '🍎', 香蕉: '🍌', 梨: '🍐', 橙子: '🍊', 葡萄: '🍇',
-    草莓: '🍓', 西瓜: '🍉', 柠檬: '🍋', 猕猴桃: '🥝', 菠萝: '🍍', 牛油果: '🥑',
-    燕麦: '🥣', 全麦面包: '🍞', 吐司: '🍞', 豆腐: '🧊', 豆浆: '🥛', 鸡肉: '🍗',
-    牛肉: '🥩', 猪肉: '🥓', 虾: '🦐', 鱼肉: '🐟', 三文鱼: '🐟', 西兰花: '🥦',
-    西红柿: '🍅', 黄瓜: '🥒', 生菜: '🥬', 白菜: '🥬', 菠菜: '🥬', 胡萝卜: '🥕',
-    茄子: '🍆', 青椒: '🫑', 洋葱: '🧅', 蘑菇: '🍄', 香菇: '🍄', 山药: '🥔',
-    芋头: '🥔', 莲藕: '🪷', 核桃: '🌰', 花生: '🥜', 红枣: '🫘', 奶酪: '🧀',
-    黄油: '🧈', 蜂蜜: '🍯', 面条: '🍜', 馒头: '🍞', 藜麦: '🌾', 糙米: '🌾',
-    开心果: '🌰', 榛子: '🌰', 松子: '🌰', 板栗: '🌰', 南瓜子: '🌰', 葵花籽: '🌻', 夏威夷果: '🌰',
-    腰果: '🌰', 杏仁: '🌰', 芝麻: '🌰', 瓜子: '🌰'
+    // 主食谷物
+    米饭: '🍚', 面条: '🍜', 馒头: '🍞', 面粉: '🌾', 小米: '🌾', 燕麦: '🥣', 玉米: '🌽',
+    红薯: '🍠', 紫薯: '🍠', 土豆: '🥔', 山药: '🥔', 芋头: '🥔', 南瓜: '🎃', 莲藕: '🪷',
+    粉丝: '🍜', 米粉: '🍜', 米线: '🍜', 河粉: '🍲', 年糕: '🍡', 糯米: '🍙', 黑米: '🍙',
+    糙米: '🌾', 藜麦: '🌾', 意面: '🍝', 荞麦面: '🍝', 全麦面包: '🍞', 吐司: '🍞', 饺子皮: '🥟',
+    // 肉蛋水产
+    鸡蛋: '🥚', 皮蛋: '🥚', 鹌鹑蛋: '🥚', 鸡肉: '🍗', 鸡腿: '🍗', 鸡翅: '🍗', 牛肉: '🥩',
+    猪肉: '🥓', 五花肉: '🥓', 培根: '🥓', 羊肉: '🍖', 火腿: '🍖', 猪肝: '🍖', 鸭肉: '🦆',
+    腊肠: '🌭', 鱼肉: '🐟', 三文鱼: '🐟', 鲈鱼: '🐟', 带鱼: '🐟', 虾: '🦐', 虾皮: '🦐',
+    鱿鱼: '🦑', 蛤蜊: '🦪', 扇贝: '🦪', 螃蟹: '🦀',
+    // 豆奶制品
+    豆腐: '🧊', 腐竹: '🥢', 豆浆: '🥛', 牛奶: '🥛', 酸奶: '🍶', 奶酪: '🧀', 黄油: '🧈',
+    黄豆: '🫘', 红豆: '🫘', 绿豆: '🫘', 黑豆: '🫘', 红枣: '🍒', 蜂蜜: '🍯',
+    // 蔬菜菌菇
+    西红柿: '🍅', 青椒: '🫑', 彩椒: '🫑', 尖椒: '🌶️', 胡萝卜: '🥕', 西兰花: '🥦', 菜花: '🥦',
+    香菇: '🍄‍🟫', 口蘑: '🍄‍🟫', 木耳: '🍄‍🟫', 平菇: '🍄', 杏鲍菇: '🍄', 金针菇: '🍄', 茶树菇: '🍄',
+    银耳: '🍥', 黄瓜: '🥒', 苦瓜: '🥒', 丝瓜: '🥒', 西葫芦: '🥒', 冬瓜: '🍈', 茄子: '🍆',
+    白菜: '🥬', 包菜: '🥬', 娃娃菜: '🥬', 紫甘蓝: '🥬', 菠菜: '🍃', 油菜: '🍃', 空心菜: '🍃',
+    生菜: '🍃', 韭菜: '🌿', 韭黄: '🌿', 茼蒿: '🌿', 芹菜: '🌿', 白萝卜: '🥬', 莴笋: '🎋',
+    竹笋: '🎋', 茭白: '🎋', 豆角: '🫛', 四季豆: '🫛', 扁豆: '🫛', 豌豆: '🫛', 荷兰豆: '🫛',
+    毛豆: '🫛', 豆芽: '🌱', 芦笋: '🌱', 秋葵: '🫒', 洋葱: '🧅', 海带: '🌊', 紫菜: '🌊', 蒜苔: '🧄',
+    // 水果
+    苹果: '🍎', 石榴: '🍎', 香蕉: '🍌', 梨: '🍐', 橙子: '🍊', 橘子: '🍊', 柚子: '🍊',
+    葡萄: '🍇', 草莓: '🍓', 蓝莓: '🫐', 樱桃: '🍒', 西瓜: '🍉', 哈密瓜: '🍈', 火龙果: '🍈',
+    柠檬: '🍋', 猕猴桃: '🥝', 百香果: '🥝', 菠萝: '🍍', 芒果: '🥭', 桃: '🍑', 李子: '🍑',
+    柿子: '🍅', 牛油果: '🥑',
+    // 调味配菜
+    大蒜: '🧄', 葱: '🌿', 姜: '🫚', 干辣椒: '🌶️', 香菜: '🌿', 芝麻酱: '🥣', 榨菜: '🫙',
+    酸菜: '🫙', 泡菜: '🫙', 豆豉: '🫘', 腐乳: '🧊'
+  };
+  const CAT_ICON = {
+    '主食谷物': '🌾', '肉蛋水产': '🍗', '豆奶制品': '🥛',
+    '坚果种子': '🌰', '蔬菜菌菇': '🥬', '水果': '🍎', '调味配菜': '🧂'
   };
   // 常用食材排在前面，省得每次都要往下翻
   const FOOD_POPULAR = ['鸡蛋', '牛奶', '酸奶', '米饭', '紫薯', '红薯', '玉米', '南瓜',
@@ -1371,7 +1419,10 @@
     '腐竹': { g: 30, hint: '一把（干）' }, '黄豆': { g: 50 }, '红豆': { g: 50 }, '绿豆': { g: 50 }, '黑豆': { g: 50 },
     '红枣': { g: 30, hint: '五六颗' },
     // 坚果：一小把 25 克，其它坚果同一量级（板栗是淀粉型，按颗算 50 克）
-    '板栗': { g: 50, hint: '五六颗' }, '芝麻': { g: 10, hint: '一小勺' },
+    '板栗': { g: 50, hint: '五六颗' }, '白果': { g: 40, hint: '十来颗' }, '莲子': { g: 30, hint: '一小把' },
+    '碧根果': { g: 25, hint: '一小把' }, '西瓜子': { g: 20, hint: '一小把' },
+    '芝麻': { g: 10, hint: '一小勺' }, '黑芝麻': { g: 10, hint: '一小勺' },
+    '亚麻籽': { g: 10, hint: '一小勺' }, '奇亚籽': { g: 10, hint: '一小勺' },
     // 水果
     '香蕉': { g: 100, hint: '一根' }, '苹果': { g: 200, hint: '一个' }, '梨': { g: 200, hint: '一个' },
     '橙子': { g: 200, hint: '一个' }, '橘子': { g: 100, hint: '两个' }, '葡萄': { g: 100 },
@@ -1404,7 +1455,20 @@
     if (raw === '' || !Number.isFinite(n) || n <= 0) return fallback;
     return Math.min(2000, Math.max(1, Math.round(n)));
   };
-  const foodEmoji = n => FOOD_EMOJI[n] || '🥣';
+  // 每条食材配一块淡色底：同类食材的 emoji 难免撞车（叶菜只能是叶子），
+  // 底色按名字散列取色，视觉上仍能一眼分开，也不再是一片同色碗。
+  const foodHue = n => {
+    let h = 11;
+    for (const ch of String(n)) h = (h * 41 + ch.codePointAt(0)) % 360;
+    return h;
+  };
+  // 存进日记的 emoji 字段保持纯字符，导出/导入不受影响
+  const foodChar = n => FOOD_EMOJI[n] || CAT_ICON[FOOD_CAT.get(n)] || '🍽️';
+  const foodIcon = n => {
+    const art = NUT_ART[n];
+    if (art) return `<svg class="food-art" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${art}</svg>`;
+    return esc(foodChar(n));
+  };
 
   function renderPickerMode() {
     const isRecipe = state.pickerMode === 'recipe';
@@ -1424,7 +1488,7 @@
     const list = RECIPES.filter(r => !isAvoided(r) && (!q || r.name.includes(q) || r.ingredients.some(i => i.name.includes(q)))).slice(0, 30);
     $('pickerList').innerHTML = list.length ? list.map(r => `
       <div class="picker-item${state.pickerRecipe && state.pickerRecipe.id === r.id ? ' selected' : ''}" data-pick="${esc(r.id)}">
-        <span class="p-emoji">${esc(r.emoji)}</span><span class="p-name">${esc(r.name)}</span><span class="p-kcal">${r.nutrition.kcal} kcal</span>
+        <span class="p-emoji" style="--h:${foodHue(r.name)}">${esc(r.emoji)}</span><span class="p-name">${esc(r.name)}</span><span class="p-kcal">${r.nutrition.kcal} kcal</span>
       </div>`).join('') : '<div class="food-log-empty">没有找到相关食谱，试试「按食材」直接记单个食材</div>';
     renderPickerSelection();
   }
@@ -1448,9 +1512,9 @@
       (!q || f.name.includes(q) || q.includes(f.name)));
     $('ingredientCats').classList.toggle('is-searching', !!q);
     renderIngredientCats();
-    $('ingredientList').innerHTML = list.length ? list.slice(0, 60).map(f => `
+    $('ingredientList').innerHTML = list.length ? list.slice(0, 300).map(f => `
       <div class="picker-item${state.pickerFood === f.name ? ' selected' : ''}" data-food="${esc(f.name)}">
-        <span class="p-emoji">${foodEmoji(f.name)}</span><span class="p-name">${esc(f.name)}</span><span class="p-kcal">${f.kcal} kcal/100g</span>
+        <span class="p-emoji" style="--h:${foodHue(f.name)}">${foodIcon(f.name)}</span><span class="p-name">${esc(f.name)}</span><span class="p-kcal">${f.kcal} kcal/100g</span>
       </div>`).join('') : '<div class="food-log-empty">没有这个食材，可以换个说法试试</div>';
     renderPickerSelection();
   }
@@ -1487,7 +1551,7 @@
       id: 'ing:' + food.name,
       kind: 'ingredient',
       name: food.name,
-      emoji: foodEmoji(food.name),
+      emoji: foodChar(food.name),
       meal: meal || mealFromNow(),
       time: new Date().toTimeString().slice(0, 5),
       servings: 1,

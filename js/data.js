@@ -92,6 +92,9 @@ const INGREDIENT_ALIASES = {
   '板栗': '板栗', '栗子': '板栗', '栗仁': '板栗', '南瓜子': '南瓜子', '南瓜仁': '南瓜子',
   '葵花籽': '葵花籽', '葵瓜子': '葵花籽', '葵花子': '葵花籽',
   '夏威夷果': '夏威夷果', '澳洲坚果': '夏威夷果',
+  '碧根果': '碧根果', '长寿果': '碧根果', '西瓜子': '西瓜子', '黑瓜子': '西瓜子',
+  '白果': '白果', '银杏': '白果', '银杏果': '白果', '莲子': '莲子', '莲子米': '莲子',
+  '亚麻籽': '亚麻籽', '胡麻籽': '亚麻籽', '奇亚籽': '奇亚籽', '黑芝麻': '黑芝麻',
   // 蔬菜菌菇
   '上海青': '油菜', '小油菜': '油菜', '青菜': '油菜', '油菜': '油菜',
   '娃娃菜': '娃娃菜', '紫包菜': '紫甘蓝', '紫甘蓝': '紫甘蓝',
@@ -332,7 +335,8 @@ const INGREDIENT_CATEGORIES = [
     // 坚果单独成类：它们多是抓一把直接吃，不是拿去炒菜的配料，
     // 混在「豆奶」里既不好找，也让「记录一餐」的零食场景无处可记。
     name: '坚果种子', icon: '🌰',
-    items: ['花生', '核桃', '腰果', '杏仁', '芝麻', '开心果', '榛子', '松子', '板栗', '南瓜子', '葵花籽', '夏威夷果']
+    items: ['花生', '核桃', '腰果', '杏仁', '芝麻', '黑芝麻', '开心果', '榛子', '松子', '碧根果',
+      '夏威夷果', '板栗', '白果', '莲子', '南瓜子', '葵花籽', '西瓜子', '亚麻籽', '奇亚籽']
   },
   {
     name: '蔬菜菌菇', icon: '🥬',
@@ -3294,7 +3298,7 @@ const RECIPES = [
     "cover": "linear-gradient(135deg,#edf2dc,#d9e5bd)",
     "ingredients": [
       {
-        "name": "芝麻",
+        "name": "黑芝麻",
         "amount": "50g"
       },
       {
@@ -3323,12 +3327,7 @@ const RECIPES = [
     ],
     "time": 10,
     "difficulty": "简单",
-    "nutrition": {
-      "kcal": 375,
-      "protein": 11,
-      "carb": 38,
-      "fat": 21
-    },
+    "nutrition": {"kcal": 502, "protein": 19.3, "carb": 44, "fat": 30.5},
     "steps": [
       "芝麻小火炒香至噼啪响。",
       "与牛奶米饭一同打碎。",
@@ -21548,7 +21547,35 @@ const RECIPES = [
     taste:['甜口','清淡'], goals:['减脂','快手'], time:5, difficulty:'简单',
     nutrition:{kcal:340,protein:12.8,carb:32.1,fat:18.5},
     steps:['坚果装进保鲜袋，用杯底轻轻敲成粗碎（带点颗粒口感更好）。','酸奶倒进杯里，撒上燕麦片。','铺上坚果碎即可，喜欢更脆可以先把燕麦干炒 1 分钟。'],
-    tip:'一小把坚果约 25 克就是一份，多抓两把热量会翻倍。' }
+    tip:'一小把坚果约 25 克就是一份，多抓两把热量会翻倍。' },
+  { id:'r1031', name:'莲子银耳羹', emoji:'🍲', cover:'linear-gradient(135deg,#f8f3e9,#dcc9a6)',
+    ingredients:[{name:'莲子',amount:'20'},{name:'银耳',amount:'20'},{name:'红枣',amount:'15'},{name:'蜂蜜',amount:'5'}],
+    staples:[{name:'食盐',amount:'适量'}],
+    taste:["甜口","清淡"], goals:["素食","均衡"], time:60, difficulty:'中等',
+    nutrition:{kcal:164,protein:5.9,carb:41.1,fat:0.6},
+    steps:["银耳提前泡发 2 小时，撕成小朵，剪掉发硬的黄色根部。","莲子温水泡 30 分钟，掰开去掉中间的莲心，不去会发苦。","银耳和莲子加水大火烧开，转小火煮 40 分钟，煮到汤汁挂勺。","下红枣再煮 10 分钟，关火晾到不烫嘴再调蜂蜜。"],
+    tip:'蜂蜜别在滚烫时放，60 度以下再加，香味才留得住。' },
+  { id:'r1032', name:'五香西瓜子', emoji:'🫘', cover:'linear-gradient(135deg,#f2eee6,#cfc5b4)',
+    ingredients:[{name:'西瓜子',amount:'50'}],
+    staples:[{name:'食盐',amount:'适量'},{name:'八角',amount:'2颗'},{name:'桂皮',amount:'1小块'},{name:'花椒',amount:'1小勺'}],
+    taste:["咸鲜","家常"], goals:["均衡"], time:40, difficulty:'简单',
+    nutrition:{kcal:287,protein:15,carb:6,fat:22.5},
+    steps:["西瓜子淘洗两遍，冲掉表面的浮灰。","锅里加水没过瓜子，放盐、八角、桂皮、花椒，大火烧开转小火煮 20 分钟。","关火后连汤泡 1 小时，味道是泡进去的。","捞出沥干，平底锅小火慢炒到壳干、一捏就开。"],
+    tip:'炒的时候听到噼啪声就差不多了，炒过了仁会发苦。' },
+  { id:'r1033', name:'碧根果燕麦能量球', emoji:'🍪', cover:'linear-gradient(135deg,#f7f0e2,#dcc4a2)',
+    ingredients:[{name:'燕麦',amount:'40'},{name:'碧根果',amount:'15'},{name:'亚麻籽',amount:'5'},{name:'奇亚籽',amount:'5'},{name:'黑芝麻',amount:'5'},{name:'蜂蜜',amount:'10'}],
+    staples:[],
+    taste:["甜口","清淡"], goals:["均衡","快手"], time:20, difficulty:'简单',
+    nutrition:{kcal:369,protein:10.9,carb:41.5,fat:19.6},
+    steps:["燕麦片用擀面杖稍微压碎，碧根果装袋敲成小颗粒。","燕麦、碧根果、亚麻籽、奇亚籽、黑芝麻倒进碗里拌匀。","淋蜂蜜，边淋边搅，抓到能捏成团不散为止。","搓成小球，冷藏 30 分钟定型，冷藏能放三天。"],
+    tip:'蜂蜜别一次倒完，能捏成团就够了，多了会黏手。' },
+  { id:'r1034', name:'白果炒芹菜', emoji:'🥬', cover:'linear-gradient(135deg,#f4f6e6,#d3ddb4)',
+    ingredients:[{name:'白果',amount:'40'},{name:'芹菜',amount:'200'},{name:'胡萝卜',amount:'50'}],
+    staples:[{name:'食用油',amount:'1勺'},{name:'食盐',amount:'适量'},{name:'大蒜',amount:'2瓣'}],
+    taste:["咸鲜","清淡"], goals:["素食","减脂"], time:15, difficulty:'简单',
+    nutrition:{kcal:259,protein:4.1,carb:25.7,fat:15.8},
+    steps:["白果去壳，开水烫 2 分钟撕掉薄衣，切开两半去掉中间的芯。","芹菜去筋切段，胡萝卜切薄片。","水开下白果焯 1 分钟捞出，去掉涩味。","热锅下油爆香蒜片，先下胡萝卜炒 1 分钟，再下芹菜大火炒 1 分钟，倒入白果加盐翻匀。"],
+    tip:'白果一次十来颗就够，别当零嘴多吃。' }
 ];
 
 // 食材营养参考表（每 100g 可食部），用于创意食谱的营养估算
@@ -21632,6 +21659,13 @@ const NUTRITION_DB = {
   '松子': {kcal:698, protein:14, carb:12, fat:70}, '板栗': {kcal:185, protein:4, carb:42, fat:1},
   '南瓜子': {kcal:566, protein:30, carb:11, fat:46}, '葵花籽': {kcal:606, protein:23, carb:13, fat:53},
   '夏威夷果': {kcal:718, protein:8, carb:14, fat:76},
+  '碧根果': {kcal:691, protein:9, carb:14, fat:72},
+  '西瓜子': {kcal:573, protein:30, carb:12, fat:45},
+  '白果': {kcal:182, protein:4, carb:38, fat:2},
+  '莲子': {kcal:344, protein:17, carb:67, fat:2},
+  '亚麻籽': {kcal:534, protein:18, carb:29, fat:42},
+  '奇亚籽': {kcal:486, protein:17, carb:42, fat:31},
+  '黑芝麻': {kcal:559, protein:19, carb:24, fat:46},
   // 蔬菜菌菇
   '尖椒': {kcal:32, protein:1, carb:7, fat:0}, '彩椒': {kcal:26, protein:1, carb:6, fat:0},
   '平菇': {kcal:24, protein:2, carb:5, fat:0}, '口蘑': {kcal:24, protein:3, carb:3, fat:0},
