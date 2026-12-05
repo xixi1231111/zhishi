@@ -435,9 +435,11 @@ async function main() {
         // 成品图不能整只照搬生食材手绘图（那正是上一版被否掉的样子）
         borrowed: RECIPES.filter(r => { const a = F.art[F.primary(r)]; return a && F.dishIcon(r).includes(a); }).length,
         blue: icons.filter(s => s.includes('hsla(196,')).length,
-        // 所有菜谱都必须用奶咖色陶器，不能有几道还留着上一版的白瓷盘
-        white: icons.filter(s => s.includes('#FEFDFB') || s.includes('#F7F4EF')).length,
-        latte: icons.filter(s => s.includes('#F1E5D0')).length,
+        // 漫画卡通风格：纯白背景 + 白瓷浅盘粗黑描边，不再有奶咖色陶器
+        latte: icons.filter(s => s.includes('#F1E5D0') || s.includes('#FEFDFB') || s.includes('#F7F4EF')).length,
+        paper: icons.filter(s => s.includes('<rect width="64" height="64" fill="#FFFFFF"/>')).length,
+        ink: icons.filter(s => !s.includes('stroke="#241C14"')).length,
+        grad: icons.filter(s => s.includes('Gradient') || s.includes('opacity=')).length,
         forms,
         samples: {
           '番茄炒蛋': sample('番茄炒蛋')?.form, '冬瓜排骨汤': sample('冬瓜排骨汤')?.form,
@@ -464,8 +466,10 @@ async function main() {
     JSON.stringify(dishRes && dishRes.borrowed));
   check('水产不再画成蓝色块/蓝盘子', dishRes && dishRes.blue === 0,
     JSON.stringify(dishRes && dishRes.blue));
-  check('全部菜谱都用奶咖色陶器、无白瓷盘残留', dishRes && dishRes.white === 0 && dishRes.latte === dishRes.total,
-    JSON.stringify(dishRes && { total: dishRes.total, white: dishRes.white, latte: dishRes.latte }));
+  check('全部菜谱都是纯白底 + 粗黑描边漫画图标', dishRes && dishRes.paper === dishRes.total && dishRes.ink === 0 && dishRes.latte === 0,
+    JSON.stringify(dishRes && { total: dishRes.total, paper: dishRes.paper, ink: dishRes.ink, latte: dishRes.latte }));
+  check('赛璐璐平涂：无渐变、无半透明柔影', dishRes && dishRes.grad === 0,
+    JSON.stringify(dishRes && dishRes.grad));
   check('成菜形态覆盖汤面饭粥蒸拌炒炸烧甜点等 12 类', dishRes && dishRes.forms.length >= 10,
     dishRes ? dishRes.forms.join('/') : 'null');
   const FORM_EXPECT = {
