@@ -588,58 +588,6 @@ const RECIPES = [
     "tip": "最后放花生才能保持酥脆口感。"
   },
   {
-    "id": "r05",
-    "name": "麻婆豆腐",
-    "emoji": "🥓",
-    "cover": "linear-gradient(135deg,#edf2dc,#d9e5bd)",
-    "ingredients": [
-      {
-        "name": "豆腐",
-        "amount": "1盒"
-      },
-      {
-        "name": "猪肉",
-        "amount": "100g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "豆瓣酱",
-        "amount": "1.5勺"
-      },
-      {
-        "name": "花椒粉",
-        "amount": "少许"
-      }
-    ],
-    "taste": [
-      "香辣",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 20,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 285,
-      "protein": 20,
-      "carb": 10,
-      "fat": 19
-    },
-    "steps": [
-      "豆腐切块，沸盐水焯 1 分钟去豆腥。",
-      "肉末炒散，加豆瓣酱和蒜末炒出红油。",
-      "加水煮开，下豆腐轻推，小火烧 3 分钟。",
-      "水淀粉勾芡，撒花椒粉与葱花。"
-    ],
-    "tip": "勾芡分两次进行，汤汁才能牢牢裹在豆腐上。"
-  },
-  {
     "id": "r06",
     "name": "西红柿鸡蛋面",
     "emoji": "🍜",
@@ -687,58 +635,6 @@ const RECIPES = [
       "下面条煮熟，调盐和生抽，撒葱花。"
     ],
     "tip": "煮面更筋道的诀窍：面条八分熟关火焖 1 分钟再捞出。"
-  },
-  {
-    "id": "r07",
-    "name": "黄金蛋炒饭",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#eef3e2,#d4e4bd)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "2个"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "半根"
-      },
-      {
-        "name": "玉米",
-        "amount": "半根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "葱花",
-        "amount": "少许"
-      }
-    ],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 445,
-      "protein": 14,
-      "carb": 68,
-      "fat": 14
-    },
-    "steps": [
-      "隔夜米饭用手抓散，胡萝卜和玉米切粒。",
-      "蛋液炒散盛出，下蔬菜粒炒熟。",
-      "倒入米饭大火翻炒，加盐和生抽，倒回鸡蛋翻匀。"
-    ],
-    "tip": "隔夜饭水分少，炒出来粒粒分明。"
   },
   {
     "id": "r08",
@@ -889,107 +785,6 @@ const RECIPES = [
       "倒回豆角，加生抽和盐大火翻炒均匀。"
     ],
     "tip": "豆角一定要彻底熟透，避免生的皂苷引起不适。"
-  },
-  {
-    "id": "r11",
-    "name": "地三鲜",
-    "emoji": "🥔",
-    "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
-    "ingredients": [
-      {
-        "name": "土豆",
-        "amount": "1个"
-      },
-      {
-        "name": "茄子",
-        "amount": "1根"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      }
-    ],
-    "staples": [
-      {
-        "name": "蚝油",
-        "amount": "1勺"
-      },
-      {
-        "name": "生抽",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "均衡"
-    ],
-    "time": 25,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 310,
-      "protein": 5,
-      "carb": 38,
-      "fat": 16
-    },
-    "steps": [
-      "土豆切滚刀块，茄子切块撒盐腌 10 分钟挤水。",
-      "分别将土豆和茄子煎/炸至金黄。",
-      "爆香蒜末，下青椒和所有材料，加调味料快速翻炒。"
-    ],
-    "tip": "茄子提前杀水能大幅减少吸油量。"
-  },
-  {
-    "id": "r12",
-    "name": "凉拌黄瓜",
-    "emoji": "🥒",
-    "cover": "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
-    "ingredients": [
-      {
-        "name": "黄瓜",
-        "amount": "2根"
-      },
-      {
-        "name": "大蒜",
-        "amount": "3瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "醋",
-        "amount": "2勺"
-      },
-      {
-        "name": "香油",
-        "amount": "几滴"
-      }
-    ],
-    "taste": [
-      "酸辣",
-      "清淡"
-    ],
-    "goals": [
-      "减脂",
-      "素食",
-      "快手"
-    ],
-    "time": 8,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 72,
-      "protein": 2,
-      "carb": 8,
-      "fat": 4
-    },
-    "steps": [
-      "黄瓜拍裂后切段，加盐腌 5 分钟倒掉水分。",
-      "蒜末、醋、生抽、香油调成汁。",
-      "将料汁淋在黄瓜上拌匀，冷藏后更佳。"
-    ],
-    "tip": "拍黄瓜比切的更入味，断面粗糙挂汁能力强。"
   },
   {
     "id": "r13",
@@ -1181,248 +976,6 @@ const RECIPES = [
     "tip": "菠菜焯水 30 秒即可，可去除大部分草酸。"
   },
   {
-    "id": "r17",
-    "name": "冬瓜排骨汤",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "400g"
-      },
-      {
-        "name": "冬瓜",
-        "amount": "400g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [
-      {
-        "name": "料酒",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 50,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 260,
-      "protein": 24,
-      "carb": 8,
-      "fat": 15
-    },
-    "steps": [
-      "排骨冷水下锅焯水，撇去浮沫捞出。",
-      "排骨加姜片料酒炖 30 分钟。",
-      "下冬瓜块再煮 10 分钟，加盐调味。"
-    ],
-    "tip": "冷水焯水能更好逼出血水，汤色清澈。"
-  },
-  {
-    "id": "r18",
-    "name": "玉米排骨汤",
-    "emoji": "🌽",
-    "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "400g"
-      },
-      {
-        "name": "玉米",
-        "amount": "2根"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "1根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 50,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 340,
-      "protein": 26,
-      "carb": 32,
-      "fat": 14
-    },
-    "steps": [
-      "排骨焯水洗净。",
-      "玉米切段、胡萝卜切块。",
-      "所有材料加姜片和水，大火烧开转小火炖 40 分钟，加盐即可。"
-    ],
-    "tip": "玉米的天然甜味会让汤底更鲜甜，无需加味精。"
-  },
-  {
-    "id": "r19",
-    "name": "南瓜小米粥",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "南瓜",
-        "amount": "300g"
-      },
-      {
-        "name": "小米",
-        "amount": "80g"
-      }
-    ],
-    "staples": [
-      {
-        "name": "清水",
-        "amount": "适量"
-      }
-    ],
-    "taste": [
-      "甜口",
-      "清淡"
-    ],
-    "goals": [
-      "素食",
-      "均衡",
-      "减脂"
-    ],
-    "time": 30,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 181,
-      "protein": 5,
-      "carb": 38,
-      "fat": 1
-    },
-    "steps": [
-      "南瓜去皮切小块，小米淘洗一遍。",
-      "锅中加水烧开，下小米煮 10 分钟至米粒开花。",
-      "放南瓜块转小火熬 20 分钟，煮到南瓜软烂、粥体浓稠即可。"
-    ],
-    "tip": "南瓜本身有甜味，无需额外加糖。"
-  },
-  {
-    "id": "r20",
-    "name": "蒜蓉粉丝虾",
-    "emoji": "🦐",
-    "cover": "linear-gradient(135deg,#eef3e2,#d4e4bd)",
-    "ingredients": [
-      {
-        "name": "虾",
-        "amount": "300g"
-      },
-      {
-        "name": "粉丝",
-        "amount": "1把"
-      },
-      {
-        "name": "大蒜",
-        "amount": "6瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "蒸鱼豉油",
-        "amount": "2勺"
-      }
-    ],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "增肌",
-      "均衡"
-    ],
-    "time": 20,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 330,
-      "protein": 32,
-      "carb": 35,
-      "fat": 8
-    },
-    "steps": [
-      "粉丝泡软铺盘底，虾开背去虾线摆上。",
-      "蒜末炒香铺在虾上。",
-      "水开蒸 6 分钟，淋蒸鱼豉油，热油激香。"
-    ],
-    "tip": "虾开背不仅入味，蒸好后造型也更好看。"
-  },
-  {
-    "id": "r21",
-    "name": "京酱肉丝",
-    "emoji": "🥓",
-    "cover": "linear-gradient(135deg,#edf2dc,#d9e5bd)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "葱",
-        "amount": "2根"
-      },
-      {
-        "name": "豆腐",
-        "amount": "150g"
-      }
-    ],
-    "staples": [
-      {
-        "name": "甜面酱",
-        "amount": "2勺"
-      },
-      {
-        "name": "白糖",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "咸鲜",
-      "甜口",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 25,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 355,
-      "protein": 26,
-      "carb": 20,
-      "fat": 19
-    },
-    "steps": [
-      "猪肉切丝，加料酒、淀粉腌制。",
-      "甜面酱加糖和水调匀，炒至浓稠。",
-      "下肉丝翻炒裹匀酱汁，配葱丝和豆皮食用。"
-    ],
-    "tip": "甜面酱一定要小火慢炒，火大容易发苦。"
-  },
-  {
     "id": "r22",
     "name": "木耳炒山药",
     "emoji": "🍄",
@@ -1558,217 +1111,6 @@ const RECIPES = [
       "重复叠加，顶部可撒燕麦或坚果。"
     ],
     "tip": "用希腊酸奶蛋白质更高，饱腹感更强。"
-  },
-  {
-    "id": "r25",
-    "name": "番茄牛腩",
-    "emoji": "🍅",
-    "cover": "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
-    "ingredients": [
-      {
-        "name": "牛肉",
-        "amount": "500g"
-      },
-      {
-        "name": "西红柿",
-        "amount": "3个"
-      },
-      {
-        "name": "洋葱",
-        "amount": "1个"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "1根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "姜",
-        "amount": "4片"
-      },
-      {
-        "name": "番茄酱",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "家常",
-      "咸鲜",
-      "酸辣"
-    ],
-    "goals": [
-      "增肌",
-      "均衡"
-    ],
-    "time": 70,
-    "difficulty": "较难",
-    "nutrition": {
-      "kcal": 485,
-      "protein": 42,
-      "carb": 18,
-      "fat": 27
-    },
-    "steps": [
-      "牛腩切块冷水焯水。",
-      "番茄去皮切块炒出汁，加番茄酱。",
-      "下牛腩翻炒，加开水没过食材，小火炖 50 分钟。",
-      "加胡萝卜和洋葱再炖 15 分钟，收汁调味。"
-    ],
-    "tip": "西红柿划十字烫水后轻松去皮，口感更好。"
-  },
-  {
-    "id": "r26",
-    "name": "家常豆腐",
-    "emoji": "🫑",
-    "cover": "linear-gradient(135deg,#eef0fa,#d6dcf4)",
-    "ingredients": [
-      {
-        "name": "豆腐",
-        "amount": "1盒"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "半根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "豆瓣酱",
-        "amount": "1勺"
-      },
-      {
-        "name": "蚝油",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "均衡"
-    ],
-    "time": 20,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 235,
-      "protein": 16,
-      "carb": 14,
-      "fat": 13
-    },
-    "steps": [
-      "豆腐切三角片，煎至两面金黄。",
-      "青椒胡萝卜切片。",
-      "爆香豆瓣酱，下蔬菜和豆腐，加蚝油焖 3 分钟。"
-    ],
-    "tip": "煎豆腐时不要频繁翻动，一面定型再翻面。"
-  },
-  {
-    "id": "r27",
-    "name": "葱油拌面",
-    "emoji": "🍜",
-    "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "150g"
-      },
-      {
-        "name": "葱",
-        "amount": "4根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "2勺"
-      },
-      {
-        "name": "白糖",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "素食",
-      "快手"
-    ],
-    "time": 12,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 375,
-      "protein": 10,
-      "carb": 62,
-      "fat": 10
-    },
-    "steps": [
-      "葱切段，冷油下锅小火炸至焦黄。",
-      "捞出葱段，锅中葱油加生抽和糖煮开。",
-      "面条煮熟过凉水，拌入葱油酱汁。"
-    ],
-    "tip": "葱要小火慢炸，火大容易发黑发苦。"
-  },
-  {
-    "id": "r28",
-    "name": "青椒肉丝",
-    "emoji": "🫑",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "200g"
-      },
-      {
-        "name": "青椒",
-        "amount": "2个"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "半根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "1勺"
-      },
-      {
-        "name": "淀粉",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "增肌",
-      "快手"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 290,
-      "protein": 24,
-      "carb": 12,
-      "fat": 17
-    },
-    "steps": [
-      "猪肉切丝，加生抽淀粉腌制 10 分钟。",
-      "青椒胡萝卜切丝。",
-      "热油滑炒肉丝变色盛出，下蔬菜炒断生，倒回肉丝调味。"
-    ],
-    "tip": "肉丝腌制时加一点油，下锅更滑嫩不粘连。"
   },
   {
     "id": "r29",
@@ -2062,56 +1404,6 @@ const RECIPES = [
     "tip": "胡萝卜用油炒更利于胡萝卜素吸收。"
   },
   {
-    "id": "r35",
-    "name": "白菜炖豆腐",
-    "emoji": "🥬",
-    "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
-    "ingredients": [
-      {
-        "name": "白菜",
-        "amount": "300g"
-      },
-      {
-        "name": "豆腐",
-        "amount": "1盒"
-      },
-      {
-        "name": "香菇",
-        "amount": "4朵"
-      }
-    ],
-    "staples": [
-      {
-        "name": "蚝油",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "减脂",
-      "均衡"
-    ],
-    "time": 20,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 168,
-      "protein": 12,
-      "carb": 14,
-      "fat": 8
-    },
-    "steps": [
-      "白菜切段，豆腐切块，香菇切片。",
-      "香菇爆香，下白菜炒软。",
-      "加水和豆腐，炖 8 分钟，蚝油调味。"
-    ],
-    "tip": "白菜帮和叶分开下锅，帮先炒叶后放，口感层次更好。"
-  },
-  {
     "id": "r36",
     "name": "洋葱炒蛋",
     "emoji": "🧅",
@@ -2299,148 +1591,6 @@ const RECIPES = [
     "tip": "金针菇易出水，焖的时间不宜过长，保持脆嫩口感。"
   },
   {
-    "id": "r40",
-    "name": "清炒莴笋丝",
-    "emoji": "🥬",
-    "cover": "linear-gradient(135deg,#e9efe6,#d2e0cb)",
-    "ingredients": [
-      {
-        "name": "莴笋",
-        "amount": "1根"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "半根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "盐",
-        "amount": "适量"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "减脂",
-      "快手"
-    ],
-    "time": 10,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 78,
-      "protein": 2,
-      "carb": 12,
-      "fat": 3
-    },
-    "steps": [
-      "莴笋胡萝卜切细丝。",
-      "热油下胡萝卜丝炒软。",
-      "加莴笋丝大火快炒 1 分钟，盐调味。"
-    ],
-    "tip": "莴笋叶也不要扔，焯水凉拌同样美味。"
-  },
-  {
-    "id": "r41",
-    "name": "莲藕排骨汤",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#e9efe6,#d2e0cb)",
-    "ingredients": [
-      {
-        "name": "莲藕",
-        "amount": "300g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "400g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [
-      {
-        "name": "料酒",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 65,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 335,
-      "protein": 26,
-      "carb": 22,
-      "fat": 16
-    },
-    "steps": [
-      "排骨冷水焯水去浮沫。",
-      "莲藕切滚刀块，与排骨姜片一同下锅。",
-      "大火烧开转小火炖 50 分钟，加盐调味。"
-    ],
-    "tip": "选粉藕炖汤更软糯，脆藕适合清炒。"
-  },
-  {
-    "id": "r42",
-    "name": "山药炒木耳",
-    "emoji": "🥔",
-    "cover": "linear-gradient(135deg,#e7f3e2,#cbe6c2)",
-    "ingredients": [
-      {
-        "name": "山药",
-        "amount": "250g"
-      },
-      {
-        "name": "木耳",
-        "amount": "150g"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "半根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "蚝油",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "减脂",
-      "均衡"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 135,
-      "protein": 4,
-      "carb": 26,
-      "fat": 3
-    },
-    "steps": [
-      "山药切片泡盐水，木耳泡发撕小朵。",
-      "木耳胡萝卜先下锅翻炒。",
-      "加山药片大火快炒，蚝油调味。"
-    ],
-    "tip": "山药焯水 30 秒再炒，口感更脆且不易糊。"
-  },
-  {
     "id": "r43",
     "name": "芋头蒸肉",
     "emoji": "🍖",
@@ -2486,104 +1636,6 @@ const RECIPES = [
       "上锅蒸 35 分钟，撒葱花。"
     ],
     "tip": "芋头吸收肉汁后特别香，蒸的时间越久越软糯。"
-  },
-  {
-    "id": "r44",
-    "name": "凉拌秋葵",
-    "emoji": "🌿",
-    "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
-    "ingredients": [
-      {
-        "name": "秋葵",
-        "amount": "250g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "3瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "2勺"
-      },
-      {
-        "name": "香油",
-        "amount": "几滴"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "减脂",
-      "快手"
-    ],
-    "time": 8,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 82,
-      "protein": 3,
-      "carb": 10,
-      "fat": 4
-    },
-    "steps": [
-      "秋葵整根焯水 2 分钟，捞出切段。",
-      "蒜末加生抽香油调汁。",
-      "料汁淋在秋葵上拌匀。"
-    ],
-    "tip": "整根焯水再切，能保留黏液和脆嫩口感。"
-  },
-  {
-    "id": "r45",
-    "name": "芦笋炒虾仁",
-    "emoji": "🌿",
-    "cover": "linear-gradient(135deg,#fbe9e7,#f0ccc6)",
-    "ingredients": [
-      {
-        "name": "芦笋",
-        "amount": "200g"
-      },
-      {
-        "name": "虾",
-        "amount": "200g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "料酒",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "减脂",
-      "增肌",
-      "快手"
-    ],
-    "time": 12,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 168,
-      "protein": 27,
-      "carb": 7,
-      "fat": 4
-    },
-    "steps": [
-      "芦笋去老根斜切段，虾仁去虾线。",
-      "虾仁滑炒变色盛出。",
-      "蒜末爆香下芦笋炒熟，倒回虾仁调味。"
-    ],
-    "tip": "芦笋大火快炒 1 分钟即可，太久会失去脆感。"
   },
   {
     "id": "r46",
@@ -2637,54 +1689,6 @@ const RECIPES = [
       "鸡丁滑炒变色，下蔬菜翻炒调味。"
     ],
     "tip": "豌豆先焯水能保持翠绿，也能缩短炒制时间。"
-  },
-  {
-    "id": "r47",
-    "name": "菜花炒肉",
-    "emoji": "🥦",
-    "cover": "linear-gradient(135deg,#f5e6ef,#e5c8dc)",
-    "ingredients": [
-      {
-        "name": "菜花",
-        "amount": "1颗"
-      },
-      {
-        "name": "猪肉",
-        "amount": "150g"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 225,
-      "protein": 18,
-      "carb": 14,
-      "fat": 12
-    },
-    "steps": [
-      "菜花掰小朵焯水 1 分钟。",
-      "肉片滑炒变色，下青椒。",
-      "加菜花大火翻炒，生抽盐调味。"
-    ],
-    "tip": "菜花焯水后更易熟，也能去除生涩味。"
   },
   {
     "id": "r48",
@@ -2839,113 +1843,6 @@ const RECIPES = [
     "tip": "鸡翅划两刀更容易入味，也更容易熟透。"
   },
   {
-    "id": "r51",
-    "name": "红烧鸡翅",
-    "emoji": "🍗",
-    "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
-    "ingredients": [
-      {
-        "name": "鸡翅",
-        "amount": "8个"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      },
-      {
-        "name": "蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "2勺"
-      },
-      {
-        "name": "白糖",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "咸鲜",
-      "甜口"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 30,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 435,
-      "protein": 31,
-      "carb": 12,
-      "fat": 29
-    },
-    "steps": [
-      "鸡翅焯水去血沫。",
-      "少油煎至金黄，加姜蒜生抽糖。",
-      "加热水没过鸡翅，小火焖 15 分钟收汁。"
-    ],
-    "tip": "收汁时勤翻动，让每只鸡翅都裹上亮亮的酱汁。"
-  },
-  {
-    "id": "r52",
-    "name": "鱼香茄子煲",
-    "emoji": "🍆",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "茄子",
-        "amount": "2根"
-      },
-      {
-        "name": "猪肉",
-        "amount": "100g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "3瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "豆瓣酱",
-        "amount": "1勺"
-      },
-      {
-        "name": "醋",
-        "amount": "1勺"
-      },
-      {
-        "name": "白糖",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "酸辣",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 25,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 295,
-      "protein": 14,
-      "carb": 18,
-      "fat": 19
-    },
-    "steps": [
-      "茄子切条撒盐腌 10 分钟挤水。",
-      "煎软备用，肉末炒香加豆瓣酱。",
-      "下茄子，加糖醋生抽焖 5 分钟。"
-    ],
-    "tip": "茄子先杀水再煎，能少吸一半的油。"
-  },
-  {
     "id": "r53",
     "name": "蛤蜊蒸蛋",
     "emoji": "🐚",
@@ -3093,58 +1990,6 @@ const RECIPES = [
       "下肉丝皮蛋煮 3 分钟，撒姜丝葱花。"
     ],
     "tip": "用隔夜饭煮粥更快浓稠，米粒开花更均匀。"
-  },
-  {
-    "id": "r56",
-    "name": "腐竹烧肉",
-    "emoji": "🍖",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "腐竹",
-        "amount": "100g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "2勺"
-      },
-      {
-        "name": "蚝油",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 25,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 465,
-      "protein": 33,
-      "carb": 16,
-      "fat": 30
-    },
-    "steps": [
-      "腐竹温水泡软切段。",
-      "肉片炒香，加生抽蚝油。",
-      "下腐竹和少许水焖 8 分钟，加青椒收汁。"
-    ],
-    "tip": "腐竹要用温水泡，冷水泡太慢、热水泡易烂。"
   },
   {
     "id": "r57",
@@ -3327,7 +2172,12 @@ const RECIPES = [
     ],
     "time": 10,
     "difficulty": "简单",
-    "nutrition": {"kcal": 502, "protein": 19.3, "carb": 44, "fat": 30.5},
+    "nutrition": {
+      "kcal": 502,
+      "protein": 19.3,
+      "carb": 44,
+      "fat": 30.5
+    },
     "steps": [
       "芝麻小火炒香至噼啪响。",
       "与牛奶米饭一同打碎。",
@@ -3995,55 +2845,6 @@ const RECIPES = [
     "tip": "海带不要久煮，否则汤会发黏、颜色变深。"
   },
   {
-    "id": "r77",
-    "name": "蒜蓉粉丝蒸白菜",
-    "emoji": "🥬",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "白菜",
-        "amount": "300g"
-      },
-      {
-        "name": "粉丝",
-        "amount": "1把"
-      },
-      {
-        "name": "大蒜",
-        "amount": "5瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "蚝油",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "减脂",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 205,
-      "protein": 4,
-      "carb": 40,
-      "fat": 4
-    },
-    "steps": [
-      "粉丝泡软，白菜切段铺盘。",
-      "蒜末加蚝油调匀铺在菜上。",
-      "上锅蒸 10 分钟即可。"
-    ],
-    "tip": "白菜帮和叶分层摆放，受热更均匀。"
-  },
-  {
     "id": "r78",
     "name": "苦瓜炒蛋",
     "emoji": "🥒",
@@ -4093,211 +2894,6 @@ const RECIPES = [
     "tip": "盐腌后冲洗一下，能明显减轻苦味。"
   },
   {
-    "id": "r80",
-    "name": "白萝卜炖牛肉",
-    "emoji": "🥕",
-    "cover": "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
-    "ingredients": [
-      {
-        "name": "白萝卜",
-        "amount": "400g"
-      },
-      {
-        "name": "牛肉",
-        "amount": "400g"
-      },
-      {
-        "name": "姜",
-        "amount": "4片"
-      }
-    ],
-    "staples": [
-      {
-        "name": "料酒",
-        "amount": "1勺"
-      },
-      {
-        "name": "生抽",
-        "amount": "2勺"
-      }
-    ],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "增肌",
-      "均衡"
-    ],
-    "time": 70,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 365,
-      "protein": 34,
-      "carb": 14,
-      "fat": 19
-    },
-    "steps": [
-      "牛肉切块冷水焯水。",
-      "加姜片料酒生抽，小火炖 45 分钟。",
-      "下萝卜块再炖 20 分钟，收汁调味。"
-    ],
-    "tip": "萝卜后放，才不会炖化，还能吸收肉汤鲜味。"
-  },
-  {
-    "id": "r81",
-    "name": "芹菜炒香干",
-    "emoji": "🥬",
-    "cover": "linear-gradient(135deg,#ffe7d1,#ffd0b0)",
-    "ingredients": [
-      {
-        "name": "芹菜",
-        "amount": "250g"
-      },
-      {
-        "name": "豆腐",
-        "amount": "150g"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "半根"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "减脂",
-      "快手"
-    ],
-    "time": 12,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 175,
-      "protein": 13,
-      "carb": 10,
-      "fat": 10
-    },
-    "steps": [
-      "芹菜切段焯水 30 秒，香干切条。",
-      "香干煎至微黄。",
-      "下芹菜胡萝卜快炒，生抽调味。"
-    ],
-    "tip": "芹菜焯水后更脆，炒制时间也更好控制。"
-  },
-  {
-    "id": "r82",
-    "name": "洋葱圈",
-    "emoji": "🧅",
-    "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
-    "ingredients": [
-      {
-        "name": "洋葱",
-        "amount": "2个"
-      },
-      {
-        "name": "面粉",
-        "amount": "80g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "1个"
-      }
-    ],
-    "staples": [
-      {
-        "name": "面包糠",
-        "amount": "适量"
-      },
-      {
-        "name": "黑胡椒",
-        "amount": "适量"
-      }
-    ],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 20,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 315,
-      "protein": 9,
-      "carb": 42,
-      "fat": 12
-    },
-    "steps": [
-      "洋葱切厚圈，分开每圈。",
-      "依次裹面粉、蛋液、面包糠。",
-      "油温六成热炸至金黄，撒黑胡椒。"
-    ],
-    "tip": "洋葱圈裹粉前先拍一层干面粉，面糊更牢。"
-  },
-  {
-    "id": "r83",
-    "name": "孜然鱿鱼",
-    "emoji": "🦑",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "鱿鱼",
-        "amount": "300g"
-      },
-      {
-        "name": "洋葱",
-        "amount": "半个"
-      },
-      {
-        "name": "干辣椒",
-        "amount": "3个"
-      }
-    ],
-    "staples": [
-      {
-        "name": "孜然粉",
-        "amount": "2勺"
-      },
-      {
-        "name": "料酒",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "香辣",
-      "咸鲜"
-    ],
-    "goals": [
-      "减脂",
-      "增肌",
-      "快手"
-    ],
-    "time": 12,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 185,
-      "protein": 28,
-      "carb": 8,
-      "fat": 5
-    },
-    "steps": [
-      "鱿鱼切圈焯水 10 秒捞出。",
-      "热油爆香干辣椒和洋葱。",
-      "下鱿鱼大火翻炒，加孜然粉盐调味。"
-    ],
-    "tip": "鱿鱼焯水时间一定要短，久了会又硬又韧。"
-  },
-  {
     "id": "r84",
     "name": "孜然土豆片",
     "emoji": "🥔",
@@ -4344,58 +2940,6 @@ const RECIPES = [
       "加干辣椒洋葱孜然粉翻炒调味。"
     ],
     "tip": "土豆片泡水后煎出来更脆，也不易粘锅。"
-  },
-  {
-    "id": "r85",
-    "name": "姜丝炒肉",
-    "emoji": "🍖",
-    "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "30g"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      }
-    ],
-    "staples": [
-      {
-        "name": "生抽",
-        "amount": "2勺"
-      },
-      {
-        "name": "料酒",
-        "amount": "1勺"
-      }
-    ],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "增肌",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 295,
-      "protein": 23,
-      "carb": 8,
-      "fat": 19
-    },
-    "steps": [
-      "猪肉切丝，加生抽料酒淀粉腌 10 分钟。",
-      "姜切丝，青椒切丝。",
-      "热油滑炒肉丝，下姜丝青椒翻匀。"
-    ],
-    "tip": "姜丝切细些，既能去腥又能提香。"
   },
   {
     "id": "r86",
@@ -6784,92 +5328,6 @@ const RECIPES = [
     "tip": "肉片腌制时加一点油，下锅更滑嫩不粘。"
   },
   {
-    "id": "r141",
-    "name": "莴笋炒肉片",
-    "emoji": "🥬",
-    "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
-    "ingredients": [
-      {
-        "name": "莴笋",
-        "amount": "220g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "150g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 431,
-      "protein": 33,
-      "carb": 9,
-      "fat": 28
-    },
-    "steps": [
-      "猪肉切片，加生抽淀粉腌 10 分钟。",
-      "热油滑炒肉片变色盛出。",
-      "下莴笋炒熟，倒回肉片调味翻匀。"
-    ],
-    "tip": "肉片腌制时加一点油，下锅更滑嫩不粘。"
-  },
-  {
-    "id": "r142",
-    "name": "豆芽炒肉片",
-    "emoji": "🌱",
-    "cover": "linear-gradient(135deg,#eef3e2,#d4e4bd)",
-    "ingredients": [
-      {
-        "name": "豆芽",
-        "amount": "220g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "150g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 437,
-      "protein": 35,
-      "carb": 9,
-      "fat": 28
-    },
-    "steps": [
-      "猪肉切片，加生抽淀粉腌 10 分钟。",
-      "热油滑炒肉片变色盛出。",
-      "下豆芽炒熟，倒回肉片调味翻匀。"
-    ],
-    "tip": "肉片腌制时加一点油，下锅更滑嫩不粘。"
-  },
-  {
     "id": "r143",
     "name": "菜花炒肉片",
     "emoji": "🥦",
@@ -6909,49 +5367,6 @@ const RECIPES = [
       "猪肉切片，加生抽淀粉腌 10 分钟。",
       "热油滑炒肉片变色盛出。",
       "下菜花炒熟，倒回肉片调味翻匀。"
-    ],
-    "tip": "肉片腌制时加一点油，下锅更滑嫩不粘。"
-  },
-  {
-    "id": "r144",
-    "name": "西兰花炒肉片",
-    "emoji": "🥦",
-    "cover": "linear-gradient(135deg,#fbe9e7,#f0ccc6)",
-    "ingredients": [
-      {
-        "name": "西兰花",
-        "amount": "220g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "150g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 472,
-      "protein": 37,
-      "carb": 18,
-      "fat": 28
-    },
-    "steps": [
-      "猪肉切片，加生抽淀粉腌 10 分钟。",
-      "热油滑炒肉片变色盛出。",
-      "下西兰花炒熟，倒回肉片调味翻匀。"
     ],
     "tip": "肉片腌制时加一点油，下锅更滑嫩不粘。"
   },
@@ -7823,46 +6238,6 @@ const RECIPES = [
     "tip": "豆腐下锅后轻推，不易碎。"
   },
   {
-    "id": "r166",
-    "name": "香菇豆腐汤",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
-    "ingredients": [
-      {
-        "name": "香菇",
-        "amount": "200g"
-      },
-      {
-        "name": "豆腐",
-        "amount": "半盒"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "减脂",
-      "素食",
-      "均衡"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 268,
-      "protein": 18,
-      "carb": 14,
-      "fat": 16
-    },
-    "steps": [
-      "香菇切好，豆腐切块。",
-      "水开下香菇和豆腐煮 5 分钟。",
-      "加盐调味，撒葱花出锅。"
-    ],
-    "tip": "豆腐下锅后轻推，不易碎。"
-  },
-  {
     "id": "r167",
     "name": "紫菜豆腐汤",
     "emoji": "🍲",
@@ -8018,46 +6393,6 @@ const RECIPES = [
     "steps": [
       "黄瓜切好，豆腐切块。",
       "水开下黄瓜和豆腐煮 5 分钟。",
-      "加盐调味，撒葱花出锅。"
-    ],
-    "tip": "豆腐下锅后轻推，不易碎。"
-  },
-  {
-    "id": "r171",
-    "name": "豆芽豆腐汤",
-    "emoji": "🍲",
-    "cover": "linear-gradient(135deg,#eef0fa,#d6dcf4)",
-    "ingredients": [
-      {
-        "name": "豆芽",
-        "amount": "200g"
-      },
-      {
-        "name": "豆腐",
-        "amount": "半盒"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "减脂",
-      "素食",
-      "均衡"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 252,
-      "protein": 18,
-      "carb": 10,
-      "fat": 16
-    },
-    "steps": [
-      "豆芽切好，豆腐切块。",
-      "水开下豆芽和豆腐煮 5 分钟。",
       "加盐调味，撒葱花出锅。"
     ],
     "tip": "豆腐下锅后轻推，不易碎。"
@@ -8622,474 +6957,6 @@ const RECIPES = [
     "tip": "焯水后立刻过凉水，口感更爽脆。"
   },
   {
-    "id": "r186",
-    "name": "红烧肉",
-    "emoji": "🍖",
-    "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "500g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 495,
-      "protein": 35,
-      "carb": 8,
-      "fat": 36
-    },
-    "steps": [
-      "猪肉洗净切块。",
-      "热油炒香姜片，下猪肉煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r187",
-    "name": "红烧牛肉",
-    "emoji": "🥩",
-    "cover": "linear-gradient(135deg,#e4f4f1,#c7e6df)",
-    "ingredients": [
-      {
-        "name": "牛肉",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 617,
-      "protein": 78,
-      "carb": 2,
-      "fat": 31
-    },
-    "steps": [
-      "牛肉洗净切块。",
-      "热油炒香姜片，下牛肉煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r188",
-    "name": "红烧豆腐",
-    "emoji": "🍲",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "豆腐",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 320,
-      "protein": 24,
-      "carb": 8,
-      "fat": 22
-    },
-    "steps": [
-      "豆腐洗净切块。",
-      "热油炒香姜片，下豆腐煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r189",
-    "name": "红烧茄子",
-    "emoji": "🍆",
-    "cover": "linear-gradient(135deg,#eee3f5,#d7c3ec)",
-    "ingredients": [
-      {
-        "name": "茄子",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 140,
-      "protein": 3,
-      "carb": 17,
-      "fat": 7
-    },
-    "steps": [
-      "茄子洗净切块。",
-      "热油炒香姜片，下茄子煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r190",
-    "name": "红烧土豆",
-    "emoji": "🥔",
-    "cover": "linear-gradient(135deg,#e8f2f7,#cfe3ef)",
-    "ingredients": [
-      {
-        "name": "土豆",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 320,
-      "protein": 6,
-      "carb": 56,
-      "fat": 7
-    },
-    "steps": [
-      "土豆洗净切块。",
-      "热油炒香姜片，下土豆煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r191",
-    "name": "红烧冬瓜",
-    "emoji": "🥒",
-    "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
-    "ingredients": [
-      {
-        "name": "冬瓜",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 113,
-      "protein": 0,
-      "carb": 11,
-      "fat": 7
-    },
-    "steps": [
-      "冬瓜洗净切块。",
-      "热油炒香姜片，下冬瓜煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r192",
-    "name": "红烧萝卜",
-    "emoji": "🥕",
-    "cover": "linear-gradient(135deg,#eef3e2,#d4e4bd)",
-    "ingredients": [
-      {
-        "name": "白萝卜",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 140,
-      "protein": 3,
-      "carb": 17,
-      "fat": 7
-    },
-    "steps": [
-      "白萝卜洗净切块。",
-      "热油炒香姜片，下白萝卜煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r193",
-    "name": "红烧鱼",
-    "emoji": "🐠",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "鱼肉",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 392,
-      "protein": 54,
-      "carb": 2,
-      "fat": 16
-    },
-    "steps": [
-      "鱼肉洗净切块。",
-      "热油炒香姜片，下鱼肉煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r194",
-    "name": "红烧虾",
-    "emoji": "🦐",
-    "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
-    "ingredients": [
-      {
-        "name": "虾",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 374,
-      "protein": 72,
-      "carb": 2,
-      "fat": 10
-    },
-    "steps": [
-      "虾洗净切块。",
-      "热油炒香姜片，下虾煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r195",
-    "name": "红烧鸡蛋",
-    "emoji": "🍗",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "鸡蛋",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 509,
-      "protein": 39,
-      "carb": 5,
-      "fat": 34
-    },
-    "steps": [
-      "鸡蛋洗净切块。",
-      "热油炒香姜片，下鸡蛋煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r196",
-    "name": "红烧杏鲍菇",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "杏鲍菇",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 182,
-      "protein": 3,
-      "carb": 26,
-      "fat": 7
-    },
-    "steps": [
-      "杏鲍菇洗净切块。",
-      "热油炒香姜片，下杏鲍菇煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
-    "id": "r197",
-    "name": "红烧莲藕",
-    "emoji": "🪷",
-    "cover": "linear-gradient(135deg,#f5e6ef,#e5c8dc)",
-    "ingredients": [
-      {
-        "name": "莲藕",
-        "amount": "300g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 35,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 299,
-      "protein": 6,
-      "carb": 53,
-      "fat": 7
-    },
-    "steps": [
-      "莲藕洗净切块。",
-      "热油炒香姜片，下莲藕煸炒上色。",
-      "加生抽、老抽、糖和水，小火焖 20 分钟收汁。"
-    ],
-    "tip": "加一点冰糖，成品色泽更红亮。"
-  },
-  {
     "id": "r198",
     "name": "虾蒸蛋",
     "emoji": "🦐",
@@ -9124,46 +6991,6 @@ const RECIPES = [
     },
     "steps": [
       "虾处理成小丁铺碗底。",
-      "蛋液加温水搅匀过滤后倒入。",
-      "盖保鲜膜蒸 12 分钟，淋蒸鱼豉油。"
-    ],
-    "tip": "蛋液过筛，蒸出来嫩滑无蜂窝。"
-  },
-  {
-    "id": "r199",
-    "name": "香菇蒸蛋",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#e9efe6,#d2e0cb)",
-    "ingredients": [
-      {
-        "name": "香菇",
-        "amount": "150g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "3个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "减脂",
-      "增肌",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 325,
-      "protein": 23,
-      "carb": 9,
-      "fat": 21
-    },
-    "steps": [
-      "香菇处理成小丁铺碗底。",
       "蛋液加温水搅匀过滤后倒入。",
       "盖保鲜膜蒸 12 分钟，淋蒸鱼豉油。"
     ],
@@ -9362,45 +7189,6 @@ const RECIPES = [
     },
     "steps": [
       "冬瓜切好摆盘，蒜末炒香铺上。",
-      "水开上锅蒸 10 分钟。",
-      "淋蒸鱼豉油，撒葱花。"
-    ],
-    "tip": "蒸的时间按食材厚度调整，勿过久。"
-  },
-  {
-    "id": "r205",
-    "name": "蒜蓉蒸丝瓜",
-    "emoji": "🥒",
-    "cover": "linear-gradient(135deg,#e4f4f1,#c7e6df)",
-    "ingredients": [
-      {
-        "name": "丝瓜",
-        "amount": "300g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "5瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "素食",
-      "减脂"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 162,
-      "protein": 4,
-      "carb": 19,
-      "fat": 7
-    },
-    "steps": [
-      "丝瓜切好摆盘，蒜末炒香铺上。",
       "水开上锅蒸 10 分钟。",
       "淋蒸鱼豉油，撒葱花。"
     ],
@@ -9911,178 +7699,6 @@ const RECIPES = [
     "tip": "隔夜饭水分少，炒出来粒粒分明。"
   },
   {
-    "id": "r218",
-    "name": "牛肉炒饭",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#edf2dc,#d9e5bd)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "牛肉",
-        "amount": "120g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "2个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 470,
-      "protein": 28,
-      "carb": 66,
-      "fat": 12
-    },
-    "steps": [
-      "隔夜米饭抓散，配料切丁。",
-      "蛋液炒散，下配料炒熟。",
-      "加米饭大火翻炒，盐和生抽调味。"
-    ],
-    "tip": "隔夜饭水分少，炒出来粒粒分明。"
-  },
-  {
-    "id": "r219",
-    "name": "香菇炒饭",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#eee3f5,#d7c3ec)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "香菇",
-        "amount": "120g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "2个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 593,
-      "protein": 24,
-      "carb": 85,
-      "fat": 16
-    },
-    "steps": [
-      "隔夜米饭抓散，配料切丁。",
-      "蛋液炒散，下配料炒熟。",
-      "加米饭大火翻炒，盐和生抽调味。"
-    ],
-    "tip": "隔夜饭水分少，炒出来粒粒分明。"
-  },
-  {
-    "id": "r220",
-    "name": "火腿炒饭",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "火腿",
-        "amount": "120g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "2个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 490,
-      "protein": 18,
-      "carb": 68,
-      "fat": 17
-    },
-    "steps": [
-      "隔夜米饭抓散，配料切丁。",
-      "蛋液炒散，下配料炒熟。",
-      "加米饭大火翻炒，盐和生抽调味。"
-    ],
-    "tip": "隔夜饭水分少，炒出来粒粒分明。"
-  },
-  {
-    "id": "r221",
-    "name": "蔬菜炒饭",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#fdf0e3,#f2d9bd)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "120g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "2个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 616,
-      "protein": 24,
-      "carb": 89,
-      "fat": 17
-    },
-    "steps": [
-      "隔夜米饭抓散，配料切丁。",
-      "蛋液炒散，下配料炒熟。",
-      "加米饭大火翻炒，盐和生抽调味。"
-    ],
-    "tip": "隔夜饭水分少，炒出来粒粒分明。"
-  },
-  {
     "id": "r222",
     "name": "麻酱拌面",
     "emoji": "🍜",
@@ -10361,49 +7977,6 @@ const RECIPES = [
     "tip": "汤底先调味，面条吸收汤汁更入味。"
   },
   {
-    "id": "r228",
-    "name": "牛肉汤面",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "250g"
-      },
-      {
-        "name": "牛肉",
-        "amount": "150g"
-      },
-      {
-        "name": "姜",
-        "amount": "2片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 20,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 690,
-      "protein": 52,
-      "carb": 71,
-      "fat": 22
-    },
-    "steps": [
-      "牛肉处理好，煮成汤底。",
-      "面条下锅煮熟。",
-      "连汤盛入碗中，加盐调味。"
-    ],
-    "tip": "汤底先调味，面条吸收汤汁更入味。"
-  },
-  {
     "id": "r229",
     "name": "鸡汤汤面",
     "emoji": "🍗",
@@ -10447,46 +8020,6 @@ const RECIPES = [
     "tip": "汤底先调味，面条吸收汤汁更入味。"
   },
   {
-    "id": "r230",
-    "name": "山药粥",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
-    "ingredients": [
-      {
-        "name": "山药",
-        "amount": "120g"
-      },
-      {
-        "name": "小米",
-        "amount": "50g"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "甜口",
-      "清淡"
-    ],
-    "goals": [
-      "素食",
-      "均衡",
-      "减脂"
-    ],
-    "time": 30,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 319,
-      "protein": 7,
-      "carb": 52,
-      "fat": 9
-    },
-    "steps": [
-      "山药处理成小块，小米淘洗。",
-      "所有材料加水大火煮开。",
-      "转小火熬 25 分钟至浓稠软烂。"
-    ],
-    "tip": "小火慢熬并偶尔搅拌，粥更香滑。"
-  },
-  {
     "id": "r231",
     "name": "红薯粥",
     "emoji": "🍚",
@@ -10521,46 +8054,6 @@ const RECIPES = [
     },
     "steps": [
       "红薯处理成小块，小米淘洗。",
-      "所有材料加水大火煮开。",
-      "转小火熬 25 分钟至浓稠软烂。"
-    ],
-    "tip": "小火慢熬并偶尔搅拌，粥更香滑。"
-  },
-  {
-    "id": "r232",
-    "name": "玉米粥",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "玉米",
-        "amount": "120g"
-      },
-      {
-        "name": "小米",
-        "amount": "50g"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "甜口",
-      "清淡"
-    ],
-    "goals": [
-      "素食",
-      "均衡",
-      "减脂"
-    ],
-    "time": 30,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 385,
-      "protein": 9,
-      "carb": 64,
-      "fat": 10
-    },
-    "steps": [
-      "玉米处理成小块，小米淘洗。",
       "所有材料加水大火煮开。",
       "转小火熬 25 分钟至浓稠软烂。"
     ],
@@ -10757,46 +8250,6 @@ const RECIPES = [
     },
     "steps": [
       "红枣处理成小块，小米淘洗。",
-      "所有材料加水大火煮开。",
-      "转小火熬 25 分钟至浓稠软烂。"
-    ],
-    "tip": "小火慢熬并偶尔搅拌，粥更香滑。"
-  },
-  {
-    "id": "r238",
-    "name": "菠菜粥",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#fdf0e3,#f2d9bd)",
-    "ingredients": [
-      {
-        "name": "菠菜",
-        "amount": "120g"
-      },
-      {
-        "name": "小米",
-        "amount": "50g"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "甜口",
-      "清淡"
-    ],
-    "goals": [
-      "素食",
-      "均衡",
-      "减脂"
-    ],
-    "time": 30,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 279,
-      "protein": 8,
-      "carb": 42,
-      "fat": 9
-    },
-    "steps": [
-      "菠菜处理成小块，小米淘洗。",
       "所有材料加水大火煮开。",
       "转小火熬 25 分钟至浓稠软烂。"
     ],
@@ -11827,46 +9280,6 @@ const RECIPES = [
     "tip": "食材表面擦干，煎出来更香脆。"
   },
   {
-    "id": "r266",
-    "name": "香煎香菇",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#f7e7ee,#e9cbd9)",
-    "ingredients": [
-      {
-        "name": "香菇",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "2片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "减脂",
-      "增肌",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 140,
-      "protein": 5,
-      "carb": 14,
-      "fat": 7
-    },
-    "steps": [
-      "香菇处理成适口大小，擦干水分。",
-      "平底锅少油，中火煎至两面金黄。",
-      "撒盐和黑胡椒调味出锅。"
-    ],
-    "tip": "食材表面擦干，煎出来更香脆。"
-  },
-  {
     "id": "r267",
     "name": "香煎杏鲍菇",
     "emoji": "🍄",
@@ -11985,436 +9398,6 @@ const RECIPES = [
       "撒盐和黑胡椒调味出锅。"
     ],
     "tip": "食材表面擦干，煎出来更香脆。"
-  },
-  {
-    "id": "r270",
-    "name": "土豆焖鸡肉",
-    "emoji": "🥔",
-    "cover": "linear-gradient(135deg,#f5e6ef,#e5c8dc)",
-    "ingredients": [
-      {
-        "name": "土豆",
-        "amount": "250g"
-      },
-      {
-        "name": "鸡肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 611,
-      "protein": 65,
-      "carb": 46,
-      "fat": 17
-    },
-    "steps": [
-      "鸡肉切块焯水，土豆切块。",
-      "炒香姜片，下鸡肉翻炒上色。",
-      "加土豆和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r271",
-    "name": "萝卜焖牛肉",
-    "emoji": "🥩",
-    "cover": "linear-gradient(135deg,#f5e6ef,#e5c8dc)",
-    "ingredients": [
-      {
-        "name": "白萝卜",
-        "amount": "250g"
-      },
-      {
-        "name": "牛肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 638,
-      "protein": 70,
-      "carb": 21,
-      "fat": 30
-    },
-    "steps": [
-      "牛肉切块焯水，白萝卜切块。",
-      "炒香姜片，下牛肉翻炒上色。",
-      "加白萝卜和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r272",
-    "name": "海带焖猪肉",
-    "emoji": "🌊",
-    "cover": "linear-gradient(135deg,#e8f2f7,#cfe3ef)",
-    "ingredients": [
-      {
-        "name": "海带",
-        "amount": "250g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 633,
-      "protein": 53,
-      "carb": 6,
-      "fat": 42
-    },
-    "steps": [
-      "猪肉切块焯水，海带切块。",
-      "炒香姜片，下猪肉翻炒上色。",
-      "加海带和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r273",
-    "name": "莲藕焖猪肉",
-    "emoji": "🪷",
-    "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
-    "ingredients": [
-      {
-        "name": "莲藕",
-        "amount": "250g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 420,
-      "protein": 28,
-      "carb": 30,
-      "fat": 21
-    },
-    "steps": [
-      "猪肉切块焯水，莲藕切块。",
-      "炒香姜片，下猪肉翻炒上色。",
-      "加莲藕和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r274",
-    "name": "山药焖鸡肉",
-    "emoji": "🥔",
-    "cover": "linear-gradient(135deg,#f7e7ee,#e9cbd9)",
-    "ingredients": [
-      {
-        "name": "山药",
-        "amount": "250g"
-      },
-      {
-        "name": "鸡肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 551,
-      "protein": 65,
-      "carb": 31,
-      "fat": 17
-    },
-    "steps": [
-      "鸡肉切块焯水，山药切块。",
-      "炒香姜片，下鸡肉翻炒上色。",
-      "加山药和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r275",
-    "name": "香菇焖猪肉",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#fbe9e7,#f0ccc6)",
-    "ingredients": [
-      {
-        "name": "香菇",
-        "amount": "250g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 666,
-      "protein": 55,
-      "carb": 14,
-      "fat": 42
-    },
-    "steps": [
-      "猪肉切块焯水，香菇切块。",
-      "炒香姜片，下猪肉翻炒上色。",
-      "加香菇和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r276",
-    "name": "南瓜焖牛肉",
-    "emoji": "🎃",
-    "cover": "linear-gradient(135deg,#fff1d6,#ffe3a8)",
-    "ingredients": [
-      {
-        "name": "南瓜",
-        "amount": "250g"
-      },
-      {
-        "name": "牛肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 583,
-      "protein": 68,
-      "carb": 14,
-      "fat": 27
-    },
-    "steps": [
-      "牛肉切块焯水，南瓜切块。",
-      "炒香姜片，下牛肉翻炒上色。",
-      "加南瓜和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r277",
-    "name": "冬瓜焖虾",
-    "emoji": "🥒",
-    "cover": "linear-gradient(135deg,#fff1d6,#ffe3a8)",
-    "ingredients": [
-      {
-        "name": "冬瓜",
-        "amount": "250g"
-      },
-      {
-        "name": "虾",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 353,
-      "protein": 60,
-      "carb": 9,
-      "fat": 10
-    },
-    "steps": [
-      "虾切块焯水，冬瓜切块。",
-      "炒香姜片，下虾翻炒上色。",
-      "加冬瓜和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r278",
-    "name": "白菜焖猪肉",
-    "emoji": "🥬",
-    "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
-    "ingredients": [
-      {
-        "name": "白菜",
-        "amount": "250g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 643,
-      "protein": 53,
-      "carb": 9,
-      "fat": 42
-    },
-    "steps": [
-      "猪肉切块焯水，白菜切块。",
-      "炒香姜片，下猪肉翻炒上色。",
-      "加白菜和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
-  },
-  {
-    "id": "r279",
-    "name": "豆角焖猪肉",
-    "emoji": "🫛",
-    "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
-    "ingredients": [
-      {
-        "name": "豆角",
-        "amount": "250g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "咸鲜",
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 40,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 678,
-      "protein": 55,
-      "carb": 16,
-      "fat": 42
-    },
-    "steps": [
-      "猪肉切块焯水，豆角切块。",
-      "炒香姜片，下猪肉翻炒上色。",
-      "加豆角和调料，小火焖 30 分钟收汁。"
-    ],
-    "tip": "小火慢焖，食材更入味软烂。"
   },
   {
     "id": "r281",
@@ -12585,49 +9568,6 @@ const RECIPES = [
       "牛肉处理成适口大小，芹菜切好。",
       "热油下牛肉炒至变色盛出。",
       "下芹菜炒熟，倒回牛肉调味翻匀。"
-    ],
-    "tip": "两种食材分别炒制，口感层次更好。"
-  },
-  {
-    "id": "r286",
-    "name": "香菇炒鸡肉",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
-    "ingredients": [
-      {
-        "name": "香菇",
-        "amount": "220g"
-      },
-      {
-        "name": "鸡肉",
-        "amount": "180g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 379,
-      "protein": 48,
-      "carb": 14,
-      "fat": 14
-    },
-    "steps": [
-      "鸡肉处理成适口大小，香菇切好。",
-      "热油下鸡肉炒至变色盛出。",
-      "下香菇炒熟，倒回鸡肉调味翻匀。"
     ],
     "tip": "两种食材分别炒制，口感层次更好。"
   },
@@ -12933,92 +9873,6 @@ const RECIPES = [
     "tip": "两种食材分别炒制，口感层次更好。"
   },
   {
-    "id": "r297",
-    "name": "豌豆炒猪肉",
-    "emoji": "🫛",
-    "cover": "linear-gradient(135deg,#eee3f5,#d7c3ec)",
-    "ingredients": [
-      {
-        "name": "豌豆",
-        "amount": "220g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 639,
-      "protein": 47,
-      "carb": 45,
-      "fat": 32
-    },
-    "steps": [
-      "猪肉处理成适口大小，豌豆切好。",
-      "热油下猪肉炒至变色盛出。",
-      "下豌豆炒熟，倒回猪肉调味翻匀。"
-    ],
-    "tip": "两种食材分别炒制，口感层次更好。"
-  },
-  {
-    "id": "r298",
-    "name": "秋葵炒牛肉",
-    "emoji": "🌿",
-    "cover": "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
-    "ingredients": [
-      {
-        "name": "秋葵",
-        "amount": "220g"
-      },
-      {
-        "name": "牛肉",
-        "amount": "180g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "咸鲜"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 18,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 479,
-      "protein": 52,
-      "carb": 18,
-      "fat": 21
-    },
-    "steps": [
-      "牛肉处理成适口大小，秋葵切好。",
-      "热油下牛肉炒至变色盛出。",
-      "下秋葵炒熟，倒回牛肉调味翻匀。"
-    ],
-    "tip": "两种食材分别炒制，口感层次更好。"
-  },
-  {
     "id": "r299",
     "name": "茄子炒鸡肉",
     "emoji": "🍆",
@@ -13105,47 +9959,6 @@ const RECIPES = [
     "tip": "两种食材分别炒制，口感层次更好。"
   },
   {
-    "id": "r301",
-    "name": "鱼香肉丝",
-    "emoji": "🥓",
-    "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "木耳",
-        "amount": "50g"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "1根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 25,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 468,
-      "protein": 37,
-      "carb": 6,
-      "fat": 32
-    },
-    "steps": [
-      "猪肉提前洗净，木耳切片备用。",
-      "锅中少油爆香，下猪肉煎炒至表面微焦。",
-      "倒入木耳，调味后快速翻匀即可。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
     "id": "r302",
     "name": "水煮牛肉",
     "emoji": "🥩",
@@ -13183,173 +9996,6 @@ const RECIPES = [
     "steps": [
       "牛肉切好，豆芽处理成适口大小。",
       "热锅下油，先炒牛肉至变色，再加入豆芽翻炒均匀。",
-      "加少许盐、生抽调味，大火收汁后出锅。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r303",
-    "name": "回锅肉",
-    "emoji": "🍖",
-    "cover": "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "200g"
-      },
-      {
-        "name": "青椒",
-        "amount": "2个"
-      },
-      {
-        "name": "洋葱",
-        "amount": "半个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 28,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 547,
-      "protein": 42,
-      "carb": 14,
-      "fat": 35
-    },
-    "steps": [
-      "猪肉切好，青椒处理成适口大小。",
-      "热锅下油，先炒猪肉至变色，再加入青椒翻炒均匀。",
-      "加少许盐、生抽调味，大火收汁后出锅。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r304",
-    "name": "糖醋里脊",
-    "emoji": "🥓",
-    "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "220g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "1个"
-      },
-      {
-        "name": "面粉",
-        "amount": "60g"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "清淡"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 31,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 456,
-      "protein": 29,
-      "carb": 22,
-      "fat": 28
-    },
-    "steps": [
-      "猪肉提前洗净，鸡蛋切片备用。",
-      "锅中少油爆香，下猪肉煎炒至表面微焦。",
-      "倒入鸡蛋，调味后快速翻匀即可。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r305",
-    "name": "酱香肉丝卷",
-    "emoji": "🥓",
-    "cover": "linear-gradient(135deg,#fff0e6,#ffdcc4)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "黄瓜",
-        "amount": "1根"
-      },
-      {
-        "name": "葱",
-        "amount": "2根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 31,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 466,
-      "protein": 38,
-      "carb": 5,
-      "fat": 32
-    },
-    "steps": [
-      "猪肉提前洗净，黄瓜切片备用。",
-      "锅中少油爆香，下猪肉煎炒至表面微焦。",
-      "倒入黄瓜，调味后快速翻匀即可。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r306",
-    "name": "辣子鸡",
-    "emoji": "🍗",
-    "cover": "linear-gradient(135deg,#e4f4f1,#c7e6df)",
-    "ingredients": [
-      {
-        "name": "鸡肉",
-        "amount": "250g"
-      },
-      {
-        "name": "干辣椒",
-        "amount": "6个"
-      },
-      {
-        "name": "花生",
-        "amount": "50g"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "香辣"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 22,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 775,
-      "protein": 74,
-      "carb": 14,
-      "fat": 47
-    },
-    "steps": [
-      "鸡肉切好，干辣椒处理成适口大小。",
-      "热锅下油，先炒鸡肉至变色，再加入干辣椒翻炒均匀。",
       "加少许盐、生抽调味，大火收汁后出锅。"
     ],
     "tip": "食材沥干再下锅，炒出来更香也不易出水。"
@@ -13518,308 +10164,6 @@ const RECIPES = [
     "tip": "食材沥干再下锅，炒出来更香也不易出水。"
   },
   {
-    "id": "r312",
-    "name": "醋溜土豆丝",
-    "emoji": "🥔",
-    "cover": "linear-gradient(135deg,#e8f2f7,#cfe3ef)",
-    "ingredients": [
-      {
-        "name": "土豆",
-        "amount": "2个"
-      },
-      {
-        "name": "干辣椒",
-        "amount": "2个"
-      },
-      {
-        "name": "大蒜",
-        "amount": "3瓣"
-      }
-    ],
-    "staples": [
-      {
-        "name": "白醋",
-        "amount": "1勺"
-      },
-      {
-        "name": "白糖",
-        "amount": "1小勺"
-      }
-    ],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 25,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 376,
-      "protein": 7,
-      "carb": 60,
-      "fat": 12
-    },
-    "steps": [
-      "土豆切细丝，清水冲两遍洗掉表面淀粉，泡 5 分钟后沥干。",
-      "热油爆香干辣椒段和蒜片，火别大，辣椒发黑就苦了。",
-      "倒入土豆丝大火快炒 1 分钟，沿锅边淋白醋，加盐和糖翻匀。",
-      "土豆丝变透明、还带一点脆就立刻出锅，炒久会发面。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r313",
-    "name": "酸辣藕丁",
-    "emoji": "🪷",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "莲藕",
-        "amount": "250g"
-      },
-      {
-        "name": "干辣椒",
-        "amount": "3个"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "香辣"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 31,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 340,
-      "protein": 7,
-      "carb": 51,
-      "fat": 12
-    },
-    "steps": [
-      "莲藕提前洗净，干辣椒切片备用。",
-      "锅中少油爆香，下莲藕煎炒至表面微焦。",
-      "倒入干辣椒，调味后快速翻匀即可。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r314",
-    "name": "番茄炖牛肉",
-    "emoji": "🍅",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "西红柿",
-        "amount": "3个"
-      },
-      {
-        "name": "牛肉",
-        "amount": "250g"
-      },
-      {
-        "name": "洋葱",
-        "amount": "半个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 28,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 582,
-      "protein": 68,
-      "carb": 15,
-      "fat": 27
-    },
-    "steps": [
-      "西红柿切好，牛肉处理成适口大小。",
-      "热锅下油，先炒西红柿至变色，再加入牛肉翻炒均匀。",
-      "加少许盐、生抽调味，大火收汁后出锅。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r315",
-    "name": "土豆炖牛肉",
-    "emoji": "🥔",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "土豆",
-        "amount": "2个"
-      },
-      {
-        "name": "牛肉",
-        "amount": "220g"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "1根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 25,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 554,
-      "protein": 60,
-      "carb": 21,
-      "fat": 25
-    },
-    "steps": [
-      "土豆提前洗净，牛肉切片备用。",
-      "锅中少油爆香，下土豆煎炒至表面微焦。",
-      "倒入牛肉，调味后快速翻匀即可。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r316",
-    "name": "胡萝卜炖羊肉",
-    "emoji": "🥕",
-    "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
-    "ingredients": [
-      {
-        "name": "胡萝卜",
-        "amount": "2根"
-      },
-      {
-        "name": "羊肉",
-        "amount": "220g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "清淡"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 25,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 556,
-      "protein": 43,
-      "carb": 10,
-      "fat": 38
-    },
-    "steps": [
-      "胡萝卜提前洗净，羊肉切片备用。",
-      "锅中少油爆香，下胡萝卜煎炒至表面微焦。",
-      "倒入羊肉，调味后快速翻匀即可。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r317",
-    "name": "蒜香排骨",
-    "emoji": "🍖",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "280g"
-      },
-      {
-        "name": "大蒜",
-        "amount": "5瓣"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "清淡"
-    ],
-    "goals": [
-      "均衡"
-    ],
-    "time": 31,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 750,
-      "protein": 57,
-      "carb": 9,
-      "fat": 54
-    },
-    "steps": [
-      "猪肉提前洗净，大蒜切片备用。",
-      "锅中少油爆香，下猪肉煎炒至表面微焦。",
-      "倒入大蒜，调味后快速翻匀即可。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r318",
-    "name": "照烧鸡肉",
-    "emoji": "🍗",
-    "cover": "linear-gradient(135deg,#fff1d6,#ffe3a8)",
-    "ingredients": [
-      {
-        "name": "鸡肉",
-        "amount": "220g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      },
-      {
-        "name": "葱",
-        "amount": "2根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 22,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 396,
-      "protein": 54,
-      "carb": 8,
-      "fat": 16
-    },
-    "steps": [
-      "鸡肉切好，姜处理成适口大小。",
-      "热锅下油，先炒鸡肉至变色，再加入姜翻炒均匀。",
-      "加少许盐、生抽调味，大火收汁后出锅。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
     "id": "r319",
     "name": "椒盐煎带鱼",
     "emoji": "🐠",
@@ -13857,133 +10201,6 @@ const RECIPES = [
       "加少许盐、生抽调味，大火收汁后出锅。"
     ],
     "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r320",
-    "name": "椒盐虾",
-    "emoji": "🦐",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "虾",
-        "amount": "250g"
-      },
-      {
-        "name": "干辣椒",
-        "amount": "2个"
-      },
-      {
-        "name": "葱",
-        "amount": "2根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "香辣"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 22,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 629,
-      "protein": 73,
-      "carb": 54,
-      "fat": 12
-    },
-    "steps": [
-      "虾切好，干辣椒处理成适口大小。",
-      "热锅下油，先炒虾至变色，再加入干辣椒翻炒均匀。",
-      "加少许盐、生抽调味，大火收汁后出锅。"
-    ],
-    "tip": "食材沥干再下锅，炒出来更香也不易出水。"
-  },
-  {
-    "id": "r321",
-    "name": "甜玉米肉汤",
-    "emoji": "🎃",
-    "cover": "linear-gradient(135deg,#ffe7d1,#ffd0b0)",
-    "ingredients": [
-      {
-        "name": "玉米",
-        "amount": "1根"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 35,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 589,
-      "protein": 52,
-      "carb": 11,
-      "fat": 37
-    },
-    "steps": [
-      "玉米洗净，猪肉切块。",
-      "锅中加水，放入玉米与姜片，大火煮沸后转小火。",
-      "加入猪肉煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
-  },
-  {
-    "id": "r323",
-    "name": "冬瓜虾仁汤",
-    "emoji": "🦐",
-    "cover": "linear-gradient(135deg,#fdeaf0,#f5d0dd)",
-    "ingredients": [
-      {
-        "name": "冬瓜",
-        "amount": "300g"
-      },
-      {
-        "name": "虾",
-        "amount": "150g"
-      },
-      {
-        "name": "姜",
-        "amount": "2片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 35,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 208,
-      "protein": 36,
-      "carb": 12,
-      "fat": 3
-    },
-    "steps": [
-      "冬瓜洗净，虾切块。",
-      "锅中加水，放入冬瓜与姜片，大火煮沸后转小火。",
-      "加入虾煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
   },
   {
     "id": "r324",
@@ -14066,44 +10283,6 @@ const RECIPES = [
     "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
   },
   {
-    "id": "r326",
-    "name": "南瓜小米羹",
-    "emoji": "🌽",
-    "cover": "linear-gradient(135deg,#f7e7ee,#e9cbd9)",
-    "ingredients": [
-      {
-        "name": "南瓜",
-        "amount": "250g"
-      },
-      {
-        "name": "小米",
-        "amount": "80g"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 32,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 356,
-      "protein": 10,
-      "carb": 73,
-      "fat": 4
-    },
-    "steps": [
-      "南瓜洗净，小米切块。",
-      "锅中加水，放入南瓜与姜片，大火煮沸后转小火。",
-      "加入小米煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
-  },
-  {
     "id": "r327",
     "name": "银耳红枣羹",
     "emoji": "🍮",
@@ -14138,91 +10317,6 @@ const RECIPES = [
       "银耳洗净，红枣切块。",
       "锅中加水，放入银耳与姜片，大火煮沸后转小火。",
       "加入红枣煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
-  },
-  {
-    "id": "r328",
-    "name": "山药排骨汤",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#fbe9e7,#f0ccc6)",
-    "ingredients": [
-      {
-        "name": "山药",
-        "amount": "250g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "姜",
-        "amount": "3片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 32,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 365,
-      "protein": 28,
-      "carb": 16,
-      "fat": 21
-    },
-    "steps": [
-      "山药洗净，猪肉切块。",
-      "锅中加水，放入山药与姜片，大火煮沸后转小火。",
-      "加入猪肉煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
-  },
-  {
-    "id": "r329",
-    "name": "西红柿牛肉汤",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#eef0fa,#d6dcf4)",
-    "ingredients": [
-      {
-        "name": "西红柿",
-        "amount": "3个"
-      },
-      {
-        "name": "牛肉",
-        "amount": "200g"
-      },
-      {
-        "name": "洋葱",
-        "amount": "半个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂",
-      "增肌"
-    ],
-    "time": 38,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 437,
-      "protein": 55,
-      "carb": 15,
-      "fat": 17
-    },
-    "steps": [
-      "西红柿洗净，牛肉切块。",
-      "锅中加水，放入西红柿与姜片，大火煮沸后转小火。",
-      "加入牛肉煮至熟透，最后加盐调味。"
     ],
     "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
   },
@@ -14270,48 +10364,6 @@ const RECIPES = [
     "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
   },
   {
-    "id": "r331",
-    "name": "丝瓜蛤蜊汤",
-    "emoji": "🐚",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "丝瓜",
-        "amount": "250g"
-      },
-      {
-        "name": "蛤蜊",
-        "amount": "200g"
-      },
-      {
-        "name": "姜",
-        "amount": "2片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 41,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 198,
-      "protein": 23,
-      "carb": 19,
-      "fat": 3
-    },
-    "steps": [
-      "丝瓜洗净，蛤蜊切块。",
-      "锅中加水，放入丝瓜与姜片，大火煮沸后转小火。",
-      "加入蛤蜊煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
-  },
-  {
     "id": "r332",
     "name": "韭菜鸡蛋汤",
     "emoji": "🍗",
@@ -14346,90 +10398,6 @@ const RECIPES = [
       "韭菜洗净，鸡蛋切块。",
       "锅中加水，放入韭菜与姜片，大火煮沸后转小火。",
       "加入鸡蛋煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
-  },
-  {
-    "id": "r333",
-    "name": "苦瓜瘦肉汤",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#edf2dc,#d9e5bd)",
-    "ingredients": [
-      {
-        "name": "苦瓜",
-        "amount": "200g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "姜",
-        "amount": "2片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 41,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 440,
-      "protein": 38,
-      "carb": 11,
-      "fat": 27
-    },
-    "steps": [
-      "苦瓜洗净，猪肉切块。",
-      "锅中加水，放入苦瓜与姜片，大火煮沸后转小火。",
-      "加入猪肉煮至熟透，最后加盐调味。"
-    ],
-    "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
-  },
-  {
-    "id": "r334",
-    "name": "白菜猪肉汤",
-    "emoji": "🥣",
-    "cover": "linear-gradient(135deg,#fdf0e3,#f2d9bd)",
-    "ingredients": [
-      {
-        "name": "白菜",
-        "amount": "300g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "姜",
-        "amount": "2片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "减脂"
-    ],
-    "time": 38,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 453,
-      "protein": 39,
-      "carb": 12,
-      "fat": 27
-    },
-    "steps": [
-      "白菜洗净，猪肉切块。",
-      "锅中加水，放入白菜与姜片，大火煮沸后转小火。",
-      "加入猪肉煮至熟透，最后加盐调味。"
     ],
     "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
   },
@@ -14476,212 +10444,6 @@ const RECIPES = [
     "tip": "先大火煮沸再转小火慢炖，汤色更清亮。"
   },
   {
-    "id": "r336",
-    "name": "香葱拌面",
-    "emoji": "🍜",
-    "cover": "linear-gradient(135deg,#edf2dc,#d9e5bd)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "200g"
-      },
-      {
-        "name": "葱",
-        "amount": "3根"
-      },
-      {
-        "name": "大蒜",
-        "amount": "2瓣"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 26,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 381,
-      "protein": 12,
-      "carb": 64,
-      "fat": 9
-    },
-    "steps": [
-      "面条准备好，葱切丁备用。",
-      "锅中热油，先将葱炒香，再加入面条翻匀。",
-      "按口味加盐和生抽调味，炒匀即可。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r337",
-    "name": "炸酱面",
-    "emoji": "🍜",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "200g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "150g"
-      },
-      {
-        "name": "黄瓜",
-        "amount": "1根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 23,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 661,
-      "protein": 40,
-      "carb": 57,
-      "fat": 30
-    },
-    "steps": [
-      "面条加水煮熟或蒸熟，捞出备用。",
-      "猪肉处理好后与面条混合。",
-      "淋上少许调味汁，拌匀即可享用。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r338",
-    "name": "担担面",
-    "emoji": "🍜",
-    "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "200g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "120g"
-      },
-      {
-        "name": "干辣椒",
-        "amount": "3个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 26,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 619,
-      "protein": 35,
-      "carb": 59,
-      "fat": 27
-    },
-    "steps": [
-      "面条准备好，猪肉切丁备用。",
-      "锅中热油，先将猪肉炒香，再加入面条翻匀。",
-      "按口味加盐和生抽调味，炒匀即可。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r339",
-    "name": "红烧牛肉面",
-    "emoji": "🍜",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "200g"
-      },
-      {
-        "name": "牛肉",
-        "amount": "180g"
-      },
-      {
-        "name": "白菜",
-        "amount": "150g"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 29,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 692,
-      "protein": 58,
-      "carb": 61,
-      "fat": 24
-    },
-    "steps": [
-      "面条加水煮熟或蒸熟，捞出备用。",
-      "牛肉处理好后与面条混合。",
-      "淋上少许调味汁，拌匀即可享用。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r340",
-    "name": "阳春面",
-    "emoji": "🍜",
-    "cover": "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "200g"
-      },
-      {
-        "name": "葱",
-        "amount": "2根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 20,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 359,
-      "protein": 11,
-      "carb": 60,
-      "fat": 9
-    },
-    "steps": [
-      "面条准备好，葱切丁备用。",
-      "锅中热油，先将葱炒香，再加入面条翻匀。",
-      "按口味加盐和生抽调味，炒匀即可。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
     "id": "r341",
     "name": "葱油饼",
     "emoji": "🥟",
@@ -14716,48 +10478,6 @@ const RECIPES = [
       "面粉准备好，葱切丁备用。",
       "锅中热油，先将葱炒香，再加入面粉翻匀。",
       "按口味加盐和生抽调味，炒匀即可。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r342",
-    "name": "手抓饭",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "羊肉",
-        "amount": "180g"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "1根"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 23,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 444,
-      "protein": 22,
-      "carb": 44,
-      "fat": 20
-    },
-    "steps": [
-      "米饭加水煮熟或蒸熟，捞出备用。",
-      "羊肉处理好后与米饭混合。",
-      "淋上少许调味汁，拌匀即可享用。"
     ],
     "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
   },
@@ -14888,49 +10608,6 @@ const RECIPES = [
     "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
   },
   {
-    "id": "r346",
-    "name": "南瓜饼",
-    "emoji": "🥟",
-    "cover": "linear-gradient(135deg,#eef3e2,#d4e4bd)",
-    "ingredients": [
-      {
-        "name": "南瓜",
-        "amount": "250g"
-      },
-      {
-        "name": "面粉",
-        "amount": "150g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "1个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 29,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 368,
-      "protein": 13,
-      "carb": 61,
-      "fat": 8
-    },
-    "steps": [
-      "南瓜加水煮熟或蒸熟，捞出备用。",
-      "面粉处理好后与南瓜混合。",
-      "淋上少许调味汁，拌匀即可享用。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
     "id": "r347",
     "name": "红薯饼",
     "emoji": "🥟",
@@ -14969,173 +10646,6 @@ const RECIPES = [
     "steps": [
       "红薯加水煮熟或蒸熟，捞出备用。",
       "面粉处理好后与红薯混合。",
-      "淋上少许调味汁，拌匀即可享用。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r348",
-    "name": "山药糕",
-    "emoji": "🍮",
-    "cover": "linear-gradient(135deg,#e9efe6,#d2e0cb)",
-    "ingredients": [
-      {
-        "name": "山药",
-        "amount": "300g"
-      },
-      {
-        "name": "红枣",
-        "amount": "6颗"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 29,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 426,
-      "protein": 8,
-      "carb": 85,
-      "fat": 7
-    },
-    "steps": [
-      "山药加水煮熟或蒸熟，捞出备用。",
-      "红枣处理好后与山药混合。",
-      "淋上少许调味汁，拌匀即可享用。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r349",
-    "name": "紫菜饭团",
-    "emoji": "🍙",
-    "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "紫菜",
-        "amount": "10g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "1个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 26,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 626,
-      "protein": 21,
-      "carb": 109,
-      "fat": 12
-    },
-    "steps": [
-      "米饭准备好，紫菜切丁备用。",
-      "锅中热油，先将紫菜炒香，再加入米饭翻匀。",
-      "按口味加盐和生抽调味，炒匀即可。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r350",
-    "name": "牛油果吐司",
-    "emoji": "🍞",
-    "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
-    "ingredients": [
-      {
-        "name": "吐司",
-        "amount": "2片"
-      },
-      {
-        "name": "牛油果",
-        "amount": "1个"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "1个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "快手",
-      "增肌"
-    ],
-    "time": 26,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 468,
-      "protein": 14,
-      "carb": 40,
-      "fat": 28
-    },
-    "steps": [
-      "全麦面包准备好，牛油果切丁备用。",
-      "锅中热油，先将牛油果炒香，再加入全麦面包翻匀。",
-      "按口味加盐和生抽调味，炒匀即可。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r351",
-    "name": "花生酱吐司",
-    "emoji": "🍞",
-    "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
-    "ingredients": [
-      {
-        "name": "吐司",
-        "amount": "2片"
-      },
-      {
-        "name": "花生",
-        "amount": "40g"
-      },
-      {
-        "name": "牛奶",
-        "amount": "200ml"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常",
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 29,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 578,
-      "protein": 22,
-      "carb": 46,
-      "fat": 34
-    },
-    "steps": [
-      "全麦面包加水煮熟或蒸熟，捞出备用。",
-      "花生处理好后与全麦面包混合。",
       "淋上少许调味汁，拌匀即可享用。"
     ],
     "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
@@ -15220,49 +10730,6 @@ const RECIPES = [
     "steps": [
       "酸奶准备好，草莓切丁备用。",
       "锅中热油，先将草莓炒香，再加入酸奶翻匀。",
-      "按口味加盐和生抽调味，炒匀即可。"
-    ],
-    "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
-  },
-  {
-    "id": "r354",
-    "name": "番茄鸡蛋炒面",
-    "emoji": "🍜",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "面条",
-        "amount": "200g"
-      },
-      {
-        "name": "西红柿",
-        "amount": "2个"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "2个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "快手",
-      "增肌"
-    ],
-    "time": 26,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 503,
-      "protein": 24,
-      "carb": 61,
-      "fat": 18
-    },
-    "steps": [
-      "面条准备好，西红柿切丁备用。",
-      "锅中热油，先将西红柿炒香，再加入面条翻匀。",
       "按口味加盐和生抽调味，炒匀即可。"
     ],
     "tip": "主食类趁热吃口感最好，剩余可冷藏保存。"
@@ -16540,90 +12007,6 @@ const RECIPES = [
     "tip": "腌制时间越长越入味，中途不要频繁翻动。"
   },
   {
-    "id": "r387",
-    "name": "烤猪肉串",
-    "emoji": "🍢",
-    "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
-    "ingredients": [
-      {
-        "name": "猪肉",
-        "amount": "250g"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      },
-      {
-        "name": "洋葱",
-        "amount": "半个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 27,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 641,
-      "protein": 52,
-      "carb": 12,
-      "fat": 42
-    },
-    "steps": [
-      "猪肉洗净沥干，用少许盐、生抽和姜片腌 15 分钟。",
-      "平底锅少油，放入猪肉中小火煎至两面金黄。",
-      "加入青椒翻匀，熟透后出锅。"
-    ],
-    "tip": "腌制时间越长越入味，中途不要频繁翻动。"
-  },
-  {
-    "id": "r388",
-    "name": "香煎鱿鱼",
-    "emoji": "🦑",
-    "cover": "linear-gradient(135deg,#eee3f5,#d7c3ec)",
-    "ingredients": [
-      {
-        "name": "鱿鱼",
-        "amount": "250g"
-      },
-      {
-        "name": "青椒",
-        "amount": "1个"
-      },
-      {
-        "name": "洋葱",
-        "amount": "半个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "家常"
-    ],
-    "goals": [
-      "均衡",
-      "增肌"
-    ],
-    "time": 24,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 346,
-      "protein": 44,
-      "carb": 19,
-      "fat": 10
-    },
-    "steps": [
-      "鱿鱼洗净沥干，用少许盐、生抽和姜片腌 15 分钟。",
-      "平底锅少油，放入鱿鱼中小火煎至两面金黄。",
-      "加入青椒翻匀，熟透后出锅。"
-    ],
-    "tip": "腌制时间越长越入味，中途不要频繁翻动。"
-  },
-  {
     "id": "r389",
     "name": "蛤蜊鸡蛋羹",
     "emoji": "🍗",
@@ -16703,44 +12086,6 @@ const RECIPES = [
       "加入面粉翻匀，熟透后出锅。"
     ],
     "tip": "腌制时间越长越入味，中途不要频繁翻动。"
-  },
-  {
-    "id": "r391",
-    "name": "鸡蛋羹",
-    "emoji": "🍗",
-    "cover": "linear-gradient(135deg,#f9e1d9,#edc3b4)",
-    "ingredients": [
-      {
-        "name": "鸡蛋",
-        "amount": "3个"
-      },
-      {
-        "name": "牛奶",
-        "amount": "150ml"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 21,
-    "difficulty": "中等",
-    "nutrition": {
-      "kcal": 362,
-      "protein": 24,
-      "carb": 9,
-      "fat": 25
-    },
-    "steps": [
-      "鸡蛋与牛奶切好备用。",
-      "锅中加水或少许油，放入鸡蛋煮/炒至半熟。",
-      "加入牛奶，调味后大火收尾即可。"
-    ],
-    "tip": "全程大火快做，能更好保留食材口感。"
   },
   {
     "id": "r392",
@@ -16824,136 +12169,6 @@ const RECIPES = [
       "面粉与韭菜切好备用。",
       "锅中加水或少许油，放入面粉煮/炒至半熟。",
       "加入韭菜，调味后大火收尾即可。"
-    ],
-    "tip": "全程大火快做，能更好保留食材口感。"
-  },
-  {
-    "id": "r394",
-    "name": "白菜卷肉",
-    "emoji": "🥬",
-    "cover": "linear-gradient(135deg,#e4f4f1,#c7e6df)",
-    "ingredients": [
-      {
-        "name": "白菜",
-        "amount": "300g"
-      },
-      {
-        "name": "猪肉",
-        "amount": "180g"
-      },
-      {
-        "name": "姜",
-        "amount": "2片"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 508,
-      "protein": 39,
-      "carb": 12,
-      "fat": 33
-    },
-    "steps": [
-      "白菜与猪肉切好备用。",
-      "锅中加水或少许油，放入白菜煮/炒至半熟。",
-      "加入猪肉，调味后大火收尾即可。"
-    ],
-    "tip": "全程大火快做，能更好保留食材口感。"
-  },
-  {
-    "id": "r395",
-    "name": "香菇肉末蒸蛋",
-    "emoji": "🍄",
-    "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
-    "ingredients": [
-      {
-        "name": "香菇",
-        "amount": "4朵"
-      },
-      {
-        "name": "猪肉",
-        "amount": "100g"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "2个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 21,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 440,
-      "protein": 35,
-      "carb": 5,
-      "fat": 30
-    },
-    "steps": [
-      "香菇与猪肉切好备用。",
-      "锅中加水或少许油，放入香菇煮/炒至半熟。",
-      "加入猪肉，调味后大火收尾即可。"
-    ],
-    "tip": "全程大火快做，能更好保留食材口感。"
-  },
-  {
-    "id": "r396",
-    "name": "玉米胡萝卜炒饭",
-    "emoji": "🍚",
-    "cover": "linear-gradient(135deg,#f7e7ee,#e9cbd9)",
-    "ingredients": [
-      {
-        "name": "米饭",
-        "amount": "2碗"
-      },
-      {
-        "name": "玉米",
-        "amount": "1根"
-      },
-      {
-        "name": "胡萝卜",
-        "amount": "1根"
-      },
-      {
-        "name": "鸡蛋",
-        "amount": "1个"
-      }
-    ],
-    "staples": [],
-    "taste": [
-      "清淡"
-    ],
-    "goals": [
-      "均衡",
-      "快手"
-    ],
-    "time": 15,
-    "difficulty": "简单",
-    "nutrition": {
-      "kcal": 646,
-      "protein": 20,
-      "carb": 114,
-      "fat": 12
-    },
-    "steps": [
-      "米饭与玉米切好备用。",
-      "锅中加水或少许油，放入米饭煮/炒至半熟。",
-      "加入玉米，调味后大火收尾即可。"
     ],
     "tip": "全程大火快做，能更好保留食材口感。"
   },
@@ -17125,4069 +12340,12271 @@ const RECIPES = [
       "加入鸡蛋，调味后大火收尾即可。"
     ],
     "tip": "全程大火快做，能更好保留食材口感。"
-
   },
-  // ———— v1.20.0 扩充：覆盖新增食材的菜谱（r401–r433）————
-  { id:'r401', name:'紫薯糯米饼', emoji:'🍠', cover:'linear-gradient(135deg,#f3e7f7,#dfc8ea)',
-    ingredients:[{name:'紫薯',amount:'2个'},{name:'糯米',amount:'80g'}],
-    staples:[{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'适量'}],
-    taste:['甜口','家常'], goals:['均衡','素食'], time:25, difficulty:'简单',
-    nutrition:{kcal:246,protein:4,carb:52,fat:1},
-    steps:['紫薯去皮切块，上锅蒸 15 分钟至能轻松压碎。','趁热压成泥，加白糖和糯米粉，分次少量加水揉成不粘手的面团。','分成小剂子压成 1cm 厚的饼，平底锅刷薄油，小火两面各煎 3 分钟。'],
-    tip:'紫薯泥越干越好，水多就补糯米粉，否则下锅容易散。' },
-  { id:'r402', name:'黑米红枣粥', emoji:'🥣', cover:'linear-gradient(135deg,#efe6f0,#d9c7dc)',
-    ingredients:[{name:'黑米',amount:'80g'},{name:'红枣',amount:'6颗'}],
-    staples:[{name:'冰糖',amount:'少许'}],
-    taste:['甜口','清淡'], goals:['均衡','素食'], time:45, difficulty:'简单',
-    nutrition:{kcal:236,protein:6,carb:50,fat:2},
-    steps:['黑米提前用清水泡 2 小时，红枣去核撕小块。','黑米连泡米水一起下锅，大火烧开转小火煮 30 分钟。','加红枣再煮 10 分钟至米粒开花，按口味加冰糖。'],
-    tip:'黑米外层种皮硬，不泡直接煮容易夹生；泡米水带花青素，别倒掉。' },
-  { id:'r403', name:'糙米鸡腿饭', emoji:'🍱', cover:'linear-gradient(135deg,#f2ecdd,#ddd0b4)',
-    ingredients:[{name:'糙米',amount:'100g'},{name:'鸡腿',amount:'1只'},{name:'胡萝卜',amount:'半根'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'}],
-    taste:['家常','咸鲜'], goals:['增肌','均衡'], time:35, difficulty:'简单',
-    nutrition:{kcal:512,protein:28,carb:62,fat:16},
-    steps:['糙米提前泡 1 小时，按 1:1.3 的水量用电饭锅煮熟。','鸡腿去骨切块，用生抽和料酒腌 10 分钟；胡萝卜切丁。','少油把鸡腿煎到表面金黄，加胡萝卜丁炒软，铺在糙米饭上。'],
-    tip:'糙米比白米吃水，水量比平时多两成，口感才不会硌牙。' },
-  { id:'r404', name:'藜麦鸡胸沙拉', emoji:'🥗', cover:'linear-gradient(135deg,#eaf3e4,#cfe3c2)',
-    ingredients:[{name:'藜麦',amount:'50g'},{name:'鸡肉',amount:'120g'},{name:'生菜',amount:'100g'},{name:'西红柿',amount:'1个'}],
-    staples:[{name:'橄榄油',amount:'1勺'},{name:'黑胡椒',amount:'少许'}],
-    taste:['清淡','咸鲜'], goals:['减脂','增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:492,protein:37,carb:35,fat:23},
-    steps:['藜麦冲洗后加水煮 12 分钟，看到白色小尾巴就熟了，沥干放凉。','鸡肉切条用少许盐和黑胡椒腌 5 分钟，平底锅煎熟。','生菜撕块、西红柿切角，与藜麦鸡肉拌在一起，淋橄榄油。'],
-    tip:'藜麦煮前一定要搓洗，表面的皂苷会发苦。' },
-  { id:'r405', name:'番茄肉酱意面', emoji:'🍝', cover:'linear-gradient(135deg,#fbe6de,#f0c4b3)',
-    ingredients:[{name:'意面',amount:'100g'},{name:'西红柿',amount:'2个'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'番茄酱',amount:'2勺'},{name:'洋葱',amount:'半个'}],
-    taste:['家常','咸鲜'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:568,protein:26,carb:72,fat:18},
-    steps:['意面下沸水加盐煮 8–10 分钟，捞出留半碗面汤。','肉末炒散，加洋葱丁炒香，下西红柿丁炒出汁，加番茄酱小火熬 5 分钟。','倒入意面翻匀，太干就加面汤，收汁后出锅。'],
-    tip:'煮面水要像海水一样咸，面条本身才有味道。' },
-  { id:'r406', name:'荞麦凉面', emoji:'🍜', cover:'linear-gradient(135deg,#eef2e6,#d5dfc4)',
-    ingredients:[{name:'荞麦面',amount:'100g'},{name:'黄瓜',amount:'1根'},{name:'鸡蛋',amount:'1个'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'醋',amount:'1勺'},{name:'芝麻酱',amount:'1勺'}],
-    taste:['酸辣','清淡'], goals:['减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:432,protein:19,carb:68,fat:9},
-    steps:['荞麦面煮 4 分钟，捞出过冰水沥干。','鸡蛋摊成薄蛋皮切丝，黄瓜切丝。','生抽、醋、芝麻酱加两勺凉开水调匀，浇在面上拌匀。'],
-    tip:'过冰水这一步别省，面条会明显更弹。' },
-  { id:'r407', name:'吐司披萨', emoji:'🍕', cover:'linear-gradient(135deg,#fdeee2,#f5cdb0)',
-    ingredients:[{name:'吐司',amount:'2片'},{name:'奶酪',amount:'60g'},{name:'火腿',amount:'2片'},{name:'青椒',amount:'半个'}],
-    staples:[{name:'番茄酱',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:412,protein:22,carb:34,fat:21},
-    steps:['吐司抹一层番茄酱，铺上火腿片和青椒丝。','奶酪擦丝铺满表面。','烤箱 200℃ 烤 8 分钟，或平底锅加盖小火焖到奶酪融化。'],
-    tip:'奶酪用刨丝比整片铺更容易融化拉丝。' },
-  { id:'r408', name:'韭菜猪肉饺子', emoji:'🥟', cover:'linear-gradient(135deg,#f0f4e6,#d8e3c2)',
-    ingredients:[{name:'饺子皮',amount:'30张'},{name:'韭菜',amount:'200g'},{name:'猪肉',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香油',amount:'1勺'},{name:'姜',amount:'1小块'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:60, difficulty:'较难',
-    nutrition:{kcal:486,protein:24,carb:48,fat:22},
-    steps:['肉馅加姜末、生抽顺一个方向搅上劲，分两次加两勺清水打匀。','韭菜洗净晾干切碎，拌入香油裹住切口，再和肉馅混合。','包好后水开下锅，点两次凉水，饺子浮起鼓胀即熟。'],
-    tip:'韭菜一定要等包之前才拌进肉馅，早拌会出水、变味。' },
-  { id:'r409', name:'培根鸡蛋吐司', emoji:'🥪', cover:'linear-gradient(135deg,#fbeade,#efc9ab)',
-    ingredients:[{name:'吐司',amount:'2片'},{name:'培根',amount:'3片'},{name:'鸡蛋',amount:'2个'}],
-    staples:[{name:'黑胡椒',amount:'少许'}],
-    taste:['咸鲜','家常'], goals:['快手','均衡'], time:10, difficulty:'简单',
-    nutrition:{kcal:458,protein:24,carb:28,fat:28},
-    steps:['培根不放油下锅，小火煎到边缘卷起出油，盛出。','用培根的油煎鸡蛋，撒黑胡椒。','吐司烤热，夹入培根和鸡蛋即可。'],
-    tip:'培根本身有盐，全程不用另外加盐。' },
-  { id:'r410', name:'紫薯牛奶羹', emoji:'🥛', cover:'linear-gradient(135deg,#f4e8f6,#e0c9e7)',
-    ingredients:[{name:'紫薯',amount:'1个'},{name:'牛奶',amount:'250ml'}],
-    staples:[{name:'蜂蜜',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['均衡','素食'], time:20, difficulty:'简单',
-    nutrition:{kcal:268,protein:9,carb:46,fat:6},
-    steps:['紫薯去皮切块蒸 15 分钟至软。','紫薯和牛奶一起倒入搅拌机打 30 秒至顺滑。','倒回小锅小火加热到微冒热气，凉到不烫嘴后加蜂蜜。'],
-    tip:'蜂蜜不要在滚烫时加，高温会破坏风味。' },
-  { id:'r411', name:'五花肉炒蒜苔', emoji:'🌶', cover:'linear-gradient(135deg,#f9e2dc,#eab4a4)',
-    ingredients:[{name:'五花肉',amount:'200g'},{name:'蒜苔',amount:'200g'},{name:'青椒',amount:'1个'}],
-    staples:[{name:'豆瓣酱',amount:'1勺'},{name:'生抽',amount:'1勺'},{name:'姜',amount:'3片'}],
-    taste:['香辣','咸鲜'], goals:['均衡','快手'], time:20, difficulty:'中等',
-    nutrition:{kcal:536,protein:16,carb:14,fat:46},
-    steps:['五花肉切薄片，蒜苔掐去老段切寸段。','冷锅下五花肉，小火煸到出油卷边，加姜片和豆瓣酱炒出红油。','下蒜苔和青椒大火翻炒 2 分钟至断生，淋生抽出锅。'],
-    tip:'五花肉冷锅下锅，油才能慢慢逼出来，肉片也更酥。' },
-  { id:'r412', name:'红烧鸡腿', emoji:'🍗', cover:'linear-gradient(135deg,#f7e8d5,#e5c49a)',
-    ingredients:[{name:'鸡腿',amount:'2只'},{name:'姜',amount:'4片'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'冰糖',amount:'5颗'}],
-    taste:['家常','咸鲜'], goals:['增肌','均衡'], time:35, difficulty:'中等',
-    nutrition:{kcal:398,protein:30,carb:10,fat:26},
-    steps:['鸡腿表面划两刀，冷水下锅焯水去血沫，捞出擦干。','少油下冰糖小火炒到枣红色，放入鸡腿翻裹上色。','加姜片、生抽、老抽和没过一半的热水，小火焖 20 分钟后大火收汁。'],
-    tip:'炒糖色宁浅勿深，变黑就发苦，那一步只能重来。' },
-  { id:'r413', name:'腊肠煲仔饭', emoji:'🍚', cover:'linear-gradient(135deg,#f8e9dc,#e6c6a4)',
-    ingredients:[{name:'腊肠',amount:'1根'},{name:'米饭',amount:'200g'},{name:'油菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'香油',amount:'半勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:632,protein:22,carb:74,fat:26},
-    steps:['砂锅内壁刷油，倒入泡过 20 分钟的米，加水没过米面半指。','中火煮到水快收干时铺上腊肠片，转小火加盖焖 12 分钟。','油菜焯水摆在饭上，淋生抽和香油，关火再焖 3 分钟。'],
-    tip:'想吃到锅巴，最后 3 分钟沿锅边淋一圈油，听到滋滋声就对了。' },
-  { id:'r414', name:'啤酒鸭', emoji:'🦆', cover:'linear-gradient(135deg,#f2e4d8,#dcc0ab)',
-    ingredients:[{name:'鸭肉',amount:'500g'},{name:'干辣椒',amount:'5个'},{name:'姜',amount:'4片'}],
-    staples:[{name:'啤酒',amount:'300ml'},{name:'生抽',amount:'2勺'},{name:'八角',amount:'1颗'}],
-    taste:['家常','香辣'], goals:['增肌','均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:486,protein:34,carb:10,fat:32},
-    steps:['鸭块冷水下锅焯水，捞出沥干。','锅里不放油，下鸭块中火煸炒 5 分钟，把鸭皮的油逼出来。','加姜片、干辣椒、八角炒香，倒啤酒没过鸭肉，小火焖 30 分钟后收汁。'],
-    tip:'煸出鸭油是这道菜不腥的关键，别急着加水。' },
-  { id:'r415', name:'蒜蓉粉丝扇贝', emoji:'🐚', cover:'linear-gradient(135deg,#e8eff2,#c6d8de)',
-    ingredients:[{name:'扇贝',amount:'6只'},{name:'粉丝',amount:'1把'},{name:'大蒜',amount:'1头'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','减脂'], time:20, difficulty:'简单',
-    nutrition:{kcal:452,protein:15,carb:62,fat:16},
-    steps:['粉丝温水泡软，剪短后卷成小团铺在扇贝壳上。','蒜末一半用油小火炒香，与另一半生蒜末、生抽拌成蒜蓉酱。','扇贝肉放上去，铺一勺蒜蓉酱，水开后大火蒸 6 分钟。'],
-    tip:'一半生蒜一半熟蒜，香气有层次，全炒熟反而寡淡。' },
-  { id:'r416', name:'鲈鱼豆腐煲', emoji:'🐟', cover:'linear-gradient(135deg,#e9f1f4,#c8dbe2)',
-    ingredients:[{name:'鲈鱼',amount:'1条'},{name:'豆腐',amount:'1块'},{name:'姜',amount:'4片'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'生抽',amount:'1勺'},{name:'葱',amount:'2根'}],
-    taste:['清淡','咸鲜'], goals:['减脂','增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:278,protein:36,carb:6,fat:12},
-    steps:['鲈鱼洗净切段，用料酒和姜片腌 10 分钟。','豆腐切厚片铺在砂锅底部，放上鱼段和姜片。','加生抽和小半碗热水，加盖中小火炖 15 分钟，撒葱花出锅。'],
-    tip:'豆腐垫底能吸鱼汁，也不容易糊锅。' },
-  { id:'r417', name:'菠菜猪肝汤', emoji:'🥣', cover:'linear-gradient(135deg,#e9f2e6,#c9dfc2)',
-    ingredients:[{name:'猪肝',amount:'150g'},{name:'菠菜',amount:'150g'},{name:'姜',amount:'3片'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'盐',amount:'适量'}],
-    taste:['清淡','咸鲜'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:196,protein:27,carb:8,fat:6},
-    steps:['猪肝切薄片，用清水抓洗三遍到水清，加料酒和姜片泡 10 分钟。','菠菜焯水 30 秒去草酸，捞出。','水开下猪肝片，变色即加菠菜，调盐出锅。'],
-    tip:'猪肝煮到完全变灰就老了，边缘刚变色就关火。' },
-  { id:'r418', name:'鹌鹑蛋红烧肉', emoji:'🍖', cover:'linear-gradient(135deg,#f5e2d2,#dfb894)',
-    ingredients:[{name:'五花肉',amount:'400g'},{name:'鹌鹑蛋',amount:'10个'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'冰糖',amount:'8颗'}],
-    taste:['家常','咸鲜'], goals:['均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:686,protein:22,carb:14,fat:60},
-    steps:['鹌鹑蛋煮熟剥壳，用牙签在表面扎几个小孔。','五花肉切块焯水，下锅煸到微黄，加冰糖炒出糖色。','加生抽老抽和热水没过肉，小火炖 30 分钟，放鹌鹑蛋再炖 10 分钟收汁。'],
-    tip:'鹌鹑蛋扎孔才入味，整颗下去炖只是表面有味道。' },
-  { id:'r419', name:'培根芦笋卷', emoji:'🌯', cover:'linear-gradient(135deg,#eef4e2,#cfdfb9)',
-    ingredients:[{name:'培根',amount:'4片'},{name:'芦笋',amount:'8根'}],
-    staples:[{name:'黑胡椒',amount:'少许'}],
-    taste:['咸鲜','清淡'], goals:['快手','减脂'], time:15, difficulty:'简单',
-    nutrition:{kcal:268,protein:16,carb:6,fat:20},
-    steps:['芦笋切掉老根，焯水 30 秒后过凉水。','每两根芦笋用一片培根卷起，收口朝下。','平底锅不放油，收口朝下先煎定型，翻面煎到培根焦脆，撒黑胡椒。'],
-    tip:'芦笋先焯水，卷的时候不会断，也能缩短煎的时间。' },
-  { id:'r420', name:'香辣蟹', emoji:'🦀', cover:'linear-gradient(135deg,#fae2da,#e7b0a0)',
-    ingredients:[{name:'螃蟹',amount:'3只'},{name:'干辣椒',amount:'8个'},{name:'葱',amount:'2根'},{name:'姜',amount:'4片'}],
-    staples:[{name:'豆瓣酱',amount:'1勺'},{name:'料酒',amount:'2勺'}],
-    taste:['香辣','咸鲜'], goals:['增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:328,protein:30,carb:8,fat:18},
-    steps:['螃蟹刷洗干净，去腮切块，切面拍薄薄一层淀粉。','切面朝下入油锅煎到定型，盛出。','底油炒香姜蒜和干辣椒，加豆瓣酱炒出红油，倒回蟹块，淋料酒大火翻炒 3 分钟。'],
-    tip:'切面拍淀粉再煎，蟹黄不会散在锅里。' },
-  { id:'r421', name:'口水鸡', emoji:'🍗', cover:'linear-gradient(135deg,#fbe0d6,#eeb09a)',
-    ingredients:[{name:'鸡腿',amount:'2只'},{name:'花生',amount:'30g'},{name:'芝麻',amount:'1小勺'}],
-    staples:[{name:'辣椒油',amount:'2勺'},{name:'生抽',amount:'2勺'},{name:'醋',amount:'1勺'},{name:'花椒粉',amount:'少许'}],
-    taste:['香辣','酸辣'], goals:['增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:426,protein:32,carb:10,fat:28},
-    steps:['鸡腿冷水下锅，加姜片葱段小火煮 15 分钟，关火焖 5 分钟。','捞出立刻泡冰水 10 分钟，让鸡皮收紧，再斩件摆盘。','辣椒油、生抽、醋、花椒粉调成料汁浇上，撒碎花生和芝麻。'],
-    tip:'冰水激过鸡皮才脆弹，直接放凉会软塌。' },
-  { id:'r422', name:'蚝油油菜', emoji:'🥬', cover:'linear-gradient(135deg,#eaf4e4,#cde1c2)',
-    ingredients:[{name:'油菜',amount:'300g'}],
-    staples:[{name:'蚝油',amount:'1勺'},{name:'大蒜',amount:'3瓣'}],
-    taste:['清淡','咸鲜'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:86,protein:5,carb:9,fat:4},
-    steps:['油菜对半切开洗净，根部朝下先入沸水焯 30 秒，再整棵焯 30 秒。','捞出过凉水沥干，摆盘。','蒜末用少许油炒香，加蚝油和两勺水烧开，淋在油菜上。'],
-    tip:'先焯根部再焯叶，成熟度才一致。' },
-  { id:'r423', name:'蒜蓉娃娃菜', emoji:'🥬', cover:'linear-gradient(135deg,#f1f5e6,#d9e4c0)',
-    ingredients:[{name:'娃娃菜',amount:'2棵'},{name:'大蒜',amount:'1头'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','咸鲜'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:235,protein:5,carb:20,fat:15},
-    steps:['娃娃菜纵向切成四瓣，摆在盘中。','蒜末一半小火炒香，与生蒜末、生抽拌在一起铺在菜上。','水开后大火蒸 8 分钟，出锅淋一勺热油。'],
-    tip:'蒸出来的菜汁是甜的，别倒掉，拌饭很好吃。' },
-  { id:'r424', name:'手撕包菜', emoji:'🌶', cover:'linear-gradient(135deg,#eef3e0,#d3e2bb)',
-    ingredients:[{name:'包菜',amount:'半个'},{name:'干辣椒',amount:'5个'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'醋',amount:'1勺'},{name:'大蒜',amount:'3瓣'}],
-    taste:['香辣','家常'], goals:['素食','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:118,protein:4,carb:12,fat:6},
-    steps:['包菜用手撕成大片，洗净沥干水分。','锅烧到冒烟再倒油，下干辣椒和蒜末爆香。','倒入包菜大火快炒 90 秒，沿锅边淋醋和生抽，立刻出锅。'],
-    tip:'包菜水一定沥干，锅要够热，炒久了就出水变软。' },
-  { id:'r425', name:'紫甘蓝苹果沙拉', emoji:'🥗', cover:'linear-gradient(135deg,#f2e6f2,#dcc2de)',
-    ingredients:[{name:'紫甘蓝',amount:'200g'},{name:'苹果',amount:'1个'},{name:'柠檬',amount:'半个'}],
-    staples:[{name:'橄榄油',amount:'1勺'},{name:'蜂蜜',amount:'1小勺'}],
-    taste:['清淡','甜口'], goals:['减脂','素食'], time:8, difficulty:'简单',
-    nutrition:{kcal:331,protein:3,carb:46,fat:15},
-    steps:['紫甘蓝切细丝，用少许盐抓匀腌 5 分钟，挤掉多余水分。','苹果去核切细条，泡一下柠檬水防氧化。','挤柠檬汁，加橄榄油和蜂蜜拌匀，冷藏 10 分钟风味更好。'],
-    tip:'紫甘蓝遇酸会更紫，遇碱会发蓝，加柠檬汁颜色更好看。' },
-  { id:'r426', name:'蒜蓉空心菜', emoji:'🥬', cover:'linear-gradient(135deg,#e9f4e2,#c9e0bd)',
-    ingredients:[{name:'空心菜',amount:'300g'},{name:'大蒜',amount:'4瓣'}],
-    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','咸鲜'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:235,protein:10,carb:15,fat:15},
-    steps:['空心菜摘成段，梗和叶分开放。','热锅下油爆香蒜末，先下梗炒 30 秒。','再下叶子大火翻炒 30 秒，加盐出锅。'],
-    tip:'梗叶分开下锅，叶子才不会炒烂。' },
-  { id:'r427', name:'茼蒿炒鸡蛋', emoji:'🍳', cover:'linear-gradient(135deg,#f0f4e2,#d6e2bc)',
-    ingredients:[{name:'茼蒿',amount:'200g'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
-    taste:['家常','清淡'], goals:['素食','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:389,protein:24,carb:8,fat:29},
-    steps:['鸡蛋加少许盐打散，热锅炒到半凝固盛出。','同锅下茼蒿大火炒 1 分钟至变软。','倒回鸡蛋翻匀，调盐出锅。'],
-    tip:'茼蒿有独特香气，不用加蒜和酱油抢味。' },
-  { id:'r428', name:'西葫芦炒蛋', emoji:'🍳', cover:'linear-gradient(135deg,#eef4e4,#d2e2be)',
-    ingredients:[{name:'西葫芦',amount:'1个'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'盐',amount:'适量'},{name:'大蒜',amount:'2瓣'}],
-    taste:['家常','清淡'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:196,protein:13,carb:9,fat:12},
-    steps:['西葫芦切半圆薄片，鸡蛋打散。','热锅炒蛋至凝固盛出。','下蒜末和西葫芦炒 2 分钟至边缘透明，倒回鸡蛋，调盐出锅。'],
-    tip:'西葫芦容易出水，火要大、时间要短。' },
-  { id:'r429', name:'毛豆炒肉末', emoji:'🥘', cover:'linear-gradient(135deg,#edf4e0,#cfe0b6)',
-    ingredients:[{name:'毛豆',amount:'200g'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'3瓣'}],
-    taste:['家常','咸鲜'], goals:['增肌','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:318,protein:24,carb:14,fat:18},
-    steps:['毛豆焯水 3 分钟捞出。','肉末加料酒炒散至变色，下蒜末炒香。','倒入毛豆翻炒 2 分钟，淋生抽调味出锅。'],
-    tip:'毛豆先焯水能去豆腥，也更容易炒透。' },
-  { id:'r430', name:'荷兰豆炒腊肠', emoji:'🥘', cover:'linear-gradient(135deg,#eef4e2,#d0e0b8)',
-    ingredients:[{name:'荷兰豆',amount:'200g'},{name:'腊肠',amount:'1根'}],
-    staples:[{name:'大蒜',amount:'3瓣'},{name:'盐',amount:'少许'}],
-    taste:['咸鲜','家常'], goals:['快手','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:286,protein:16,carb:14,fat:18},
-    steps:['荷兰豆撕去两侧老筋，焯水 1 分钟过凉水。','腊肠切斜片，冷锅小火煸出油。','下蒜末炒香，倒荷兰豆大火翻炒 1 分钟，尝味后决定是否加盐。'],
-    tip:'腊肠本身很咸，盐最后尝过再加。' },
-  { id:'r431', name:'干煸四季豆', emoji:'🌶', cover:'linear-gradient(135deg,#f2f0dc,#ddd8b2)',
-    ingredients:[{name:'四季豆',amount:'300g'},{name:'干辣椒',amount:'6个'}],
-    staples:[{name:'大蒜',amount:'4瓣'},{name:'生抽',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['香辣','家常'], goals:['素食'], time:20, difficulty:'中等',
-    nutrition:{kcal:434,protein:8,carb:33,fat:30},
-    steps:['四季豆撕筋掰段，洗净后彻底擦干。','中火少油慢煸 6–8 分钟，煸到表皮起皱发白，盛出。','底油炒香蒜末和干辣椒，倒回四季豆，淋生抽翻炒均匀。'],
-    tip:'四季豆必须彻底炒熟，半生的皂苷会引起不适，表皮起皱才算到位。' },
-  { id:'r432', name:'扁豆焖面', emoji:'🍜', cover:'linear-gradient(135deg,#f4ede0,#dfd0b4)',
-    ingredients:[{name:'扁豆',amount:'250g'},{name:'面条',amount:'150g'},{name:'五花肉',amount:'80g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'大蒜',amount:'3瓣'}],
-    taste:['家常','咸鲜'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:578,protein:20,carb:76,fat:22},
-    steps:['扁豆撕筋掰段，五花肉切片煸出油。','加扁豆炒 2 分钟，放生抽老抽，加热水到刚好没过食材。','面条抖散铺在菜上，加盖小火焖 12 分钟，中途不要翻动，最后拌入蒜末。'],
-    tip:'面条铺上去后别翻，靠蒸汽焖熟才不会糊成一团。' },
-  { id:'r433', name:'油焖春笋', emoji:'🎋', cover:'linear-gradient(135deg,#f3f0dd,#ded8b0)',
-    ingredients:[{name:'竹笋',amount:'300g'},{name:'葱',amount:'1根'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['素食'], time:20, difficulty:'简单',
-    nutrition:{kcal:366,protein:9,carb:15,fat:30},
-    steps:['竹笋切滚刀块，冷水下锅煮 5 分钟去涩味，捞出沥干。','锅中放油，下笋块中火煸到边缘微黄。','加生抽、白糖和小半碗热水，小火焖 8 分钟收干汤汁，撒葱花。'],
-    tip:'笋一定要先焯水，否则涩味会盖过鲜味。' },
-  { id:'r434', name:'茭白炒肉丝', emoji:'🥘', cover:'linear-gradient(135deg,#f1f4e6,#d6e0c0)',
-    ingredients:[{name:'茭白',amount:'3根'},{name:'猪肉',amount:'150g'},{name:'青椒',amount:'1个'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'淀粉',amount:'1小勺'},{name:'大蒜',amount:'2瓣'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:328,protein:22,carb:14,fat:20},
-    steps:['猪肉切细丝，加生抽和淀粉抓匀腌 5 分钟。','茭白、青椒切丝。','热锅快炒肉丝至变色盛出，下蒜末、茭白丝炒 2 分钟，加青椒和肉丝翻匀。'],
-    tip:'茭白含草酸，切好后尽快下锅，久放会发黑。' },
-  { id:'r435', name:'口蘑炒芦笋', emoji:'🍄', cover:'linear-gradient(135deg,#eef4ea,#d0e2cd)',
-    ingredients:[{name:'口蘑',amount:'200g'},{name:'芦笋',amount:'150g'}],
-    staples:[{name:'黑胡椒',amount:'少许'},{name:'大蒜',amount:'3瓣'},{name:'黄油',amount:'10g'}],
-    taste:['清淡','咸鲜'], goals:['减脂','素食'], time:12, difficulty:'简单',
-    nutrition:{kcal:158,protein:10,carb:10,fat:9},
-    steps:['口蘑切厚片，芦笋去老根切段焯水 30 秒。','黄油化开，下口蘑中火煎到两面金黄。','加蒜末和芦笋翻炒 1 分钟，撒黑胡椒和盐出锅。'],
-    tip:'口蘑先煎后炒，把水分煎掉才有焦香。' },
-  { id:'r436', name:'平菇炒鸡蛋', emoji:'🍄', cover:'linear-gradient(135deg,#f0f2e6,#d4dcc2)',
-    ingredients:[{name:'平菇',amount:'250g'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'葱',amount:'1根'},{name:'盐',amount:'适量'}],
-    taste:['家常','咸鲜'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:226,protein:16,carb:10,fat:14},
-    steps:['平菇撕成条，焯水 1 分钟挤干水分。','鸡蛋打散炒熟盛出。','下平菇大火炒到边缘微焦，倒回鸡蛋，加盐和葱花。'],
-    tip:'平菇一定要挤干水，不然下锅变成煮蘑菇。' },
-  { id:'r437', name:'茶树菇炖鸡', emoji:'🍲', cover:'linear-gradient(135deg,#f3ecdd,#ddceb0)',
-    ingredients:[{name:'茶树菇',amount:'150g'},{name:'鸡腿',amount:'2只'},{name:'姜',amount:'4片'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'料酒',amount:'1勺'}],
-    taste:['家常','咸鲜'], goals:['增肌','均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:428,protein:34,carb:14,fat:26},
-    steps:['干茶树菇提前泡 30 分钟，剪去老根；鲜菇洗净即可。','鸡腿剁块焯水，冲净浮沫。','鸡块、茶树菇、姜片入锅，加生抽料酒和热水没过，小火炖 40 分钟。'],
-    tip:'茶树菇的老根很韧，剪掉再炖，口感才好。' },
-  { id:'r438', name:'彩椒炒鸡丁', emoji:'🌶', cover:'linear-gradient(135deg,#fbeae0,#f3c8ae)',
-    ingredients:[{name:'彩椒',amount:'2个'},{name:'鸡腿',amount:'2只'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'淀粉',amount:'1小勺'},{name:'大蒜',amount:'3瓣'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:312,protein:28,carb:12,fat:16},
-    steps:['鸡腿去骨切丁，加生抽和淀粉抓匀腌 10 分钟。','彩椒切块。','热锅把鸡丁炒到变白盛出，下蒜末和彩椒炒 1 分钟，倒回鸡丁翻匀。'],
-    tip:'彩椒炒久了会软塌发黄，全程不超过 2 分钟。' },
-  { id:'r439', name:'尖椒炒蛋', emoji:'🌶', cover:'linear-gradient(135deg,#f6f2dc,#e2d9ac)',
-    ingredients:[{name:'尖椒',amount:'4个'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:388,protein:21,carb:13,fat:28},
-    steps:['尖椒去籽切圈，鸡蛋打散加少许盐。','热锅下尖椒干煸 1 分钟至断生、辣味散出。','倒入蛋液，等底部凝固后翻面炒散，出锅。'],
-    tip:'尖椒先干煸能去生辣味，香味更足。' },
-  { id:'r440', name:'蒜苔炒肉', emoji:'🥘', cover:'linear-gradient(135deg,#eef4e0,#d2e0b4)',
-    ingredients:[{name:'蒜苔',amount:'250g'},{name:'猪肉',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'淀粉',amount:'1小勺'}],
-    taste:['家常','咸鲜'], goals:['快手','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:342,protein:23,carb:15,fat:20},
-    steps:['蒜苔掐去老段切寸段，焯水 1 分钟过凉。','猪肉切丝加生抽淀粉腌 5 分钟。','热锅炒散肉丝，下蒜苔大火炒 1 分钟，淋少许生抽出锅。'],
-    tip:'蒜苔焯过再炒，既保持翠绿又不会夹生。' },
-  { id:'r441', name:'韭黄炒蛋', emoji:'🍳', cover:'linear-gradient(135deg,#f6f0da,#e4d8a8)',
-    ingredients:[{name:'韭黄',amount:'200g'},{name:'鸡蛋',amount:'3个'}],
-    staples:[{name:'盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:343,protein:24,carb:10,fat:23},
-    steps:['韭黄切 4cm 段，鸡蛋加盐打散。','热油炒蛋到八成熟盛出。','下韭黄大火炒 40 秒，倒回鸡蛋拌匀立刻出锅。'],
-    tip:'韭黄极嫩，下锅后数 40 秒就够，久了会软烂出水。' },
-  { id:'r442', name:'黄豆焖鸡', emoji:'🍲', cover:'linear-gradient(135deg,#f3ecdc,#ddcbaa)',
-    ingredients:[{name:'黄豆',amount:'100g'},{name:'鸡腿',amount:'2只'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'}],
-    taste:['家常','咸鲜'], goals:['增肌','均衡'], time:45, difficulty:'中等',
-    nutrition:{kcal:526,protein:38,carb:26,fat:26},
-    steps:['黄豆提前泡 6 小时至捏得动。','鸡腿剁块焯水，下锅煸到表面微黄。','加姜片、生抽老抽和热水，放黄豆小火焖 30 分钟，大火收汁。'],
-    tip:'黄豆泡透再焖，否则鸡熟了豆还硬。' },
-  { id:'r443', name:'桂花红豆沙', emoji:'🥣', cover:'linear-gradient(135deg,#f6e6e6,#e2c0c2)',
-    ingredients:[{name:'红豆',amount:'150g'}],
-    staples:[{name:'冰糖',amount:'30g'},{name:'蜂蜜',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','均衡'], time:60, difficulty:'中等',
-    nutrition:{kcal:318,protein:14,carb:62,fat:1},
-    steps:['红豆洗净泡 4 小时，连水一起下锅煮 40 分钟至开花。','用勺子背把豆压碎，喜欢细腻口感可用搅拌机打一下。','加冰糖小火再煮 10 分钟至浓稠，凉后拌入蜂蜜。'],
-    tip:'糖要最后加，早加红豆不容易煮烂。' },
-  { id:'r444', name:'绿豆汤', emoji:'🥣', cover:'linear-gradient(135deg,#edf2e4,#d2ddbe)',
-    ingredients:[{name:'绿豆',amount:'120g'}],
-    staples:[{name:'冰糖',amount:'30g'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:40, difficulty:'简单',
-    nutrition:{kcal:286,protein:16,carb:54,fat:1},
-    steps:['绿豆洗净，加 8 倍水大火烧开。','转小火煮 25 分钟，汤色碧绿时清热效果最好。','加冰糖化开，放凉或加冰块。'],
-    tip:'想汤色清亮就盖着锅盖煮，接触空气多会变红。' },
-  { id:'r445', name:'黑豆黑米粥', emoji:'🥣', cover:'linear-gradient(135deg,#efe7ef,#d8c7d8)',
-    ingredients:[{name:'黑豆',amount:'50g'},{name:'黑米',amount:'50g'}],
-    staples:[{name:'红糖',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','增肌'], time:50, difficulty:'简单',
-    nutrition:{kcal:376,protein:18,carb:68,fat:6},
-    steps:['黑豆和黑米一起泡 4 小时。','连泡的水一起下锅，大火烧开转小火煮 40 分钟。','煮到豆开花、粥变稠，按口味加红糖。'],
-    tip:'两样都耐煮，用预约电饭锅睡前放进去，早上就能喝。' },
-  { id:'r446', name:'腰果虾仁', emoji:'🍤', cover:'linear-gradient(135deg,#fbeede,#f0d3ac)',
-    ingredients:[{name:'腰果',amount:'50g'},{name:'虾',amount:'200g'},{name:'黄瓜',amount:'1根'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'淀粉',amount:'1小勺'},{name:'盐',amount:'适量'}],
-    taste:['咸鲜','清淡'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:412,protein:32,carb:14,fat:25},
-    steps:['虾去壳去虾线，加料酒淀粉腌 5 分钟。','腰果用小火干炒或冷油下锅炸到微黄，盛出放凉。','热锅炒虾仁至卷曲，加黄瓜丁翻炒 30 秒，调盐后关火拌入腰果。'],
-    tip:'腰果最后放，早放会吸汁变软，失去脆感。' },
-  { id:'r447', name:'杏仁拌菠菜', emoji:'🥗', cover:'linear-gradient(135deg,#eaf3e4,#cbe0c4)',
-    ingredients:[{name:'杏仁',amount:'30g'},{name:'菠菜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'香油',amount:'半勺'},{name:'大蒜',amount:'2瓣'}],
-    taste:['清淡','咸鲜'], goals:['减脂','素食'], time:10, difficulty:'简单',
-    nutrition:{kcal:268,protein:14,carb:12,fat:19},
-    steps:['菠菜焯水 30 秒，捞出过凉水挤干，切段。','杏仁用小火焙 2 分钟出香，稍微压碎。','蒜末、生抽、香油调匀，与菠菜拌匀，撒杏仁碎。'],
-    tip:'菠菜焯水能去掉大部分草酸，口感也不涩。' },
-  { id:'r448', name:'奶酪焗红薯', emoji:'🧀', cover:'linear-gradient(135deg,#fbeedb,#f2cf9e)',
-    ingredients:[{name:'奶酪',amount:'80g'},{name:'红薯',amount:'2个'}],
-    staples:[{name:'黄油',amount:'10g'}],
-    taste:['甜口','咸鲜'], goals:['素食','均衡'], time:30, difficulty:'简单',
-    nutrition:{kcal:436,protein:18,carb:42,fat:22},
-    steps:['红薯洗净对半切开，切面朝下蒸 15 分钟至软。','挖出红薯肉，与黄油拌成泥，填回薯皮。','铺上奶酪丝，烤箱 200℃ 烤 10 分钟至表面金黄。'],
-    tip:'红薯肉挖出再拌黄油，口感比直接铺奶酪更绵密。' },
-  { id:'r449', name:'黄油煎口蘑', emoji:'🍄', cover:'linear-gradient(135deg,#f4eee0,#ddd0b6)',
-    ingredients:[{name:'口蘑',amount:'250g'},{name:'黄油',amount:'15g'}],
-    staples:[{name:'黑胡椒',amount:'少许'},{name:'盐',amount:'适量'}],
-    taste:['咸鲜','清淡'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:196,protein:10,carb:8,fat:14},
-    steps:['口蘑去蒂，伞面朝下摆入冷锅，中小火慢煎。','煎到伞窝里积满汁水，翻面再煎 2 分钟。','加黄油化开裹匀，撒盐和黑胡椒。'],
-    tip:'伞窝里的蘑菇汁是精华，别倒掉，蘸面包或拌饭都好。' },
-  { id:'r450', name:'芒果酸奶杯', emoji:'🥭', cover:'linear-gradient(135deg,#fdefd4,#f7d68f)',
-    ingredients:[{name:'芒果',amount:'1个'},{name:'酸奶',amount:'200g'}],
-    staples:[{name:'蜂蜜',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:218,protein:7,carb:38,fat:5},
-    steps:['芒果去皮切小丁，留几粒最后装饰。','杯底铺一层酸奶，再铺一层芒果丁，重复两次。','淋蜂蜜，顶上放芒果粒。'],
-    tip:'芒果选按压略有弹性的，太软会出水冲淡酸奶。' },
-  { id:'r451', name:'蓝莓燕麦杯', emoji:'🫐', cover:'linear-gradient(135deg,#eee6f2,#d3c1de)',
-    ingredients:[{name:'蓝莓',amount:'80g'},{name:'燕麦',amount:'40g'},{name:'酸奶',amount:'150g'}],
-    staples:[{name:'蜂蜜',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['减脂','素食'], time:10, difficulty:'简单',
-    nutrition:{kcal:296,protein:12,carb:42,fat:8},
-    steps:['燕麦用少许热水泡软，放凉。','杯子里依次铺燕麦、酸奶、蓝莓。','淋蜂蜜，冷藏 20 分钟让燕麦吸味。'],
-    tip:'前一晚做好放冰箱，早上直接拿走当早餐。' },
-  { id:'r452', name:'蜂蜜柚子茶', emoji:'🍯', cover:'linear-gradient(135deg,#fdf1d6,#f5d78f)',
-    ingredients:[{name:'柚子',amount:'1个'},{name:'蜂蜜',amount:'200g'}],
-    staples:[{name:'冰糖',amount:'100g'},{name:'盐',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食'], time:40, difficulty:'中等',
-    nutrition:{kcal:186,protein:1,carb:46,fat:0},
-    steps:['柚子用盐搓洗表皮，削下黄色外皮切细丝，用盐水泡 10 分钟去苦。','果肉撕碎，与皮丝、冰糖一起下锅，小火煮 25 分钟至黏稠。','完全放凉后拌入蜂蜜，装瓶冷藏，喝时取两勺冲温水。'],
-    tip:'白色海绵层一定要去干净，那是苦味的主要来源。' },
-  { id:'r453', name:'火龙果奶昔', emoji:'🥤', cover:'linear-gradient(135deg,#fbe6f0,#efbdd6)',
-    ingredients:[{name:'火龙果',amount:'1个'},{name:'牛奶',amount:'250ml'}],
-    staples:[{name:'蜂蜜',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:188,protein:8,carb:32,fat:5},
-    steps:['火龙果切块放入搅拌机。','倒入牛奶，高速打 40 秒。','尝味后加蜂蜜，倒杯即可。'],
-    tip:'红心火龙果颜色更艳，但会染衣服，处理时小心。' },
-  { id:'r454', name:'哈密瓜火腿沙拉', emoji:'🍈', cover:'linear-gradient(135deg,#f4f3dc,#e2ddaa)',
-    ingredients:[{name:'哈密瓜',amount:'半个'},{name:'火腿',amount:'4片'},{name:'生菜',amount:'100g'}],
-    staples:[{name:'橄榄油',amount:'1勺'},{name:'黑胡椒',amount:'少许'}],
-    taste:['甜口','咸鲜'], goals:['快手','均衡'], time:10, difficulty:'简单',
-    nutrition:{kcal:246,protein:14,carb:20,fat:12},
-    steps:['哈密瓜去皮切块，火腿切条。','生菜垫底，摆上哈密瓜和火腿。','淋橄榄油，撒黑胡椒即可。'],
-    tip:'甜瓜配咸火腿是经典组合，火腿越薄越好。' },
-  { id:'r455', name:'百香果柠檬饮', emoji:'🍹', cover:'linear-gradient(135deg,#fdefd8,#f4d78e)',
-    ingredients:[{name:'百香果',amount:'2个'},{name:'柠檬',amount:'1个'}],
-    staples:[{name:'蜂蜜',amount:'2勺'},{name:'冰块',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:136,protein:1,carb:34,fat:0},
-    steps:['百香果对半切开，挖出果肉连籽倒入杯中。','柠檬切两片装饰，其余挤汁。','加蜂蜜和冰水搅匀，冰镇后更好喝。'],
-    tip:'百香果籽可以一起吃，嚼起来有脆感，不用滤掉。' },
-  { id:'r456', name:'桃子酸奶沙拉', emoji:'🍑', cover:'linear-gradient(135deg,#fbe8e0,#f2c6b4)',
-    ingredients:[{name:'桃',amount:'2个'},{name:'酸奶',amount:'150g'}],
-    staples:[{name:'蜂蜜',amount:'1小勺'},{name:'柠檬',amount:'少许'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:196,protein:6,carb:34,fat:4},
-    steps:['桃子去核切块，滴几滴柠檬汁防氧化。','淋上酸奶。','按口味加蜂蜜，拌匀即食。'],
-    tip:'脆桃比软桃更适合拌沙拉，不容易塌。' },
-  { id:'r457', name:'石榴樱桃果盘', emoji:'🍒', cover:'linear-gradient(135deg,#f8e2e4,#e8b4b8)',
-    ingredients:[{name:'石榴',amount:'1个'},{name:'樱桃',amount:'200g'}],
-    staples:[{name:'薄荷',amount:'少许'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:166,protein:2,carb:38,fat:1},
-    steps:['石榴在顶部切一圈，沿筋膜掰开，用勺背敲出果粒。','石榴粒泡在清水里，果膜会浮起来，捞掉更干净。','樱桃洗净去梗，与石榴粒装盘，点缀薄荷。'],
-    tip:'石榴在水下剥，汁水不会溅到衣服上。' },
-  { id:'r458', name:'柿子奶酪沙拉', emoji:'🧀', cover:'linear-gradient(135deg,#fdefdc,#f5cd9a)',
-    ingredients:[{name:'柿子',amount:'2个'},{name:'奶酪',amount:'60g'},{name:'生菜',amount:'80g'}],
-    staples:[{name:'橄榄油',amount:'1勺'},{name:'黑胡椒',amount:'少许'}],
-    taste:['甜口','咸鲜'], goals:['素食','均衡'], time:10, difficulty:'简单',
-    nutrition:{kcal:296,protein:14,carb:28,fat:15},
-    steps:['柿子去皮切角，奶酪切小块。','生菜垫底，摆上柿子和奶酪。','淋橄榄油撒黑胡椒，静置 5 分钟让味道融合。'],
-    tip:'柿子要挑完全成熟不涩的，硬柿子做沙拉会涩口。' },
-  { id:'r459', name:'李子气泡饮', emoji:'🍹', cover:'linear-gradient(135deg,#f6e6ee,#e0bdd4)',
-    ingredients:[{name:'李子',amount:'4个'},{name:'柠檬',amount:'半个'}],
-    staples:[{name:'蜂蜜',amount:'2勺'},{name:'苏打水',amount:'300ml'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:112,protein:1,carb:27,fat:0},
-    steps:['李子去核切块，一半压成泥，一半留块。','果泥加蜂蜜和柠檬汁拌匀，倒入杯中。','加冰块，沿杯壁倒苏打水，放几块李子果肉。'],
-    tip:'李子皮略酸，压泥时连皮一起，颜色更好看。' },
-  { id:'r460', name:'虾皮冬瓜汤', emoji:'🍲', cover:'linear-gradient(135deg,#ebf2f2,#c8dedd)',
-    ingredients:[{name:'虾皮',amount:'15g'},{name:'冬瓜',amount:'300g'}],
-    staples:[{name:'葱',amount:'1根'},{name:'盐',amount:'少许'}],
-    taste:['清淡','咸鲜'], goals:['减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:96,protein:9,carb:8,fat:3},
-    steps:['冬瓜去皮切薄片。','虾皮用少许油炒香，加水烧开。','下冬瓜片煮 6 分钟至透明，加盐和葱花。'],
-    tip:'虾皮先炒一下，汤的鲜味会明显提升。' },
-  { id:'r461', name:'榨菜肉丝面', emoji:'🍜', cover:'linear-gradient(135deg,#f3ecdc,#dccdaa)',
-    ingredients:[{name:'榨菜',amount:'50g'},{name:'猪肉',amount:'100g'},{name:'面条',amount:'120g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'}],
-    taste:['咸鲜','家常'], goals:['快手','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:486,protein:24,carb:58,fat:18},
-    steps:['肉丝用生抽腌 5 分钟，榨菜切细丝。','热锅炒散肉丝，加榨菜丝炒 1 分钟出香。','面条另锅煮熟捞入碗中，浇上肉丝榨菜和热汤，撒葱花。'],
-    tip:'榨菜本身够咸，整碗面基本不用再加盐。' },
-  { id:'r462', name:'酸菜鱼', emoji:'🐟', cover:'linear-gradient(135deg,#f3f4e2,#dcdcb4)',
-    ingredients:[{name:'酸菜',amount:'200g'},{name:'鱼肉',amount:'300g'},{name:'干辣椒',amount:'5个'}],
-    staples:[{name:'姜',amount:'4片'},{name:'花椒',amount:'1小勺'},{name:'料酒',amount:'1勺'}],
-    taste:['酸辣','咸鲜'], goals:['增肌','均衡'], time:35, difficulty:'中等',
-    nutrition:{kcal:286,protein:34,carb:8,fat:12},
-    steps:['鱼片加料酒和少许盐抓匀腌 10 分钟。','酸菜切段，用油炒 3 分钟出酸香，加姜片和水煮开。','下鱼片，小火煮 3 分钟至变白，连汤倒入碗中，撒干辣椒花椒，浇热油。'],
-    tip:'鱼片下锅后别搅动，用勺子轻推才不会碎。' },
-  { id:'r463', name:'泡菜炒饭', emoji:'🍚', cover:'linear-gradient(135deg,#fbe4dc,#edb8a8)',
-    ingredients:[{name:'泡菜',amount:'100g'},{name:'米饭',amount:'200g'},{name:'鸡蛋',amount:'2个'}],
-    staples:[{name:'生抽',amount:'半勺'},{name:'香油',amount:'半勺'}],
-    taste:['酸辣','家常'], goals:['快手','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:436,protein:16,carb:62,fat:14},
-    steps:['泡菜切碎，鸡蛋打散。','热锅炒蛋到半凝固，倒米饭炒散。','加泡菜碎翻炒 2 分钟，淋生抽和香油出锅。'],
-    tip:'隔夜冷饭最适合炒饭，新煮的饭水分多会粘锅。' },
-  { id:'r464', name:'豆豉蒸鱼', emoji:'🐟', cover:'linear-gradient(135deg,#eef2ee,#cedad4)',
-    ingredients:[{name:'鱼肉',amount:'300g'},{name:'豆豉',amount:'1勺'},{name:'姜',amount:'4片'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['减脂','增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:196,protein:32,carb:4,fat:6},
-    steps:['鱼块抹料酒腌 10 分钟，盘底铺姜片。','豆豉略剁碎，与生抽拌在一起铺在鱼上。','水开后大火蒸 8 分钟，倒掉腥水，撒葱花淋热油。'],
-    tip:'豆豉本身咸，这道菜不用另外放盐。' },
-  { id:'r465', name:'腐乳空心菜', emoji:'🥬', cover:'linear-gradient(135deg,#eaf3e2,#c9e0bd)',
-    ingredients:[{name:'空心菜',amount:'300g'},{name:'腐乳',amount:'1块'}],
-    staples:[{name:'大蒜',amount:'3瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:244,protein:11,carb:14,fat:16},
-    steps:['腐乳加一勺腐乳汁压成糊。','热油爆香蒜末，下空心菜梗炒 30 秒。','下叶子大火翻炒，倒入腐乳糊拌匀立刻出锅。'],
-    tip:'腐乳先压成糊再下锅，否则容易结块。' },
-  { id:'r466', name:'橘子银耳羹', emoji:'🍊', cover:'linear-gradient(135deg,#fdf0d8,#f7d49a)',
-    ingredients:[{name:'橘子',amount:'2个'},{name:'银耳',amount:'1朵'}],
-    staples:[{name:'冰糖',amount:'30g'}],
-    taste:['甜口','清淡'], goals:['素食','均衡'], time:60, difficulty:'中等',
-    nutrition:{kcal:186,protein:2,carb:44,fat:0},
-    steps:['银耳提前泡 2 小时，剪去黄色根部，撕成小朵。','银耳加水大火烧开，转小火炖 40 分钟至出胶。','橘子剥出果肉，与冰糖一起下锅再煮 5 分钟。'],
-    tip:'银耳撕得越小越容易出胶，根部一定要剪干净。' },
-
-  { id:'r467', name:'蒸紫薯', emoji:'🍠', cover:'linear-gradient(135deg,#efe3f7,#d4bde8)',
-    ingredients:[{name:'紫薯',amount:'200g'}],
-    staples:[],
-    taste:['清淡'], goals:['减脂','素食','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:212,protein:2,carb:50,fat:0},
-    steps:['紫薯洗净，个头大的对半切开，大小一致才好同步蒸熟。','冷水上锅，水开后转中火蒸 20 分钟。','筷子能轻松扎透、没有硬芯就是熟了，稍放凉再吃。'],
-    tip:'带皮蒸能保住花青素，皮薄的洗干净后连皮吃就行。' },
-  { id:'r468', name:'蒸红薯', emoji:'🍠', cover:'linear-gradient(135deg,#fdeee0,#f6c99d)',
-    ingredients:[{name:'红薯',amount:'200g'}],
-    staples:[],
-    taste:['甜口','清淡'], goals:['减脂','素食','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:172,protein:4,carb:40,fat:0},
-    steps:['红薯洗净不用削皮，太长的从中间切开。','冷水上锅，水开后中火蒸 20 分钟。','竹签能顺畅扎到底就熟了；红心红薯出水多，盘底会有糖汁。'],
-    tip:'细长的红薯比粗圆的更容易蒸透，也更省时间。' },
-  { id:'r469', name:'水煮蛋', emoji:'🥚', cover:'linear-gradient(135deg,#fdf6e3,#f3e0b0)',
-    ingredients:[{name:'鸡蛋',amount:'1个'}],
-    staples:[],
-    taste:['清淡'], goals:['减脂','增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:72,protein:6,carb:1,fat:5},
-    steps:['鸡蛋从冰箱取出回温 5 分钟，避免下锅时壳裂。','冷水下锅，水要没过鸡蛋，大火烧开后转中小火煮 8 分钟。','捞出立刻过凉水，剥壳更容易；想吃溏心就煮 6 分钟。'],
-    tip:'水里加一小勺盐或几滴醋，蛋壳破了也不容易漏。' },
-  { id:'r470', name:'水煮玉米', emoji:'🌽', cover:'linear-gradient(135deg,#fdf6d8,#f5e08a)',
-    ingredients:[{name:'玉米',amount:'1根'}],
-    staples:[],
-    taste:['甜口','清淡'], goals:['减脂','素食','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:224,protein:8,carb:44,fat:2},
-    steps:['玉米剥去外层老皮，留最里面两层薄皮，玉米须冲洗干净。','冷水下锅，水开后煮 12 分钟。','捞出沥干趁热吃；留皮煮能保住水分和甜味。'],
-    tip:'甜玉米煮 8~10 分钟就够，糯玉米要煮 15 分钟以上。' },
-  { id:'r471', name:'蒸南瓜', emoji:'🎃', cover:'linear-gradient(135deg,#fdecd8,#f7c98b)',
-    ingredients:[{name:'南瓜',amount:'300g'}],
-    staples:[],
-    taste:['甜口','清淡'], goals:['减脂','素食','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:69,protein:3,carb:15,fat:0},
-    steps:['南瓜去皮去瓤，切成 2 厘米厚的块。','平铺在盘子里，冷水上锅，水开后中火蒸 15 分钟。','筷子能轻松插透就是熟了，盘底的南瓜汁很甜，别倒掉。'],
-    tip:'贝贝南瓜皮薄，可以直接带皮蒸，口感更粉。' },
-  { id:'r472', name:'蒸山药', emoji:'🥔', cover:'linear-gradient(135deg,#f6f2e8,#e2d8c2)',
-    ingredients:[{name:'山药',amount:'200g'}],
-    staples:[],
-    taste:['清淡'], goals:['减脂','素食','均衡'], time:22, difficulty:'简单',
-    nutrition:{kcal:114,protein:4,carb:24,fat:0},
-    steps:['山药戴手套削皮，切成 5 厘米长的段。','摆盘后冷水上锅，水开后中火蒸 18 分钟。','筷子能扎透即可，趁热吃口感最粉糯。'],
-    tip:'削山药手会痒，戴一次性手套或在水里削都能避免。' },
-  { id:'r473', name:'蒸芋头', emoji:'🥔', cover:'linear-gradient(135deg,#f0ecf4,#cfc4dc)',
-    ingredients:[{name:'芋头',amount:'200g'}],
-    staples:[],
-    taste:['清淡'], goals:['素食','均衡','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:162,protein:4,carb:36,fat:0},
-    steps:['芋头洗净泥沙，个头大的对半切开。','冷水上锅，水开后中火蒸 20 分钟。','筷子能扎透、表皮微微开裂就是熟了。'],
-    tip:'芋头一定要蒸透，半生的芋头吃了嘴会发麻。' },
-  { id:'r474', name:'水煮西兰花', emoji:'🥦', cover:'linear-gradient(135deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'西兰花',amount:'200g'}],
-    staples:[],
-    taste:['清淡'], goals:['减脂','素食','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:68,protein:6,carb:14,fat:0},
-    steps:['西兰花掰成小朵，用淡盐水泡 5 分钟后冲洗干净。','水烧开加一点盐，下西兰花焯 2 分钟。','捞出过一遍凉水，颜色更翠绿，口感也脆。'],
-    tip:'焯水别超过 3 分钟，久了会发黄发软。' },
-  { id:'r475', name:'白灼虾', emoji:'🦐', cover:'linear-gradient(135deg,#fdeaea,#f6bfbf)',
-    ingredients:[{name:'虾',amount:'150g'}],
-    staples:[{name:'姜',amount:'2片'},{name:'葱',amount:'1根'}],
-    taste:['咸鲜','清淡'], goals:['减脂','增肌','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:149,protein:36,carb:0,fat:2},
-    steps:['虾剪去虾枪虾须，挑掉虾线，冲洗干净。','水里放姜片葱段烧开，下虾煮 2~3 分钟至变红卷曲。','捞出立刻过冰水，肉更紧实，配姜醋汁吃。'],
-    tip:'虾一变色卷起来就熟了，久煮肉会发柴。' },
-  { id:'r476', name:'蒸莲藕', emoji:'🪷', cover:'linear-gradient(135deg,#f7f1e6,#e5d6bf)',
-    ingredients:[{name:'莲藕',amount:'200g'}],
-    staples:[],
-    taste:['清淡'], goals:['素食','均衡','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:148,protein:4,carb:34,fat:0},
-    steps:['莲藕去皮，切成 1 厘米厚的片，泡在清水里防止氧化发黑。','摆盘后冷水上锅，水开后中火蒸 20 分钟至软糯。','筷子能轻松插透即可，喜欢甜口可以蘸一点桂花蜜。'],
-    tip:'选两头封口的藕，孔里不容易进泥沙。' },
-  { id:'r478', name:'豆角炒肉片', emoji:'🥓', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'豆角',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:512,protein:34,carb:12,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；豆角洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下豆角大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r479', name:'芹菜炒肉丝', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'芹菜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:482,protein:32,carb:6,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；芹菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下芹菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r480', name:'藕片炒肉', emoji:'🥓', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'莲藕',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:598,protein:34,carb:34,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；莲藕洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下莲藕大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r481', name:'土豆片炒肉', emoji:'🥓', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:612,protein:34,carb:36,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；土豆洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下土豆大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r482', name:'包菜炒肉片', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'包菜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:522,protein:36,carb:15,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；包菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下包菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r483', name:'韭菜炒肉丝', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'韭菜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:502,protein:34,carb:10,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；韭菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下韭菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r484', name:'竹笋炒肉丝', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'竹笋',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:485,protein:35,carb:8,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；竹笋洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下竹笋大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r485', name:'西葫芦炒肉片', emoji:'🥓', cover:'linear-gradient(150deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'西葫芦',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:498,protein:33,carb:10,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；西葫芦洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下西葫芦大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r486', name:'黄瓜炒肉片', emoji:'🥓', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'黄瓜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:482,protein:32,carb:6,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；黄瓜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下黄瓜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r487', name:'豌豆炒肉末', emoji:'🥓', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'100g'},{name:'豌豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:467,protein:28,carb:29,fat:29},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；豌豆洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下豌豆大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r489', name:'肉末茄子', emoji:'🥓', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肉',amount:'100g'},{name:'茄子',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:398,protein:23,carb:13,fat:29},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；茄子洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下茄子大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r490', name:'肉末豆腐', emoji:'🥓', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肉',amount:'100g'},{name:'豆腐',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:588,protein:44,carb:6,fat:44},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；豆腐洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下豆腐大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r491', name:'肉末豆角', emoji:'🥓', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肉',amount:'100g'},{name:'豆角',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:407,protein:24,carb:12,fat:29},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；豆角洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下豆角大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r492', name:'蚂蚁上树', emoji:'🥓', cover:'linear-gradient(125deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肉',amount:'100g'},{name:'粉丝',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:682,protein:21,carb:83,fat:29},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；粉丝洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下粉丝大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r493', name:'木须肉', emoji:'🥓', cover:'linear-gradient(135deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'鸡蛋',amount:'100g'},{name:'木耳',amount:'20g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:599,protein:43,carb:2,fat:45},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；鸡蛋洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下鸡蛋大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r494', name:'农家小炒肉', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'五花肉',amount:'100g'},{name:'青椒',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:686,protein:11,carb:8,fat:68},
-    steps:['五花肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下五花肉滑散，变色后盛出。','底油下青椒大火炒至断生，倒回五花肉，加盐翻匀出锅。'],
-    tip:'五花肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r495', name:'盐煎肉', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'五花肉',amount:'100g'},{name:'青椒',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:675,protein:10,carb:5,fat:68},
-    steps:['五花肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下五花肉滑散，变色后盛出。','底油下青椒大火炒至断生，倒回五花肉，加盐翻匀出锅。'],
-    tip:'五花肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r496', name:'青椒炒猪肝', emoji:'🍽️', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肝',amount:'150g'},{name:'青椒',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:362,protein:30,carb:15,fat:21},
-    steps:['猪肝切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下猪肝滑散，变色后盛出。','底油下青椒大火炒至断生，倒回猪肝，加盐翻匀出锅。'],
-    tip:'猪肝先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r497', name:'洋葱炒猪肝', emoji:'🍽️', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肝',amount:'150g'},{name:'洋葱',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:389,protein:30,carb:21,fat:21},
-    steps:['猪肝切丝，加生抽、料酒抓匀腌 5 分钟；洋葱洗净切好。','热锅下油，油热后下猪肝滑散，变色后盛出。','底油下洋葱大火炒至断生，倒回猪肝，加盐翻匀出锅。'],
-    tip:'猪肝先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r498', name:'芹菜炒猪肝', emoji:'🍽️', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肝',amount:'150g'},{name:'芹菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:353,protein:30,carb:12,fat:21},
-    steps:['猪肝切丝，加生抽、料酒抓匀腌 5 分钟；芹菜洗净切好。','热锅下油，油热后下猪肝滑散，变色后盛出。','底油下芹菜大火炒至断生，倒回猪肝，加盐翻匀出锅。'],
-    tip:'猪肝先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r500', name:'培根炒芦笋', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'培根',amount:'100g'},{name:'芦笋',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:596,protein:19,carb:9,fat:55},
-    steps:['培根切丝，加生抽、料酒抓匀腌 5 分钟；芦笋洗净切好。','热锅下油，油热后下培根滑散，变色后盛出。','底油下芦笋大火炒至断生，倒回培根，加盐翻匀出锅。'],
-    tip:'培根先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r501', name:'火腿炒豌豆', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'火腿',amount:'100g'},{name:'豌豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:587,protein:22,carb:32,fat:43},
-    steps:['火腿切丝，加生抽、料酒抓匀腌 5 分钟；豌豆洗净切好。','热锅下油，油热后下火腿滑散，变色后盛出。','底油下豌豆大火炒至断生，倒回火腿，加盐翻匀出锅。'],
-    tip:'火腿先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r502', name:'溜肉段', emoji:'🥓', cover:'linear-gradient(135deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'250g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:25, difficulty:'中等',
-    nutrition:{kcal:795,protein:50,carb:0,fat:65},
-    steps:['猪肉切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的猪肉快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r503', name:'咕咾肉', emoji:'🥓', cover:'linear-gradient(140deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'200g'},{name:'青椒',amount:'80g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['甜口','家常'], goals:['均衡'], time:25, difficulty:'中等',
-    nutrition:{kcal:708,protein:41,carb:4,fat:58},
-    steps:['猪肉切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的猪肉快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r504', name:'糖醋排骨', emoji:'🍽️', cover:'linear-gradient(125deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'排骨',amount:'200g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['甜口','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:690,protein:40,carb:0,fat:58},
-    steps:['排骨切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的排骨快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r505', name:'红烧排骨', emoji:'🍽️', cover:'linear-gradient(125deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'排骨',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:35, difficulty:'中等',
-    nutrition:{kcal:600,protein:40,carb:0,fat:48},
-    steps:['排骨切成均匀的块，排骨切好备用。','热锅下油，下排骨煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下排骨收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r506', name:'豆豉蒸排骨', emoji:'🍽️', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'排骨',amount:'200g'},{name:'豆豉',amount:'15g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:504,protein:44,carb:4,fat:35},
-    steps:['排骨斩小块，用盐、料酒和姜片腌 15 分钟。','豆豉剁碎，与生抽拌成酱，和排骨一起抓匀。','水开后上锅，大火蒸 30 分钟至脱骨。'],
-    tip:'排骨选肋排，肉薄易熟，蒸 30 分钟就够。' },
-  { id:'r507', name:'芋头蒸排骨', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'排骨',amount:'200g'},{name:'芋头',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:30, difficulty:'简单',
-    nutrition:{kcal:587,protein:43,carb:27,fat:33},
-    steps:['排骨斩小块，用盐、料酒和姜片腌 15 分钟。','芋头去皮切块铺在盘底，排骨码在上面。','水开后上锅，大火蒸 35 分钟至芋头粉糯。'],
-    tip:'芋头垫底吸肉汁，比排骨还好吃。' },
-  { id:'r508', name:'粉蒸肉', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'五花肉',amount:'120g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:667,protein:11,carb:0,fat:69},
-    steps:['五花肉切厚片，用米粉、生抽、料酒抓匀腌 30 分钟。','肉片一片片码入碗中，皮朝下压紧。','水开后上锅，大火蒸 1 小时至酥烂，倒扣装盘。'],
-    tip:'蒸足时间肉才化渣，中途别开盖。' },
-  { id:'r509', name:'蒸肉饼', emoji:'🥓', cover:'linear-gradient(135deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','增肌'], time:25, difficulty:'简单',
-    nutrition:{kcal:465,protein:40,carb:0,fat:33},
-    steps:['猪肉剁成肉糜，加鸡蛋、生抽、姜末顺一个方向搅上劲。','肉糜压成 1.5 厘米厚的饼，摆入盘中。','水开后上锅，大火蒸 20 分钟。'],
-    tip:'肉糜里加一勺水再搅，蒸出来更嫩。' },
-  { id:'r510', name:'咸鱼蒸肉饼', emoji:'🥓', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'鱼肉',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:28, difficulty:'简单',
-    nutrition:{kcal:413,protein:39,carb:0,fat:28},
-    steps:['猪肉剁末，咸鱼切小丁，一起加姜末、生抽拌匀。','肉糜压成饼状，咸鱼丁铺在表面。','水开后上锅，大火蒸 20 分钟。'],
-    tip:'咸鱼本身很咸，生抽只放几滴就够。' },
-  { id:'r511', name:'青椒炒牛肉', emoji:'🥩', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'青椒',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:438,protein:41,carb:8,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下青椒大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r512', name:'西兰花炒牛肉', emoji:'🥩', cover:'linear-gradient(150deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'西兰花',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:473,protein:45,carb:14,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下西兰花大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r513', name:'莴笋炒牛肉', emoji:'🥩', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'莴笋',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌'], time:15, difficulty:'简单',
-    nutrition:{kcal:435,protein:41,carb:6,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；莴笋洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下莴笋大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r514', name:'茶树菇炒牛肉', emoji:'🥩', cover:'linear-gradient(125deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'茶树菇',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:18, difficulty:'简单',
-    nutrition:{kcal:450,protein:44,carb:9,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；茶树菇洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下茶树菇大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r515', name:'蚝油牛肉', emoji:'🥩', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'青椒',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:517,protein:53,carb:5,fat:31},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下青椒大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r516', name:'孜然牛肉', emoji:'🥩', cover:'linear-gradient(135deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'洋葱',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌'], time:18, difficulty:'简单',
-    nutrition:{kcal:535,protein:53,carb:9,fat:31},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；洋葱洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下洋葱大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r517', name:'香辣牛肉丝', emoji:'🥩', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'芹菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌'], time:18, difficulty:'简单',
-    nutrition:{kcal:511,protein:53,carb:3,fat:31},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；芹菜洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下芹菜大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r518', name:'土豆烧牛肉', emoji:'🥩', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:702,protein:56,carb:36,fat:36},
-    steps:['牛肉切成均匀的块，土豆切好备用。','热锅下油，下牛肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 40 分钟，下土豆收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r519', name:'萝卜炖牛肉', emoji:'🥩', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'250g'},{name:'白萝卜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','增肌'], time:60, difficulty:'中等',
-    nutrition:{kcal:648,protein:68,carb:15,fat:35},
-    steps:['牛肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下牛肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 60 分钟，下白萝卜再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r521', name:'咖喱牛肉', emoji:'🥩', cover:'linear-gradient(125deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:35, difficulty:'中等',
-    nutrition:{kcal:662,protein:55,carb:27,fat:36},
-    steps:['牛肉切成均匀的块，土豆切好备用。','热锅下油，下牛肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下土豆收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r522', name:'酸汤肥牛', emoji:'🥩', cover:'linear-gradient(135deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'金针菇',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:453,protein:55,carb:9,fat:21},
-    steps:['牛肉洗净处理好，金针菇切块。','锅中加足量水烧开，下牛肉煮 20 分钟。','下金针菇再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r523', name:'金针菇肥牛卷', emoji:'🥩', cover:'linear-gradient(140deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'金针菇',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:453,protein:55,carb:9,fat:21},
-    steps:['牛肉切薄片，用生抽、料酒、少许淀粉抓匀腌 10 分钟。','金针菇去根撕开铺在盘底，牛肉片卷起来摆在上面。','水开后上锅，大火蒸 8 分钟，撒葱花。'],
-    tip:'牛肉卷薄一点，8 分钟刚好断生不老。' },
-  { id:'r524', name:'蒜香牛肉粒', emoji:'🥩', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'250g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:540,protein:65,carb:0,fat:30},
-    steps:['牛肉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下牛肉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r525', name:'铁板牛柳', emoji:'🥩', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'洋葱',amount:'100g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:490,protein:53,carb:9,fat:26},
-    steps:['牛肉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下牛肉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r526', name:'辣子鸡丁', emoji:'🍗', cover:'linear-gradient(150deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'尖椒',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:484,protein:61,carb:4,fat:25},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；尖椒洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下尖椒大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r527', name:'鸡丁炒豌豆', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'豌豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:456,protein:44,carb:29,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；豌豆洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下豌豆大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r528', name:'鸡片炒黄瓜', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'黄瓜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:359,protein:38,carb:5,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；黄瓜洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下黄瓜大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r529', name:'鸡片炒木耳', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'木耳',amount:'20g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:15, difficulty:'简单',
-    nutrition:{kcal:340,protein:36,carb:1,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；木耳洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下木耳大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r530', name:'鸡肉炒西兰花', emoji:'🍗', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'西兰花',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:403,protein:42,carb:14,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下西兰花大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r531', name:'黄焖鸡', emoji:'🍗', cover:'linear-gradient(135deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'香菇',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:539,protein:62,carb:5,fat:30},
-    steps:['鸡肉切成均匀的块，香菇切好备用。','热锅下油，下鸡肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下香菇收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r532', name:'大盘鸡', emoji:'🍗', cover:'linear-gradient(150deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:675,protein:64,carb:36,fat:30},
-    steps:['鸡肉切成均匀的块，土豆切好备用。','热锅下油，下鸡肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 40 分钟，下土豆收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r533', name:'香菇焖鸡', emoji:'🍗', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'香菇',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:35, difficulty:'中等',
-    nutrition:{kcal:552,protein:63,carb:8,fat:30},
-    steps:['鸡肉切成均匀的块，香菇切好备用。','热锅下油，下鸡肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下香菇收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r534', name:'咖喱鸡块', emoji:'🍗', cover:'linear-gradient(125deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:35, difficulty:'中等',
-    nutrition:{kcal:634,protein:63,carb:27,fat:30},
-    steps:['鸡肉切成均匀的块，土豆切好备用。','热锅下油，下鸡肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下土豆收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r535', name:'三杯鸡', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:35, difficulty:'中等',
-    nutrition:{kcal:579,protein:72,carb:0,fat:32},
-    steps:['鸡肉切成均匀的块，鸡肉切好备用。','热锅下油，下鸡肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下鸡肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r536', name:'小鸡炖蘑菇', emoji:'🍗', cover:'linear-gradient(150deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'香菇',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:50, difficulty:'中等',
-    nutrition:{kcal:507,protein:63,carb:8,fat:25},
-    steps:['鸡肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下鸡肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 50 分钟，下香菇再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r537', name:'土豆炖鸡块', emoji:'🍗', cover:'linear-gradient(150deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:45, difficulty:'中等',
-    nutrition:{kcal:630,protein:64,carb:36,fat:25},
-    steps:['鸡肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下鸡肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 45 分钟，下土豆再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r538', name:'山药炖鸡', emoji:'🍗', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'山药',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['均衡','增肌'], time:50, difficulty:'中等',
-    nutrition:{kcal:582,protein:64,carb:24,fat:25},
-    steps:['鸡肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下鸡肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 50 分钟，下山药再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r539', name:'可乐鸡翅', emoji:'🍗', cover:'linear-gradient(150deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡翅',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:665,protein:43,carb:0,fat:50},
-    steps:['鸡翅切成均匀的块，鸡翅切好备用。','热锅下油，下鸡翅煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下鸡翅收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r540', name:'蜜汁鸡翅', emoji:'🍗', cover:'linear-gradient(135deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡翅',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:665,protein:43,carb:0,fat:50},
-    steps:['鸡翅切成均匀的块，鸡翅切好备用。','热锅下油，下鸡翅煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下鸡翅收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r541', name:'白切鸡', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['增肌'], time:30, difficulty:'简单',
-    nutrition:{kcal:399,protein:72,carb:0,fat:12},
-    steps:['鸡肉洗净处理好，鸡肉切好备用。','水烧开后下鸡肉煮 30 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r542', name:'手撕鸡', emoji:'🍗', cover:'linear-gradient(150deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'300g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌'], time:25, difficulty:'简单',
-    nutrition:{kcal:489,protein:72,carb:0,fat:22},
-    steps:['鸡肉洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在鸡肉上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r543', name:'葱油鸡', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:30, difficulty:'简单',
-    nutrition:{kcal:444,protein:72,carb:0,fat:17},
-    steps:['鸡肉洗净斩块，用盐和料酒抹匀腌 15 分钟。','盘底铺葱段姜片，鸡块码上，淋一勺油。','水开后上锅，大火蒸 25 分钟。','另起锅把葱段炸香，连同热油浇在鸡上，淋生抽。'],
-    tip:'葱油要现炸现浇，凉了就没有那股香。' },
-  { id:'r544', name:'鸡腿饭', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡腿',amount:'200g'},{name:'米饭',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:774,protein:44,carb:52,fat:42},
-    steps:['鸡腿切成均匀的块，米饭切好备用。','热锅下油，下鸡腿煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下米饭收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r545', name:'照烧鸡腿', emoji:'🍗', cover:'linear-gradient(150deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡腿',amount:'250g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:543,protein:48,carb:0,fat:38},
-    steps:['鸡腿切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下鸡腿煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r546', name:'香菇鸡肉粥', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'100g'},{name:'米饭',amount:'80g'},{name:'香菇',amount:'50g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','清淡'], goals:['均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:239,protein:27,carb:23,fat:4},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下鸡肉和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r547', name:'清炖鸡汤', emoji:'🍗', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡','增肌'], time:60, difficulty:'简单',
-    nutrition:{kcal:444,protein:72,carb:0,fat:17},
-    steps:['鸡肉洗净处理好，鸡肉切块。','锅中加足量水烧开，下鸡肉煮 60 分钟。','下鸡肉再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r548', name:'香菇鸡汤', emoji:'🍗', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'250g'},{name:'香菇',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡','增肌'], time:50, difficulty:'简单',
-    nutrition:{kcal:404,protein:62,carb:5,fat:15},
-    steps:['鸡肉洗净处理好，香菇切块。','锅中加足量水烧开，下鸡肉煮 50 分钟。','下香菇再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r549', name:'子姜鸭', emoji:'🦆', cover:'linear-gradient(135deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸭肉',amount:'250g'},{name:'姜',amount:'30g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:45, difficulty:'中等',
-    nutrition:{kcal:704,protein:40,carb:3,fat:58},
-    steps:['鸭肉切成均匀的块，姜切好备用。','热锅下油，下鸭肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 45 分钟，下姜收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r550', name:'酸萝卜老鸭汤', emoji:'🦆', cover:'linear-gradient(135deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸭肉',amount:'250g'},{name:'白萝卜',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','清淡'], goals:['均衡'], time:70, difficulty:'简单',
-    nutrition:{kcal:687,protein:42,carb:10,fat:53},
-    steps:['鸭肉洗净处理好，白萝卜切块。','锅中加足量水烧开，下鸭肉煮 70 分钟。','下白萝卜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r551', name:'冬瓜鸭汤', emoji:'🦆', cover:'linear-gradient(135deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸭肉',amount:'250g'},{name:'冬瓜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡'], time:55, difficulty:'简单',
-    nutrition:{kcal:681,protein:40,carb:9,fat:53},
-    steps:['鸭肉洗净处理好，冬瓜切块。','锅中加足量水烧开，下鸭肉煮 55 分钟。','下冬瓜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r552', name:'酱鸭腿', emoji:'🦆', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸭肉',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:690,protein:40,carb:0,fat:58},
-    steps:['鸭肉切成均匀的块，鸭肉切好备用。','热锅下油，下鸭肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 40 分钟，下鸭肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r553', name:'木耳炒蛋', emoji:'🥚', cover:'linear-gradient(135deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'木耳',amount:'20g'}],
-    staples:[{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:356,protein:20,carb:3,fat:29},
-    steps:['鸡蛋打散加少许盐；木耳洗净切好。','热锅下油，倒入蛋液炒至凝固盛出。','底油下木耳炒软，倒回鸡蛋，加盐翻匀出锅。'],
-    tip:'蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。' },
-  { id:'r554', name:'蒸蛋羹', emoji:'🥚', cover:'linear-gradient(135deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡蛋',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:261,protein:20,carb:2,fat:19},
-    steps:['鸡蛋打散，加 1.5 倍温水搅匀，过筛滤掉泡沫。','蛋液倒入碗中，盖一层保鲜膜并扎几个小孔。','水开后中小火蒸 10 分钟，关火焖 2 分钟，淋生抽和香油。'],
-    tip:'温水、过筛、中小火，是蛋羹不起蜂窝的三个关键。' },
-  { id:'r555', name:'肉末蒸蛋', emoji:'🥚', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'猪肉',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:366,protein:30,carb:2,fat:26},
-    steps:['鸡蛋打散加温水搅匀过筛；猪肉剁末，用生抽抓匀。','肉末下锅炒散炒香，铺在碗底，倒入蛋液。','水开后中小火蒸 12 分钟，淋生抽、撒葱花。'],
-    tip:'肉末先炒香再蒸，蛋羹才有底味。' },
-  { id:'r556', name:'虾皮蒸蛋', emoji:'🥚', cover:'linear-gradient(125deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'虾皮',amount:'10g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:276,protein:23,carb:2,fat:19},
-    steps:['鸡蛋打散加温水搅匀过筛；虾皮用清水泡 5 分钟去咸。','虾皮铺在碗底，倒入蛋液，盖上保鲜膜。','水开后中小火蒸 10 分钟，出锅淋几滴香油。'],
-    tip:'虾皮本身有咸味，生抽要少放甚至不放。' },
-  { id:'r557', name:'茶叶蛋', emoji:'🥚', cover:'linear-gradient(125deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡蛋',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:40, difficulty:'简单',
-    nutrition:{kcal:216,protein:20,carb:2,fat:14},
-    steps:['鸡蛋洗净处理好，鸡蛋切好备用。','水烧开后下鸡蛋煮 40 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r558', name:'虎皮鸡蛋', emoji:'🥚', cover:'linear-gradient(125deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:25, difficulty:'中等',
-    nutrition:{kcal:396,protein:20,carb:2,fat:34},
-    steps:['鸡蛋切成均匀的块，鸡蛋切好备用。','热锅下油，下鸡蛋煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 25 分钟，下鸡蛋收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r559', name:'煎荷包蛋', emoji:'🥚', cover:'linear-gradient(125deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:234,protein:13,carb:1,fat:19},
-    steps:['鸡蛋切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下鸡蛋煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r562', name:'猪肝菠菜汤', emoji:'🍽️', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肝',amount:'100g'},{name:'菠菜',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:210,protein:24,carb:11,fat:9},
-    steps:['猪肝洗净处理好，菠菜切块。','锅中加足量水烧开，下猪肝煮 18 分钟。','下菠菜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r563', name:'红烧带鱼', emoji:'🐟', cover:'linear-gradient(125deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'带鱼',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:498,protein:45,carb:3,fat:33},
-    steps:['带鱼切成均匀的块，带鱼切好备用。','热锅下油，下带鱼煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下带鱼收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r564', name:'清蒸带鱼', emoji:'🐟', cover:'linear-gradient(140deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'带鱼',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:363,protein:45,carb:3,fat:18},
-    steps:['带鱼去内脏洗净，切段，用盐和料酒腌 10 分钟。','盘底铺姜片和葱段，把带鱼码上。','水开后上锅，大火蒸 10 分钟，倒掉汤水，淋蒸鱼豉油、浇热油。'],
-    tip:'带鱼银膜别刮太狠，那是鲜味所在。' },
-  { id:'r565', name:'番茄鱼片', emoji:'🍽️', cover:'linear-gradient(125deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'鱼肉',amount:'250g'},{name:'西红柿',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['增肌','均衡'], time:25, difficulty:'中等',
-    nutrition:{kcal:470,protein:47,carb:6,fat:28},
-    steps:['鱼肉切成均匀的块，西红柿切好备用。','热锅下油，下鱼肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 25 分钟，下西红柿收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r566', name:'水煮鱼', emoji:'🍽️', cover:'linear-gradient(135deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱼肉',amount:'250g'},{name:'豆芽',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:461,protein:47,carb:3,fat:28},
-    steps:['鱼肉切成均匀的块，豆芽切好备用。','热锅下油，下鱼肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下豆芽收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r567', name:'蒜蓉粉丝蒸扇贝', emoji:'🦪', cover:'linear-gradient(135deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'扇贝',amount:'250g'},{name:'粉丝',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:364,protein:28,carb:49,fat:8},
-    steps:['扇贝洗净，粉丝用温水泡软剪短铺在壳底。','蒜末用热油炒香，加生抽调成蒜蓉酱，铺在贝肉上。','水开后大火蒸 6 分钟，撒葱花。'],
-    tip:'粉丝先泡软再蒸，才不会夹生。' },
-  { id:'r568', name:'辣炒蛤蜊', emoji:'🦪', cover:'linear-gradient(150deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'蛤蜊',amount:'400g'},{name:'尖椒',amount:'30g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:393,protein:40,carb:14,fat:19},
-    steps:['尖椒择洗干净，沥干水分。','热锅下油，爆香蒜末。','下尖椒大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r569', name:'炒鱿鱼', emoji:'🦑', cover:'linear-gradient(125deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱿鱼',amount:'300g'},{name:'青椒',amount:'100g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:15, difficulty:'简单',
-    nutrition:{kcal:433,protein:52,carb:14,fat:18},
-    steps:['青椒择洗干净，沥干水分。','热锅下油，爆香蒜末。','下青椒大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r570', name:'铁板鱿鱼', emoji:'🦑', cover:'linear-gradient(140deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'鱿鱼',amount:'300g'},{name:'洋葱',amount:'100g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌'], time:18, difficulty:'简单',
-    nutrition:{kcal:451,protein:52,carb:18,fat:18},
-    steps:['洋葱择洗干净，沥干水分。','热锅下油，爆香蒜末。','下洋葱大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r571', name:'盐水虾', emoji:'🦐', cover:'linear-gradient(135deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:248,protein:60,carb:0,fat:3},
-    steps:['虾洗净处理好，虾切好备用。','水烧开后下虾煮 12 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r572', name:'油焖大虾', emoji:'🦐', cover:'linear-gradient(140deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'虾',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:20, difficulty:'中等',
-    nutrition:{kcal:477,protein:72,carb:0,fat:23},
-    steps:['虾切成均匀的块，虾切好备用。','热锅下油，下虾煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下虾收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r573', name:'虾仁炒豌豆', emoji:'🦐', cover:'linear-gradient(125deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'150g'},{name:'豌豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:405,protein:44,carb:29,fat:17},
-    steps:['虾切丝，加生抽、料酒抓匀腌 5 分钟；豌豆洗净切好。','热锅下油，油热后下虾滑散，变色后盛出。','底油下豌豆大火炒至断生，倒回虾，加盐翻匀出锅。'],
-    tip:'虾先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r574', name:'清蒸螃蟹', emoji:'🦀', cover:'linear-gradient(140deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'螃蟹',amount:'500g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:560,protein:90,carb:15,fat:15},
-    steps:['螃蟹刷洗干净，肚子朝上摆入盘中，放几片姜。','水开后上锅，大火蒸 15 分钟至壳变红。','出锅配姜末香醋蘸食。'],
-    tip:'肚子朝上蒸，蟹黄才不会流出来。' },
-  { id:'r575', name:'清炒油菜', emoji:'🥬', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'油菜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:198,protein:5,carb:10,fat:15},
-    steps:['油菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下油菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r576', name:'清炒空心菜', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'空心菜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:185,protein:8,carb:8,fat:15},
-    steps:['空心菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下空心菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r577', name:'清炒茼蒿', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'茼蒿',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:188,protein:5,carb:8,fat:15},
-    steps:['茼蒿择洗干净，沥干水分。','热锅下油，爆香蒜末。','下茼蒿大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r578', name:'醋溜豆芽', emoji:'🍽️', cover:'linear-gradient(150deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'豆芽',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:180,protein:5,carb:8,fat:15},
-    steps:['豆芽择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆芽大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r579', name:'蒜蓉豆角', emoji:'🍽️', cover:'linear-gradient(135deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'豆角',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:197,protein:4,carb:12,fat:15},
-    steps:['豆角择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆角大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r580', name:'清炒荷兰豆', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'荷兰豆',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:195,protein:6,carb:10,fat:15},
-    steps:['荷兰豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下荷兰豆大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r581', name:'白灼秋葵', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'秋葵',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:66,protein:4,carb:14,fat:0},
-    steps:['秋葵洗净处理好，秋葵切好备用。','水烧开后下秋葵煮 8 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r582', name:'醋溜藕片', emoji:'🪷', cover:'linear-gradient(150deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'莲藕',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:283,protein:4,carb:34,fat:15},
-    steps:['莲藕择洗干净，沥干水分。','热锅下油，爆香蒜末。','下莲藕大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r583', name:'清炒藕片', emoji:'🪷', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'莲藕',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:283,protein:4,carb:34,fat:15},
-    steps:['莲藕择洗干净，沥干水分。','热锅下油，爆香蒜末。','下莲藕大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r584', name:'干锅花菜', emoji:'🍽️', cover:'linear-gradient(125deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'菜花',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:195,protein:5,carb:13,fat:15},
-    steps:['菜花择洗干净，沥干水分。','热锅下油，爆香蒜末。','下菜花大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r585', name:'番茄菜花', emoji:'🍽️', cover:'linear-gradient(125deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'菜花',amount:'250g'},{name:'西红柿',amount:'150g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:222,protein:7,carb:19,fat:15},
-    steps:['西红柿择洗干净，沥干水分。','热锅下油，爆香蒜末。','下西红柿大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r586', name:'孜然土豆', emoji:'🥔', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:20, difficulty:'简单',
-    nutrition:{kcal:293,protein:5,carb:45,fat:10},
-    steps:['土豆切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下土豆煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r587', name:'干锅土豆片', emoji:'🥔', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:338,protein:5,carb:45,fat:15},
-    steps:['土豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下土豆大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r588', name:'清炒苦瓜', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'苦瓜',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂'], time:10, difficulty:'简单',
-    nutrition:{kcal:173,protein:2,carb:8,fat:15},
-    steps:['苦瓜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下苦瓜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r589', name:'炝炒圆白菜', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'包菜',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:207,protein:6,carb:15,fat:15},
-    steps:['包菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下包菜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r590', name:'干锅包菜', emoji:'🍽️', cover:'linear-gradient(125deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'包菜',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:207,protein:6,carb:15,fat:15},
-    steps:['包菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下包菜大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r591', name:'醋溜白菜', emoji:'🥬', cover:'linear-gradient(150deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'白菜',amount:'280g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:183,protein:3,carb:8,fat:15},
-    steps:['白菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下白菜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r592', name:'蒜蓉西葫芦', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'西葫芦',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:183,protein:3,carb:10,fat:15},
-    steps:['西葫芦择洗干净，沥干水分。','热锅下油，爆香蒜末。','下西葫芦大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r593', name:'清炒黄瓜', emoji:'🥒', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'黄瓜',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:167,protein:2,carb:6,fat:15},
-    steps:['黄瓜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下黄瓜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r594', name:'清炒毛豆', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'毛豆',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:397,protein:26,carb:22,fat:25},
-    steps:['毛豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下毛豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r595', name:'清炒扁豆', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'扁豆',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:209,protein:6,carb:14,fat:15},
-    steps:['扁豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下扁豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r596', name:'清炒四季豆', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'四季豆',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:197,protein:4,carb:14,fat:15},
-    steps:['四季豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下四季豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r597', name:'蒜蓉茭白', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'茭白',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:187,protein:2,carb:12,fat:15},
-    steps:['茭白择洗干净，沥干水分。','热锅下油，爆香蒜末。','下茭白大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r598', name:'清炒竹笋', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'竹笋',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:181,protein:6,carb:10,fat:15},
-    steps:['竹笋择洗干净，沥干水分。','热锅下油，爆香蒜末。','下竹笋大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r599', name:'蒜蓉油菜', emoji:'🥬', cover:'linear-gradient(135deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'油菜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:198,protein:5,carb:10,fat:15},
-    steps:['油菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下油菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r600', name:'清炒紫甘蓝', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'紫甘蓝',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:198,protein:3,carb:15,fat:15},
-    steps:['紫甘蓝择洗干净，沥干水分。','热锅下油，爆香蒜末。','下紫甘蓝大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r601', name:'清炒南瓜丝', emoji:'🎃', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'南瓜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:193,protein:3,carb:13,fat:15},
-    steps:['南瓜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下南瓜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r602', name:'干锅藕片', emoji:'🪷', cover:'linear-gradient(125deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'莲藕',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:283,protein:4,carb:34,fat:15},
-    steps:['莲藕择洗干净，沥干水分。','热锅下油，爆香蒜末。','下莲藕大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r603', name:'醋溜土豆片', emoji:'🥔', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:297,protein:4,carb:36,fat:15},
-    steps:['土豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下土豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r604', name:'青椒土豆丝', emoji:'🥔', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'200g'},{name:'青椒',amount:'80g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:315,protein:5,carb:40,fat:15},
-    steps:['青椒择洗干净，沥干水分。','热锅下油，爆香蒜末。','下青椒大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r605', name:'糖醋藕丁', emoji:'🪷', cover:'linear-gradient(125deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'莲藕',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡'], time:20, difficulty:'中等',
-    nutrition:{kcal:328,protein:4,carb:34,fat:20},
-    steps:['莲藕切成均匀的块，莲藕切好备用。','热锅下油，下莲藕煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下莲藕收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r606', name:'蚝油杏鲍菇', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'杏鲍菇',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:205,protein:2,carb:16,fat:15},
-    steps:['杏鲍菇择洗干净，沥干水分。','热锅下油，爆香蒜末。','下杏鲍菇大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r607', name:'干煸杏鲍菇', emoji:'🍽️', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'杏鲍菇',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:205,protein:2,carb:16,fat:15},
-    steps:['杏鲍菇择洗干净，沥干水分。','热锅下油，爆香蒜末。','下杏鲍菇大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r608', name:'清炒平菇', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'平菇',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:183,protein:4,carb:10,fat:15},
-    steps:['平菇择洗干净，沥干水分。','热锅下油，爆香蒜末。','下平菇大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r609', name:'清炒口蘑', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'口蘑',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:183,protein:6,carb:6,fat:15},
-    steps:['口蘑择洗干净，沥干水分。','热锅下油，爆香蒜末。','下口蘑大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r610', name:'清炒茶树菇', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'茶树菇',amount:'150g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:180,protein:5,carb:9,fat:15},
-    steps:['茶树菇择洗干净，沥干水分。','热锅下油，爆香蒜末。','下茶树菇大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r611', name:'鱼香茄子', emoji:'🍆', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'茄子',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡'], time:20, difficulty:'中等',
-    nutrition:{kcal:233,protein:3,carb:13,fat:20},
-    steps:['茄子切成均匀的块，茄子切好备用。','热锅下油，下茄子煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下茄子收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r612', name:'油焖茄子', emoji:'🍆', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'茄子',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:20, difficulty:'中等',
-    nutrition:{kcal:233,protein:3,carb:13,fat:20},
-    steps:['茄子切成均匀的块，茄子切好备用。','热锅下油，下茄子煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下茄子收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r613', name:'蒜蓉茄子', emoji:'🍆', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'茄子',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:98,protein:3,carb:13,fat:5},
-    steps:['茄子洗净切条，泡淡盐水 5 分钟防氧化。','大蒜切末，一半拌生抽铺在茄条上。','水开后大火蒸 12 分钟，倒掉盘底水，铺剩余蒜末，浇一勺热油激香。'],
-    tip:'蒜末分两次放：一半同蒸入味，一半出锅泼油出香。' },
-  { id:'r614', name:'蒸茄子', emoji:'🍆', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'茄子',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:98,protein:3,carb:13,fat:5},
-    steps:['茄子洗净切段，摆入盘中。','水开后上锅，大火蒸 18 分钟至软透。','倒掉盘底水，淋生抽、香油，撒葱花。'],
-    tip:'茄子吸油，蒸着吃是热量最低的做法。' },
-  { id:'r615', name:'蒸娃蒿', emoji:'🍽️', cover:'linear-gradient(135deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'茼蒿',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:98,protein:5,carb:8,fat:5},
-    steps:['茼蒿洗净沥干，铺在盘中。','水开后上锅，大火蒸 5 分钟，叶子刚塌就好。','淋一勺生抽和几滴香油，趁热吃。'],
-    tip:'叶菜蒸过头会发黄出水，5 分钟足够。' },
-  { id:'r616', name:'凉拌粉丝', emoji:'🍽️', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'粉丝',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:427,protein:1,carb:83,fat:10},
-    steps:['粉丝洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在粉丝上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r617', name:'凉拌莴笋丝', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'莴笋',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:120,protein:2,carb:6,fat:10},
-    steps:['莴笋洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在莴笋上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r618', name:'凉拌藕片', emoji:'🪷', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'莲藕',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂'], time:12, difficulty:'简单',
-    nutrition:{kcal:238,protein:4,carb:34,fat:10},
-    steps:['莲藕洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在莲藕上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r619', name:'凉拌金针菇', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'金针菇',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:154,protein:4,carb:12,fat:10},
-    steps:['金针菇洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在金针菇上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r620', name:'凉拌茄子', emoji:'🍆', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'茄子',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂'], time:15, difficulty:'简单',
-    nutrition:{kcal:143,protein:3,carb:13,fat:10},
-    steps:['茄子洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在茄子上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r621', name:'蒜泥茄子', emoji:'🍆', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'茄子',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂'], time:15, difficulty:'简单',
-    nutrition:{kcal:143,protein:3,carb:13,fat:10},
-    steps:['茄子洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在茄子上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r622', name:'大拌菜', emoji:'🍽️', cover:'linear-gradient(150deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'生菜',amount:'150g'},{name:'黄瓜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:130,protein:3,carb:8,fat:10},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r623', name:'麻酱豆角', emoji:'🍽️', cover:'linear-gradient(150deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'豆角',amount:'200g'},{name:'芝麻酱',amount:'20g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:276,protein:7,carb:15,fat:20},
-    steps:['芝麻酱洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在芝麻酱上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r624', name:'凉拌萝卜丝', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'白萝卜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:143,protein:3,carb:13,fat:10},
-    steps:['白萝卜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在白萝卜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r625', name:'凉拌紫甘蓝', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'紫甘蓝',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:140,protein:2,carb:12,fat:10},
-    steps:['紫甘蓝洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在紫甘蓝上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r626', name:'鱼香豆腐', emoji:'🧊', cover:'linear-gradient(135deg,#f6f2e8,#e2d8c2)',
-    ingredients:[{name:'豆腐',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡'], time:18, difficulty:'中等',
-    nutrition:{kcal:423,protein:24,carb:6,fat:35},
-    steps:['豆腐切成均匀的块，豆腐切好备用。','热锅下油，下豆腐煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 18 分钟，下豆腐收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r627', name:'砂锅豆腐', emoji:'🧊', cover:'linear-gradient(125deg,#f6f2e8,#e2d8c2)',
-    ingredients:[{name:'豆腐',amount:'300g'},{name:'白菜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:25, difficulty:'中等',
-    nutrition:{kcal:412,protein:26,carb:12,fat:30},
-    steps:['豆腐洗净切块，沥干水分。','热锅下油，下豆腐煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 25 分钟，下白菜再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r628', name:'豆腐烧白菜', emoji:'🧊', cover:'linear-gradient(125deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'豆腐',amount:'300g'},{name:'白菜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:20, difficulty:'中等',
-    nutrition:{kcal:457,protein:26,carb:12,fat:35},
-    steps:['豆腐切成均匀的块，白菜切好备用。','热锅下油，下豆腐煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下白菜收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r630', name:'凉拌腐竹', emoji:'🧊', cover:'linear-gradient(140deg,#f6f2e8,#e2d8c2)',
-    ingredients:[{name:'腐竹',amount:'100g'},{name:'黄瓜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:565,protein:46,carb:25,fat:32},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r631', name:'小葱拌豆腐', emoji:'🧊', cover:'linear-gradient(150deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'豆腐',amount:'300g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:333,protein:24,carb:6,fat:25},
-    steps:['豆腐洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在豆腐上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r632', name:'萝卜排骨汤', emoji:'🍽️', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'250g'},{name:'白萝卜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡'], time:60, difficulty:'简单',
-    nutrition:{kcal:633,protein:53,carb:15,fat:40},
-    steps:['排骨洗净处理好，白萝卜切块。','锅中加足量水烧开，下排骨煮 60 分钟。','下白萝卜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r633', name:'酸辣汤', emoji:'🧊', cover:'linear-gradient(135deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'豆腐',amount:'100g'},{name:'木耳',amount:'15g'},{name:'鸡蛋',amount:'80g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:245,protein:19,carb:4,fat:17},
-    steps:['豆腐洗净处理好，木耳切块。','锅中加足量水烧开，下豆腐煮 20 分钟。','下木耳再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r634', name:'冬瓜丸子汤', emoji:'🥓', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'冬瓜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:396,protein:30,carb:9,fat:26},
-    steps:['猪肉洗净处理好，冬瓜切块。','锅中加足量水烧开，下猪肉煮 25 分钟。','下冬瓜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r635', name:'豆腐鱼片汤', emoji:'🍽️', cover:'linear-gradient(125deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱼肉',amount:'200g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:417,protein:52,carb:4,fat:21},
-    steps:['鱼肉洗净处理好，豆腐切块。','锅中加足量水烧开，下鱼肉煮 25 分钟。','下豆腐再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r636', name:'紫菜虾皮汤', emoji:'🍽️', cover:'linear-gradient(150deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'紫菜',amount:'5g'},{name:'虾皮',amount:'10g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:73,protein:4,carb:3,fat:5},
-    steps:['紫菜洗净处理好，虾皮切块。','锅中加足量水烧开，下紫菜煮 10 分钟。','下虾皮再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r637', name:'菌菇汤', emoji:'🍄', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'香菇',amount:'100g'},{name:'平菇',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:95,protein:4,carb:10,fat:5},
-    steps:['香菇洗净处理好，平菇切块。','锅中加足量水烧开，下香菇煮 20 分钟。','下平菇再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r638', name:'玉米胡萝卜汤', emoji:'🌽', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'玉米',amount:'150g'},{name:'胡萝卜',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:30, difficulty:'简单',
-    nutrition:{kcal:252,protein:7,carb:42,fat:7},
-    steps:['玉米洗净处理好，胡萝卜切块。','锅中加足量水烧开，下玉米煮 30 分钟。','下胡萝卜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r640', name:'冬瓜海带汤', emoji:'🍽️', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'冬瓜',amount:'300g'},{name:'海带',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:94,protein:1,carb:11,fat:5},
-    steps:['冬瓜洗净处理好，海带切块。','锅中加足量水烧开，下冬瓜煮 25 分钟。','下海带再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r641', name:'打卤面', emoji:'🍜', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:510,protein:23,carb:57,fat:21},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','鸡蛋处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r642', name:'牛肉面', emoji:'🍜', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'牛肉',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:40, difficulty:'简单',
-    nutrition:{kcal:591,protein:49,carb:56,fat:19},
-    steps:['牛肉切好，锅中加水烧开，下牛肉煮 32 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r643', name:'麻酱凉面', emoji:'🍜', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'芝麻酱',amount:'20g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:490,protein:13,carb:59,fat:22},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','芝麻酱处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r644', name:'油泼面', emoji:'🍜', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['香辣','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:366,protein:10,carb:56,fat:12},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r645', name:'臊子面', emoji:'🍜', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['均衡'], time:30, difficulty:'简单',
-    nutrition:{kcal:531,protein:30,carb:56,fat:21},
-    steps:['猪肉切好，锅中加水烧开，下猪肉煮 22 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r646', name:'热干面', emoji:'🍜', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:366,protein:10,carb:56,fat:12},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r647', name:'鸡丝凉面', emoji:'🍜', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'鸡肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:20, difficulty:'简单',
-    nutrition:{kcal:499,protein:34,carb:56,fat:16},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','鸡肉处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r648', name:'炒面', emoji:'🍜', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'250g'},{name:'包菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:504,protein:15,carb:75,fat:18},
-    steps:['面条煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下包菜炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r649', name:'炒河粉', emoji:'🍽️', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'河粉',amount:'150g'},{name:'豆芽',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:611,protein:11,carb:119,fat:12},
-    steps:['河粉煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下豆芽炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r650', name:'炒米粉', emoji:'🍜', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米粉',amount:'150g'},{name:'豆芽',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:630,protein:13,carb:122,fat:12},
-    steps:['米粉煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下豆芽炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r651', name:'干炒牛河', emoji:'🍽️', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'河粉',amount:'150g'},{name:'牛肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:18, difficulty:'简单',
-    nutrition:{kcal:773,protein:35,carb:116,fat:20},
-    steps:['河粉煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下牛肉炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r652', name:'扬州炒饭', emoji:'🍚', cover:'linear-gradient(135deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'300g'},{name:'鸡蛋',amount:'100g'},{name:'火腿',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:792,protein:29,carb:81,fat:38},
-    steps:['米饭提前晾凉打散；鸡蛋切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r653', name:'酱油炒饭', emoji:'🍚', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'300g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:627,protein:22,carb:79,fat:24},
-    steps:['米饭提前晾凉打散；鸡蛋切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r654', name:'咖喱炒饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'300g'},{name:'鸡蛋',amount:'100g'},{name:'土豆',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:668,protein:23,carb:88,fat:24},
-    steps:['米饭提前晾凉打散；鸡蛋切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r655', name:'腊肠炒饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'250g'},{name:'腊肠',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:679,protein:19,carb:68,fat:38},
-    steps:['米饭提前晾凉打散；腊肠切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r656', name:'青菜面', emoji:'🍜', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'油菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:359,protein:13,carb:62,fat:7},
-    steps:['油菜切好，锅中加水烧开，下油菜煮 7 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r657', name:'酸菜肉丝面', emoji:'🍜', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'猪肉',amount:'100g'},{name:'酸菜',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:539,protein:31,carb:58,fat:21},
-    steps:['猪肉切好，锅中加水烧开，下猪肉煮 12 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r658', name:'排骨面', emoji:'🍜', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'排骨',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:45, difficulty:'简单',
-    nutrition:{kcal:636,protein:40,carb:56,fat:28},
-    steps:['排骨切好，锅中加水烧开，下排骨煮 37 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r659', name:'凉拌荞麦面', emoji:'🍽️', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'荞麦面',amount:'120g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','清淡'], goals:['减脂','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:498,protein:13,carb:84,fat:12},
-    steps:['荞麦面煮熟后捞出过凉水，沥干装碗。','调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r660', name:'番茄意面', emoji:'🍽️', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'意面',amount:'120g'},{name:'西红柿',amount:'150g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','家常'], goals:['均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:538,protein:16,carb:91,fat:12},
-    steps:['意面煮熟后捞出过凉水，沥干装碗。','西红柿处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r661', name:'酸辣粉', emoji:'🍽️', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'粉丝',amount:'150g'},{name:'花生',amount:'20g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:664,protein:7,carb:128,fat:15},
-    steps:['花生切好，锅中加水烧开，下花生煮 12 分钟成汤底。','另起锅煮粉丝至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r662', name:'绿豆粥', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'绿豆',amount:'50g'},{name:'米饭',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','减脂'], time:40, difficulty:'简单',
-    nutrition:{kcal:234,protein:13,carb:47,fat:1},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下绿豆和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r663', name:'红豆粥', emoji:'🍽️', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'红豆',amount:'50g'},{name:'米饭',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','减脂'], time:45, difficulty:'简单',
-    nutrition:{kcal:232,protein:12,carb:47,fat:1},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下红豆和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r664', name:'八宝粥', emoji:'🍽️', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'糯米',amount:'40g'},{name:'红豆',amount:'20g'},{name:'红枣',amount:'10g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','均衡'], time:50, difficulty:'简单',
-    nutrition:{kcal:231,protein:7,carb:51,fat:1},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下糯米和红豆再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r665', name:'黑米粥', emoji:'🍽️', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'黑米',amount:'60g'},{name:'米饭',amount:'40g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','减脂'], time:45, difficulty:'简单',
-    nutrition:{kcal:251,protein:7,carb:54,fat:2},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下黑米和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r666', name:'燕麦粥', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'燕麦',amount:'50g'},{name:'米饭',amount:'40g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:241,protein:10,carb:43,fat:4},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下燕麦和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r667', name:'紫薯粥', emoji:'🍠', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'紫薯',amount:'100g'},{name:'米饭',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:40, difficulty:'简单',
-    nutrition:{kcal:176,protein:3,carb:41,fat:0},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下紫薯和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r668', name:'土豆丝饼', emoji:'🥔', cover:'linear-gradient(150deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:293,protein:5,carb:45,fat:10},
-    steps:['土豆切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下土豆煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r669', name:'鸡蛋饼', emoji:'🍽️', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'100g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:593,protein:24,carb:73,fat:20},
-    steps:['面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下面粉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r670', name:'榨菜炒肉丝', emoji:'🥓', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'榨菜',amount:'80g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:473,protein:32,carb:5,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；榨菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下榨菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r671', name:'酸菜炒肉末', emoji:'🥓', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'100g'},{name:'酸菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:360,protein:21,carb:3,fat:29},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；酸菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下酸菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r672', name:'泡菜炒肉片', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'泡菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:474,protein:31,carb:4,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；泡菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下泡菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r673', name:'豆豉炒肉片', emoji:'🥓', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'豆豉',amount:'15g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:489,protein:34,carb:4,fat:38},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；豆豉洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下豆豉大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r674', name:'藕丁炒肉末', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'100g'},{name:'莲藕',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:493,protein:24,carb:34,fat:29},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；莲藕洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下莲藕大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r675', name:'蒜苔炒腊肠', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'腊肠',amount:'100g'},{name:'蒜苔',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:765,protein:26,carb:35,fat:60},
-    steps:['腊肠切丝，加生抽、料酒抓匀腌 5 分钟；蒜苔洗净切好。','热锅下油，油热后下腊肠滑散，变色后盛出。','底油下蒜苔大火炒至断生，倒回腊肠，加盐翻匀出锅。'],
-    tip:'腊肠先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r676', name:'腊肠炒土豆', emoji:'🍽️', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'腊肠',amount:'80g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:703,protein:22,carb:40,fat:51},
-    steps:['腊肠切丝，加生抽、料酒抓匀腌 5 分钟；土豆洗净切好。','热锅下油，油热后下腊肠滑散，变色后盛出。','底油下土豆大火炒至断生，倒回腊肠，加盐翻匀出锅。'],
-    tip:'腊肠先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r677', name:'培根炒包菜', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'培根',amount:'80g'},{name:'包菜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:541,protein:16,carb:16,fat:47},
-    steps:['培根切丝，加生抽、料酒抓匀腌 5 分钟；包菜洗净切好。','热锅下油，油热后下培根滑散，变色后盛出。','底油下包菜大火炒至断生，倒回培根，加盐翻匀出锅。'],
-    tip:'培根先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r678', name:'火腿炒玉米', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'火腿',amount:'80g'},{name:'玉米',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:567,protein:17,carb:35,fat:39},
-    steps:['火腿切丝，加生抽、料酒抓匀腌 5 分钟；玉米洗净切好。','热锅下油，油热后下火腿滑散，变色后盛出。','底油下玉米大火炒至断生，倒回火腿，加盐翻匀出锅。'],
-    tip:'火腿先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r679', name:'双椒炒肉', emoji:'🥓', cover:'linear-gradient(135deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'青椒',amount:'80g'},{name:'彩椒',amount:'80g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:488,protein:32,carb:9,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下青椒大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r680', name:'尖椒炒肉', emoji:'🥓', cover:'linear-gradient(125deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'尖椒',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:482,protein:31,carb:7,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；尖椒洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下尖椒大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r681', name:'小炒猪肝', emoji:'🍽️', cover:'linear-gradient(150deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'猪肝',amount:'150g'},{name:'尖椒',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:345,protein:29,carb:11,fat:21},
-    steps:['猪肝切丝，加生抽、料酒抓匀腌 5 分钟；尖椒洗净切好。','热锅下油，油热后下猪肝滑散，变色后盛出。','底油下尖椒大火炒至断生，倒回猪肝，加盐翻匀出锅。'],
-    tip:'猪肝先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r682', name:'土豆片炒牛肉', emoji:'🥩', cover:'linear-gradient(150deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:567,protein:43,carb:36,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；土豆洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下土豆大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r683', name:'木耳炒牛肉', emoji:'🥩', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'木耳',amount:'20g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:15, difficulty:'简单',
-    nutrition:{kcal:410,protein:39,carb:1,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；木耳洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下木耳大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r684', name:'番茄炒牛肉', emoji:'🥩', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'西红柿',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['增肌','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:441,protein:41,carb:8,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；西红柿洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下西红柿大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r685', name:'萝卜炒牛肉', emoji:'🥩', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'白萝卜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:447,protein:41,carb:10,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；白萝卜洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下白萝卜大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r686', name:'鸡丁炒玉米', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'玉米',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:503,protein:42,carb:33,fat:23},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；玉米洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下玉米大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r687', name:'鸡丁炒胡萝卜', emoji:'🍗', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'胡萝卜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:393,protein:38,carb:14,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；胡萝卜洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下胡萝卜大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r688', name:'鸡肉炒香菇', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'香菇',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:374,protein:39,carb:8,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；香菇洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下香菇大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r689', name:'杏鲍菇炒牛肉', emoji:'🥩', cover:'linear-gradient(150deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'杏鲍菇',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:15, difficulty:'简单',
-    nutrition:{kcal:475,protein:41,carb:16,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；杏鲍菇洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下杏鲍菇大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r690', name:'海带炒肉丝', emoji:'🥓', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'海带',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:470,protein:32,carb:3,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；海带洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下海带大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r691', name:'韭菜炒虾仁', emoji:'🦐', cover:'linear-gradient(140deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'150g'},{name:'韭菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:323,protein:39,carb:8,fat:17},
-    steps:['虾切丝，加生抽、料酒抓匀腌 5 分钟；韭菜洗净切好。','热锅下油，油热后下虾滑散，变色后盛出。','底油下韭菜大火炒至断生，倒回虾，加盐翻匀出锅。'],
-    tip:'虾先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r692', name:'玉米炒蛋', emoji:'🥚', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'玉米',amount:'150g'}],
-    staples:[{name:'食用油',amount:'1勺'}],
-    taste:['甜口','清淡'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:519,protein:26,carb:35,fat:30},
-    steps:['鸡蛋打散加少许盐；玉米洗净切好。','热锅下油，倒入蛋液炒至凝固盛出。','底油下玉米炒软，倒回鸡蛋，加盐翻匀出锅。'],
-    tip:'蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。' },
-  { id:'r693', name:'虾皮炒蛋', emoji:'🥚', cover:'linear-gradient(125deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'虾皮',amount:'10g'}],
-    staples:[{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:366,protein:23,carb:2,fat:29},
-    steps:['鸡蛋打散加少许盐；虾皮洗净切好。','热锅下油，倒入蛋液炒至凝固盛出。','底油下虾皮炒软，倒回鸡蛋，加盐翻匀出锅。'],
-    tip:'蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。' },
-  { id:'r694', name:'火腿炒蛋', emoji:'🥚', cover:'linear-gradient(150deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'火腿',amount:'50g'}],
-    staples:[{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:516,protein:27,carb:3,fat:43},
-    steps:['鸡蛋打散加少许盐；火腿洗净切好。','热锅下油，倒入蛋液炒至凝固盛出。','底油下火腿炒软，倒回鸡蛋，加盐翻匀出锅。'],
-    tip:'蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。' },
-  { id:'r695', name:'培根炒蛋', emoji:'🥚', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'培根',amount:'50g'}],
-    staples:[{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:560,protein:26,carb:2,fat:49},
-    steps:['鸡蛋打散加少许盐；培根洗净切好。','热锅下油，倒入蛋液炒至凝固盛出。','底油下培根炒软，倒回鸡蛋，加盐翻匀出锅。'],
-    tip:'蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。' },
-  { id:'r696', name:'腐竹炒芹菜', emoji:'🧊', cover:'linear-gradient(135deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'腐竹',amount:'100g'},{name:'芹菜',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:626,protein:47,carb:28,fat:37},
-    steps:['芹菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下芹菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r697', name:'腐竹炒木耳', emoji:'🧊', cover:'linear-gradient(135deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'腐竹',amount:'100g'},{name:'木耳',amount:'20g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:599,protein:45,carb:23,fat:37},
-    steps:['木耳择洗干净，沥干水分。','热锅下油，爆香蒜末。','下木耳大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r698', name:'木耳炒白菜', emoji:'🍄', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'木耳',amount:'20g'},{name:'白菜',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:191,protein:3,carb:10,fat:15},
-    steps:['白菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下白菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r699', name:'木耳炒黄瓜', emoji:'🍄', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'木耳',amount:'20g'},{name:'黄瓜',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:172,protein:2,carb:7,fat:15},
-    steps:['黄瓜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下黄瓜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r700', name:'香菇炒油菜', emoji:'🍄', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'香菇',amount:'100g'},{name:'油菜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:224,protein:7,carb:15,fat:15},
-    steps:['油菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下油菜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r701', name:'干煸苦瓜', emoji:'🍽️', cover:'linear-gradient(125deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'苦瓜',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','减脂'], time:12, difficulty:'简单',
-    nutrition:{kcal:173,protein:2,carb:8,fat:15},
-    steps:['苦瓜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下苦瓜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r702', name:'蒜蓉茼蒿', emoji:'🍽️', cover:'linear-gradient(135deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'茼蒿',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:188,protein:5,carb:8,fat:15},
-    steps:['茼蒿择洗干净，沥干水分。','热锅下油，爆香蒜末。','下茼蒿大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r703', name:'麻辣土豆片', emoji:'🥔', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:338,protein:5,carb:45,fat:15},
-    steps:['土豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下土豆大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r704', name:'香辣土豆片', emoji:'🥔', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:338,protein:5,carb:45,fat:15},
-    steps:['土豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下土豆大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r705', name:'鱿鱼炒韭菜', emoji:'🦑', cover:'linear-gradient(150deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱿鱼',amount:'200g'},{name:'韭菜',amount:'150g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:358,protein:37,carb:14,fat:17},
-    steps:['韭菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下韭菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r706', name:'鱿鱼炒芹菜', emoji:'🦑', cover:'linear-gradient(150deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱿鱼',amount:'200g'},{name:'芹菜',amount:'150g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:343,protein:36,carb:11,fat:17},
-    steps:['芹菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下芹菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r707', name:'干锅虾', emoji:'🦐', cover:'linear-gradient(125deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'300g'},{name:'莲藕',amount:'100g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:506,protein:74,carb:17,fat:18},
-    steps:['莲藕择洗干净，沥干水分。','热锅下油，爆香蒜末。','下莲藕大火快炒 20 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r708', name:'冬瓜炒虾皮', emoji:'🍽️', cover:'linear-gradient(135deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'冬瓜',amount:'280g'},{name:'虾皮',amount:'10g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:184,protein:3,carb:9,fat:15},
-    steps:['虾皮择洗干净，沥干水分。','热锅下油，爆香蒜末。','下虾皮大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r709', name:'圆白菜炒粉丝', emoji:'🍽️', cover:'linear-gradient(125deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'包菜',amount:'300g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:409,protein:7,carb:65,fat:15},
-    steps:['粉丝择洗干净，沥干水分。','热锅下油，爆香蒜末。','下粉丝大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r710', name:'豆芽炒粉丝', emoji:'🍽️', cover:'linear-gradient(125deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'豆芽',amount:'250g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:382,protein:6,carb:57,fat:15},
-    steps:['粉丝择洗干净，沥干水分。','热锅下油，爆香蒜末。','下粉丝大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r711', name:'韭菜炒豆芽', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'韭菜',amount:'200g'},{name:'豆芽',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:223,protein:8,carb:16,fat:15},
-    steps:['豆芽择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆芽大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r712', name:'菠菜炒粉丝', emoji:'🥬', cover:'linear-gradient(135deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'菠菜',amount:'250g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:397,protein:8,carb:60,fat:15},
-    steps:['粉丝择洗干净，沥干水分。','热锅下油，爆香蒜末。','下粉丝大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r713', name:'茄子炒豆角', emoji:'🍆', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'茄子',amount:'200g'},{name:'豆角',amount:'150g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:224,protein:5,carb:19,fat:15},
-    steps:['豆角择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆角大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r714', name:'土豆炖南瓜', emoji:'🥔', cover:'linear-gradient(150deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'土豆',amount:'200g'},{name:'南瓜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:343,protein:6,carb:46,fat:15},
-    steps:['土豆洗净切块，沥干水分。','热锅下油，下土豆煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 30 分钟，下南瓜再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r715', name:'土豆炖豆角', emoji:'🥔', cover:'linear-gradient(150deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'土豆',amount:'200g'},{name:'豆角',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:359,protein:8,carb:48,fat:15},
-    steps:['土豆洗净切块，沥干水分。','热锅下油，下土豆煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 30 分钟，下豆角再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r716', name:'茄子炖土豆', emoji:'🍆', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'茄子',amount:'250g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:350,protein:7,carb:49,fat:15},
-    steps:['茄子洗净切块，沥干水分。','热锅下油，下茄子煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 30 分钟，下土豆再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r717', name:'白菜炖粉丝', emoji:'🥬', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白菜',amount:'300g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:25, difficulty:'中等',
-    nutrition:{kcal:388,protein:4,carb:59,fat:15},
-    steps:['白菜洗净切块，沥干水分。','热锅下油，下白菜煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 25 分钟，下粉丝再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r718', name:'海带炖豆腐', emoji:'🍽️', cover:'linear-gradient(150deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'海带',amount:'100g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:25, difficulty:'中等',
-    nutrition:{kcal:310,protein:17,carb:6,fat:25},
-    steps:['海带洗净切块，沥干水分。','热锅下油，下海带煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 25 分钟，下豆腐再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r719', name:'萝卜炖豆腐', emoji:'🍽️', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白萝卜',amount:'250g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡','快手'], time:25, difficulty:'中等',
-    nutrition:{kcal:350,protein:19,carb:17,fat:25},
-    steps:['白萝卜洗净切块，沥干水分。','热锅下油，下白萝卜煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 25 分钟，下豆腐再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r720', name:'冬瓜炖豆腐', emoji:'🍽️', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'冬瓜',amount:'300g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:25, difficulty:'中等',
-    nutrition:{kcal:333,protein:16,carb:13,fat:25},
-    steps:['冬瓜洗净切块，沥干水分。','热锅下油，下冬瓜煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 25 分钟，下豆腐再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r721', name:'丝瓜汤', emoji:'🍽️', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'丝瓜',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:95,protein:3,carb:10,fat:5},
-    steps:['丝瓜洗净处理好，丝瓜切块。','锅中加足量水烧开，下丝瓜煮 15 分钟。','下丝瓜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r722', name:'萝卜汤', emoji:'🍽️', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白萝卜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:108,protein:3,carb:15,fat:5},
-    steps:['白萝卜洗净处理好，白萝卜切块。','锅中加足量水烧开，下白萝卜煮 20 分钟。','下白萝卜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r723', name:'白菜汤', emoji:'🥬', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白菜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:96,protein:3,carb:9,fat:5},
-    steps:['白菜洗净处理好，白菜切块。','锅中加足量水烧开，下白菜煮 15 分钟。','下白菜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r724', name:'金针菇汤', emoji:'🍽️', cover:'linear-gradient(140deg,#f2f0e6,#d8d2bd)',
-    ingredients:[{name:'金针菇',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:109,protein:4,carb:12,fat:5},
-    steps:['金针菇洗净处理好，金针菇切块。','锅中加足量水烧开，下金针菇煮 15 分钟。','下金针菇再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r726', name:'白菜粉丝汤', emoji:'🥬', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白菜',amount:'200g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:281,protein:3,carb:56,fat:5},
-    steps:['白菜洗净处理好，粉丝切块。','锅中加足量水烧开，下白菜煮 20 分钟。','下粉丝再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r727', name:'菠菜粉丝汤', emoji:'🥬', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'菠菜',amount:'200g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:295,protein:7,carb:58,fat:5},
-    steps:['菠菜洗净处理好，粉丝切块。','锅中加足量水烧开，下菠菜煮 20 分钟。','下粉丝再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r728', name:'番茄金针菇汤', emoji:'🍅', cover:'linear-gradient(125deg,#f2f0e6,#d8d2bd)',
-    ingredients:[{name:'西红柿',amount:'150g'},{name:'金针菇',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:120,protein:5,carb:15,fat:5},
-    steps:['西红柿洗净处理好，金针菇切块。','锅中加足量水烧开，下西红柿煮 20 分钟。','下金针菇再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r730', name:'牛肉豆腐汤', emoji:'🥩', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:35, difficulty:'简单',
-    nutrition:{kcal:477,protein:55,carb:4,fat:27},
-    steps:['牛肉洗净处理好，豆腐切块。','锅中加足量水烧开，下牛肉煮 35 分钟。','下豆腐再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r731', name:'牛肉萝卜汤', emoji:'🥩', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'白萝卜',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','均衡'], time:50, difficulty:'简单',
-    nutrition:{kcal:458,protein:55,carb:13,fat:21},
-    steps:['牛肉洗净处理好，白萝卜切块。','锅中加足量水烧开，下牛肉煮 50 分钟。','下白萝卜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r732', name:'冬瓜蛤蜊汤', emoji:'🦪', cover:'linear-gradient(135deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'蛤蜊',amount:'200g'},{name:'冬瓜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['减脂','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:205,protein:20,carb:15,fat:7},
-    steps:['蛤蜊洗净处理好，冬瓜切块。','锅中加足量水烧开，下蛤蜊煮 25 分钟。','下冬瓜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r733', name:'上汤菠菜', emoji:'🥬', cover:'linear-gradient(125deg,#f2f0e6,#d8d2bd)',
-    ingredients:[{name:'菠菜',amount:'250g'},{name:'皮蛋',amount:'50g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:191,protein:15,carb:12,fat:11},
-    steps:['菠菜洗净处理好，皮蛋切块。','锅中加足量水烧开，下菠菜煮 15 分钟。','下皮蛋再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r734', name:'三鲜汤', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'100g'},{name:'虾',amount:'50g'},{name:'香菇',amount:'50g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:241,protein:37,carb:3,fat:10},
-    steps:['鸡肉洗净处理好，虾切块。','锅中加足量水烧开，下鸡肉煮 25 分钟。','下虾再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r736', name:'紫菜汤', emoji:'🍽️', cover:'linear-gradient(150deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'紫菜',amount:'20g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'}],
-    taste:['清淡','家常'], goals:['减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:50,protein:5,carb:9,fat:0},
-    steps:['紫菜洗净处理好，紫菜切块。','锅中加足量水烧开，下紫菜煮 8 分钟。','下紫菜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r737', name:'红豆汤', emoji:'🍽️', cover:'linear-gradient(125deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'红豆',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'}],
-    taste:['甜口','清淡'], goals:['素食','减脂'], time:40, difficulty:'简单',
-    nutrition:{kcal:194,protein:12,carb:38,fat:1},
-    steps:['红豆洗净处理好，红豆切块。','锅中加足量水烧开，下红豆煮 40 分钟。','下红豆再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r738', name:'南瓜汤', emoji:'🎃', cover:'linear-gradient(150deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'南瓜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:114,protein:3,carb:15,fat:5},
-    steps:['南瓜洗净处理好，南瓜切块。','锅中加足量水烧开，下南瓜煮 25 分钟。','下南瓜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r739', name:'蒸饺', emoji:'🍽️', cover:'linear-gradient(135deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'饺子皮',amount:'150g'},{name:'猪肉',amount:'100g'},{name:'白菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:660,protein:32,carb:84,fat:21},
-    steps:['猪肉剁末，白菜切碎挤干水，加生抽、姜末拌成馅。','取饺子皮包馅，捏紧封口，摆入蒸笼。','水开后上锅蒸 12 分钟，关火焖 2 分钟再开盖。'],
-    tip:'蒸饺的皮比水饺薄，蒸比煮更不容易破。' },
-  { id:'r740', name:'水饺', emoji:'🍽️', cover:'linear-gradient(135deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'饺子皮',amount:'150g'},{name:'猪肉',amount:'100g'},{name:'白菜',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:20, difficulty:'简单',
-    nutrition:{kcal:615,protein:32,carb:84,fat:16},
-    steps:['饺子皮洗净处理好，猪肉切好备用。','水烧开后下饺子皮煮 20 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r741', name:'煎饺', emoji:'🍽️', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'饺子皮',amount:'150g'},{name:'猪肉',amount:'100g'},{name:'白菜',amount:'150g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:20, difficulty:'简单',
-    nutrition:{kcal:705,protein:32,carb:84,fat:26},
-    steps:['饺子皮切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下饺子皮煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r742', name:'牛肉盖饭', emoji:'🍚', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'牛肉',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:20, difficulty:'中等',
-    nutrition:{kcal:682,protein:45,carb:52,fat:32},
-    steps:['米饭切成均匀的块，牛肉切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下牛肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r743', name:'土豆牛肉饭', emoji:'🍚', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'牛肉',amount:'100g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:714,protein:35,carb:79,fat:28},
-    steps:['米饭切成均匀的块，牛肉切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下牛肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r744', name:'咖喱鸡肉饭', emoji:'🍚', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'鸡肉',amount:'150g'},{name:'土豆',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:30, difficulty:'中等',
-    nutrition:{kcal:693,protein:44,carb:70,fat:26},
-    steps:['米饭切成均匀的块，鸡肉切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下鸡肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r745', name:'香菇滑鸡饭', emoji:'🍚', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'鸡肉',amount:'150g'},{name:'香菇',amount:'80g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:25, difficulty:'中等',
-    nutrition:{kcal:632,protein:44,carb:56,fat:26},
-    steps:['米饭切成均匀的块，鸡肉切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 25 分钟，下鸡肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r746', name:'凉拌三丝', emoji:'🥬', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'白菜',amount:'100g'},{name:'胡萝卜',amount:'80g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:340,protein:2,carb:60,fat:10},
-    steps:['胡萝卜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在胡萝卜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r747', name:'拍黄瓜', emoji:'🥒', cover:'linear-gradient(140deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'黄瓜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:122,protein:2,carb:6,fat:10},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r748', name:'凉拌牛肉', emoji:'🥩', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'牛肉',amount:'200g'},{name:'黄瓜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['增肌'], time:20, difficulty:'简单',
-    nutrition:{kcal:466,protein:53,carb:3,fat:26},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r749', name:'鸡丝拌黄瓜', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'黄瓜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:314,protein:38,carb:5,fat:16},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r750', name:'鸡丝拌粉丝', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'100g'},{name:'粉丝',amount:'80g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['增肌','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:493,protein:25,carb:66,fat:14},
-    steps:['粉丝洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在粉丝上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r751', name:'金针菇拌黄瓜', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'金针菇',amount:'150g'},{name:'黄瓜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:162,protein:5,carb:14,fat:10},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r752', name:'蒜泥白肉', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'五花肉',amount:'120g'},{name:'黄瓜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['香辣','家常'], goals:['均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:728,protein:12,carb:3,fat:74},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r753', name:'卤牛肉', emoji:'🥩', cover:'linear-gradient(135deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'牛肉',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:60, difficulty:'简单',
-    nutrition:{kcal:540,protein:78,carb:0,fat:24},
-    steps:['牛肉洗净处理好，牛肉切好备用。','水烧开后下牛肉煮 60 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r754', name:'白切牛肉', emoji:'🥩', cover:'linear-gradient(140deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'牛肉',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['增肌','减脂'], time:55, difficulty:'简单',
-    nutrition:{kcal:540,protein:78,carb:0,fat:24},
-    steps:['牛肉洗净处理好，牛肉切好备用。','水烧开后下牛肉煮 55 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r755', name:'卤蛋', emoji:'🥚', cover:'linear-gradient(135deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:30, difficulty:'简单',
-    nutrition:{kcal:216,protein:20,carb:2,fat:14},
-    steps:['鸡蛋洗净处理好，鸡蛋切好备用。','水烧开后下鸡蛋煮 30 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r756', name:'溏心蛋', emoji:'🥚', cover:'linear-gradient(150deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['均衡','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:144,protein:13,carb:1,fat:9},
-    steps:['鸡蛋洗净处理好，鸡蛋切好备用。','水烧开后下鸡蛋煮 8 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r757', name:'豆浆', emoji:'🍽️', cover:'linear-gradient(125deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'豆浆',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:5, difficulty:'简单',
-    nutrition:{kcal:93,protein:9,carb:6,fat:6},
-    steps:['豆浆洗净处理好，豆浆切好备用。','水烧开后下豆浆煮 5 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r759', name:'韭菜鸡蛋饼', emoji:'🍽️', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'100g'},{name:'韭菜',amount:'100g'},{name:'鸡蛋',amount:'80g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:590,protein:23,carb:78,fat:18},
-    steps:['面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下面粉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r760', name:'土豆鸡蛋饼', emoji:'🥔', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'200g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:396,protein:17,carb:37,fat:19},
-    steps:['土豆切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下土豆煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r761', name:'玉米饼', emoji:'🌽', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'玉米',amount:'150g'},{name:'面粉',amount:'80g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:545,protein:15,carb:91,fat:12},
-    steps:['玉米切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下玉米煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r762', name:'发面饼', emoji:'🍽️', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'150g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:629,protein:17,carb:108,fat:12},
-    steps:['面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下面粉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r763', name:'千层饼', emoji:'🍽️', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'150g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:30, difficulty:'简单',
-    nutrition:{kcal:629,protein:17,carb:108,fat:12},
-    steps:['面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下面粉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r764', name:'手抓饼', emoji:'🍽️', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'150g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:629,protein:17,carb:108,fat:12},
-    steps:['面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下面粉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r765', name:'锅贴', emoji:'🍽️', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'饺子皮',amount:'150g'},{name:'猪肉',amount:'100g'},{name:'白菜',amount:'150g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:20, difficulty:'简单',
-    nutrition:{kcal:705,protein:32,carb:84,fat:26},
-    steps:['饺子皮切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下饺子皮煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r766', name:'生煎包', emoji:'🍽️', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'120g'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:30, difficulty:'简单',
-    nutrition:{kcal:731,protein:33,carb:86,fat:25},
-    steps:['面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下面粉煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r767', name:'肉包子', emoji:'🍽️', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'150g'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:794,protein:37,carb:108,fat:21},
-    steps:['面粉加酵母和温水揉成面团，发酵至 1.5 倍大。','猪肉剁末，加生抽、姜末顺一个方向搅上劲。','包好后二次醒发 15 分钟，冷水上锅，水开后中火蒸 18 分钟，焖 3 分钟再开盖。'],
-    tip:'肉馅搅上劲再包，蒸出来才抱团不散。' },
-  { id:'r768', name:'素包子', emoji:'🍽️', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'150g'},{name:'白菜',amount:'150g'},{name:'香菇',amount:'80g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:630,protein:20,carb:117,fat:7},
-    steps:['面粉加酵母和温水揉成面团，发酵至 1.5 倍大。','白菜切碎挤干水，香菇切丁，加生抽、香油拌成馅。','包好后二次醒发 15 分钟，冷水上锅，水开后中火蒸 15 分钟，焖 3 分钟再开盖。'],
-    tip:'白菜一定要挤干水，不然馅会出汤、皮会塌。' },
-  { id:'r769', name:'豆沙包', emoji:'🍽️', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面粉',amount:'120g'},{name:'红豆',amount:'60g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:670,protein:25,carb:124,fat:7},
-    steps:['面粉加酵母和温水揉成光滑面团，发酵至 1.5 倍大。','面团搓条切剂，压扁包入红豆沙，收口朝下二次醒发 15 分钟。','冷水上锅，水开后中火蒸 15 分钟，关火焖 3 分钟再开盖。'],
-    tip:'红豆沙别包太满，留出膨胀空间才不破皮。' },
-  { id:'r770', name:'花卷', emoji:'🍽️', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面粉',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡'], time:45, difficulty:'简单',
-    nutrition:{kcal:763,protein:22,carb:144,fat:7},
-    steps:['面粉加酵母和温水揉成光滑面团，盖布发酵至 1.5 倍大。','面团擀成大片，抹油撒盐，卷起切段，两段叠起拧成花卷，二次醒发 15 分钟。','冷水上锅，水开后大火蒸 15 分钟，关火焖 3 分钟再开盖。'],
-    tip:'二次醒发别省，花卷松不松就看这一步。' },
-  { id:'r771', name:'杂粮饭', emoji:'🍽️', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'糙米',amount:'60g'},{name:'黑米',amount:'40g'},{name:'米饭',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','均衡'], time:35, difficulty:'简单',
-    nutrition:{kcal:461,protein:11,carb:101,fat:3},
-    steps:['糙米洗净处理好，黑米切好备用。','水烧开后下糙米煮 35 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r772', name:'糙米饭', emoji:'🍽️', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'糙米',amount:'60g'},{name:'米饭',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:278,protein:6,carb:62,fat:2},
-    steps:['糙米洗净处理好，米饭切好备用。','水烧开后下糙米煮 40 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r773', name:'藜麦饭', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'藜麦',amount:'80g'},{name:'米饭',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:410,protein:14,carb:77,fat:5},
-    steps:['藜麦洗净处理好，米饭切好备用。','水烧开后下藜麦煮 25 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r774', name:'番茄蛋炒饭', emoji:'🍚', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'250g'},{name:'鸡蛋',amount:'100g'},{name:'西红柿',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:587,protein:22,carb:70,fat:24},
-    steps:['米饭提前晾凉打散；鸡蛋切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r775', name:'青菜炒饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'250g'},{name:'油菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:450,protein:10,carb:69,fat:15},
-    steps:['米饭提前晾凉打散；油菜切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r776', name:'玉米炒饭', emoji:'🍚', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'250g'},{name:'玉米',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:537,protein:12,carb:87,fat:16},
-    steps:['米饭提前晾凉打散；玉米切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r777', name:'豌豆炒饭', emoji:'🍚', cover:'linear-gradient(135deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'250g'},{name:'豌豆',amount:'80g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:490,protein:12,carb:80,fat:15},
-    steps:['米饭提前晾凉打散；豌豆切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r780', name:'牛肉粒炒饭', emoji:'🍚', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'250g'},{name:'牛肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:605,protein:34,carb:65,fat:23},
-    steps:['米饭提前晾凉打散；牛肉切小丁；鸡蛋打散。','热锅下油，倒蛋液炒散，下配料丁炒香。','下米饭大火翻炒 3 分钟至颗粒分明，加生抽和盐炒匀，撒葱花出锅。'],
-    tip:'隔夜冷饭水分少，炒出来才粒粒分开。' },
-  { id:'r781', name:'卤肉饭', emoji:'🍚', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'五花肉',amount:'80g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:736,protein:13,carb:52,fat:52},
-    steps:['米饭切成均匀的块，五花肉切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 40 分钟，下五花肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r782', name:'排骨饭', emoji:'🍚', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'排骨',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:727,protein:36,carb:52,fat:41},
-    steps:['米饭切成均匀的块，排骨切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 40 分钟，下排骨收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r783', name:'腊味煲仔饭', emoji:'🍚', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'腊肠',amount:'70g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:678,protein:21,carb:56,fat:42},
-    steps:['米饭切成均匀的块，腊肠切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下腊肠收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r784', name:'西红柿打卤面', emoji:'🍜', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'鸡蛋',amount:'100g'},{name:'西红柿',amount:'150g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:537,protein:25,carb:63,fat:21},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','鸡蛋处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r785', name:'茄子面', emoji:'🍜', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'茄子',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:20, difficulty:'简单',
-    nutrition:{kcal:408,protein:12,carb:66,fat:12},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','茄子处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r786', name:'豆角焖面', emoji:'🍜', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'150g'},{name:'豆角',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:359,protein:12,carb:54,fat:12},
-    steps:['面条煮熟后捞出过凉水，沥干装碗。','豆角处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。','把汁浇在面上拌匀，静置 2 分钟入味。'],
-    tip:'加两勺煮面水调汁，酱汁更容易挂在面上。' },
-  { id:'r787', name:'洋葱炒面', emoji:'🍜', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'250g'},{name:'洋葱',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:520,protein:14,carb:79,fat:18},
-    steps:['面条煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下洋葱炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r788', name:'鸡蛋炒面', emoji:'🍜', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'250g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:624,protein:26,carb:71,fat:27},
-    steps:['面条煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下鸡蛋炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r789', name:'肉丝炒面', emoji:'🍜', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'250g'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:690,protein:33,carb:70,fat:32},
-    steps:['面条煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下猪肉炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r791', name:'牛肉炒面', emoji:'🍜', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'250g'},{name:'牛肉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:660,protein:39,carb:70,fat:26},
-    steps:['面条煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下牛肉炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r792', name:'海鲜炒面', emoji:'🍜', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'面条',amount:'250g'},{name:'虾',amount:'80g'},{name:'鱿鱼',amount:'80g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:633,protein:45,carb:72,fat:19},
-    steps:['面条煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下虾炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r793', name:'酸汤面', emoji:'🍜', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'酸菜',amount:'60g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:330,protein:11,carb:58,fat:7},
-    steps:['酸菜切好，锅中加水烧开，下酸菜煮 12 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r794', name:'番茄面', emoji:'🍜', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'西红柿',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:348,protein:12,carb:62,fat:7},
-    steps:['西红柿切好，锅中加水烧开，下西红柿煮 7 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r795', name:'菠菜面', emoji:'🍜', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'菠菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:357,protein:15,carb:62,fat:7},
-    steps:['菠菜切好，锅中加水烧开，下菠菜煮 7 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r796', name:'鸡蛋面', emoji:'🍜', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:465,protein:23,carb:57,fat:16},
-    steps:['鸡蛋切好，锅中加水烧开，下鸡蛋煮 7 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r797', name:'大排面', emoji:'🍜', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'猪肉',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:30, difficulty:'简单',
-    nutrition:{kcal:636,protein:40,carb:56,fat:28},
-    steps:['猪肉切好，锅中加水烧开，下猪肉煮 22 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r798', name:'三鲜面', emoji:'🍜', cover:'linear-gradient(140deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'虾',amount:'80g'},{name:'香菇',amount:'60g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:416,protein:30,carb:59,fat:8},
-    steps:['虾切好，锅中加水烧开，下虾煮 17 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r799', name:'猪肝面', emoji:'🍜', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'面条',amount:'200g'},{name:'猪肝',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:450,protein:29,carb:61,fat:11},
-    steps:['猪肝切好，锅中加水烧开，下猪肝煮 12 分钟成汤底。','另起锅煮面条至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r800', name:'大米粥', emoji:'🍚', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'米饭',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:30, difficulty:'简单',
-    nutrition:{kcal:116,protein:3,carb:26,fat:0},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r803', name:'燕麦南瓜粥', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'燕麦',amount:'40g'},{name:'南瓜',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:190,protein:8,carb:34,fat:3},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下燕麦和南瓜再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r804', name:'牛奶燕麦粥', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'燕麦',amount:'40g'},{name:'牛奶',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:237,protein:11,carb:34,fat:7},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下燕麦和牛奶再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r805', name:'瘦肉粥', emoji:'🥓', cover:'linear-gradient(125deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'80g'},{name:'米饭',amount:'80g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:40, difficulty:'简单',
-    nutrition:{kcal:261,protein:18,carb:21,fat:11},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下猪肉和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r806', name:'鱼片粥', emoji:'🍽️', cover:'linear-gradient(135deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱼肉',amount:'100g'},{name:'米饭',amount:'80g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['增肌','均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:198,protein:20,carb:21,fat:3},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下鱼肉和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r807', name:'虾仁粥', emoji:'🦐', cover:'linear-gradient(125deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'80g'},{name:'米饭',amount:'80g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:40, difficulty:'简单',
-    nutrition:{kcal:172,protein:22,carb:21,fat:1},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下虾和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r808', name:'绿豆小米粥', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'绿豆',amount:'40g'},{name:'小米',amount:'40g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','减脂'], time:40, difficulty:'简单',
-    nutrition:{kcal:276,protein:12,carb:55,fat:2},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下绿豆和小米再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r809', name:'蔬菜粥', emoji:'🥬', cover:'linear-gradient(135deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'油菜',amount:'100g'},{name:'米饭',amount:'80g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:30, difficulty:'简单',
-    nutrition:{kcal:118,protein:4,carb:25,fat:0},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下油菜和米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r810', name:'干煸豆芽', emoji:'🍽️', cover:'linear-gradient(125deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'豆芽',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:180,protein:5,carb:8,fat:15},
-    steps:['豆芽择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆芽大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r811', name:'酸辣大白菜', emoji:'🥬', cover:'linear-gradient(135deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'白菜',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:186,protein:3,carb:9,fat:15},
-    steps:['白菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下白菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r812', name:'糖醋白菜', emoji:'🥬', cover:'linear-gradient(125deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'白菜',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:186,protein:3,carb:9,fat:15},
-    steps:['白菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下白菜大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r813', name:'醋溜西葫芦', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'西葫芦',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','清淡'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:183,protein:3,carb:10,fat:15},
-    steps:['西葫芦择洗干净，沥干水分。','热锅下油，爆香蒜末。','下西葫芦大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r814', name:'蒜香西兰花', emoji:'🥦', cover:'linear-gradient(135deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'西兰花',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:220,protein:8,carb:18,fat:15},
-    steps:['西兰花择洗干净，沥干水分。','热锅下油，爆香蒜末。','下西兰花大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r815', name:'白灼西兰花', emoji:'🥦', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'西兰花',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:85,protein:8,carb:18,fat:0},
-    steps:['西兰花洗净处理好，西兰花切好备用。','水烧开后下西兰花煮 8 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r816', name:'清炒豆芽菜', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'豆芽',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:180,protein:5,carb:8,fat:15},
-    steps:['豆芽择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆芽大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r818', name:'清炒豌豆粒', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'豌豆',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:297,protein:10,carb:38,fat:15},
-    steps:['豌豆择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豌豆大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r820', name:'蜜汁南瓜', emoji:'🎃', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'南瓜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:114,protein:3,carb:15,fat:5},
-    steps:['南瓜去皮去瓤，切成均匀的厚片。','摆盘上锅，水开后大火蒸 20 分钟至软糯。','出锅淋一勺蜂蜜，撒少许熟芝麻。'],
-    tip:'南瓜本身够甜，蜂蜜少淋一点就够。' },
-  { id:'r821', name:'糖醋萝卜', emoji:'🍽️', cover:'linear-gradient(125deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'白萝卜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:143,protein:3,carb:13,fat:10},
-    steps:['白萝卜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在白萝卜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r822', name:'醋泡花生', emoji:'🍽️', cover:'linear-gradient(150deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'花生',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:657,protein:26,carb:16,fat:59},
-    steps:['花生洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在花生上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r824', name:'花生米拌芹菜', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'花生',amount:'50g'},{name:'芹菜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:406,protein:15,carb:14,fat:35},
-    steps:['芹菜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在芹菜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r825', name:'凉拌豆角', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'豆角',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:152,protein:4,carb:12,fat:10},
-    steps:['豆角洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在豆角上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r826', name:'清蒸鱼', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱼肉',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','减脂'], time:15, difficulty:'简单',
-    nutrition:{kcal:360,protein:54,carb:0,fat:14},
-    steps:['鱼洗净，两面各划两刀，用盐和料酒腌 10 分钟。','盘底垫葱段姜片，鱼放上去，鱼腹里也塞几片姜。','水开后上锅，大火蒸 8 分钟，倒掉汤水，淋蒸鱼豉油、撒葱丝浇热油。'],
-    tip:'一斤左右的鱼蒸 8 分钟刚好，蒸久了肉就柴。' },
-  { id:'r827', name:'糖醋鱼', emoji:'🍽️', cover:'linear-gradient(125deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'鱼肉',amount:'300g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['甜口','家常'], goals:['增肌','均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:585,protein:54,carb:0,fat:39},
-    steps:['鱼肉切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的鱼肉快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r828', name:'香辣虾', emoji:'🦐', cover:'linear-gradient(140deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌'], time:20, difficulty:'中等',
-    nutrition:{kcal:477,protein:72,carb:0,fat:23},
-    steps:['虾切成均匀的块，虾切好备用。','热锅下油，下虾煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下虾收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r829', name:'蒜蓉蒸虾', emoji:'🦐', cover:'linear-gradient(135deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'虾',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:293,protein:60,carb:0,fat:8},
-    steps:['虾开背去虾线，摆入盘中。','大蒜切末，一半用热油炒香，与生蒜末、生抽拌匀铺在虾上。','水开后大火蒸 6 分钟，撒葱花即可。'],
-    tip:'开背不仅好入味，蒸的时候也不会蜷成一团。' },
-  { id:'r830', name:'虾仁豆腐', emoji:'🦐', cover:'linear-gradient(125deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'虾',amount:'150g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:18, difficulty:'中等',
-    nutrition:{kcal:491,protein:52,carb:4,fat:32},
-    steps:['虾切成均匀的块，豆腐切好备用。','热锅下油，下虾煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 18 分钟，下豆腐收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r832', name:'清蒸扇贝', emoji:'🦪', cover:'linear-gradient(140deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'扇贝',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:225,protein:33,carb:9,fat:8},
-    steps:['扇贝刷净外壳，取出贝肉去沙线，洗净放回壳里。','蒜末一半炸香一半生用，拌生抽铺在贝肉上。','水开后大火蒸 6 分钟，撒葱花浇热油。'],
-    tip:'扇贝蒸久了会缩成橡皮，6 分钟就要出锅。' },
-  { id:'r833', name:'红烧鱿鱼', emoji:'🦑', cover:'linear-gradient(125deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'鱿鱼',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:20, difficulty:'中等',
-    nutrition:{kcal:456,protein:51,carb:9,fat:23},
-    steps:['鱿鱼切成均匀的块，鱿鱼切好备用。','热锅下油，下鱿鱼煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 20 分钟，下鱿鱼收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r834', name:'三文鱼沙拉', emoji:'🐟', cover:'linear-gradient(140deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'三文鱼',amount:'150g'},{name:'生菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:418,protein:31,carb:3,fat:30},
-    steps:['生菜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在生菜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r835', name:'拔丝红薯', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'红薯',amount:'300g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:528,protein:6,carb:60,fat:30},
-    steps:['红薯切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的红薯快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r836', name:'蜜汁红薯', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'红薯',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:303,protein:6,carb:60,fat:5},
-    steps:['红薯洗净去皮，切成滚刀块。','上锅水开后大火蒸 25 分钟，筷子能轻松插透即可。','淋一勺蜂蜜，趁热吃最甜。'],
-    tip:'红薯选细长的，纤维少、蒸得快。' },
-  { id:'r838', name:'绿豆沙', emoji:'🍽️', cover:'linear-gradient(150deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'绿豆',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','均衡'], time:45, difficulty:'简单',
-    nutrition:{kcal:329,protein:22,carb:62,fat:1},
-    steps:['绿豆洗净处理好，绿豆切好备用。','水烧开后下绿豆煮 45 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r839', name:'冰糖雪梨', emoji:'🍽️', cover:'linear-gradient(135deg,#f2f0e6,#d8d2bd)',
-    ingredients:[{name:'梨',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'}],
-    taste:['甜口','清淡'], goals:['素食','减脂'], time:35, difficulty:'简单',
-    nutrition:{kcal:171,protein:0,carb:45,fat:0},
-    steps:['梨洗净处理好，梨切块。','锅中加足量水烧开，下梨煮 35 分钟。','下梨再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r840', name:'酸奶水果捞', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'酸奶',amount:'200g'},{name:'香蕉',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:233,protein:7,carb:43,fat:4},
-    steps:['香蕉洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在香蕉上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r841', name:'水果沙拉', emoji:'🍎', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'苹果',amount:'100g'},{name:'香蕉',amount:'100g'},{name:'酸奶',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:213,protein:4,carb:47,fat:2},
-    steps:['香蕉洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在香蕉上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r843', name:'香蕉燕麦杯', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'香蕉',amount:'100g'},{name:'燕麦',amount:'50g'},{name:'酸奶',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:356,protein:13,carb:66,fat:6},
-    steps:['燕麦洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在燕麦上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r844', name:'核桃芝麻糊', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'核桃',amount:'30g'},{name:'芝麻',amount:'20g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:308,protein:8,carb:9,fat:30},
-    steps:['核桃洗净处理好，芝麻切好备用。','水烧开后下核桃煮 15 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r845', name:'吐司煎蛋', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'吐司',amount:'100g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:514,protein:22,carb:51,fat:23},
-    steps:['吐司切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下吐司煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r846', name:'牛奶吐司', emoji:'🍽️', cover:'linear-gradient(150deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'吐司',amount:'100g'},{name:'牛奶',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','快手'], time:5, difficulty:'简单',
-    nutrition:{kcal:388,protein:15,carb:60,fat:10},
-    steps:['吐司洗净处理好，牛奶切好备用。','水烧开后下吐司煮 5 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r847', name:'燕麦酸奶杯', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'燕麦',amount:'50g'},{name:'酸奶',amount:'150g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:303,protein:13,carb:48,fat:7},
-    steps:['酸奶洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在酸奶上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r848', name:'排骨炖豆角', emoji:'🍽️', cover:'linear-gradient(125deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'250g'},{name:'豆角',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:722,protein:54,carb:12,fat:50},
-    steps:['排骨切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下排骨煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 50 分钟，下豆角再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r849', name:'排骨炖土豆', emoji:'🍽️', cover:'linear-gradient(125deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'200g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:632,protein:43,carb:27,fat:38},
-    steps:['排骨切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下排骨煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 50 分钟，下土豆再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r850', name:'羊肉炖萝卜', emoji:'🥩', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'羊肉',amount:'250g'},{name:'白萝卜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['增肌','均衡'], time:60, difficulty:'中等',
-    nutrition:{kcal:706,protein:51,carb:15,fat:50},
-    steps:['羊肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下羊肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 60 分钟，下白萝卜再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r851', name:'红烧羊肉', emoji:'🥩', cover:'linear-gradient(125deg,#f9e3d8,#e8bfa6)',
-    ingredients:[{name:'羊肉',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:789,protein:57,carb:0,fat:62},
-    steps:['羊肉切成均匀的块，羊肉切好备用。','热锅下油，下羊肉煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 50 分钟，下羊肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r852', name:'番茄炖排骨', emoji:'🍽️', cover:'linear-gradient(125deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'250g'},{name:'西红柿',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:696,protein:52,carb:8,fat:50},
-    steps:['排骨切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下排骨煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 50 分钟，下西红柿再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r853', name:'酸菜炖排骨', emoji:'🍽️', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'250g'},{name:'酸菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['酸辣','家常'], goals:['均衡'], time:55, difficulty:'中等',
-    nutrition:{kcal:683,protein:52,carb:5,fat:50},
-    steps:['排骨切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下排骨煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 55 分钟，下酸菜再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r854', name:'黄豆炖排骨', emoji:'🍽️', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'150g'},{name:'黄豆',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['均衡','增肌'], time:60, difficulty:'中等',
-    nutrition:{kcal:600,protein:48,carb:17,fat:39},
-    steps:['排骨切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下排骨煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 60 分钟，下黄豆再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r855', name:'豆腐炖鱼', emoji:'🍽️', cover:'linear-gradient(125deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'鱼肉',amount:'250g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:560,protein:61,carb:4,fat:33},
-    steps:['鱼肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下鱼肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 30 分钟，下豆腐再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r856', name:'白菜炖猪肉', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'200g'},{name:'白菜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:606,protein:43,carb:9,fat:43},
-    steps:['猪肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下猪肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 40 分钟，下白菜再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r857', name:'牛肉炖西红柿', emoji:'🥩', cover:'linear-gradient(150deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'牛肉',amount:'250g'},{name:'西红柿',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['增肌','均衡'], time:60, difficulty:'中等',
-    nutrition:{kcal:621,protein:67,carb:8,fat:35},
-    steps:['牛肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下牛肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 60 分钟，下西红柿再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r858', name:'鸡翅烧土豆', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡翅',amount:'250g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:35, difficulty:'中等',
-    nutrition:{kcal:787,protein:46,carb:27,fat:50},
-    steps:['鸡翅切成均匀的块，土豆切好备用。','热锅下油，下鸡翅煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下土豆收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r859', name:'鸡腿炖土豆', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡腿',amount:'200g'},{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:40, difficulty:'中等',
-    nutrition:{kcal:659,protein:42,carb:36,fat:37},
-    steps:['鸡腿切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下鸡腿煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 40 分钟，下土豆再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r860', name:'鸭肉炖土豆', emoji:'🦆', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸭肉',amount:'180g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:50, difficulty:'中等',
-    nutrition:{kcal:644,protein:32,carb:27,fat:44},
-    steps:['鸭肉切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下鸭肉煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 50 分钟，下土豆再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r864', name:'粉蒸排骨', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'排骨',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:45, difficulty:'简单',
-    nutrition:{kcal:570,protein:50,carb:0,fat:40},
-    steps:['排骨斩小块，用米粉、盐、生抽抓匀腌 20 分钟。','拌入少许油让米粉裹得更匀，摆入盘中。','水开后上锅，大火蒸 40 分钟至米粉软糯。'],
-    tip:'米粉先干炒两分钟再拌，香味更足。' },
-  { id:'r865', name:'蒸豆腐', emoji:'🧊', cover:'linear-gradient(135deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'豆腐',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:288,protein:24,carb:6,fat:20},
-    steps:['豆腐切厚片，摆入盘中，撒少许盐。','水开后上锅，中火蒸 10 分钟。','倒掉盘底水，淋生抽、香油，撒葱花。'],
-    tip:'蒸过的豆腐会出水，倒掉再调味才不会寡淡。' },
-  { id:'r866', name:'肉末蒸豆腐', emoji:'🧊', cover:'linear-gradient(140deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'豆腐',amount:'300g'},{name:'猪肉',amount:'80g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:456,protein:40,carb:6,fat:31},
-    steps:['豆腐切块摆盘，撒少许盐。','猪肉剁末，用生抽炒香，铺在豆腐上。','水开后上锅，中火蒸 12 分钟，撒葱花、淋香油。'],
-    tip:'肉末先炒香再蒸，豆腐才不寡。' },
-  { id:'r867', name:'清蒸鸡肉', emoji:'🍗', cover:'linear-gradient(140deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡肉',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['增肌','减脂'], time:30, difficulty:'简单',
-    nutrition:{kcal:444,protein:72,carb:0,fat:17},
-    steps:['鸡肉斩块，用盐、料酒、姜片腌 20 分钟。','盘底垫葱段，鸡块码上，淋一勺油锁住水分。','水开后上锅，大火蒸 25 分钟至骨边不见血水。'],
-    tip:'蒸鸡用带骨鸡腿肉，比鸡胸嫩得多。' },
-  { id:'r868', name:'蒸鸡翅', emoji:'🍗', cover:'linear-gradient(135deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡翅',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:25, difficulty:'简单',
-    nutrition:{kcal:530,protein:43,carb:0,fat:35},
-    steps:['鸡翅两面各划两刀，用生抽、料酒、姜末腌 30 分钟。','摆入盘中，淋一勺油。','水开后上锅，大火蒸 20 分钟。'],
-    tip:'划刀是为了入味，不划的话里面会淡。' },
-  { id:'r869', name:'蒸胡萝卜', emoji:'🥕', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'胡萝卜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:143,protein:3,carb:23,fat:5},
-    steps:['胡萝卜去皮切滚刀块，摆入盘中。','水开后上锅，大火蒸 22 分钟至用筷子能插透。','淋一勺生抽或蜂蜜，按口味撒葱花。'],
-    tip:'胡萝卜的胡萝卜素是脂溶性的，配一点油吃吸收更好。' },
-  { id:'r870', name:'蒸土豆', emoji:'🥔', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:248,protein:5,carb:45,fat:5},
-    steps:['土豆去皮切块，泡水冲掉表面淀粉。','上锅水开后大火蒸 20 分钟，筷子能插透即可。','趁热压成泥或直接淋生抽，撒黑胡椒。'],
-    tip:'蒸前泡水去淀粉，口感更粉不粘。' },
-  { id:'r871', name:'蒸娃娃菜', emoji:'🍽️', cover:'linear-gradient(135deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'娃娃菜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:84,protein:3,carb:9,fat:5},
-    steps:['娃娃菜对半切开，洗净沥干，摆入盘中。','水开后上锅，大火蒸 8 分钟。','淋生抽、香油，撒蒜末即可。'],
-    tip:'娃娃菜蒸出的汤很鲜，别倒掉，一起浇回去。' },
-  { id:'r872', name:'卤鸡腿', emoji:'🍗', cover:'linear-gradient(135deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡腿',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:40, difficulty:'简单',
-    nutrition:{kcal:453,protein:48,carb:0,fat:28},
-    steps:['鸡腿洗净处理好，鸡腿切好备用。','水烧开后下鸡腿煮 40 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r873', name:'卤鸡翅', emoji:'🍗', cover:'linear-gradient(135deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡翅',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:35, difficulty:'简单',
-    nutrition:{kcal:485,protein:43,carb:0,fat:30},
-    steps:['鸡翅洗净处理好，鸡翅切好备用。','水烧开后下鸡翅煮 35 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r874', name:'卤猪肉', emoji:'🥓', cover:'linear-gradient(135deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:60, difficulty:'简单',
-    nutrition:{kcal:630,protein:60,carb:0,fat:42},
-    steps:['猪肉洗净处理好，猪肉切好备用。','水烧开后下猪肉煮 60 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r875', name:'盐水花生', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'花生',amount:'80g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:30, difficulty:'简单',
-    nutrition:{kcal:454,protein:21,carb:13,fat:39},
-    steps:['花生洗净处理好，花生切好备用。','水烧开后下花生煮 30 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r876', name:'盐水毛豆', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'毛豆',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:262,protein:26,carb:22,fat:10},
-    steps:['毛豆洗净处理好，毛豆切好备用。','水烧开后下毛豆煮 20 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r877', name:'白灼鱿鱼', emoji:'🦑', cover:'linear-gradient(140deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'鱿鱼',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['增肌','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:230,protein:43,carb:8,fat:3},
-    steps:['鱿鱼洗净处理好，鱿鱼切好备用。','水烧开后下鱿鱼煮 12 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r878', name:'白灼菜花', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'菜花',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:60,protein:5,carb:13,fat:0},
-    steps:['菜花洗净处理好，菜花切好备用。','水烧开后下菜花煮 10 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r879', name:'白灼生菜', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'生菜',amount:'350g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:56,protein:4,carb:11,fat:0},
-    steps:['生菜洗净处理好，生菜切好备用。','水烧开后下生菜煮 8 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r880', name:'白灼菠菜', emoji:'🥬', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'菠菜',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:60,protein:8,carb:10,fat:0},
-    steps:['菠菜洗净处理好，菠菜切好备用。','水烧开后下菠菜煮 8 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r881', name:'白灼芦笋', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'芦笋',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:66,protein:9,carb:12,fat:0},
-    steps:['芦笋洗净处理好，芦笋切好备用。','水烧开后下芦笋煮 8 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  { id:'r882', name:'麻酱菠菜', emoji:'🥬', cover:'linear-gradient(150deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'菠菜',amount:'250g'},{name:'芝麻酱',amount:'20g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:274,protein:11,carb:13,fat:20},
-    steps:['芝麻酱洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在芝麻酱上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r883', name:'凉拌白菜心', emoji:'🥬', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'白菜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:133,protein:3,carb:8,fat:10},
-    steps:['白菜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在白菜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r884', name:'凉拌青椒', emoji:'🫑', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'青椒',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:134,protein:2,carb:10,fat:10},
-    steps:['青椒洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在青椒上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r885', name:'凉拌洋葱', emoji:'🧅', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'洋葱',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:170,protein:2,carb:18,fat:10},
-    steps:['洋葱洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在洋葱上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r886', name:'凉拌核桃仁', emoji:'🍽️', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'核桃',amount:'50g'},{name:'芹菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:10, difficulty:'简单',
-    nutrition:{kcal:429,protein:9,carb:10,fat:43},
-    steps:['芹菜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在芹菜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r887', name:'凉拌紫菜', emoji:'🍽️', cover:'linear-gradient(140deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'紫菜',amount:'20g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:95,protein:5,carb:9,fat:5},
-    steps:['紫菜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在紫菜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r888', name:'凉拌豆皮丝', emoji:'🥬', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'白菜',amount:'150g'},{name:'胡萝卜',amount:'80g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:147,protein:2,carb:12,fat:10},
-    steps:['胡萝卜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在胡萝卜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r889', name:'凉拌双耳', emoji:'🍄', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'木耳',amount:'15g'},{name:'银耳',amount:'10g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:114,protein:1,carb:8,fat:10},
-    steps:['银耳洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在银耳上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r890', name:'炸花生米', emoji:'🍽️', cover:'linear-gradient(135deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'花生',amount:'80g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:15, difficulty:'中等',
-    nutrition:{kcal:634,protein:21,carb:13,fat:59},
-    steps:['花生切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的花生快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r891', name:'炸薯条', emoji:'🥔', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:20, difficulty:'中等',
-    nutrition:{kcal:473,protein:5,carb:45,fat:30},
-    steps:['土豆切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的土豆快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r892', name:'炸藕盒', emoji:'🪷', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'莲藕',amount:'200g'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:628,protein:24,carb:34,fat:44},
-    steps:['莲藕切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的莲藕快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r893', name:'炸茄盒', emoji:'🍆', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'茄子',amount:'200g'},{name:'猪肉',amount:'100g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:522,protein:22,carb:10,fat:44},
-    steps:['茄子切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的茄子快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r894', name:'炸豆腐', emoji:'🧊', cover:'linear-gradient(135deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'豆腐',amount:'300g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:20, difficulty:'中等',
-    nutrition:{kcal:513,protein:24,carb:6,fat:45},
-    steps:['豆腐切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的豆腐快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r895', name:'炸鸡翅', emoji:'🍗', cover:'linear-gradient(135deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡翅',amount:'250g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:25, difficulty:'中等',
-    nutrition:{kcal:755,protein:43,carb:0,fat:60},
-    steps:['鸡翅切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的鸡翅快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r896', name:'炸虾', emoji:'🦐', cover:'linear-gradient(135deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'虾',amount:'250g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:20, difficulty:'中等',
-    nutrition:{kcal:518,protein:60,carb:0,fat:33},
-    steps:['虾切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的虾快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r897', name:'炸丸子', emoji:'🥓', cover:'linear-gradient(135deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'200g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:25, difficulty:'中等',
-    nutrition:{kcal:690,protein:40,carb:0,fat:58},
-    steps:['猪肉切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的猪肉快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r898', name:'蛋饺', emoji:'🥚', cover:'linear-gradient(150deg,#fdf3e0,#f0d6a8)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'猪肉',amount:'80g'}],
-    staples:[{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:474,protein:36,carb:2,fat:35},
-    steps:['鸡蛋切成 1 厘米厚的片，用盐和料酒腌 10 分钟。','平底锅刷一层薄油，中火下鸡蛋煎至两面金黄。','撒少许椒盐或黑胡椒，出锅。'],
-    tip:'下锅后别急着翻，等一面定型上色再动。' },
-  { id:'r899', name:'干锅豆角', emoji:'🍽️', cover:'linear-gradient(125deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'豆角',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:197,protein:4,carb:12,fat:15},
-    steps:['豆角择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆角大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r900', name:'干锅茶树菇', emoji:'🍽️', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'茶树菇',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:195,protein:6,carb:12,fat:15},
-    steps:['茶树菇择洗干净，沥干水分。','热锅下油，爆香蒜末。','下茶树菇大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r901', name:'干锅杏鲍菇', emoji:'🍽️', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'杏鲍菇',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:205,protein:2,carb:16,fat:15},
-    steps:['杏鲍菇择洗干净，沥干水分。','热锅下油，爆香蒜末。','下杏鲍菇大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r902', name:'干锅娃娃菜', emoji:'🍽️', cover:'linear-gradient(125deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'娃娃菜',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:174,protein:3,carb:9,fat:15},
-    steps:['娃娃菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下娃娃菜大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r903', name:'干锅千页豆腐', emoji:'🧊', cover:'linear-gradient(125deg,#f6f2e8,#e2d8c2)',
-    ingredients:[{name:'豆腐',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['素食','均衡'], time:18, difficulty:'简单',
-    nutrition:{kcal:378,protein:24,carb:6,fat:30},
-    steps:['豆腐择洗干净，沥干水分。','热锅下油，爆香蒜末。','下豆腐大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r904', name:'蒜蓉粉丝金针菇', emoji:'🍽️', cover:'linear-gradient(135deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'金针菇',amount:'200g'},{name:'粉丝',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:278,protein:5,carb:54,fat:5},
-    steps:['金针菇切去根部撕开，粉丝泡软铺在盘底。','蒜末用热油炒香，加生抽拌匀，铺在金针菇上。','水开后大火蒸 8 分钟，撒葱花。'],
-    tip:'金针菇蒸后会出水，盘底垫粉丝正好吸汤。' },
-  { id:'r906', name:'蒜蓉小白菜', emoji:'🥬', cover:'linear-gradient(135deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'白菜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:178,protein:3,carb:8,fat:15},
-    steps:['白菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下白菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r907', name:'蒜蓉菠菜苗', emoji:'🥬', cover:'linear-gradient(135deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'菠菜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:195,protein:8,carb:10,fat:15},
-    steps:['菠菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下菠菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r908', name:'清炒芹菜丝', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'芹菜',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:167,protein:2,carb:6,fat:15},
-    steps:['芹菜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下芹菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r911', name:'清炒胡萝卜丝', emoji:'🥕', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'胡萝卜',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:213,protein:2,carb:18,fat:15},
-    steps:['胡萝卜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下胡萝卜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r912', name:'清炒西葫芦丝', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'西葫芦',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:183,protein:3,carb:10,fat:15},
-    steps:['西葫芦择洗干净，沥干水分。','热锅下油，爆香蒜末。','下西葫芦大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r913', name:'清炒莲藕丁', emoji:'🪷', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'莲藕',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:283,protein:4,carb:34,fat:15},
-    steps:['莲藕择洗干净，沥干水分。','热锅下油，爆香蒜末。','下莲藕大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r916', name:'清炒山药片', emoji:'🥔', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'山药',amount:'200g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:249,protein:4,carb:24,fat:15},
-    steps:['山药择洗干净，沥干水分。','热锅下油，爆香蒜末。','下山药大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  
-  { id:'r918', name:'清炒冬瓜片', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'冬瓜',amount:'300g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:171,protein:0,carb:9,fat:15},
-    steps:['冬瓜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下冬瓜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r919', name:'清炒丝瓜条', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'丝瓜',amount:'250g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:185,protein:3,carb:10,fat:15},
-    steps:['丝瓜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下丝瓜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r920', name:'青椒炒肉片', emoji:'🥓', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'青椒',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:483,protein:32,carb:8,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下青椒大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r922', name:'西芹炒肉片', emoji:'🥓', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'芹菜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:482,protein:32,carb:6,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；芹菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下芹菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r923', name:'豆芽炒肉丝', emoji:'🥓', cover:'linear-gradient(125deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'豆芽',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:486,protein:34,carb:6,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；豆芽洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下豆芽大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r924', name:'韭菜炒猪肝', emoji:'🍽️', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肝',amount:'150g'},{name:'韭菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:368,protein:32,carb:15,fat:21},
-    steps:['猪肝切丝，加生抽、料酒抓匀腌 5 分钟；韭菜洗净切好。','热锅下油，油热后下猪肝滑散，变色后盛出。','底油下韭菜大火炒至断生，倒回猪肝，加盐翻匀出锅。'],
-    tip:'猪肝先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r930', name:'虾仁炒鸡蛋', emoji:'🥚', cover:'linear-gradient(125deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡蛋',amount:'150g'},{name:'虾',amount:'80g'}],
-    staples:[{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:430,protein:39,carb:2,fat:29},
-    steps:['鸡蛋打散加少许盐；虾洗净切好。','热锅下油，倒入蛋液炒至凝固盛出。','底油下虾炒软，倒回鸡蛋，加盐翻匀出锅。'],
-    tip:'蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。' },
-  { id:'r931', name:'牛肉炒芹菜', emoji:'🥩', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'芹菜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌'], time:15, difficulty:'简单',
-    nutrition:{kcal:437,protein:41,carb:6,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；芹菜洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下芹菜大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r933', name:'牛肉炒洋葱', emoji:'🥩', cover:'linear-gradient(150deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150g'},{name:'洋葱',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:465,protein:41,carb:14,fat:27},
-    steps:['牛肉切丝，加生抽、料酒抓匀腌 5 分钟；洋葱洗净切好。','热锅下油，油热后下牛肉滑散，变色后盛出。','底油下洋葱大火炒至断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'牛肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r934', name:'鸡肉炒青椒', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'青椒',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:368,protein:38,carb:8,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下青椒大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r935', name:'鸡肉炒洋葱', emoji:'🍗', cover:'linear-gradient(140deg,#fbf0dc,#edcfa0)',
-    ingredients:[{name:'鸡肉',amount:'150g'},{name:'洋葱',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:395,protein:38,carb:14,fat:21},
-    steps:['鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；洋葱洗净切好。','热锅下油，油热后下鸡肉滑散，变色后盛出。','底油下洋葱大火炒至断生，倒回鸡肉，加盐翻匀出锅。'],
-    tip:'鸡肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r937', name:'猪肉炒西兰花', emoji:'🥓', cover:'linear-gradient(125deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'西兰花',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:518,protein:36,carb:14,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下西兰花大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r940', name:'番茄紫菜汤', emoji:'🍅', cover:'linear-gradient(125deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'西红柿',amount:'150g'},{name:'紫菜',amount:'8g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:92,protein:4,carb:10,fat:5},
-    steps:['西红柿洗净处理好，紫菜切块。','锅中加足量水烧开，下西红柿煮 15 分钟。','下紫菜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r942', name:'菠菜豆腐汤', emoji:'🥬', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'菠菜',amount:'200g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:255,protein:22,carb:12,fat:15},
-    steps:['菠菜洗净处理好，豆腐切块。','锅中加足量水烧开，下菠菜煮 18 分钟。','下豆腐再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r943', name:'冬瓜排骨煲', emoji:'🍽️', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'250g'},{name:'冬瓜',amount:'300g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['均衡'], time:55, difficulty:'中等',
-    nutrition:{kcal:696,protein:50,carb:9,fat:50},
-    steps:['排骨切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下排骨煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 55 分钟，下冬瓜再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r947', name:'红豆小米粥', emoji:'🍽️', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'红豆',amount:'40g'},{name:'小米',amount:'40g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','减脂'], time:40, difficulty:'简单',
-    nutrition:{kcal:274,protein:12,carb:55,fat:2},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下红豆和小米再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r948', name:'牛奶小米粥', emoji:'🍽️', cover:'linear-gradient(150deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'小米',amount:'50g'},{name:'牛奶',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['甜口','清淡'], goals:['素食','均衡','快手'], time:30, difficulty:'简单',
-    nutrition:{kcal:262,protein:9,carb:45,fat:6},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下小米和牛奶再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r949', name:'冬瓜玉米汤', emoji:'🍽️', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'冬瓜',amount:'300g'},{name:'玉米',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:193,protein:4,carb:31,fat:6},
-    steps:['冬瓜洗净处理好，玉米切块。','锅中加足量水烧开，下冬瓜煮 25 分钟。','下玉米再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r950', name:'番茄土豆汤', emoji:'🍅', cover:'linear-gradient(125deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'西红柿',amount:'150g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','家常'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:194,protein:5,carb:33,fat:5},
-    steps:['西红柿洗净处理好，土豆切块。','锅中加足量水烧开，下西红柿煮 25 分钟。','下土豆再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r951', name:'萝卜粉丝汤', emoji:'🍽️', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白萝卜',amount:'250g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:300,protein:3,carb:62,fat:5},
-    steps:['白萝卜洗净处理好，粉丝切块。','锅中加足量水烧开，下白萝卜煮 20 分钟。','下粉丝再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r953', name:'丝瓜粉丝汤', emoji:'🍽️', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'丝瓜',amount:'250g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:18, difficulty:'简单',
-    nutrition:{kcal:297,protein:3,carb:60,fat:5},
-    steps:['丝瓜洗净处理好，粉丝切块。','锅中加足量水烧开，下丝瓜煮 18 分钟。','下粉丝再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r954', name:'木耳鸡蛋汤', emoji:'🍄', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'木耳',amount:'15g'},{name:'鸡蛋',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:193,protein:13,carb:2,fat:14},
-    steps:['木耳洗净处理好，鸡蛋切块。','锅中加足量水烧开，下木耳煮 15 分钟。','下鸡蛋再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r956', name:'酸辣豆腐汤', emoji:'🧊', cover:'linear-gradient(135deg,#f8f5ec,#e8dfcc)',
-    ingredients:[{name:'豆腐',amount:'200g'},{name:'木耳',amount:'15g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:211,protein:16,carb:5,fat:15},
-    steps:['豆腐洗净处理好，木耳切块。','锅中加足量水烧开，下豆腐煮 20 分钟。','下木耳再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r958', name:'山药排骨煲', emoji:'🍽️', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'排骨',amount:'200g'},{name:'山药',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['清淡','家常'], goals:['均衡','增肌'], time:55, difficulty:'中等',
-    nutrition:{kcal:669,protein:44,carb:24,fat:43},
-    steps:['排骨切块，冷水下锅焯去血沫，捞出冲净。','热锅下油，下排骨煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 55 分钟，下山药再炖 10 分钟收汁。'],
-    tip:'一定要加热水，冷水会让肉收紧、炖不烂。' },
-  { id:'r959', name:'白菜粉丝煲', emoji:'🥬', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白菜',amount:'300g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:25, difficulty:'中等',
-    nutrition:{kcal:388,protein:4,carb:59,fat:15},
-    steps:['白菜洗净切块，沥干水分。','热锅下油，下白菜煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 25 分钟，下粉丝再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' },
-  { id:'r960', name:'凉拌胡萝卜丝', emoji:'🥕', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'胡萝卜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:168,protein:2,carb:18,fat:10},
-    steps:['胡萝卜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在胡萝卜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r961', name:'凉拌黄瓜木耳', emoji:'🥒', cover:'linear-gradient(140deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'黄瓜',amount:'150g'},{name:'木耳',amount:'15g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:118,protein:2,carb:5,fat:10},
-    steps:['木耳洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在木耳上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r962', name:'凉拌土豆丝', emoji:'🥔', cover:'linear-gradient(140deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:252,protein:4,carb:36,fat:10},
-    steps:['土豆洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在土豆上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r963', name:'凉拌粉丝黄瓜', emoji:'🍽️', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'粉丝',amount:'80g'},{name:'黄瓜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:384,protein:2,carb:71,fat:10},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r964', name:'凉拌豆芽粉丝', emoji:'🍽️', cover:'linear-gradient(140deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'豆芽',amount:'200g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:328,protein:5,carb:56,fat:10},
-    steps:['粉丝洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在粉丝上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r965', name:'凉拌圆白菜', emoji:'🍽️', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'包菜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:150,protein:5,carb:13,fat:10},
-    steps:['包菜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在包菜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r966', name:'凉拌西兰花', emoji:'🥦', cover:'linear-gradient(140deg,#e8f3e0,#bcd9ab)',
-    ingredients:[{name:'西兰花',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:175,protein:8,carb:18,fat:10},
-    steps:['西兰花洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在西兰花上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r967', name:'蒜泥黄瓜', emoji:'🥒', cover:'linear-gradient(135deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'黄瓜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:8, difficulty:'简单',
-    nutrition:{kcal:122,protein:2,carb:6,fat:10},
-    steps:['黄瓜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在黄瓜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r968', name:'姜汁菠菜', emoji:'🥬', cover:'linear-gradient(135deg,#edf6e6,#cde3bd)',
-    ingredients:[{name:'菠菜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:150,protein:8,carb:10,fat:10},
-    steps:['菠菜洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在菠菜上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r969', name:'凉拌腐竹花生', emoji:'🧊', cover:'linear-gradient(140deg,#f6f2e8,#e2d8c2)',
-    ingredients:[{name:'腐竹',amount:'80g'},{name:'花生',amount:'40g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','均衡'], time:15, difficulty:'简单',
-    nutrition:{kcal:684,protein:46,carb:24,fat:47},
-    steps:['花生洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在花生上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r970', name:'凉拌海带粉丝', emoji:'🍽️', cover:'linear-gradient(140deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'海带',amount:'100g'},{name:'粉丝',amount:'60g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'香醋',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'香油',amount:'1小勺'},{name:'食用油',amount:'1小勺'}],
-    taste:['酸辣','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:305,protein:2,carb:52,fat:10},
-    steps:['粉丝洗净，焯水后过凉水沥干。','调汁：蒜末、生抽、香醋、香油、少许糖搅匀。','浇在粉丝上拌匀，静置 5 分钟入味。'],
-    tip:'焯水后过凉水能保住口感，也不会继续变软。' },
-  { id:'r971', name:'蜂蜜拌西红柿', emoji:'🍅', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'西红柿',amount:'300g'},{name:'蜂蜜',amount:'15g'}],
-    staples:[{name:'食盐',amount:'少许'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:5, difficulty:'简单',
-    nutrition:{kcal:100,protein:3,carb:23,fat:0},
-    steps:['西红柿洗净切块，摆入盘中。','蜂蜜加两勺温水化开，均匀淋在西红柿上。','冷藏 10 分钟更清爽，上桌前拌一下。'],
-    tip:'西红柿挑熟透的甜味足，蜂蜜就能少放一点，热量也更好控。' },
-  { id:'r972', name:'炒年糕', emoji:'🍘', cover:'linear-gradient(125deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'年糕',amount:'200g'},{name:'包菜',amount:'100g'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:789,protein:12,carb:149,fat:17},
-    steps:['年糕煮至八分熟，捞出过凉水沥干，拌一点油防粘。','热锅下油，下包菜炒至断生。','下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。'],
-    tip:'面煮到八分就捞，后面还要炒，煮透了会烂。' },
-  { id:'r973', name:'汤年糕', emoji:'🍘', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'年糕',amount:'200g'},{name:'白菜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'葱',amount:'1根'},{name:'盐',amount:'适量'},{name:'食用油',amount:'1小勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:701,protein:12,carb:149,fat:7},
-    steps:['白菜切好，锅中加水烧开，下白菜煮 12 分钟成汤底。','另起锅煮年糕至熟，捞进碗里。','汤底加生抽和盐调味，浇在面上，撒葱花。'],
-    tip:'面和汤分开煮，汤不会浑，面也不会坨。' },
-  { id:'r974', name:'炸年糕', emoji:'🍘', cover:'linear-gradient(135deg,#faf3e8,#e8d7b4)',
-    ingredients:[{name:'年糕',amount:'120g'}],
-    staples:[{name:'淀粉',amount:'3勺'},{name:'白糖',amount:'1勺'},{name:'香醋',amount:'1勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡'], time:18, difficulty:'中等',
-    nutrition:{kcal:558,protein:6,carb:86,fat:21},
-    steps:['年糕切成条，加盐和料酒腌 10 分钟，裹一层薄淀粉。','油温六成热下锅炸至定型捞出，升高油温复炸 30 秒至金黄。','另起锅把糖醋汁烧开，倒入炸好的年糕快速翻裹均匀，撒芝麻出锅。'],
-    tip:'复炸那 30 秒决定外壳脆不脆，别省这一步。' },
-  { id:'r975', name:'腊肠焖饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'腊肠',amount:'70g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:768,protein:21,carb:56,fat:52},
-    steps:['米饭切成均匀的块，腊肠切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下腊肠收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r976', name:'排骨焖饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'排骨',amount:'120g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:45, difficulty:'中等',
-    nutrition:{kcal:664,protein:30,carb:52,fat:37},
-    steps:['米饭切成均匀的块，排骨切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 45 分钟，下排骨收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r977', name:'鸡肉焖饭', emoji:'🍚', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'鸡肉',amount:'120g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:35, difficulty:'中等',
-    nutrition:{kcal:572,protein:35,carb:52,fat:25},
-    steps:['米饭切成均匀的块，鸡肉切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下鸡肉收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r978', name:'番茄焖饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'西红柿',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:439,protein:8,carb:58,fat:20},
-    steps:['米饭切成均匀的块，西红柿切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下西红柿收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r979', name:'香菇焖饭', emoji:'🍚', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'香菇',amount:'100g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:438,protein:8,carb:57,fat:20},
-    steps:['米饭切成均匀的块，香菇切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下香菇收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r980', name:'土豆焖饭', emoji:'🍚', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'土豆',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡'], time:35, difficulty:'中等',
-    nutrition:{kcal:534,protein:9,carb:79,fat:20},
-    steps:['米饭切成均匀的块，土豆切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 35 分钟，下土豆收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r981', name:'南瓜焖饭', emoji:'🍚', cover:'linear-gradient(150deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'南瓜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:447,protein:8,carb:60,fat:20},
-    steps:['米饭切成均匀的块，南瓜切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下南瓜收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r982', name:'红薯焖饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'红薯',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','均衡','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:541,protein:9,carb:82,fat:20},
-    steps:['米饭切成均匀的块，红薯切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下红薯收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r983', name:'杂蔬焖饭', emoji:'🍚', cover:'linear-gradient(125deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'200g'},{name:'胡萝卜',amount:'80g'},{name:'豌豆',amount:'50g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'白糖',amount:'1小勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','均衡','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:484,protein:9,carb:69,fat:20},
-    steps:['米饭切成均匀的块，胡萝卜切好备用。','热锅下油，下米饭煎至表面微黄，加生抽、老抽、白糖炒匀。','加水没过一半，烧开后转中火烧 30 分钟，下胡萝卜收汁。'],
-    tip:'收汁时火可以大一点，汤汁挂在食材上才好吃。' },
-  { id:'r984', name:'胡萝卜炒肉丝', emoji:'🥓', cover:'linear-gradient(140deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'胡萝卜',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:509,protein:32,carb:14,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；胡萝卜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下胡萝卜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r985', name:'白萝卜炒肉丝', emoji:'🥓', cover:'linear-gradient(140deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'白萝卜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:492,protein:32,carb:10,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；白萝卜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下白萝卜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r987', name:'丝瓜炒虾仁', emoji:'🦐', cover:'linear-gradient(140deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'150g'},{name:'丝瓜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:334,protein:39,carb:10,fat:17},
-    steps:['虾切丝，加生抽、料酒抓匀腌 5 分钟；丝瓜洗净切好。','热锅下油，油热后下虾滑散，变色后盛出。','底油下丝瓜大火炒至断生，倒回虾，加盐翻匀出锅。'],
-    tip:'虾先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r988', name:'黄瓜炒虾仁', emoji:'🦐', cover:'linear-gradient(135deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'150g'},{name:'黄瓜',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:316,protein:38,carb:6,fat:17},
-    steps:['虾切丝，加生抽、料酒抓匀腌 5 分钟；黄瓜洗净切好。','热锅下油，油热后下虾滑散，变色后盛出。','底油下黄瓜大火炒至断生，倒回虾，加盐翻匀出锅。'],
-    tip:'虾先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r989', name:'西兰花炒虾仁', emoji:'🦐', cover:'linear-gradient(150deg,#e6f2f6,#bcdae4)',
-    ingredients:[{name:'虾',amount:'150g'},{name:'西兰花',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','均衡'], time:12, difficulty:'简单',
-    nutrition:{kcal:352,protein:42,carb:14,fat:17},
-    steps:['虾切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。','热锅下油，油热后下虾滑散，变色后盛出。','底油下西兰花大火炒至断生，倒回虾，加盐翻匀出锅。'],
-    tip:'虾先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r990', name:'玉米炒虾仁', emoji:'🦐', cover:'linear-gradient(140deg,#e8f4f8,#c2e0ea)',
-    ingredients:[{name:'虾',amount:'150g'},{name:'玉米',amount:'150g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['增肌','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:452,protein:42,carb:33,fat:18},
-    steps:['虾切丝，加生抽、料酒抓匀腌 5 分钟；玉米洗净切好。','热锅下油，油热后下虾滑散，变色后盛出。','底油下玉米大火炒至断生，倒回虾，加盐翻匀出锅。'],
-    tip:'虾先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r991', name:'紫甘蓝炒肉丝', emoji:'🥓', cover:'linear-gradient(150deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'紫甘蓝',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:500,protein:32,carb:12,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；紫甘蓝洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下紫甘蓝大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r992', name:'空心菜炒肉丝', emoji:'🥓', cover:'linear-gradient(125deg,#fbe6e2,#eebfb5)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'空心菜',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:500,protein:38,carb:8,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；空心菜洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下空心菜大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r993', name:'茼蒿炒肉丝', emoji:'🥓', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'茼蒿',amount:'250g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:503,protein:35,carb:8,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；茼蒿洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下茼蒿大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r994', name:'韭黄炒肉丝', emoji:'🥓', cover:'linear-gradient(140deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'猪肉',amount:'150g'},{name:'韭黄',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:494,protein:34,carb:8,fat:36},
-    steps:['猪肉切丝，加生抽、料酒抓匀腌 5 分钟；韭黄洗净切好。','热锅下油，油热后下猪肉滑散，变色后盛出。','底油下韭黄大火炒至断生，倒回猪肉，加盐翻匀出锅。'],
-    tip:'猪肉先滑油再回锅，比一直炒到底更嫩。' },
-  { id:'r995', name:'番茄炒洋葱', emoji:'🍅', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'西红柿',amount:'150g'},{name:'洋葱',amount:'150g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['甜口','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:222,protein:3,carb:20,fat:15},
-    steps:['洋葱择洗干净，沥干水分。','热锅下油，爆香蒜末。','下洋葱大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r996', name:'芹菜炒胡萝卜', emoji:'🍽️', cover:'linear-gradient(140deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'芹菜',amount:'200g'},{name:'胡萝卜',amount:'100g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:206,protein:3,carb:15,fat:15},
-    steps:['胡萝卜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下胡萝卜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r997', name:'土豆炒胡萝卜', emoji:'🥔', cover:'linear-gradient(150deg,#f7f0e2,#e6d3b3)',
-    ingredients:[{name:'土豆',amount:'200g'},{name:'胡萝卜',amount:'100g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:336,protein:5,carb:45,fat:15},
-    steps:['胡萝卜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下胡萝卜大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r998', name:'白菜炒胡萝卜', emoji:'🥬', cover:'linear-gradient(140deg,#eaf4e4,#c4e0b4)',
-    ingredients:[{name:'白菜',amount:'300g'},{name:'胡萝卜',amount:'80g'}],
-    staples:[{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:217,protein:4,carb:16,fat:15},
-    steps:['胡萝卜择洗干净，沥干水分。','热锅下油，爆香蒜末。','下胡萝卜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。'],
-    tip:'叶菜要大火快炒，火小会出水变软。' },
-  { id:'r1000', name:'白粥', emoji:'🍚', cover:'linear-gradient(140deg,#f8f0e2,#e3cfa8)',
-    ingredients:[{name:'米饭',amount:'100g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:30, difficulty:'简单',
-    nutrition:{kcal:116,protein:3,carb:26,fat:0},
-    steps:['大米淘洗干净，加 8 倍水大火烧开。','转小火煮 20 分钟，其间搅两次防粘底。','下米饭再煮 10 分钟，加盐调味。'],
-    tip:'米和水的比例约 1:8，中途别加冷水。' },
-  { id:'r1001', name:'冬瓜汤', emoji:'🍽️', cover:'linear-gradient(135deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'冬瓜',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:81,protein:0,carb:9,fat:5},
-    steps:['冬瓜洗净处理好，冬瓜切块。','锅中加足量水烧开，下冬瓜煮 20 分钟。','下冬瓜再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r1002', name:'番茄汤', emoji:'🍅', cover:'linear-gradient(125deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'西红柿',amount:'300g'}],
-    staples:[{name:'盐',amount:'适量'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:99,protein:3,carb:12,fat:5},
-    steps:['西红柿洗净处理好，西红柿切块。','锅中加足量水烧开，下西红柿煮 15 分钟。','下西红柿再煮 5 分钟，加盐调味，撒葱花。'],
-    tip:'水一次加够，中途加水汤会寡淡。' },
-  { id:'r1004', name:'煮土豆', emoji:'🥔', cover:'linear-gradient(125deg,#f9f2e6,#ead9ba)',
-    ingredients:[{name:'土豆',amount:'250g'}],
-    staples:[{name:'盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:25, difficulty:'简单',
-    nutrition:{kcal:203,protein:5,carb:45,fat:0},
-    steps:['土豆洗净处理好，土豆切好备用。','水烧开后下土豆煮 25 分钟至熟。','捞出装盘，配喜欢的蘸汁吃。'],
-    tip:'水里加一点盐，食材本身会更有底味。' },
-  
-  { id:'r1006', name:'白菜豆腐煲', emoji:'🥬', cover:'linear-gradient(140deg,#f4f2ea,#ddd8c6)',
-    ingredients:[{name:'白菜',amount:'300g'},{name:'豆腐',amount:'200g'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'老抽',amount:'半勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:25, difficulty:'中等',
-    nutrition:{kcal:348,protein:19,carb:13,fat:25},
-    steps:['白菜洗净切块，沥干水分。','热锅下油，下白菜煸炒出香，加生抽、老抽上色。','加热水没过食材，大火烧开转小火炖 25 分钟，下豆腐再炖 10 分钟收汁。'],
-    tip:'先大火烧开再转小火，汤汁不容易浑。' }
-,
-  { id:'r1007', name:'番茄牛肉', emoji:'🥩', cover:'linear-gradient(135deg,#fae8e0,#e5c1b3)',
-    ingredients:[{name:'牛肉',amount:'150'},{name:'西红柿',amount:'200'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'姜',amount:'3片'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:25, difficulty:'中等',
-    nutrition:{kcal:441,protein:41,carb:8,fat:27},
-    steps:['牛肉逆纹切薄片，用生抽、料酒和姜末抓匀腌 10 分钟。','西红柿划十字烫去皮切块，热锅下油炒到出汁。','下牛肉片滑散，煮 5 分钟至变色，加盐收汁。'],
-    tip:'牛肉逆纹切、快炒快出，才嫩。' },
-  { id:'r1008', name:'小炒黄牛肉', emoji:'🌶️', cover:'linear-gradient(135deg,#fae8e0,#dcb2a4)',
-    ingredients:[{name:'牛肉',amount:'200'},{name:'尖椒',amount:'100'},{name:'芹菜',amount:'50'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'干辣椒',amount:'3个'},{name:'食用油',amount:'1勺'}],
-    taste:['香辣','家常'], goals:['增肌','均衡'], time:15, difficulty:'中等',
-    nutrition:{kcal:535,protein:54,carb:9,fat:31},
-    steps:['牛肉切薄片，用生抽、料酒抓匀腌 10 分钟；尖椒斜切段，芹菜切段。','热锅下油，干辣椒爆香，下牛肉大火滑散至变色盛出。','底油下尖椒、芹菜炒断生，倒回牛肉，加盐翻匀出锅。'],
-    tip:'全程大火，牛肉下锅到出锅不超过 3 分钟。' },
-  { id:'r1009', name:'葱爆羊肉', emoji:'🐐', cover:'linear-gradient(135deg,#f7f1e6,#e2d3bb)',
-    ingredients:[{name:'羊肉',amount:'200'},{name:'葱',amount:'150'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:586,protein:41,carb:9,fat:43},
-    steps:['羊肉切薄片，用生抽、料酒抓匀；大葱斜切段，葱白葱绿分开。','热锅下油烧到冒烟，下羊肉大火爆炒至变色。','下葱白炒 30 秒，再下葱绿，加盐翻匀立刻出锅。'],
-    tip:'锅要够热，葱下锅只炒半分钟，脆甜才在。' },
-  { id:'r1010', name:'红烧狮子头', emoji:'🍖', cover:'linear-gradient(135deg,#f5e6e0,#e0bfae)',
-    ingredients:[{name:'猪肉',amount:'200'},{name:'鸡蛋',amount:'40'},{name:'葱',amount:'20'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'料酒',amount:'1勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:45, difficulty:'中等',
-    nutrition:{kcal:619,protein:46,carb:2,fat:47},
-    steps:['猪肉剁成肉糜，加鸡蛋、姜末、生抽，顺一个方向搅上劲。','手上沾水把肉糜团成四个大丸子，热锅下油煎至表面定型。','加生抽、老抽和热水没过一半，小火炖 30 分钟收汁。'],
-    tip:'搅肉糜时加两勺水，成品才松软不柴。' },
-  { id:'r1011', name:'东北乱炖', emoji:'🥘', cover:'linear-gradient(135deg,#f3ead9,#ddc8a8)',
-    ingredients:[{name:'猪肉',amount:'100'},{name:'土豆',amount:'150'},{name:'豆角',amount:'100'},{name:'茄子',amount:'100'}],
-    staples:[{name:'生抽',amount:'2勺'},{name:'老抽',amount:'半勺'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡'], time:35, difficulty:'简单',
-    nutrition:{kcal:519,protein:26,carb:38,fat:29},
-    steps:['土豆、茄子切滚刀块，豆角去筋掰段，猪肉切片。','热锅下油，下猪肉煸出油，加葱段、生抽、老抽炒上色。','所有蔬菜下锅翻匀，加热水没过，大火烧开转小火炖 20 分钟。'],
-    tip:'耐煮的先下（土豆、豆角），茄子最后 10 分钟再放。' },
-  { id:'r1012', name:'排骨冬瓜汤', emoji:'🥣', cover:'linear-gradient(135deg,#eef4ea,#cfe0c9)',
-    ingredients:[{name:'猪肉',amount:'150'},{name:'冬瓜',amount:'250'}],
-    staples:[{name:'姜',amount:'3片'},{name:'葱',amount:'1根'},{name:'食盐',amount:'适量'}],
-    taste:['清淡','家常'], goals:['减脂','均衡'], time:60, difficulty:'简单',
-    nutrition:{kcal:345,protein:30,carb:8,fat:21},
-    steps:['排骨斩块，冷水下锅焯去血沫，捞出冲净。','排骨加姜片和足量清水，大火烧开转小火炖 40 分钟。','冬瓜去皮切厚片下锅，再炖 15 分钟，加盐撒葱花。'],
-    tip:'冬瓜最后放，炖久了会化在水里。' },
-  { id:'r1013', name:'蚝油西兰花', emoji:'🥦', cover:'linear-gradient(135deg,#eaf4e4,#c3ddb6)',
-    ingredients:[{name:'西兰花',amount:'300'}],
-    staples:[{name:'蚝油',amount:'1勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','清淡'], goals:['素食','减脂','快手'], time:10, difficulty:'简单',
-    nutrition:{kcal:237,protein:9,carb:21,fat:15},
-    steps:['西兰花掰小朵，淡盐水泡 10 分钟后冲净。','水开加几滴油，西兰花焯 1 分钟捞出过凉水。','热锅下油爆香蒜末，下西兰花大火翻炒，淋蚝油翻匀出锅。'],
-    tip:'焯水时加点油，颜色才翠绿；过凉水保脆。' },
-  { id:'r1014', name:'香菇油菜', emoji:'🍄', cover:'linear-gradient(135deg,#eef4e6,#cddfbe)',
-    ingredients:[{name:'香菇',amount:'100'},{name:'油菜',amount:'250'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'蚝油',amount:'半勺'},{name:'大蒜',amount:'2瓣'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:224,protein:7,carb:15,fat:15},
-    steps:['香菇去蒂切片，油菜对半切开洗净。','水开下油菜焯 30 秒捞出摆盘。','热锅下油爆香蒜末，下香菇炒软，加生抽、蚝油和少许水，浇在油菜上。'],
-    tip:'油菜先焯后浇，比一起炒更清爽不出水。' },
-  { id:'r1015', name:'水煮肉片', emoji:'🌶️', cover:'linear-gradient(135deg,#fbe6e0,#e0b6a8)',
-    ingredients:[{name:'猪肉',amount:'150'},{name:'豆芽',amount:'100'},{name:'白菜',amount:'100'}],
-    staples:[{name:'豆瓣酱',amount:'1勺'},{name:'干辣椒',amount:'5个'},{name:'大蒜',amount:'3瓣'},{name:'食用油',amount:'2勺'}],
-    taste:['香辣','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:620,protein:33,carb:6,fat:51},
-    steps:['猪肉切薄片，用生抽、料酒、淀粉抓匀腌 10 分钟。','热锅下油炒香豆瓣酱，加水烧开，下豆芽和白菜煮熟捞入碗底。','肉片下锅煮 2 分钟连汤倒入碗中，撒蒜末和干辣椒，浇一勺热油。'],
-    tip:'肉片下锅别搅，定型后再推散才不脱浆。' },
-  { id:'r1016', name:'葱花饼', emoji:'🥞', cover:'linear-gradient(135deg,#fbf3e2,#e6d4ad)',
-    ingredients:[{name:'面粉',amount:'150'},{name:'葱',amount:'40'}],
-    staples:[{name:'食盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','快手'], time:30, difficulty:'中等',
-    nutrition:{kcal:686,protein:17,carb:110,fat:17},
-    steps:['面粉加温水和成偏软的面团，盖布醒 20 分钟。','面团擀成薄片，抹油撒盐和葱花，卷起再盘成饼坯。','平底锅刷油，中小火两面各烙 3 分钟至金黄鼓起。'],
-    tip:'面和软一点、醒够时间，饼才层层起酥。' },
-  { id:'r1017', name:'疙瘩汤', emoji:'🍜', cover:'linear-gradient(135deg,#fbf2e4,#e8d6b6)',
-    ingredients:[{name:'面粉',amount:'80'},{name:'西红柿',amount:'100'},{name:'鸡蛋',amount:'50'}],
-    staples:[{name:'葱',amount:'1根'},{name:'食用油',amount:'1小勺'},{name:'食盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['素食','快手'], time:20, difficulty:'简单',
-    nutrition:{kcal:422,protein:16,carb:62,fat:10},
-    steps:['面粉分次淋入少量清水，边淋边搅成小疙瘩。','热锅下油，西红柿切块炒出汁，加热水烧开。','疙瘩抖散下锅煮 3 分钟，淋入蛋液，加盐撒葱花。'],
-    tip:'水要一点点淋，疙瘩才小而匀，不会结大团。' },
-  { id:'r1018', name:'鲜虾豆腐煲', emoji:'🦐', cover:'linear-gradient(135deg,#eef4f2,#c9ddd8)',
-    ingredients:[{name:'虾',amount:'150'},{name:'豆腐',amount:'200'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'姜',amount:'3片'},{name:'葱',amount:'1根'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:25, difficulty:'简单',
-    nutrition:{kcal:446,protein:52,carb:4,fat:27},
-    steps:['虾去壳去虾线，豆腐切厚片。','热锅下油，姜片爆香，下虾煎至两面变红盛出。','豆腐下锅加生抽和小半碗水，小火煨 8 分钟，放回虾再煮 2 分钟，撒葱花。'],
-    tip:'豆腐先煎一下再煨，不容易碎。' },
-  { id:'r1019', name:'翡翠白玉汤', emoji:'🥬', cover:'linear-gradient(135deg,#eff5ea,#cfe1c8)',
-    ingredients:[{name:'菠菜',amount:'100'},{name:'豆腐',amount:'150'}],
-    staples:[{name:'食盐',amount:'适量'},{name:'香油',amount:'1小勺'}],
-    taste:['清淡','家常'], goals:['素食','减脂','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:191,protein:15,carb:7,fat:13},
-    steps:['菠菜洗净切段，豆腐切小方块。','水开下豆腐煮 5 分钟，加盐调味。','下菠菜烫 30 秒立刻关火，淋几滴香油。'],
-    tip:'菠菜烫 30 秒就够，久煮会发黄发涩。' },
-  { id:'r1020', name:'西湖牛肉羹', emoji:'🥣', cover:'linear-gradient(135deg,#f6efe4,#e2d2b7)',
-    ingredients:[{name:'牛肉',amount:'100'},{name:'鸡蛋',amount:'40'},{name:'香菇',amount:'50'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'淀粉',amount:'1勺'},{name:'香菜',amount:'少许'},{name:'香油',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','增肌'], time:25, difficulty:'中等',
-    nutrition:{kcal:296,protein:32,carb:3,fat:17},
-    steps:['牛肉剁成细末，用生抽抓匀；香菇切细丁。','水开下牛肉末和香菇丁，撇去浮沫煮 5 分钟。','淋入蛋液搅成蛋花，勾薄芡，撒香菜和香油。'],
-    tip:'芡要稀，能挂勺就好，太稠就成了糊。' },
-  { id:'r1021', name:'锅包肉', emoji:'🍖', cover:'linear-gradient(135deg,#f9ece2,#e5c3ab)',
-    ingredients:[{name:'猪肉',amount:'180'},{name:'面粉',amount:'30'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'醋',amount:'2勺'},{name:'白糖',amount:'1勺'},{name:'食用油',amount:'2勺'}],
-    taste:['甜口','家常'], goals:['均衡'], time:30, difficulty:'中等',
-    nutrition:{kcal:756,protein:39,carb:22,fat:56},
-    steps:['猪肉切大薄片，用盐和料酒腌 10 分钟，裹一层湿面粉糊。','油温六成热下肉片，炸至定型捞出；升高油温复炸 30 秒至金黄。','另起锅把醋、糖、生抽烧开，倒入肉片快速翻匀裹汁。'],
-    tip:'复炸一次才够脆，裹汁要快，久翻就软了。' },
-  { id:'r1022', name:'溜肝尖', emoji:'🫀', cover:'linear-gradient(135deg,#f6ece6,#ddc3b8)',
-    ingredients:[{name:'猪肝',amount:'150'},{name:'青椒',amount:'100'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'料酒',amount:'1勺'},{name:'淀粉',amount:'1勺'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['增肌','均衡'], time:15, difficulty:'中等',
-    nutrition:{kcal:351,protein:30,carb:13,fat:21},
-    steps:['猪肝切薄片，清水泡 15 分钟去血水，用料酒、淀粉抓匀。','热锅下油，肝片下锅大火滑散，变色立刻盛出。','底油下青椒炒断生，倒回肝片，淋生抽翻匀出锅。'],
-    tip:'肝片下锅不超过 1 分钟，久了就发硬。' },
-  { id:'r1023', name:'蒜苔炒蛋', emoji:'🥚', cover:'linear-gradient(135deg,#f7f4e2,#ddd6b6)',
-    ingredients:[{name:'蒜苔',amount:'150'},{name:'鸡蛋',amount:'100'}],
-    staples:[{name:'食盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['均衡','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:371,protein:16,carb:24,fat:24},
-    steps:['蒜苔去老根切段，鸡蛋打散加少许盐。','热锅下油，蛋液下锅炒成块盛出。','底油下蒜苔大火炒 2 分钟，倒回鸡蛋，加盐翻匀。'],
-    tip:'蒜苔断生就好，炒久会发黄变软。' },
-  { id:'r1025', name:'洋葱炒木耳', emoji:'🧅', cover:'linear-gradient(135deg,#f3ece4,#dcc9b6)',
-    ingredients:[{name:'洋葱',amount:'150'},{name:'木耳',amount:'30'}],
-    staples:[{name:'生抽',amount:'1勺'},{name:'食盐',amount:'适量'},{name:'食用油',amount:'1勺'}],
-    taste:['咸鲜','家常'], goals:['素食','减脂','快手'], time:12, difficulty:'简单',
-    nutrition:{kcal:203,protein:2,carb:15,fat:15},
-    steps:['木耳提前泡发撕小朵，洋葱切丝。','热锅下油，洋葱下锅炒到边缘透明出甜味。','下木耳翻炒 2 分钟，加生抽和盐翻匀出锅。'],
-    tip:'木耳泡发别超过 4 小时，泡久了容易变质。' },
-  { id:'r1026', name:'糯米红枣', emoji:'🍡', cover:'linear-gradient(135deg,#f8f0e4,#e4cdb0)',
-    ingredients:[{name:'糯米',amount:'80'},{name:'红枣',amount:'40'}],
-    staples:[{name:'蜂蜜',amount:'1小勺'}],
-    taste:['甜口','清淡'], goals:['素食','均衡'], time:40, difficulty:'中等',
-    nutrition:{kcal:386,protein:7,carb:90,fat:1},
-    steps:['糯米提前泡 2 小时，红枣去核。','糯米塞进红枣里，摆入盘中。','水开后上锅蒸 30 分钟至糯米软糯，淋一点蜂蜜。'],
-    tip:'糯米塞八分满，蒸的时候会膨胀。' },
-  { id:'r1028', name:'松仁玉米', emoji:'🌽', cover:'linear-gradient(135deg,#fdf6dd,#e6d79c)',
-    ingredients:[{name:'玉米',amount:'200'},{name:'松子',amount:'20'},{name:'胡萝卜',amount:'60'},{name:'黄瓜',amount:'60'}],
-    staples:[{name:'食用油',amount:'1勺'},{name:'盐',amount:'适量'},{name:'淀粉',amount:'1小勺'}],
-    taste:['咸鲜','清淡'], goals:['均衡','快手'], time:15, difficulty:'简单',
-    nutrition:{kcal:532,protein:12,carb:53.6,fat:31},
-    steps:['玉米粒剥下来，胡萝卜和黄瓜切小丁。','松子冷锅小火干炒到微黄出香，盛出备用。','热锅下油，先炒胡萝卜丁 1 分钟，下玉米粒和黄瓜丁大火翻炒 2 分钟，加盐调味。','关火后拌入松子，趁热装盘。'],
-    tip:'松子一定要最后放，回锅一炒就软，脆感全没了。' },
-  { id:'r1029', name:'板栗烧鸡', emoji:'🌰', cover:'linear-gradient(150deg,#f6e7d2,#d9b483)',
-    ingredients:[{name:'鸡肉',amount:'250'},{name:'板栗',amount:'120'}],
-    staples:[{name:'食用油',amount:'1勺'},{name:'生抽',amount:'2勺'},{name:'料酒',amount:'1勺'},{name:'姜',amount:'3片'},{name:'盐',amount:'适量'}],
-    taste:['咸鲜','家常'], goals:['均衡','增肌'], time:45, difficulty:'中等',
-    nutrition:{kcal:690,protein:64.8,carb:50.4,fat:26.2},
-    steps:['鸡肉剁成块，冷水下锅焯去血沫，捞出冲净。','板栗划十字口，下开水煮 5 分钟，趁热剥掉外壳和内衣。','热锅下油，姜片爆香后下鸡块煸到表面微黄，烹料酒、加生抽翻匀。','倒入没过鸡块的热水，下板栗，小火焖 25 分钟，最后大火收汁加盐。'],
-    tip:'板栗别太早下锅，焖久了会化成泥，汤汁发糊。' },
-  { id:'r1030', name:'混合坚果酸奶杯', emoji:'🥣', cover:'linear-gradient(135deg,#f7f1e6,#dfcbb0)',
-    ingredients:[{name:'酸奶',amount:'150'},{name:'燕麦',amount:'20'},{name:'开心果',amount:'5'},{name:'榛子',amount:'5'},{name:'南瓜子',amount:'5'},{name:'葵花籽',amount:'5'},{name:'夏威夷果',amount:'5'}],
-    staples:[],
-    taste:['甜口','清淡'], goals:['减脂','快手'], time:5, difficulty:'简单',
-    nutrition:{kcal:340,protein:12.8,carb:32.1,fat:18.5},
-    steps:['坚果装进保鲜袋，用杯底轻轻敲成粗碎（带点颗粒口感更好）。','酸奶倒进杯里，撒上燕麦片。','铺上坚果碎即可，喜欢更脆可以先把燕麦干炒 1 分钟。'],
-    tip:'一小把坚果约 25 克就是一份，多抓两把热量会翻倍。' },
-  { id:'r1031', name:'莲子银耳羹', emoji:'🍲', cover:'linear-gradient(135deg,#f8f3e9,#dcc9a6)',
-    ingredients:[{name:'莲子',amount:'20'},{name:'银耳',amount:'20'},{name:'红枣',amount:'15'},{name:'蜂蜜',amount:'5'}],
-    staples:[{name:'食盐',amount:'适量'}],
-    taste:["甜口","清淡"], goals:["素食","均衡"], time:60, difficulty:'中等',
-    nutrition:{kcal:164,protein:5.9,carb:41.1,fat:0.6},
-    steps:["银耳提前泡发 2 小时，撕成小朵，剪掉发硬的黄色根部。","莲子温水泡 30 分钟，掰开去掉中间的莲心，不去会发苦。","银耳和莲子加水大火烧开，转小火煮 40 分钟，煮到汤汁挂勺。","下红枣再煮 10 分钟，关火晾到不烫嘴再调蜂蜜。"],
-    tip:'蜂蜜别在滚烫时放，60 度以下再加，香味才留得住。' },
-  { id:'r1032', name:'五香西瓜子', emoji:'🫘', cover:'linear-gradient(135deg,#f2eee6,#cfc5b4)',
-    ingredients:[{name:'西瓜子',amount:'50'}],
-    staples:[{name:'食盐',amount:'适量'},{name:'八角',amount:'2颗'},{name:'桂皮',amount:'1小块'},{name:'花椒',amount:'1小勺'}],
-    taste:["咸鲜","家常"], goals:["均衡"], time:40, difficulty:'简单',
-    nutrition:{kcal:287,protein:15,carb:6,fat:22.5},
-    steps:["西瓜子淘洗两遍，冲掉表面的浮灰。","锅里加水没过瓜子，放盐、八角、桂皮、花椒，大火烧开转小火煮 20 分钟。","关火后连汤泡 1 小时，味道是泡进去的。","捞出沥干，平底锅小火慢炒到壳干、一捏就开。"],
-    tip:'炒的时候听到噼啪声就差不多了，炒过了仁会发苦。' },
-  { id:'r1033', name:'碧根果燕麦能量球', emoji:'🍪', cover:'linear-gradient(135deg,#f7f0e2,#dcc4a2)',
-    ingredients:[{name:'燕麦',amount:'40'},{name:'碧根果',amount:'15'},{name:'亚麻籽',amount:'5'},{name:'奇亚籽',amount:'5'},{name:'黑芝麻',amount:'5'},{name:'蜂蜜',amount:'10'}],
-    staples:[],
-    taste:["甜口","清淡"], goals:["均衡","快手"], time:20, difficulty:'简单',
-    nutrition:{kcal:369,protein:10.9,carb:41.5,fat:19.6},
-    steps:["燕麦片用擀面杖稍微压碎，碧根果装袋敲成小颗粒。","燕麦、碧根果、亚麻籽、奇亚籽、黑芝麻倒进碗里拌匀。","淋蜂蜜，边淋边搅，抓到能捏成团不散为止。","搓成小球，冷藏 30 分钟定型，冷藏能放三天。"],
-    tip:'蜂蜜别一次倒完，能捏成团就够了，多了会黏手。' },
-  { id:'r1034', name:'白果炒芹菜', emoji:'🥬', cover:'linear-gradient(135deg,#f4f6e6,#d3ddb4)',
-    ingredients:[{name:'白果',amount:'40'},{name:'芹菜',amount:'200'},{name:'胡萝卜',amount:'50'}],
-    staples:[{name:'食用油',amount:'1勺'},{name:'食盐',amount:'适量'},{name:'大蒜',amount:'2瓣'}],
-    taste:["咸鲜","清淡"], goals:["素食","减脂"], time:15, difficulty:'简单',
-    nutrition:{kcal:259,protein:4.1,carb:25.7,fat:15.8},
-    steps:["白果去壳，开水烫 2 分钟撕掉薄衣，切开两半去掉中间的芯。","芹菜去筋切段，胡萝卜切薄片。","水开下白果焯 1 分钟捞出，去掉涩味。","热锅下油爆香蒜片，先下胡萝卜炒 1 分钟，再下芹菜大火炒 1 分钟，倒入白果加盐翻匀。"],
-    tip:'白果一次十来颗就够，别当零嘴多吃。' }
+  {
+    "id": "r401",
+    "name": "紫薯糯米饼",
+    "emoji": "🍠",
+    "cover": "linear-gradient(135deg,#f3e7f7,#dfc8ea)",
+    "ingredients": [
+      {
+        "name": "紫薯",
+        "amount": "2个"
+      },
+      {
+        "name": "糯米",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "白糖",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "素食"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 246,
+      "protein": 4,
+      "carb": 52,
+      "fat": 1
+    },
+    "steps": [
+      "紫薯去皮切块，上锅蒸 15 分钟至能轻松压碎。",
+      "趁热压成泥，加白糖和糯米粉，分次少量加水揉成不粘手的面团。",
+      "分成小剂子压成 1cm 厚的饼，平底锅刷薄油，小火两面各煎 3 分钟。"
+    ],
+    "tip": "紫薯泥越干越好，水多就补糯米粉，否则下锅容易散。"
+  },
+  {
+    "id": "r402",
+    "name": "黑米红枣粥",
+    "emoji": "🥣",
+    "cover": "linear-gradient(135deg,#efe6f0,#d9c7dc)",
+    "ingredients": [
+      {
+        "name": "黑米",
+        "amount": "80g"
+      },
+      {
+        "name": "红枣",
+        "amount": "6颗"
+      }
+    ],
+    "staples": [
+      {
+        "name": "冰糖",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "均衡",
+      "素食"
+    ],
+    "time": 45,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 236,
+      "protein": 6,
+      "carb": 50,
+      "fat": 2
+    },
+    "steps": [
+      "黑米提前用清水泡 2 小时，红枣去核撕小块。",
+      "黑米连泡米水一起下锅，大火烧开转小火煮 30 分钟。",
+      "加红枣再煮 10 分钟至米粒开花，按口味加冰糖。"
+    ],
+    "tip": "黑米外层种皮硬，不泡直接煮容易夹生；泡米水带花青素，别倒掉。"
+  },
+  {
+    "id": "r403",
+    "name": "糙米鸡腿饭",
+    "emoji": "🍱",
+    "cover": "linear-gradient(135deg,#f2ecdd,#ddd0b4)",
+    "ingredients": [
+      {
+        "name": "糙米",
+        "amount": "100g"
+      },
+      {
+        "name": "鸡腿",
+        "amount": "1只"
+      },
+      {
+        "name": "胡萝卜",
+        "amount": "半根"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 35,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 512,
+      "protein": 28,
+      "carb": 62,
+      "fat": 16
+    },
+    "steps": [
+      "糙米提前泡 1 小时，按 1:1.3 的水量用电饭锅煮熟。",
+      "鸡腿去骨切块，用生抽和料酒腌 10 分钟；胡萝卜切丁。",
+      "少油把鸡腿煎到表面金黄，加胡萝卜丁炒软，铺在糙米饭上。"
+    ],
+    "tip": "糙米比白米吃水，水量比平时多两成，口感才不会硌牙。"
+  },
+  {
+    "id": "r404",
+    "name": "藜麦鸡胸沙拉",
+    "emoji": "🥗",
+    "cover": "linear-gradient(135deg,#eaf3e4,#cfe3c2)",
+    "ingredients": [
+      {
+        "name": "藜麦",
+        "amount": "50g"
+      },
+      {
+        "name": "鸡肉",
+        "amount": "120g"
+      },
+      {
+        "name": "生菜",
+        "amount": "100g"
+      },
+      {
+        "name": "西红柿",
+        "amount": "1个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "橄榄油",
+        "amount": "1勺"
+      },
+      {
+        "name": "黑胡椒",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "减脂",
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 492,
+      "protein": 37,
+      "carb": 35,
+      "fat": 23
+    },
+    "steps": [
+      "藜麦冲洗后加水煮 12 分钟，看到白色小尾巴就熟了，沥干放凉。",
+      "鸡肉切条用少许盐和黑胡椒腌 5 分钟，平底锅煎熟。",
+      "生菜撕块、西红柿切角，与藜麦鸡肉拌在一起，淋橄榄油。"
+    ],
+    "tip": "藜麦煮前一定要搓洗，表面的皂苷会发苦。"
+  },
+  {
+    "id": "r405",
+    "name": "番茄肉酱意面",
+    "emoji": "🍝",
+    "cover": "linear-gradient(135deg,#fbe6de,#f0c4b3)",
+    "ingredients": [
+      {
+        "name": "意面",
+        "amount": "100g"
+      },
+      {
+        "name": "西红柿",
+        "amount": "2个"
+      },
+      {
+        "name": "猪肉",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "番茄酱",
+        "amount": "2勺"
+      },
+      {
+        "name": "洋葱",
+        "amount": "半个"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 30,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 568,
+      "protein": 26,
+      "carb": 72,
+      "fat": 18
+    },
+    "steps": [
+      "意面下沸水加盐煮 8–10 分钟，捞出留半碗面汤。",
+      "肉末炒散，加洋葱丁炒香，下西红柿丁炒出汁，加番茄酱小火熬 5 分钟。",
+      "倒入意面翻匀，太干就加面汤，收汁后出锅。"
+    ],
+    "tip": "煮面水要像海水一样咸，面条本身才有味道。"
+  },
+  {
+    "id": "r406",
+    "name": "荞麦凉面",
+    "emoji": "🍜",
+    "cover": "linear-gradient(135deg,#eef2e6,#d5dfc4)",
+    "ingredients": [
+      {
+        "name": "荞麦面",
+        "amount": "100g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "1根"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "1个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "芝麻酱",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 432,
+      "protein": 19,
+      "carb": 68,
+      "fat": 9
+    },
+    "steps": [
+      "荞麦面煮 4 分钟，捞出过冰水沥干。",
+      "鸡蛋摊成薄蛋皮切丝，黄瓜切丝。",
+      "生抽、醋、芝麻酱加两勺凉开水调匀，浇在面上拌匀。"
+    ],
+    "tip": "过冰水这一步别省，面条会明显更弹。"
+  },
+  {
+    "id": "r407",
+    "name": "吐司披萨",
+    "emoji": "🍕",
+    "cover": "linear-gradient(135deg,#fdeee2,#f5cdb0)",
+    "ingredients": [
+      {
+        "name": "吐司",
+        "amount": "2片"
+      },
+      {
+        "name": "奶酪",
+        "amount": "60g"
+      },
+      {
+        "name": "火腿",
+        "amount": "2片"
+      },
+      {
+        "name": "青椒",
+        "amount": "半个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "番茄酱",
+        "amount": "2勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 412,
+      "protein": 22,
+      "carb": 34,
+      "fat": 21
+    },
+    "steps": [
+      "吐司抹一层番茄酱，铺上火腿片和青椒丝。",
+      "奶酪擦丝铺满表面。",
+      "烤箱 200℃ 烤 8 分钟，或平底锅加盖小火焖到奶酪融化。"
+    ],
+    "tip": "奶酪用刨丝比整片铺更容易融化拉丝。"
+  },
+  {
+    "id": "r409",
+    "name": "培根鸡蛋吐司",
+    "emoji": "🥪",
+    "cover": "linear-gradient(135deg,#fbeade,#efc9ab)",
+    "ingredients": [
+      {
+        "name": "吐司",
+        "amount": "2片"
+      },
+      {
+        "name": "培根",
+        "amount": "3片"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "2个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "黑胡椒",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "快手",
+      "均衡"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 458,
+      "protein": 24,
+      "carb": 28,
+      "fat": 28
+    },
+    "steps": [
+      "培根不放油下锅，小火煎到边缘卷起出油，盛出。",
+      "用培根的油煎鸡蛋，撒黑胡椒。",
+      "吐司烤热，夹入培根和鸡蛋即可。"
+    ],
+    "tip": "培根本身有盐，全程不用另外加盐。"
+  },
+  {
+    "id": "r410",
+    "name": "紫薯牛奶羹",
+    "emoji": "🥛",
+    "cover": "linear-gradient(135deg,#f4e8f6,#e0c9e7)",
+    "ingredients": [
+      {
+        "name": "紫薯",
+        "amount": "1个"
+      },
+      {
+        "name": "牛奶",
+        "amount": "250ml"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "均衡",
+      "素食"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 268,
+      "protein": 9,
+      "carb": 46,
+      "fat": 6
+    },
+    "steps": [
+      "紫薯去皮切块蒸 15 分钟至软。",
+      "紫薯和牛奶一起倒入搅拌机打 30 秒至顺滑。",
+      "倒回小锅小火加热到微冒热气，凉到不烫嘴后加蜂蜜。"
+    ],
+    "tip": "蜂蜜不要在滚烫时加，高温会破坏风味。"
+  },
+  {
+    "id": "r411",
+    "name": "五花肉炒蒜苔",
+    "emoji": "🌶",
+    "cover": "linear-gradient(135deg,#f9e2dc,#eab4a4)",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "amount": "200g"
+      },
+      {
+        "name": "蒜苔",
+        "amount": "200g"
+      },
+      {
+        "name": "青椒",
+        "amount": "1个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "豆瓣酱",
+        "amount": "1勺"
+      },
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "咸鲜"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 536,
+      "protein": 16,
+      "carb": 14,
+      "fat": 46
+    },
+    "steps": [
+      "五花肉切薄片，蒜苔掐去老段切寸段。",
+      "冷锅下五花肉，小火煸到出油卷边，加姜片和豆瓣酱炒出红油。",
+      "下蒜苔和青椒大火翻炒 2 分钟至断生，淋生抽出锅。"
+    ],
+    "tip": "五花肉冷锅下锅，油才能慢慢逼出来，肉片也更酥。"
+  },
+  {
+    "id": "r412",
+    "name": "红烧鸡腿",
+    "emoji": "🍗",
+    "cover": "linear-gradient(135deg,#f7e8d5,#e5c49a)",
+    "ingredients": [
+      {
+        "name": "鸡腿",
+        "amount": "2只"
+      },
+      {
+        "name": "姜",
+        "amount": "4片"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "冰糖",
+        "amount": "5颗"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 35,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 398,
+      "protein": 30,
+      "carb": 10,
+      "fat": 26
+    },
+    "steps": [
+      "鸡腿表面划两刀，冷水下锅焯水去血沫，捞出擦干。",
+      "少油下冰糖小火炒到枣红色，放入鸡腿翻裹上色。",
+      "加姜片、生抽、老抽和没过一半的热水，小火焖 20 分钟后大火收汁。"
+    ],
+    "tip": "炒糖色宁浅勿深，变黑就发苦，那一步只能重来。"
+  },
+  {
+    "id": "r413",
+    "name": "腊肠煲仔饭",
+    "emoji": "🍚",
+    "cover": "linear-gradient(135deg,#f8e9dc,#e6c6a4)",
+    "ingredients": [
+      {
+        "name": "腊肠",
+        "amount": "1根"
+      },
+      {
+        "name": "米饭",
+        "amount": "200g"
+      },
+      {
+        "name": "油菜",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "香油",
+        "amount": "半勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 40,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 632,
+      "protein": 22,
+      "carb": 74,
+      "fat": 26
+    },
+    "steps": [
+      "砂锅内壁刷油，倒入泡过 20 分钟的米，加水没过米面半指。",
+      "中火煮到水快收干时铺上腊肠片，转小火加盖焖 12 分钟。",
+      "油菜焯水摆在饭上，淋生抽和香油，关火再焖 3 分钟。"
+    ],
+    "tip": "想吃到锅巴，最后 3 分钟沿锅边淋一圈油，听到滋滋声就对了。"
+  },
+  {
+    "id": "r414",
+    "name": "啤酒鸭",
+    "emoji": "🦆",
+    "cover": "linear-gradient(135deg,#f2e4d8,#dcc0ab)",
+    "ingredients": [
+      {
+        "name": "鸭肉",
+        "amount": "500g"
+      },
+      {
+        "name": "干辣椒",
+        "amount": "5个"
+      },
+      {
+        "name": "姜",
+        "amount": "4片"
+      }
+    ],
+    "staples": [
+      {
+        "name": "啤酒",
+        "amount": "300ml"
+      },
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "八角",
+        "amount": "1颗"
+      }
+    ],
+    "taste": [
+      "家常",
+      "香辣"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 50,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 486,
+      "protein": 34,
+      "carb": 10,
+      "fat": 32
+    },
+    "steps": [
+      "鸭块冷水下锅焯水，捞出沥干。",
+      "锅里不放油，下鸭块中火煸炒 5 分钟，把鸭皮的油逼出来。",
+      "加姜片、干辣椒、八角炒香，倒啤酒没过鸭肉，小火焖 30 分钟后收汁。"
+    ],
+    "tip": "煸出鸭油是这道菜不腥的关键，别急着加水。"
+  },
+  {
+    "id": "r415",
+    "name": "蒜蓉粉丝扇贝",
+    "emoji": "🐚",
+    "cover": "linear-gradient(135deg,#e8eff2,#c6d8de)",
+    "ingredients": [
+      {
+        "name": "扇贝",
+        "amount": "6只"
+      },
+      {
+        "name": "粉丝",
+        "amount": "1把"
+      },
+      {
+        "name": "大蒜",
+        "amount": "1头"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "减脂"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 452,
+      "protein": 15,
+      "carb": 62,
+      "fat": 16
+    },
+    "steps": [
+      "粉丝温水泡软，剪短后卷成小团铺在扇贝壳上。",
+      "蒜末一半用油小火炒香，与另一半生蒜末、生抽拌成蒜蓉酱。",
+      "扇贝肉放上去，铺一勺蒜蓉酱，水开后大火蒸 6 分钟。"
+    ],
+    "tip": "一半生蒜一半熟蒜，香气有层次，全炒熟反而寡淡。"
+  },
+  {
+    "id": "r416",
+    "name": "鲈鱼豆腐煲",
+    "emoji": "🐟",
+    "cover": "linear-gradient(135deg,#e9f1f4,#c8dbe2)",
+    "ingredients": [
+      {
+        "name": "鲈鱼",
+        "amount": "1条"
+      },
+      {
+        "name": "豆腐",
+        "amount": "1块"
+      },
+      {
+        "name": "姜",
+        "amount": "4片"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "2根"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "减脂",
+      "增肌"
+    ],
+    "time": 30,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 278,
+      "protein": 36,
+      "carb": 6,
+      "fat": 12
+    },
+    "steps": [
+      "鲈鱼洗净切段，用料酒和姜片腌 10 分钟。",
+      "豆腐切厚片铺在砂锅底部，放上鱼段和姜片。",
+      "加生抽和小半碗热水，加盖中小火炖 15 分钟，撒葱花出锅。"
+    ],
+    "tip": "豆腐垫底能吸鱼汁，也不容易糊锅。"
+  },
+  {
+    "id": "r417",
+    "name": "菠菜猪肝汤",
+    "emoji": "🥣",
+    "cover": "linear-gradient(135deg,#e9f2e6,#c9dfc2)",
+    "ingredients": [
+      {
+        "name": "猪肝",
+        "amount": "150g"
+      },
+      {
+        "name": "菠菜",
+        "amount": "150g"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 196,
+      "protein": 27,
+      "carb": 8,
+      "fat": 6
+    },
+    "steps": [
+      "猪肝切薄片，用清水抓洗三遍到水清，加料酒和姜片泡 10 分钟。",
+      "菠菜焯水 30 秒去草酸，捞出。",
+      "水开下猪肝片，变色即加菠菜，调盐出锅。"
+    ],
+    "tip": "猪肝煮到完全变灰就老了，边缘刚变色就关火。"
+  },
+  {
+    "id": "r418",
+    "name": "鹌鹑蛋红烧肉",
+    "emoji": "🍖",
+    "cover": "linear-gradient(135deg,#f5e2d2,#dfb894)",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "amount": "400g"
+      },
+      {
+        "name": "鹌鹑蛋",
+        "amount": "10个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "冰糖",
+        "amount": "8颗"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 50,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 686,
+      "protein": 22,
+      "carb": 14,
+      "fat": 60
+    },
+    "steps": [
+      "鹌鹑蛋煮熟剥壳，用牙签在表面扎几个小孔。",
+      "五花肉切块焯水，下锅煸到微黄，加冰糖炒出糖色。",
+      "加生抽老抽和热水没过肉，小火炖 30 分钟，放鹌鹑蛋再炖 10 分钟收汁。"
+    ],
+    "tip": "鹌鹑蛋扎孔才入味，整颗下去炖只是表面有味道。"
+  },
+  {
+    "id": "r419",
+    "name": "培根芦笋卷",
+    "emoji": "🌯",
+    "cover": "linear-gradient(135deg,#eef4e2,#cfdfb9)",
+    "ingredients": [
+      {
+        "name": "培根",
+        "amount": "4片"
+      },
+      {
+        "name": "芦笋",
+        "amount": "8根"
+      }
+    ],
+    "staples": [
+      {
+        "name": "黑胡椒",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "快手",
+      "减脂"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 268,
+      "protein": 16,
+      "carb": 6,
+      "fat": 20
+    },
+    "steps": [
+      "芦笋切掉老根，焯水 30 秒后过凉水。",
+      "每两根芦笋用一片培根卷起，收口朝下。",
+      "平底锅不放油，收口朝下先煎定型，翻面煎到培根焦脆，撒黑胡椒。"
+    ],
+    "tip": "芦笋先焯水，卷的时候不会断，也能缩短煎的时间。"
+  },
+  {
+    "id": "r420",
+    "name": "香辣蟹",
+    "emoji": "🦀",
+    "cover": "linear-gradient(135deg,#fae2da,#e7b0a0)",
+    "ingredients": [
+      {
+        "name": "螃蟹",
+        "amount": "3只"
+      },
+      {
+        "name": "干辣椒",
+        "amount": "8个"
+      },
+      {
+        "name": "葱",
+        "amount": "2根"
+      },
+      {
+        "name": "姜",
+        "amount": "4片"
+      }
+    ],
+    "staples": [
+      {
+        "name": "豆瓣酱",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "2勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 30,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 328,
+      "protein": 30,
+      "carb": 8,
+      "fat": 18
+    },
+    "steps": [
+      "螃蟹刷洗干净，去腮切块，切面拍薄薄一层淀粉。",
+      "切面朝下入油锅煎到定型，盛出。",
+      "底油炒香姜蒜和干辣椒，加豆瓣酱炒出红油，倒回蟹块，淋料酒大火翻炒 3 分钟。"
+    ],
+    "tip": "切面拍淀粉再煎，蟹黄不会散在锅里。"
+  },
+  {
+    "id": "r421",
+    "name": "口水鸡",
+    "emoji": "🍗",
+    "cover": "linear-gradient(135deg,#fbe0d6,#eeb09a)",
+    "ingredients": [
+      {
+        "name": "鸡腿",
+        "amount": "2只"
+      },
+      {
+        "name": "花生",
+        "amount": "30g"
+      },
+      {
+        "name": "芝麻",
+        "amount": "1小勺"
+      }
+    ],
+    "staples": [
+      {
+        "name": "辣椒油",
+        "amount": "2勺"
+      },
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "花椒粉",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "酸辣"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 30,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 426,
+      "protein": 32,
+      "carb": 10,
+      "fat": 28
+    },
+    "steps": [
+      "鸡腿冷水下锅，加姜片葱段小火煮 15 分钟，关火焖 5 分钟。",
+      "捞出立刻泡冰水 10 分钟，让鸡皮收紧，再斩件摆盘。",
+      "辣椒油、生抽、醋、花椒粉调成料汁浇上，撒碎花生和芝麻。"
+    ],
+    "tip": "冰水激过鸡皮才脆弹，直接放凉会软塌。"
+  },
+  {
+    "id": "r422",
+    "name": "蚝油油菜",
+    "emoji": "🥬",
+    "cover": "linear-gradient(135deg,#eaf4e4,#cde1c2)",
+    "ingredients": [
+      {
+        "name": "油菜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蚝油",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 86,
+      "protein": 5,
+      "carb": 9,
+      "fat": 4
+    },
+    "steps": [
+      "油菜对半切开洗净，根部朝下先入沸水焯 30 秒，再整棵焯 30 秒。",
+      "捞出过凉水沥干，摆盘。",
+      "蒜末用少许油炒香，加蚝油和两勺水烧开，淋在油菜上。"
+    ],
+    "tip": "先焯根部再焯叶，成熟度才一致。"
+  },
+  {
+    "id": "r423",
+    "name": "蒜蓉娃娃菜",
+    "emoji": "🥬",
+    "cover": "linear-gradient(135deg,#f1f5e6,#d9e4c0)",
+    "ingredients": [
+      {
+        "name": "娃娃菜",
+        "amount": "2棵"
+      },
+      {
+        "name": "大蒜",
+        "amount": "1头"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 235,
+      "protein": 5,
+      "carb": 20,
+      "fat": 15
+    },
+    "steps": [
+      "娃娃菜纵向切成四瓣，摆在盘中。",
+      "蒜末一半小火炒香，与生蒜末、生抽拌在一起铺在菜上。",
+      "水开后大火蒸 8 分钟，出锅淋一勺热油。"
+    ],
+    "tip": "蒸出来的菜汁是甜的，别倒掉，拌饭很好吃。"
+  },
+  {
+    "id": "r424",
+    "name": "手撕包菜",
+    "emoji": "🌶",
+    "cover": "linear-gradient(135deg,#eef3e0,#d3e2bb)",
+    "ingredients": [
+      {
+        "name": "包菜",
+        "amount": "半个"
+      },
+      {
+        "name": "干辣椒",
+        "amount": "5个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 118,
+      "protein": 4,
+      "carb": 12,
+      "fat": 6
+    },
+    "steps": [
+      "包菜用手撕成大片，洗净沥干水分。",
+      "锅烧到冒烟再倒油，下干辣椒和蒜末爆香。",
+      "倒入包菜大火快炒 90 秒，沿锅边淋醋和生抽，立刻出锅。"
+    ],
+    "tip": "包菜水一定沥干，锅要够热，炒久了就出水变软。"
+  },
+  {
+    "id": "r425",
+    "name": "紫甘蓝苹果沙拉",
+    "emoji": "🥗",
+    "cover": "linear-gradient(135deg,#f2e6f2,#dcc2de)",
+    "ingredients": [
+      {
+        "name": "紫甘蓝",
+        "amount": "200g"
+      },
+      {
+        "name": "苹果",
+        "amount": "1个"
+      },
+      {
+        "name": "柠檬",
+        "amount": "半个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "橄榄油",
+        "amount": "1勺"
+      },
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "甜口"
+    ],
+    "goals": [
+      "减脂",
+      "素食"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 331,
+      "protein": 3,
+      "carb": 46,
+      "fat": 15
+    },
+    "steps": [
+      "紫甘蓝切细丝，用少许盐抓匀腌 5 分钟，挤掉多余水分。",
+      "苹果去核切细条，泡一下柠檬水防氧化。",
+      "挤柠檬汁，加橄榄油和蜂蜜拌匀，冷藏 10 分钟风味更好。"
+    ],
+    "tip": "紫甘蓝遇酸会更紫，遇碱会发蓝，加柠檬汁颜色更好看。"
+  },
+  {
+    "id": "r426",
+    "name": "蒜蓉空心菜",
+    "emoji": "🥬",
+    "cover": "linear-gradient(135deg,#e9f4e2,#c9e0bd)",
+    "ingredients": [
+      {
+        "name": "空心菜",
+        "amount": "300g"
+      },
+      {
+        "name": "大蒜",
+        "amount": "4瓣"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 235,
+      "protein": 10,
+      "carb": 15,
+      "fat": 15
+    },
+    "steps": [
+      "空心菜摘成段，梗和叶分开放。",
+      "热锅下油爆香蒜末，先下梗炒 30 秒。",
+      "再下叶子大火翻炒 30 秒，加盐出锅。"
+    ],
+    "tip": "梗叶分开下锅，叶子才不会炒烂。"
+  },
+  {
+    "id": "r427",
+    "name": "茼蒿炒鸡蛋",
+    "emoji": "🍳",
+    "cover": "linear-gradient(135deg,#f0f4e2,#d6e2bc)",
+    "ingredients": [
+      {
+        "name": "茼蒿",
+        "amount": "200g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "3个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "家常",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 389,
+      "protein": 24,
+      "carb": 8,
+      "fat": 29
+    },
+    "steps": [
+      "鸡蛋加少许盐打散，热锅炒到半凝固盛出。",
+      "同锅下茼蒿大火炒 1 分钟至变软。",
+      "倒回鸡蛋翻匀，调盐出锅。"
+    ],
+    "tip": "茼蒿有独特香气，不用加蒜和酱油抢味。"
+  },
+  {
+    "id": "r428",
+    "name": "西葫芦炒蛋",
+    "emoji": "🍳",
+    "cover": "linear-gradient(135deg,#eef4e4,#d2e2be)",
+    "ingredients": [
+      {
+        "name": "西葫芦",
+        "amount": "1个"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "3个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      }
+    ],
+    "taste": [
+      "家常",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 196,
+      "protein": 13,
+      "carb": 9,
+      "fat": 12
+    },
+    "steps": [
+      "西葫芦切半圆薄片，鸡蛋打散。",
+      "热锅炒蛋至凝固盛出。",
+      "下蒜末和西葫芦炒 2 分钟至边缘透明，倒回鸡蛋，调盐出锅。"
+    ],
+    "tip": "西葫芦容易出水，火要大、时间要短。"
+  },
+  {
+    "id": "r429",
+    "name": "毛豆炒肉末",
+    "emoji": "🥘",
+    "cover": "linear-gradient(135deg,#edf4e0,#cfe0b6)",
+    "ingredients": [
+      {
+        "name": "毛豆",
+        "amount": "200g"
+      },
+      {
+        "name": "猪肉",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 318,
+      "protein": 24,
+      "carb": 14,
+      "fat": 18
+    },
+    "steps": [
+      "毛豆焯水 3 分钟捞出。",
+      "肉末加料酒炒散至变色，下蒜末炒香。",
+      "倒入毛豆翻炒 2 分钟，淋生抽调味出锅。"
+    ],
+    "tip": "毛豆先焯水能去豆腥，也更容易炒透。"
+  },
+  {
+    "id": "r430",
+    "name": "荷兰豆炒腊肠",
+    "emoji": "🥘",
+    "cover": "linear-gradient(135deg,#eef4e2,#d0e0b8)",
+    "ingredients": [
+      {
+        "name": "荷兰豆",
+        "amount": "200g"
+      },
+      {
+        "name": "腊肠",
+        "amount": "1根"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      },
+      {
+        "name": "盐",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "快手",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 286,
+      "protein": 16,
+      "carb": 14,
+      "fat": 18
+    },
+    "steps": [
+      "荷兰豆撕去两侧老筋，焯水 1 分钟过凉水。",
+      "腊肠切斜片，冷锅小火煸出油。",
+      "下蒜末炒香，倒荷兰豆大火翻炒 1 分钟，尝味后决定是否加盐。"
+    ],
+    "tip": "腊肠本身很咸，盐最后尝过再加。"
+  },
+  {
+    "id": "r431",
+    "name": "干煸四季豆",
+    "emoji": "🌶",
+    "cover": "linear-gradient(135deg,#f2f0dc,#ddd8b2)",
+    "ingredients": [
+      {
+        "name": "四季豆",
+        "amount": "300g"
+      },
+      {
+        "name": "干辣椒",
+        "amount": "6个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "4瓣"
+      },
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "2勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食"
+    ],
+    "time": 20,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 434,
+      "protein": 8,
+      "carb": 33,
+      "fat": 30
+    },
+    "steps": [
+      "四季豆撕筋掰段，洗净后彻底擦干。",
+      "中火少油慢煸 6–8 分钟，煸到表皮起皱发白，盛出。",
+      "底油炒香蒜末和干辣椒，倒回四季豆，淋生抽翻炒均匀。"
+    ],
+    "tip": "四季豆必须彻底炒熟，半生的皂苷会引起不适，表皮起皱才算到位。"
+  },
+  {
+    "id": "r432",
+    "name": "扁豆焖面",
+    "emoji": "🍜",
+    "cover": "linear-gradient(135deg,#f4ede0,#dfd0b4)",
+    "ingredients": [
+      {
+        "name": "扁豆",
+        "amount": "250g"
+      },
+      {
+        "name": "面条",
+        "amount": "150g"
+      },
+      {
+        "name": "五花肉",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 30,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 578,
+      "protein": 20,
+      "carb": 76,
+      "fat": 22
+    },
+    "steps": [
+      "扁豆撕筋掰段，五花肉切片煸出油。",
+      "加扁豆炒 2 分钟，放生抽老抽，加热水到刚好没过食材。",
+      "面条抖散铺在菜上，加盖小火焖 12 分钟，中途不要翻动，最后拌入蒜末。"
+    ],
+    "tip": "面条铺上去后别翻，靠蒸汽焖熟才不会糊成一团。"
+  },
+  {
+    "id": "r433",
+    "name": "油焖春笋",
+    "emoji": "🎋",
+    "cover": "linear-gradient(135deg,#f3f0dd,#ded8b0)",
+    "ingredients": [
+      {
+        "name": "竹笋",
+        "amount": "300g"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "白糖",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "2勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 366,
+      "protein": 9,
+      "carb": 15,
+      "fat": 30
+    },
+    "steps": [
+      "竹笋切滚刀块，冷水下锅煮 5 分钟去涩味，捞出沥干。",
+      "锅中放油，下笋块中火煸到边缘微黄。",
+      "加生抽、白糖和小半碗热水，小火焖 8 分钟收干汤汁，撒葱花。"
+    ],
+    "tip": "笋一定要先焯水，否则涩味会盖过鲜味。"
+  },
+  {
+    "id": "r434",
+    "name": "茭白炒肉丝",
+    "emoji": "🥘",
+    "cover": "linear-gradient(135deg,#f1f4e6,#d6e0c0)",
+    "ingredients": [
+      {
+        "name": "茭白",
+        "amount": "3根"
+      },
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "青椒",
+        "amount": "1个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "淀粉",
+        "amount": "1小勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 328,
+      "protein": 22,
+      "carb": 14,
+      "fat": 20
+    },
+    "steps": [
+      "猪肉切细丝，加生抽和淀粉抓匀腌 5 分钟。",
+      "茭白、青椒切丝。",
+      "热锅快炒肉丝至变色盛出，下蒜末、茭白丝炒 2 分钟，加青椒和肉丝翻匀。"
+    ],
+    "tip": "茭白含草酸，切好后尽快下锅，久放会发黑。"
+  },
+  {
+    "id": "r435",
+    "name": "口蘑炒芦笋",
+    "emoji": "🍄",
+    "cover": "linear-gradient(135deg,#eef4ea,#d0e2cd)",
+    "ingredients": [
+      {
+        "name": "口蘑",
+        "amount": "200g"
+      },
+      {
+        "name": "芦笋",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "黑胡椒",
+        "amount": "少许"
+      },
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      },
+      {
+        "name": "黄油",
+        "amount": "10g"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "减脂",
+      "素食"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 158,
+      "protein": 10,
+      "carb": 10,
+      "fat": 9
+    },
+    "steps": [
+      "口蘑切厚片，芦笋去老根切段焯水 30 秒。",
+      "黄油化开，下口蘑中火煎到两面金黄。",
+      "加蒜末和芦笋翻炒 1 分钟，撒黑胡椒和盐出锅。"
+    ],
+    "tip": "口蘑先煎后炒，把水分煎掉才有焦香。"
+  },
+  {
+    "id": "r436",
+    "name": "平菇炒鸡蛋",
+    "emoji": "🍄",
+    "cover": "linear-gradient(135deg,#f0f2e6,#d4dcc2)",
+    "ingredients": [
+      {
+        "name": "平菇",
+        "amount": "250g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "3个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 226,
+      "protein": 16,
+      "carb": 10,
+      "fat": 14
+    },
+    "steps": [
+      "平菇撕成条，焯水 1 分钟挤干水分。",
+      "鸡蛋打散炒熟盛出。",
+      "下平菇大火炒到边缘微焦，倒回鸡蛋，加盐和葱花。"
+    ],
+    "tip": "平菇一定要挤干水，不然下锅变成煮蘑菇。"
+  },
+  {
+    "id": "r437",
+    "name": "茶树菇炖鸡",
+    "emoji": "🍲",
+    "cover": "linear-gradient(135deg,#f3ecdd,#ddceb0)",
+    "ingredients": [
+      {
+        "name": "茶树菇",
+        "amount": "150g"
+      },
+      {
+        "name": "鸡腿",
+        "amount": "2只"
+      },
+      {
+        "name": "姜",
+        "amount": "4片"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 50,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 428,
+      "protein": 34,
+      "carb": 14,
+      "fat": 26
+    },
+    "steps": [
+      "干茶树菇提前泡 30 分钟，剪去老根；鲜菇洗净即可。",
+      "鸡腿剁块焯水，冲净浮沫。",
+      "鸡块、茶树菇、姜片入锅，加生抽料酒和热水没过，小火炖 40 分钟。"
+    ],
+    "tip": "茶树菇的老根很韧，剪掉再炖，口感才好。"
+  },
+  {
+    "id": "r438",
+    "name": "彩椒炒鸡丁",
+    "emoji": "🌶",
+    "cover": "linear-gradient(135deg,#fbeae0,#f3c8ae)",
+    "ingredients": [
+      {
+        "name": "彩椒",
+        "amount": "2个"
+      },
+      {
+        "name": "鸡腿",
+        "amount": "2只"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "淀粉",
+        "amount": "1小勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 312,
+      "protein": 28,
+      "carb": 12,
+      "fat": 16
+    },
+    "steps": [
+      "鸡腿去骨切丁，加生抽和淀粉抓匀腌 10 分钟。",
+      "彩椒切块。",
+      "热锅把鸡丁炒到变白盛出，下蒜末和彩椒炒 1 分钟，倒回鸡丁翻匀。"
+    ],
+    "tip": "彩椒炒久了会软塌发黄，全程不超过 2 分钟。"
+  },
+  {
+    "id": "r439",
+    "name": "尖椒炒蛋",
+    "emoji": "🌶",
+    "cover": "linear-gradient(135deg,#f6f2dc,#e2d9ac)",
+    "ingredients": [
+      {
+        "name": "尖椒",
+        "amount": "4个"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "3个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 388,
+      "protein": 21,
+      "carb": 13,
+      "fat": 28
+    },
+    "steps": [
+      "尖椒去籽切圈，鸡蛋打散加少许盐。",
+      "热锅下尖椒干煸 1 分钟至断生、辣味散出。",
+      "倒入蛋液，等底部凝固后翻面炒散，出锅。"
+    ],
+    "tip": "尖椒先干煸能去生辣味，香味更足。"
+  },
+  {
+    "id": "r440",
+    "name": "蒜苔炒肉",
+    "emoji": "🥘",
+    "cover": "linear-gradient(135deg,#eef4e0,#d2e0b4)",
+    "ingredients": [
+      {
+        "name": "蒜苔",
+        "amount": "250g"
+      },
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "淀粉",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "快手",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 342,
+      "protein": 23,
+      "carb": 15,
+      "fat": 20
+    },
+    "steps": [
+      "蒜苔掐去老段切寸段，焯水 1 分钟过凉。",
+      "猪肉切丝加生抽淀粉腌 5 分钟。",
+      "热锅炒散肉丝，下蒜苔大火炒 1 分钟，淋少许生抽出锅。"
+    ],
+    "tip": "蒜苔焯过再炒，既保持翠绿又不会夹生。"
+  },
+  {
+    "id": "r441",
+    "name": "韭黄炒蛋",
+    "emoji": "🍳",
+    "cover": "linear-gradient(135deg,#f6f0da,#e4d8a8)",
+    "ingredients": [
+      {
+        "name": "韭黄",
+        "amount": "200g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "3个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 343,
+      "protein": 24,
+      "carb": 10,
+      "fat": 23
+    },
+    "steps": [
+      "韭黄切 4cm 段，鸡蛋加盐打散。",
+      "热油炒蛋到八成熟盛出。",
+      "下韭黄大火炒 40 秒，倒回鸡蛋拌匀立刻出锅。"
+    ],
+    "tip": "韭黄极嫩，下锅后数 40 秒就够，久了会软烂出水。"
+  },
+  {
+    "id": "r442",
+    "name": "黄豆焖鸡",
+    "emoji": "🍲",
+    "cover": "linear-gradient(135deg,#f3ecdc,#ddcbaa)",
+    "ingredients": [
+      {
+        "name": "黄豆",
+        "amount": "100g"
+      },
+      {
+        "name": "鸡腿",
+        "amount": "2只"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      }
+    ],
+    "taste": [
+      "家常",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 45,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 526,
+      "protein": 38,
+      "carb": 26,
+      "fat": 26
+    },
+    "steps": [
+      "黄豆提前泡 6 小时至捏得动。",
+      "鸡腿剁块焯水，下锅煸到表面微黄。",
+      "加姜片、生抽老抽和热水，放黄豆小火焖 30 分钟，大火收汁。"
+    ],
+    "tip": "黄豆泡透再焖，否则鸡熟了豆还硬。"
+  },
+  {
+    "id": "r443",
+    "name": "桂花红豆沙",
+    "emoji": "🥣",
+    "cover": "linear-gradient(135deg,#f6e6e6,#e2c0c2)",
+    "ingredients": [
+      {
+        "name": "红豆",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "冰糖",
+        "amount": "30g"
+      },
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 60,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 318,
+      "protein": 14,
+      "carb": 62,
+      "fat": 1
+    },
+    "steps": [
+      "红豆洗净泡 4 小时，连水一起下锅煮 40 分钟至开花。",
+      "用勺子背把豆压碎，喜欢细腻口感可用搅拌机打一下。",
+      "加冰糖小火再煮 10 分钟至浓稠，凉后拌入蜂蜜。"
+    ],
+    "tip": "糖要最后加，早加红豆不容易煮烂。"
+  },
+  {
+    "id": "r444",
+    "name": "绿豆汤",
+    "emoji": "🥣",
+    "cover": "linear-gradient(135deg,#edf2e4,#d2ddbe)",
+    "ingredients": [
+      {
+        "name": "绿豆",
+        "amount": "120g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "冰糖",
+        "amount": "30g"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 286,
+      "protein": 16,
+      "carb": 54,
+      "fat": 1
+    },
+    "steps": [
+      "绿豆洗净，加 8 倍水大火烧开。",
+      "转小火煮 25 分钟，汤色碧绿时清热效果最好。",
+      "加冰糖化开，放凉或加冰块。"
+    ],
+    "tip": "想汤色清亮就盖着锅盖煮，接触空气多会变红。"
+  },
+  {
+    "id": "r445",
+    "name": "黑豆黑米粥",
+    "emoji": "🥣",
+    "cover": "linear-gradient(135deg,#efe7ef,#d8c7d8)",
+    "ingredients": [
+      {
+        "name": "黑豆",
+        "amount": "50g"
+      },
+      {
+        "name": "黑米",
+        "amount": "50g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "红糖",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "增肌"
+    ],
+    "time": 50,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 376,
+      "protein": 18,
+      "carb": 68,
+      "fat": 6
+    },
+    "steps": [
+      "黑豆和黑米一起泡 4 小时。",
+      "连泡的水一起下锅，大火烧开转小火煮 40 分钟。",
+      "煮到豆开花、粥变稠，按口味加红糖。"
+    ],
+    "tip": "两样都耐煮，用预约电饭锅睡前放进去，早上就能喝。"
+  },
+  {
+    "id": "r446",
+    "name": "腰果虾仁",
+    "emoji": "🍤",
+    "cover": "linear-gradient(135deg,#fbeede,#f0d3ac)",
+    "ingredients": [
+      {
+        "name": "腰果",
+        "amount": "50g"
+      },
+      {
+        "name": "虾",
+        "amount": "200g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "1根"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "淀粉",
+        "amount": "1小勺"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 412,
+      "protein": 32,
+      "carb": 14,
+      "fat": 25
+    },
+    "steps": [
+      "虾去壳去虾线，加料酒淀粉腌 5 分钟。",
+      "腰果用小火干炒或冷油下锅炸到微黄，盛出放凉。",
+      "热锅炒虾仁至卷曲，加黄瓜丁翻炒 30 秒，调盐后关火拌入腰果。"
+    ],
+    "tip": "腰果最后放，早放会吸汁变软，失去脆感。"
+  },
+  {
+    "id": "r447",
+    "name": "杏仁拌菠菜",
+    "emoji": "🥗",
+    "cover": "linear-gradient(135deg,#eaf3e4,#cbe0c4)",
+    "ingredients": [
+      {
+        "name": "杏仁",
+        "amount": "30g"
+      },
+      {
+        "name": "菠菜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "香油",
+        "amount": "半勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "减脂",
+      "素食"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 268,
+      "protein": 14,
+      "carb": 12,
+      "fat": 19
+    },
+    "steps": [
+      "菠菜焯水 30 秒，捞出过凉水挤干，切段。",
+      "杏仁用小火焙 2 分钟出香，稍微压碎。",
+      "蒜末、生抽、香油调匀，与菠菜拌匀，撒杏仁碎。"
+    ],
+    "tip": "菠菜焯水能去掉大部分草酸，口感也不涩。"
+  },
+  {
+    "id": "r448",
+    "name": "奶酪焗红薯",
+    "emoji": "🧀",
+    "cover": "linear-gradient(135deg,#fbeedb,#f2cf9e)",
+    "ingredients": [
+      {
+        "name": "奶酪",
+        "amount": "80g"
+      },
+      {
+        "name": "红薯",
+        "amount": "2个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "黄油",
+        "amount": "10g"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "咸鲜"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 436,
+      "protein": 18,
+      "carb": 42,
+      "fat": 22
+    },
+    "steps": [
+      "红薯洗净对半切开，切面朝下蒸 15 分钟至软。",
+      "挖出红薯肉，与黄油拌成泥，填回薯皮。",
+      "铺上奶酪丝，烤箱 200℃ 烤 10 分钟至表面金黄。"
+    ],
+    "tip": "红薯肉挖出再拌黄油，口感比直接铺奶酪更绵密。"
+  },
+  {
+    "id": "r449",
+    "name": "黄油煎口蘑",
+    "emoji": "🍄",
+    "cover": "linear-gradient(135deg,#f4eee0,#ddd0b6)",
+    "ingredients": [
+      {
+        "name": "口蘑",
+        "amount": "250g"
+      },
+      {
+        "name": "黄油",
+        "amount": "15g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "黑胡椒",
+        "amount": "少许"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 196,
+      "protein": 10,
+      "carb": 8,
+      "fat": 14
+    },
+    "steps": [
+      "口蘑去蒂，伞面朝下摆入冷锅，中小火慢煎。",
+      "煎到伞窝里积满汁水，翻面再煎 2 分钟。",
+      "加黄油化开裹匀，撒盐和黑胡椒。"
+    ],
+    "tip": "伞窝里的蘑菇汁是精华，别倒掉，蘸面包或拌饭都好。"
+  },
+  {
+    "id": "r450",
+    "name": "芒果酸奶杯",
+    "emoji": "🥭",
+    "cover": "linear-gradient(135deg,#fdefd4,#f7d68f)",
+    "ingredients": [
+      {
+        "name": "芒果",
+        "amount": "1个"
+      },
+      {
+        "name": "酸奶",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 218,
+      "protein": 7,
+      "carb": 38,
+      "fat": 5
+    },
+    "steps": [
+      "芒果去皮切小丁，留几粒最后装饰。",
+      "杯底铺一层酸奶，再铺一层芒果丁，重复两次。",
+      "淋蜂蜜，顶上放芒果粒。"
+    ],
+    "tip": "芒果选按压略有弹性的，太软会出水冲淡酸奶。"
+  },
+  {
+    "id": "r451",
+    "name": "蓝莓燕麦杯",
+    "emoji": "🫐",
+    "cover": "linear-gradient(135deg,#eee6f2,#d3c1de)",
+    "ingredients": [
+      {
+        "name": "蓝莓",
+        "amount": "80g"
+      },
+      {
+        "name": "燕麦",
+        "amount": "40g"
+      },
+      {
+        "name": "酸奶",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "素食"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 296,
+      "protein": 12,
+      "carb": 42,
+      "fat": 8
+    },
+    "steps": [
+      "燕麦用少许热水泡软，放凉。",
+      "杯子里依次铺燕麦、酸奶、蓝莓。",
+      "淋蜂蜜，冷藏 20 分钟让燕麦吸味。"
+    ],
+    "tip": "前一晚做好放冰箱，早上直接拿走当早餐。"
+  },
+  {
+    "id": "r452",
+    "name": "蜂蜜柚子茶",
+    "emoji": "🍯",
+    "cover": "linear-gradient(135deg,#fdf1d6,#f5d78f)",
+    "ingredients": [
+      {
+        "name": "柚子",
+        "amount": "1个"
+      },
+      {
+        "name": "蜂蜜",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "冰糖",
+        "amount": "100g"
+      },
+      {
+        "name": "盐",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食"
+    ],
+    "time": 40,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 186,
+      "protein": 1,
+      "carb": 46,
+      "fat": 0
+    },
+    "steps": [
+      "柚子用盐搓洗表皮，削下黄色外皮切细丝，用盐水泡 10 分钟去苦。",
+      "果肉撕碎，与皮丝、冰糖一起下锅，小火煮 25 分钟至黏稠。",
+      "完全放凉后拌入蜂蜜，装瓶冷藏，喝时取两勺冲温水。"
+    ],
+    "tip": "白色海绵层一定要去干净，那是苦味的主要来源。"
+  },
+  {
+    "id": "r453",
+    "name": "火龙果奶昔",
+    "emoji": "🥤",
+    "cover": "linear-gradient(135deg,#fbe6f0,#efbdd6)",
+    "ingredients": [
+      {
+        "name": "火龙果",
+        "amount": "1个"
+      },
+      {
+        "name": "牛奶",
+        "amount": "250ml"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 188,
+      "protein": 8,
+      "carb": 32,
+      "fat": 5
+    },
+    "steps": [
+      "火龙果切块放入搅拌机。",
+      "倒入牛奶，高速打 40 秒。",
+      "尝味后加蜂蜜，倒杯即可。"
+    ],
+    "tip": "红心火龙果颜色更艳，但会染衣服，处理时小心。"
+  },
+  {
+    "id": "r454",
+    "name": "哈密瓜火腿沙拉",
+    "emoji": "🍈",
+    "cover": "linear-gradient(135deg,#f4f3dc,#e2ddaa)",
+    "ingredients": [
+      {
+        "name": "哈密瓜",
+        "amount": "半个"
+      },
+      {
+        "name": "火腿",
+        "amount": "4片"
+      },
+      {
+        "name": "生菜",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "橄榄油",
+        "amount": "1勺"
+      },
+      {
+        "name": "黑胡椒",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "咸鲜"
+    ],
+    "goals": [
+      "快手",
+      "均衡"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 246,
+      "protein": 14,
+      "carb": 20,
+      "fat": 12
+    },
+    "steps": [
+      "哈密瓜去皮切块，火腿切条。",
+      "生菜垫底，摆上哈密瓜和火腿。",
+      "淋橄榄油，撒黑胡椒即可。"
+    ],
+    "tip": "甜瓜配咸火腿是经典组合，火腿越薄越好。"
+  },
+  {
+    "id": "r455",
+    "name": "百香果柠檬饮",
+    "emoji": "🍹",
+    "cover": "linear-gradient(135deg,#fdefd8,#f4d78e)",
+    "ingredients": [
+      {
+        "name": "百香果",
+        "amount": "2个"
+      },
+      {
+        "name": "柠檬",
+        "amount": "1个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "2勺"
+      },
+      {
+        "name": "冰块",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 136,
+      "protein": 1,
+      "carb": 34,
+      "fat": 0
+    },
+    "steps": [
+      "百香果对半切开，挖出果肉连籽倒入杯中。",
+      "柠檬切两片装饰，其余挤汁。",
+      "加蜂蜜和冰水搅匀，冰镇后更好喝。"
+    ],
+    "tip": "百香果籽可以一起吃，嚼起来有脆感，不用滤掉。"
+  },
+  {
+    "id": "r456",
+    "name": "桃子酸奶沙拉",
+    "emoji": "🍑",
+    "cover": "linear-gradient(135deg,#fbe8e0,#f2c6b4)",
+    "ingredients": [
+      {
+        "name": "桃",
+        "amount": "2个"
+      },
+      {
+        "name": "酸奶",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      },
+      {
+        "name": "柠檬",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 196,
+      "protein": 6,
+      "carb": 34,
+      "fat": 4
+    },
+    "steps": [
+      "桃子去核切块，滴几滴柠檬汁防氧化。",
+      "淋上酸奶。",
+      "按口味加蜂蜜，拌匀即食。"
+    ],
+    "tip": "脆桃比软桃更适合拌沙拉，不容易塌。"
+  },
+  {
+    "id": "r457",
+    "name": "石榴樱桃果盘",
+    "emoji": "🍒",
+    "cover": "linear-gradient(135deg,#f8e2e4,#e8b4b8)",
+    "ingredients": [
+      {
+        "name": "石榴",
+        "amount": "1个"
+      },
+      {
+        "name": "樱桃",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "薄荷",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 166,
+      "protein": 2,
+      "carb": 38,
+      "fat": 1
+    },
+    "steps": [
+      "石榴在顶部切一圈，沿筋膜掰开，用勺背敲出果粒。",
+      "石榴粒泡在清水里，果膜会浮起来，捞掉更干净。",
+      "樱桃洗净去梗，与石榴粒装盘，点缀薄荷。"
+    ],
+    "tip": "石榴在水下剥，汁水不会溅到衣服上。"
+  },
+  {
+    "id": "r458",
+    "name": "柿子奶酪沙拉",
+    "emoji": "🧀",
+    "cover": "linear-gradient(135deg,#fdefdc,#f5cd9a)",
+    "ingredients": [
+      {
+        "name": "柿子",
+        "amount": "2个"
+      },
+      {
+        "name": "奶酪",
+        "amount": "60g"
+      },
+      {
+        "name": "生菜",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "橄榄油",
+        "amount": "1勺"
+      },
+      {
+        "name": "黑胡椒",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "咸鲜"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 296,
+      "protein": 14,
+      "carb": 28,
+      "fat": 15
+    },
+    "steps": [
+      "柿子去皮切角，奶酪切小块。",
+      "生菜垫底，摆上柿子和奶酪。",
+      "淋橄榄油撒黑胡椒，静置 5 分钟让味道融合。"
+    ],
+    "tip": "柿子要挑完全成熟不涩的，硬柿子做沙拉会涩口。"
+  },
+  {
+    "id": "r459",
+    "name": "李子气泡饮",
+    "emoji": "🍹",
+    "cover": "linear-gradient(135deg,#f6e6ee,#e0bdd4)",
+    "ingredients": [
+      {
+        "name": "李子",
+        "amount": "4个"
+      },
+      {
+        "name": "柠檬",
+        "amount": "半个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "2勺"
+      },
+      {
+        "name": "苏打水",
+        "amount": "300ml"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 112,
+      "protein": 1,
+      "carb": 27,
+      "fat": 0
+    },
+    "steps": [
+      "李子去核切块，一半压成泥，一半留块。",
+      "果泥加蜂蜜和柠檬汁拌匀，倒入杯中。",
+      "加冰块，沿杯壁倒苏打水，放几块李子果肉。"
+    ],
+    "tip": "李子皮略酸，压泥时连皮一起，颜色更好看。"
+  },
+  {
+    "id": "r460",
+    "name": "虾皮冬瓜汤",
+    "emoji": "🍲",
+    "cover": "linear-gradient(135deg,#ebf2f2,#c8dedd)",
+    "ingredients": [
+      {
+        "name": "虾皮",
+        "amount": "15g"
+      },
+      {
+        "name": "冬瓜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "盐",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "咸鲜"
+    ],
+    "goals": [
+      "减脂",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 96,
+      "protein": 9,
+      "carb": 8,
+      "fat": 3
+    },
+    "steps": [
+      "冬瓜去皮切薄片。",
+      "虾皮用少许油炒香，加水烧开。",
+      "下冬瓜片煮 6 分钟至透明，加盐和葱花。"
+    ],
+    "tip": "虾皮先炒一下，汤的鲜味会明显提升。"
+  },
+  {
+    "id": "r461",
+    "name": "榨菜肉丝面",
+    "emoji": "🍜",
+    "cover": "linear-gradient(135deg,#f3ecdc,#dccdaa)",
+    "ingredients": [
+      {
+        "name": "榨菜",
+        "amount": "50g"
+      },
+      {
+        "name": "猪肉",
+        "amount": "100g"
+      },
+      {
+        "name": "面条",
+        "amount": "120g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "快手",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 486,
+      "protein": 24,
+      "carb": 58,
+      "fat": 18
+    },
+    "steps": [
+      "肉丝用生抽腌 5 分钟，榨菜切细丝。",
+      "热锅炒散肉丝，加榨菜丝炒 1 分钟出香。",
+      "面条另锅煮熟捞入碗中，浇上肉丝榨菜和热汤，撒葱花。"
+    ],
+    "tip": "榨菜本身够咸，整碗面基本不用再加盐。"
+  },
+  {
+    "id": "r462",
+    "name": "酸菜鱼",
+    "emoji": "🐟",
+    "cover": "linear-gradient(135deg,#f3f4e2,#dcdcb4)",
+    "ingredients": [
+      {
+        "name": "酸菜",
+        "amount": "200g"
+      },
+      {
+        "name": "鱼肉",
+        "amount": "300g"
+      },
+      {
+        "name": "干辣椒",
+        "amount": "5个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "姜",
+        "amount": "4片"
+      },
+      {
+        "name": "花椒",
+        "amount": "1小勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "咸鲜"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 35,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 286,
+      "protein": 34,
+      "carb": 8,
+      "fat": 12
+    },
+    "steps": [
+      "鱼片加料酒和少许盐抓匀腌 10 分钟。",
+      "酸菜切段，用油炒 3 分钟出酸香，加姜片和水煮开。",
+      "下鱼片，小火煮 3 分钟至变白，连汤倒入碗中，撒干辣椒花椒，浇热油。"
+    ],
+    "tip": "鱼片下锅后别搅动，用勺子轻推才不会碎。"
+  },
+  {
+    "id": "r463",
+    "name": "泡菜炒饭",
+    "emoji": "🍚",
+    "cover": "linear-gradient(135deg,#fbe4dc,#edb8a8)",
+    "ingredients": [
+      {
+        "name": "泡菜",
+        "amount": "100g"
+      },
+      {
+        "name": "米饭",
+        "amount": "200g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "2个"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "香油",
+        "amount": "半勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "快手",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 436,
+      "protein": 16,
+      "carb": 62,
+      "fat": 14
+    },
+    "steps": [
+      "泡菜切碎，鸡蛋打散。",
+      "热锅炒蛋到半凝固，倒米饭炒散。",
+      "加泡菜碎翻炒 2 分钟，淋生抽和香油出锅。"
+    ],
+    "tip": "隔夜冷饭最适合炒饭，新煮的饭水分多会粘锅。"
+  },
+  {
+    "id": "r464",
+    "name": "豆豉蒸鱼",
+    "emoji": "🐟",
+    "cover": "linear-gradient(135deg,#eef2ee,#cedad4)",
+    "ingredients": [
+      {
+        "name": "鱼肉",
+        "amount": "300g"
+      },
+      {
+        "name": "豆豉",
+        "amount": "1勺"
+      },
+      {
+        "name": "姜",
+        "amount": "4片"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "减脂",
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 196,
+      "protein": 32,
+      "carb": 4,
+      "fat": 6
+    },
+    "steps": [
+      "鱼块抹料酒腌 10 分钟，盘底铺姜片。",
+      "豆豉略剁碎，与生抽拌在一起铺在鱼上。",
+      "水开后大火蒸 8 分钟，倒掉腥水，撒葱花淋热油。"
+    ],
+    "tip": "豆豉本身咸，这道菜不用另外放盐。"
+  },
+  {
+    "id": "r465",
+    "name": "腐乳空心菜",
+    "emoji": "🥬",
+    "cover": "linear-gradient(135deg,#eaf3e2,#c9e0bd)",
+    "ingredients": [
+      {
+        "name": "空心菜",
+        "amount": "300g"
+      },
+      {
+        "name": "腐乳",
+        "amount": "1块"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "3瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 244,
+      "protein": 11,
+      "carb": 14,
+      "fat": 16
+    },
+    "steps": [
+      "腐乳加一勺腐乳汁压成糊。",
+      "热油爆香蒜末，下空心菜梗炒 30 秒。",
+      "下叶子大火翻炒，倒入腐乳糊拌匀立刻出锅。"
+    ],
+    "tip": "腐乳先压成糊再下锅，否则容易结块。"
+  },
+  {
+    "id": "r466",
+    "name": "橘子银耳羹",
+    "emoji": "🍊",
+    "cover": "linear-gradient(135deg,#fdf0d8,#f7d49a)",
+    "ingredients": [
+      {
+        "name": "橘子",
+        "amount": "2个"
+      },
+      {
+        "name": "银耳",
+        "amount": "1朵"
+      }
+    ],
+    "staples": [
+      {
+        "name": "冰糖",
+        "amount": "30g"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 60,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 186,
+      "protein": 2,
+      "carb": 44,
+      "fat": 0
+    },
+    "steps": [
+      "银耳提前泡 2 小时，剪去黄色根部，撕成小朵。",
+      "银耳加水大火烧开，转小火炖 40 分钟至出胶。",
+      "橘子剥出果肉，与冰糖一起下锅再煮 5 分钟。"
+    ],
+    "tip": "银耳撕得越小越容易出胶，根部一定要剪干净。"
+  },
+  {
+    "id": "r467",
+    "name": "蒸紫薯",
+    "emoji": "🍠",
+    "cover": "linear-gradient(135deg,#efe3f7,#d4bde8)",
+    "ingredients": [
+      {
+        "name": "紫薯",
+        "amount": "200g"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "素食",
+      "快手"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 212,
+      "protein": 2,
+      "carb": 50,
+      "fat": 0
+    },
+    "steps": [
+      "紫薯洗净，个头大的对半切开，大小一致才好同步蒸熟。",
+      "冷水上锅，水开后转中火蒸 20 分钟。",
+      "筷子能轻松扎透、没有硬芯就是熟了，稍放凉再吃。"
+    ],
+    "tip": "带皮蒸能保住花青素，皮薄的洗干净后连皮吃就行。"
+  },
+  {
+    "id": "r468",
+    "name": "蒸红薯",
+    "emoji": "🍠",
+    "cover": "linear-gradient(135deg,#fdeee0,#f6c99d)",
+    "ingredients": [
+      {
+        "name": "红薯",
+        "amount": "200g"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "素食",
+      "快手"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 172,
+      "protein": 4,
+      "carb": 40,
+      "fat": 0
+    },
+    "steps": [
+      "红薯洗净不用削皮，太长的从中间切开。",
+      "冷水上锅，水开后中火蒸 20 分钟。",
+      "竹签能顺畅扎到底就熟了；红心红薯出水多，盘底会有糖汁。"
+    ],
+    "tip": "细长的红薯比粗圆的更容易蒸透，也更省时间。"
+  },
+  {
+    "id": "r469",
+    "name": "水煮蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(135deg,#fdf6e3,#f3e0b0)",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": "1个"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 72,
+      "protein": 6,
+      "carb": 1,
+      "fat": 5
+    },
+    "steps": [
+      "鸡蛋从冰箱取出回温 5 分钟，避免下锅时壳裂。",
+      "冷水下锅，水要没过鸡蛋，大火烧开后转中小火煮 8 分钟。",
+      "捞出立刻过凉水，剥壳更容易；想吃溏心就煮 6 分钟。"
+    ],
+    "tip": "水里加一小勺盐或几滴醋，蛋壳破了也不容易漏。"
+  },
+  {
+    "id": "r471",
+    "name": "蒸南瓜",
+    "emoji": "🎃",
+    "cover": "linear-gradient(135deg,#fdecd8,#f7c98b)",
+    "ingredients": [
+      {
+        "name": "南瓜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "素食",
+      "快手"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 69,
+      "protein": 3,
+      "carb": 15,
+      "fat": 0
+    },
+    "steps": [
+      "南瓜去皮去瓤，切成 2 厘米厚的块。",
+      "平铺在盘子里，冷水上锅，水开后中火蒸 15 分钟。",
+      "筷子能轻松插透就是熟了，盘底的南瓜汁很甜，别倒掉。"
+    ],
+    "tip": "贝贝南瓜皮薄，可以直接带皮蒸，口感更粉。"
+  },
+  {
+    "id": "r473",
+    "name": "蒸芋头",
+    "emoji": "🥔",
+    "cover": "linear-gradient(135deg,#f0ecf4,#cfc4dc)",
+    "ingredients": [
+      {
+        "name": "芋头",
+        "amount": "200g"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 162,
+      "protein": 4,
+      "carb": 36,
+      "fat": 0
+    },
+    "steps": [
+      "芋头洗净泥沙，个头大的对半切开。",
+      "冷水上锅，水开后中火蒸 20 分钟。",
+      "筷子能扎透、表皮微微开裂就是熟了。"
+    ],
+    "tip": "芋头一定要蒸透，半生的芋头吃了嘴会发麻。"
+  },
+  {
+    "id": "r474",
+    "name": "水煮西兰花",
+    "emoji": "🥦",
+    "cover": "linear-gradient(135deg,#eaf4e4,#c4e0b4)",
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "amount": "200g"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "素食",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 68,
+      "protein": 6,
+      "carb": 14,
+      "fat": 0
+    },
+    "steps": [
+      "西兰花掰成小朵，用淡盐水泡 5 分钟后冲洗干净。",
+      "水烧开加一点盐，下西兰花焯 2 分钟。",
+      "捞出过一遍凉水，颜色更翠绿，口感也脆。"
+    ],
+    "tip": "焯水别超过 3 分钟，久了会发黄发软。"
+  },
+  {
+    "id": "r475",
+    "name": "白灼虾",
+    "emoji": "🦐",
+    "cover": "linear-gradient(135deg,#fdeaea,#f6bfbf)",
+    "ingredients": [
+      {
+        "name": "虾",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "姜",
+        "amount": "2片"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "增肌",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 149,
+      "protein": 36,
+      "carb": 0,
+      "fat": 2
+    },
+    "steps": [
+      "虾剪去虾枪虾须，挑掉虾线，冲洗干净。",
+      "水里放姜片葱段烧开，下虾煮 2~3 分钟至变红卷曲。",
+      "捞出立刻过冰水，肉更紧实，配姜醋汁吃。"
+    ],
+    "tip": "虾一变色卷起来就熟了，久煮肉会发柴。"
+  },
+  {
+    "id": "r484",
+    "name": "竹笋炒肉丝",
+    "emoji": "🥓",
+    "cover": "linear-gradient(140deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "竹笋",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 485,
+      "protein": 35,
+      "carb": 8,
+      "fat": 36
+    },
+    "steps": [
+      "猪肉切丝，加生抽、料酒抓匀腌 5 分钟；竹笋洗净切好。",
+      "热锅下油，油热后下猪肉滑散，变色后盛出。",
+      "底油下竹笋大火炒至断生，倒回猪肉，加盐翻匀出锅。"
+    ],
+    "tip": "猪肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r494",
+    "name": "农家小炒肉",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "amount": "100g"
+      },
+      {
+        "name": "青椒",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 686,
+      "protein": 11,
+      "carb": 8,
+      "fat": 68
+    },
+    "steps": [
+      "五花肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。",
+      "热锅下油，油热后下五花肉滑散，变色后盛出。",
+      "底油下青椒大火炒至断生，倒回五花肉，加盐翻匀出锅。"
+    ],
+    "tip": "五花肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r495",
+    "name": "盐煎肉",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "五花肉",
+        "amount": "100g"
+      },
+      {
+        "name": "青椒",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 675,
+      "protein": 10,
+      "carb": 5,
+      "fat": 68
+    },
+    "steps": [
+      "五花肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。",
+      "热锅下油，油热后下五花肉滑散，变色后盛出。",
+      "底油下青椒大火炒至断生，倒回五花肉，加盐翻匀出锅。"
+    ],
+    "tip": "五花肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r496",
+    "name": "青椒炒猪肝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肝",
+        "amount": "150g"
+      },
+      {
+        "name": "青椒",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 362,
+      "protein": 30,
+      "carb": 15,
+      "fat": 21
+    },
+    "steps": [
+      "猪肝切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。",
+      "热锅下油，油热后下猪肝滑散，变色后盛出。",
+      "底油下青椒大火炒至断生，倒回猪肝，加盐翻匀出锅。"
+    ],
+    "tip": "猪肝先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r497",
+    "name": "洋葱炒猪肝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肝",
+        "amount": "150g"
+      },
+      {
+        "name": "洋葱",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 389,
+      "protein": 30,
+      "carb": 21,
+      "fat": 21
+    },
+    "steps": [
+      "猪肝切丝，加生抽、料酒抓匀腌 5 分钟；洋葱洗净切好。",
+      "热锅下油，油热后下猪肝滑散，变色后盛出。",
+      "底油下洋葱大火炒至断生，倒回猪肝，加盐翻匀出锅。"
+    ],
+    "tip": "猪肝先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r498",
+    "name": "芹菜炒猪肝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肝",
+        "amount": "150g"
+      },
+      {
+        "name": "芹菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 353,
+      "protein": 30,
+      "carb": 12,
+      "fat": 21
+    },
+    "steps": [
+      "猪肝切丝，加生抽、料酒抓匀腌 5 分钟；芹菜洗净切好。",
+      "热锅下油，油热后下猪肝滑散，变色后盛出。",
+      "底油下芹菜大火炒至断生，倒回猪肝，加盐翻匀出锅。"
+    ],
+    "tip": "猪肝先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r500",
+    "name": "培根炒芦笋",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "培根",
+        "amount": "100g"
+      },
+      {
+        "name": "芦笋",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 596,
+      "protein": 19,
+      "carb": 9,
+      "fat": 55
+    },
+    "steps": [
+      "培根切丝，加生抽、料酒抓匀腌 5 分钟；芦笋洗净切好。",
+      "热锅下油，油热后下培根滑散，变色后盛出。",
+      "底油下芦笋大火炒至断生，倒回培根，加盐翻匀出锅。"
+    ],
+    "tip": "培根先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r501",
+    "name": "火腿炒豌豆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "火腿",
+        "amount": "100g"
+      },
+      {
+        "name": "豌豆",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 587,
+      "protein": 22,
+      "carb": 32,
+      "fat": 43
+    },
+    "steps": [
+      "火腿切丝，加生抽、料酒抓匀腌 5 分钟；豌豆洗净切好。",
+      "热锅下油，油热后下火腿滑散，变色后盛出。",
+      "底油下豌豆大火炒至断生，倒回火腿，加盐翻匀出锅。"
+    ],
+    "tip": "火腿先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r506",
+    "name": "豆豉蒸排骨",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "排骨",
+        "amount": "200g"
+      },
+      {
+        "name": "豆豉",
+        "amount": "15g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 504,
+      "protein": 44,
+      "carb": 4,
+      "fat": 35
+    },
+    "steps": [
+      "排骨斩小块，用盐、料酒和姜片腌 15 分钟。",
+      "豆豉剁碎，与生抽拌成酱，和排骨一起抓匀。",
+      "水开后上锅，大火蒸 30 分钟至脱骨。"
+    ],
+    "tip": "排骨选肋排，肉薄易熟，蒸 30 分钟就够。"
+  },
+  {
+    "id": "r512",
+    "name": "西兰花炒牛肉",
+    "emoji": "🥩",
+    "cover": "linear-gradient(150deg,#fbe6e2,#eebfb5)",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": "150g"
+      },
+      {
+        "name": "西兰花",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 473,
+      "protein": 45,
+      "carb": 14,
+      "fat": 27
+    },
+    "steps": [
+      "牛肉切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。",
+      "热锅下油，油热后下牛肉滑散，变色后盛出。",
+      "底油下西兰花大火炒至断生，倒回牛肉，加盐翻匀出锅。"
+    ],
+    "tip": "牛肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r522",
+    "name": "酸汤肥牛",
+    "emoji": "🥩",
+    "cover": "linear-gradient(135deg,#f9e3d8,#e8bfa6)",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": "200g"
+      },
+      {
+        "name": "金针菇",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 453,
+      "protein": 55,
+      "carb": 9,
+      "fat": 21
+    },
+    "steps": [
+      "牛肉洗净处理好，金针菇切块。",
+      "锅中加足量水烧开，下牛肉煮 20 分钟。",
+      "下金针菇再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r523",
+    "name": "金针菇肥牛卷",
+    "emoji": "🥩",
+    "cover": "linear-gradient(140deg,#fbe6e2,#eebfb5)",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": "200g"
+      },
+      {
+        "name": "金针菇",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 453,
+      "protein": 55,
+      "carb": 9,
+      "fat": 21
+    },
+    "steps": [
+      "牛肉切薄片，用生抽、料酒、少许淀粉抓匀腌 10 分钟。",
+      "金针菇去根撕开铺在盘底，牛肉片卷起来摆在上面。",
+      "水开后上锅，大火蒸 8 分钟，撒葱花。"
+    ],
+    "tip": "牛肉卷薄一点，8 分钟刚好断生不老。"
+  },
+  {
+    "id": "r524",
+    "name": "蒜香牛肉粒",
+    "emoji": "🥩",
+    "cover": "linear-gradient(135deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "牛肉",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 540,
+      "protein": 65,
+      "carb": 0,
+      "fat": 30
+    },
+    "steps": [
+      "牛肉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。",
+      "平底锅刷一层薄油，中火下牛肉煎至两面金黄。",
+      "撒少许椒盐或黑胡椒，出锅。"
+    ],
+    "tip": "下锅后别急着翻，等一面定型上色再动。"
+  },
+  {
+    "id": "r527",
+    "name": "鸡丁炒豌豆",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "150g"
+      },
+      {
+        "name": "豌豆",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 456,
+      "protein": 44,
+      "carb": 29,
+      "fat": 21
+    },
+    "steps": [
+      "鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；豌豆洗净切好。",
+      "热锅下油，油热后下鸡肉滑散，变色后盛出。",
+      "底油下豌豆大火炒至断生，倒回鸡肉，加盐翻匀出锅。"
+    ],
+    "tip": "鸡肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r528",
+    "name": "鸡片炒黄瓜",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "150g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 359,
+      "protein": 38,
+      "carb": 5,
+      "fat": 21
+    },
+    "steps": [
+      "鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；黄瓜洗净切好。",
+      "热锅下油，油热后下鸡肉滑散，变色后盛出。",
+      "底油下黄瓜大火炒至断生，倒回鸡肉，加盐翻匀出锅。"
+    ],
+    "tip": "鸡肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r530",
+    "name": "鸡肉炒西兰花",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "150g"
+      },
+      {
+        "name": "西兰花",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 403,
+      "protein": 42,
+      "carb": 14,
+      "fat": 21
+    },
+    "steps": [
+      "鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。",
+      "热锅下油，油热后下鸡肉滑散，变色后盛出。",
+      "底油下西兰花大火炒至断生，倒回鸡肉，加盐翻匀出锅。"
+    ],
+    "tip": "鸡肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r538",
+    "name": "山药炖鸡",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "250g"
+      },
+      {
+        "name": "山药",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "增肌"
+    ],
+    "time": 50,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 582,
+      "protein": 64,
+      "carb": 24,
+      "fat": 25
+    },
+    "steps": [
+      "鸡肉切块，冷水下锅焯去血沫，捞出冲净。",
+      "热锅下油，下鸡肉煸炒出香，加生抽、老抽上色。",
+      "加热水没过食材，大火烧开转小火炖 50 分钟，下山药再炖 10 分钟收汁。"
+    ],
+    "tip": "一定要加热水，冷水会让肉收紧、炖不烂。"
+  },
+  {
+    "id": "r541",
+    "name": "白切鸡",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 399,
+      "protein": 72,
+      "carb": 0,
+      "fat": 12
+    },
+    "steps": [
+      "鸡肉洗净处理好，鸡肉切好备用。",
+      "水烧开后下鸡肉煮 30 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r542",
+    "name": "手撕鸡",
+    "emoji": "🍗",
+    "cover": "linear-gradient(150deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 489,
+      "protein": 72,
+      "carb": 0,
+      "fat": 22
+    },
+    "steps": [
+      "鸡肉洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在鸡肉上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r545",
+    "name": "照烧鸡腿",
+    "emoji": "🍗",
+    "cover": "linear-gradient(150deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡腿",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 543,
+      "protein": 48,
+      "carb": 0,
+      "fat": 38
+    },
+    "steps": [
+      "鸡腿切成 1 厘米厚的片，用盐和料酒腌 10 分钟。",
+      "平底锅刷一层薄油，中火下鸡腿煎至两面金黄。",
+      "撒少许椒盐或黑胡椒，出锅。"
+    ],
+    "tip": "下锅后别急着翻，等一面定型上色再动。"
+  },
+  {
+    "id": "r546",
+    "name": "香菇鸡肉粥",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "100g"
+      },
+      {
+        "name": "米饭",
+        "amount": "80g"
+      },
+      {
+        "name": "香菇",
+        "amount": "50g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 239,
+      "protein": 27,
+      "carb": 23,
+      "fat": 4
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下鸡肉和米饭再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r547",
+    "name": "清炖鸡汤",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "增肌"
+    ],
+    "time": 60,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 444,
+      "protein": 72,
+      "carb": 0,
+      "fat": 17
+    },
+    "steps": [
+      "鸡肉洗净处理好，鸡肉切块。",
+      "锅中加足量水烧开，下鸡肉煮 60 分钟。",
+      "下鸡肉再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r548",
+    "name": "香菇鸡汤",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "250g"
+      },
+      {
+        "name": "香菇",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "增肌"
+    ],
+    "time": 50,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 404,
+      "protein": 62,
+      "carb": 5,
+      "fat": 15
+    },
+    "steps": [
+      "鸡肉洗净处理好，香菇切块。",
+      "锅中加足量水烧开，下鸡肉煮 50 分钟。",
+      "下香菇再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r550",
+    "name": "酸萝卜老鸭汤",
+    "emoji": "🦆",
+    "cover": "linear-gradient(135deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸭肉",
+        "amount": "250g"
+      },
+      {
+        "name": "白萝卜",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "清淡"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 70,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 687,
+      "protein": 42,
+      "carb": 10,
+      "fat": 53
+    },
+    "steps": [
+      "鸭肉洗净处理好，白萝卜切块。",
+      "锅中加足量水烧开，下鸭肉煮 70 分钟。",
+      "下白萝卜再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r551",
+    "name": "冬瓜鸭汤",
+    "emoji": "🦆",
+    "cover": "linear-gradient(135deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸭肉",
+        "amount": "250g"
+      },
+      {
+        "name": "冬瓜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 55,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 681,
+      "protein": 40,
+      "carb": 9,
+      "fat": 53
+    },
+    "steps": [
+      "鸭肉洗净处理好，冬瓜切块。",
+      "锅中加足量水烧开，下鸭肉煮 55 分钟。",
+      "下冬瓜再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r553",
+    "name": "木耳炒蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(135deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": "150g"
+      },
+      {
+        "name": "木耳",
+        "amount": "20g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 356,
+      "protein": 20,
+      "carb": 3,
+      "fat": 29
+    },
+    "steps": [
+      "鸡蛋打散加少许盐；木耳洗净切好。",
+      "热锅下油，倒入蛋液炒至凝固盛出。",
+      "底油下木耳炒软，倒回鸡蛋，加盐翻匀出锅。"
+    ],
+    "tip": "蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。"
+  },
+  {
+    "id": "r562",
+    "name": "猪肝菠菜汤",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肝",
+        "amount": "100g"
+      },
+      {
+        "name": "菠菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 210,
+      "protein": 24,
+      "carb": 11,
+      "fat": 9
+    },
+    "steps": [
+      "猪肝洗净处理好，菠菜切块。",
+      "锅中加足量水烧开，下猪肝煮 18 分钟。",
+      "下菠菜再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r563",
+    "name": "红烧带鱼",
+    "emoji": "🐟",
+    "cover": "linear-gradient(125deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "带鱼",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "白糖",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 30,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 498,
+      "protein": 45,
+      "carb": 3,
+      "fat": 33
+    },
+    "steps": [
+      "带鱼切成均匀的块，带鱼切好备用。",
+      "热锅下油，下带鱼煎至表面微黄，加生抽、老抽、白糖炒匀。",
+      "加水没过一半，烧开后转中火烧 30 分钟，下带鱼收汁。"
+    ],
+    "tip": "收汁时火可以大一点，汤汁挂在食材上才好吃。"
+  },
+  {
+    "id": "r564",
+    "name": "清蒸带鱼",
+    "emoji": "🐟",
+    "cover": "linear-gradient(140deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "带鱼",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 363,
+      "protein": 45,
+      "carb": 3,
+      "fat": 18
+    },
+    "steps": [
+      "带鱼去内脏洗净，切段，用盐和料酒腌 10 分钟。",
+      "盘底铺姜片和葱段，把带鱼码上。",
+      "水开后上锅，大火蒸 10 分钟，倒掉汤水，淋蒸鱼豉油、浇热油。"
+    ],
+    "tip": "带鱼银膜别刮太狠，那是鲜味所在。"
+  },
+  {
+    "id": "r567",
+    "name": "蒜蓉粉丝蒸扇贝",
+    "emoji": "🦪",
+    "cover": "linear-gradient(135deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "扇贝",
+        "amount": "250g"
+      },
+      {
+        "name": "粉丝",
+        "amount": "50g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 364,
+      "protein": 28,
+      "carb": 49,
+      "fat": 8
+    },
+    "steps": [
+      "扇贝洗净，粉丝用温水泡软剪短铺在壳底。",
+      "蒜末用热油炒香，加生抽调成蒜蓉酱，铺在贝肉上。",
+      "水开后大火蒸 6 分钟，撒葱花。"
+    ],
+    "tip": "粉丝先泡软再蒸，才不会夹生。"
+  },
+  {
+    "id": "r568",
+    "name": "辣炒蛤蜊",
+    "emoji": "🦪",
+    "cover": "linear-gradient(150deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "蛤蜊",
+        "amount": "400g"
+      },
+      {
+        "name": "尖椒",
+        "amount": "30g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 393,
+      "protein": 40,
+      "carb": 14,
+      "fat": 19
+    },
+    "steps": [
+      "尖椒择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下尖椒大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r569",
+    "name": "炒鱿鱼",
+    "emoji": "🦑",
+    "cover": "linear-gradient(125deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "鱿鱼",
+        "amount": "300g"
+      },
+      {
+        "name": "青椒",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 433,
+      "protein": 52,
+      "carb": 14,
+      "fat": 18
+    },
+    "steps": [
+      "青椒择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下青椒大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r570",
+    "name": "铁板鱿鱼",
+    "emoji": "🦑",
+    "cover": "linear-gradient(140deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "鱿鱼",
+        "amount": "300g"
+      },
+      {
+        "name": "洋葱",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 451,
+      "protein": 52,
+      "carb": 18,
+      "fat": 18
+    },
+    "steps": [
+      "洋葱择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下洋葱大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r574",
+    "name": "清蒸螃蟹",
+    "emoji": "🦀",
+    "cover": "linear-gradient(140deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "螃蟹",
+        "amount": "500g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 560,
+      "protein": 90,
+      "carb": 15,
+      "fat": 15
+    },
+    "steps": [
+      "螃蟹刷洗干净，肚子朝上摆入盘中，放几片姜。",
+      "水开后上锅，大火蒸 15 分钟至壳变红。",
+      "出锅配姜末香醋蘸食。"
+    ],
+    "tip": "肚子朝上蒸，蟹黄才不会流出来。"
+  },
+  {
+    "id": "r575",
+    "name": "清炒油菜",
+    "emoji": "🥬",
+    "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "油菜",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 198,
+      "protein": 5,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "油菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下油菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r576",
+    "name": "清炒空心菜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "空心菜",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 185,
+      "protein": 8,
+      "carb": 8,
+      "fat": 15
+    },
+    "steps": [
+      "空心菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下空心菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r577",
+    "name": "清炒茼蒿",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "茼蒿",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 188,
+      "protein": 5,
+      "carb": 8,
+      "fat": 15
+    },
+    "steps": [
+      "茼蒿择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下茼蒿大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r579",
+    "name": "蒜蓉豆角",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "豆角",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 197,
+      "protein": 4,
+      "carb": 12,
+      "fat": 15
+    },
+    "steps": [
+      "豆角择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下豆角大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r580",
+    "name": "清炒荷兰豆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "荷兰豆",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 195,
+      "protein": 6,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "荷兰豆择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下荷兰豆大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r583",
+    "name": "清炒藕片",
+    "emoji": "🪷",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "莲藕",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 283,
+      "protein": 4,
+      "carb": 34,
+      "fat": 15
+    },
+    "steps": [
+      "莲藕择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下莲藕大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r587",
+    "name": "干锅土豆片",
+    "emoji": "🥔",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "土豆",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 338,
+      "protein": 5,
+      "carb": 45,
+      "fat": 15
+    },
+    "steps": [
+      "土豆择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下土豆大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r588",
+    "name": "清炒苦瓜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "苦瓜",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 173,
+      "protein": 2,
+      "carb": 8,
+      "fat": 15
+    },
+    "steps": [
+      "苦瓜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下苦瓜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r589",
+    "name": "炝炒圆白菜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "包菜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 207,
+      "protein": 6,
+      "carb": 15,
+      "fat": 15
+    },
+    "steps": [
+      "包菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下包菜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r590",
+    "name": "干锅包菜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "包菜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 207,
+      "protein": 6,
+      "carb": 15,
+      "fat": 15
+    },
+    "steps": [
+      "包菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下包菜大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r592",
+    "name": "蒜蓉西葫芦",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "西葫芦",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 183,
+      "protein": 3,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "西葫芦择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下西葫芦大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r594",
+    "name": "清炒毛豆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "毛豆",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 397,
+      "protein": 26,
+      "carb": 22,
+      "fat": 25
+    },
+    "steps": [
+      "毛豆择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下毛豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r595",
+    "name": "清炒扁豆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "扁豆",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 209,
+      "protein": 6,
+      "carb": 14,
+      "fat": 15
+    },
+    "steps": [
+      "扁豆择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下扁豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r596",
+    "name": "清炒四季豆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "四季豆",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 197,
+      "protein": 4,
+      "carb": 14,
+      "fat": 15
+    },
+    "steps": [
+      "四季豆择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下四季豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r597",
+    "name": "蒜蓉茭白",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "茭白",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 187,
+      "protein": 2,
+      "carb": 12,
+      "fat": 15
+    },
+    "steps": [
+      "茭白择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下茭白大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r598",
+    "name": "清炒竹笋",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "竹笋",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 181,
+      "protein": 6,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "竹笋择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下竹笋大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r599",
+    "name": "蒜蓉油菜",
+    "emoji": "🥬",
+    "cover": "linear-gradient(135deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "油菜",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 198,
+      "protein": 5,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "油菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下油菜大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r600",
+    "name": "清炒紫甘蓝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "紫甘蓝",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 198,
+      "protein": 3,
+      "carb": 15,
+      "fat": 15
+    },
+    "steps": [
+      "紫甘蓝择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下紫甘蓝大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r603",
+    "name": "醋溜土豆片",
+    "emoji": "🥔",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "土豆",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 297,
+      "protein": 4,
+      "carb": 36,
+      "fat": 15
+    },
+    "steps": [
+      "土豆择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下土豆大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r604",
+    "name": "青椒土豆丝",
+    "emoji": "🥔",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "土豆",
+        "amount": "200g"
+      },
+      {
+        "name": "青椒",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 315,
+      "protein": 5,
+      "carb": 40,
+      "fat": 15
+    },
+    "steps": [
+      "青椒择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下青椒大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r606",
+    "name": "蚝油杏鲍菇",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "杏鲍菇",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 205,
+      "protein": 2,
+      "carb": 16,
+      "fat": 15
+    },
+    "steps": [
+      "杏鲍菇择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下杏鲍菇大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r607",
+    "name": "干煸杏鲍菇",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "杏鲍菇",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 205,
+      "protein": 2,
+      "carb": 16,
+      "fat": 15
+    },
+    "steps": [
+      "杏鲍菇择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下杏鲍菇大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r608",
+    "name": "清炒平菇",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "平菇",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 183,
+      "protein": 4,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "平菇择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下平菇大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r609",
+    "name": "清炒口蘑",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "口蘑",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 183,
+      "protein": 6,
+      "carb": 6,
+      "fat": 15
+    },
+    "steps": [
+      "口蘑择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下口蘑大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r610",
+    "name": "清炒茶树菇",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "茶树菇",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 180,
+      "protein": 5,
+      "carb": 9,
+      "fat": 15
+    },
+    "steps": [
+      "茶树菇择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下茶树菇大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r613",
+    "name": "蒜蓉茄子",
+    "emoji": "🍆",
+    "cover": "linear-gradient(135deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "茄子",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 98,
+      "protein": 3,
+      "carb": 13,
+      "fat": 5
+    },
+    "steps": [
+      "茄子洗净切条，泡淡盐水 5 分钟防氧化。",
+      "大蒜切末，一半拌生抽铺在茄条上。",
+      "水开后大火蒸 12 分钟，倒掉盘底水，铺剩余蒜末，浇一勺热油激香。"
+    ],
+    "tip": "蒜末分两次放：一半同蒸入味，一半出锅泼油出香。"
+  },
+  {
+    "id": "r614",
+    "name": "蒸茄子",
+    "emoji": "🍆",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "茄子",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 98,
+      "protein": 3,
+      "carb": 13,
+      "fat": 5
+    },
+    "steps": [
+      "茄子洗净切段，摆入盘中。",
+      "水开后上锅，大火蒸 18 分钟至软透。",
+      "倒掉盘底水，淋生抽、香油，撒葱花。"
+    ],
+    "tip": "茄子吸油，蒸着吃是热量最低的做法。"
+  },
+  {
+    "id": "r615",
+    "name": "蒸娃蒿",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#eaf4e4,#c4e0b4)",
+    "ingredients": [
+      {
+        "name": "茼蒿",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 98,
+      "protein": 5,
+      "carb": 8,
+      "fat": 5
+    },
+    "steps": [
+      "茼蒿洗净沥干，铺在盘中。",
+      "水开后上锅，大火蒸 5 分钟，叶子刚塌就好。",
+      "淋一勺生抽和几滴香油，趁热吃。"
+    ],
+    "tip": "叶菜蒸过头会发黄出水，5 分钟足够。"
+  },
+  {
+    "id": "r616",
+    "name": "凉拌粉丝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "粉丝",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 427,
+      "protein": 1,
+      "carb": 83,
+      "fat": 10
+    },
+    "steps": [
+      "粉丝洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在粉丝上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r625",
+    "name": "凉拌紫甘蓝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "紫甘蓝",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 140,
+      "protein": 2,
+      "carb": 12,
+      "fat": 10
+    },
+    "steps": [
+      "紫甘蓝洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在紫甘蓝上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r630",
+    "name": "凉拌腐竹",
+    "emoji": "🧊",
+    "cover": "linear-gradient(140deg,#f6f2e8,#e2d8c2)",
+    "ingredients": [
+      {
+        "name": "腐竹",
+        "amount": "100g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 565,
+      "protein": 46,
+      "carb": 25,
+      "fat": 32
+    },
+    "steps": [
+      "黄瓜洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在黄瓜上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r633",
+    "name": "酸辣汤",
+    "emoji": "🧊",
+    "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
+    "ingredients": [
+      {
+        "name": "豆腐",
+        "amount": "100g"
+      },
+      {
+        "name": "木耳",
+        "amount": "15g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 245,
+      "protein": 19,
+      "carb": 4,
+      "fat": 17
+    },
+    "steps": [
+      "豆腐洗净处理好，木耳切块。",
+      "锅中加足量水烧开，下豆腐煮 20 分钟。",
+      "下木耳再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r635",
+    "name": "豆腐鱼片汤",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "鱼肉",
+        "amount": "200g"
+      },
+      {
+        "name": "豆腐",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 417,
+      "protein": 52,
+      "carb": 4,
+      "fat": 21
+    },
+    "steps": [
+      "鱼肉洗净处理好，豆腐切块。",
+      "锅中加足量水烧开，下鱼肉煮 25 分钟。",
+      "下豆腐再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r636",
+    "name": "紫菜虾皮汤",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f4f2ea,#ddd8c6)",
+    "ingredients": [
+      {
+        "name": "紫菜",
+        "amount": "5g"
+      },
+      {
+        "name": "虾皮",
+        "amount": "10g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 73,
+      "protein": 4,
+      "carb": 3,
+      "fat": 5
+    },
+    "steps": [
+      "紫菜洗净处理好，虾皮切块。",
+      "锅中加足量水烧开，下紫菜煮 10 分钟。",
+      "下虾皮再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r637",
+    "name": "菌菇汤",
+    "emoji": "🍄",
+    "cover": "linear-gradient(135deg,#f4f2ea,#ddd8c6)",
+    "ingredients": [
+      {
+        "name": "香菇",
+        "amount": "100g"
+      },
+      {
+        "name": "平菇",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 95,
+      "protein": 4,
+      "carb": 10,
+      "fat": 5
+    },
+    "steps": [
+      "香菇洗净处理好，平菇切块。",
+      "锅中加足量水烧开，下香菇煮 20 分钟。",
+      "下平菇再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r647",
+    "name": "鸡丝凉面",
+    "emoji": "🍜",
+    "cover": "linear-gradient(140deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "面条",
+        "amount": "200g"
+      },
+      {
+        "name": "鸡肉",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 499,
+      "protein": 34,
+      "carb": 56,
+      "fat": 16
+    },
+    "steps": [
+      "面条煮熟后捞出过凉水，沥干装碗。",
+      "鸡肉处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。",
+      "把汁浇在面上拌匀，静置 2 分钟入味。"
+    ],
+    "tip": "加两勺煮面水调汁，酱汁更容易挂在面上。"
+  },
+  {
+    "id": "r649",
+    "name": "炒河粉",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "河粉",
+        "amount": "150g"
+      },
+      {
+        "name": "豆芽",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 611,
+      "protein": 11,
+      "carb": 119,
+      "fat": 12
+    },
+    "steps": [
+      "河粉煮至八分熟，捞出过凉水沥干，拌一点油防粘。",
+      "热锅下油，下豆芽炒至断生。",
+      "下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。"
+    ],
+    "tip": "面煮到八分就捞，后面还要炒，煮透了会烂。"
+  },
+  {
+    "id": "r650",
+    "name": "炒米粉",
+    "emoji": "🍜",
+    "cover": "linear-gradient(125deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "米粉",
+        "amount": "150g"
+      },
+      {
+        "name": "豆芽",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 630,
+      "protein": 13,
+      "carb": 122,
+      "fat": 12
+    },
+    "steps": [
+      "米粉煮至八分熟，捞出过凉水沥干，拌一点油防粘。",
+      "热锅下油，下豆芽炒至断生。",
+      "下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。"
+    ],
+    "tip": "面煮到八分就捞，后面还要炒，煮透了会烂。"
+  },
+  {
+    "id": "r651",
+    "name": "干炒牛河",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "河粉",
+        "amount": "150g"
+      },
+      {
+        "name": "牛肉",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "增肌"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 773,
+      "protein": 35,
+      "carb": 116,
+      "fat": 20
+    },
+    "steps": [
+      "河粉煮至八分熟，捞出过凉水沥干，拌一点油防粘。",
+      "热锅下油，下牛肉炒至断生。",
+      "下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。"
+    ],
+    "tip": "面煮到八分就捞，后面还要炒，煮透了会烂。"
+  },
+  {
+    "id": "r659",
+    "name": "凉拌荞麦面",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "荞麦面",
+        "amount": "120g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 498,
+      "protein": 13,
+      "carb": 84,
+      "fat": 12
+    },
+    "steps": [
+      "荞麦面煮熟后捞出过凉水，沥干装碗。",
+      "调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。",
+      "把汁浇在面上拌匀，静置 2 分钟入味。"
+    ],
+    "tip": "加两勺煮面水调汁，酱汁更容易挂在面上。"
+  },
+  {
+    "id": "r660",
+    "name": "番茄意面",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "意面",
+        "amount": "120g"
+      },
+      {
+        "name": "西红柿",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 538,
+      "protein": 16,
+      "carb": 91,
+      "fat": 12
+    },
+    "steps": [
+      "意面煮熟后捞出过凉水，沥干装碗。",
+      "西红柿处理好，调汁：蒜末、生抽、香醋、香油加两勺面汤搅匀。",
+      "把汁浇在面上拌匀，静置 2 分钟入味。"
+    ],
+    "tip": "加两勺煮面水调汁，酱汁更容易挂在面上。"
+  },
+  {
+    "id": "r661",
+    "name": "酸辣粉",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "粉丝",
+        "amount": "150g"
+      },
+      {
+        "name": "花生",
+        "amount": "20g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 664,
+      "protein": 7,
+      "carb": 128,
+      "fat": 15
+    },
+    "steps": [
+      "花生切好，锅中加水烧开，下花生煮 12 分钟成汤底。",
+      "另起锅煮粉丝至熟，捞进碗里。",
+      "汤底加生抽和盐调味，浇在面上，撒葱花。"
+    ],
+    "tip": "面和汤分开煮，汤不会浑，面也不会坨。"
+  },
+  {
+    "id": "r662",
+    "name": "绿豆粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "绿豆",
+        "amount": "50g"
+      },
+      {
+        "name": "米饭",
+        "amount": "60g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 234,
+      "protein": 13,
+      "carb": 47,
+      "fat": 1
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下绿豆和米饭再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r663",
+    "name": "红豆粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "红豆",
+        "amount": "50g"
+      },
+      {
+        "name": "米饭",
+        "amount": "60g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 45,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 232,
+      "protein": 12,
+      "carb": 47,
+      "fat": 1
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下红豆和米饭再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r664",
+    "name": "八宝粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "糯米",
+        "amount": "40g"
+      },
+      {
+        "name": "红豆",
+        "amount": "20g"
+      },
+      {
+        "name": "红枣",
+        "amount": "10g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 50,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 231,
+      "protein": 7,
+      "carb": 51,
+      "fat": 1
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下糯米和红豆再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r665",
+    "name": "黑米粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "黑米",
+        "amount": "60g"
+      },
+      {
+        "name": "米饭",
+        "amount": "40g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 45,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 251,
+      "protein": 7,
+      "carb": 54,
+      "fat": 2
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下黑米和米饭再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r667",
+    "name": "紫薯粥",
+    "emoji": "🍠",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "紫薯",
+        "amount": "100g"
+      },
+      {
+        "name": "米饭",
+        "amount": "60g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 176,
+      "protein": 3,
+      "carb": 41,
+      "fat": 0
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下紫薯和米饭再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r669",
+    "name": "鸡蛋饼",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "面粉",
+        "amount": "100g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 593,
+      "protein": 24,
+      "carb": 73,
+      "fat": 20
+    },
+    "steps": [
+      "面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。",
+      "平底锅刷一层薄油，中火下面粉煎至两面金黄。",
+      "撒少许椒盐或黑胡椒，出锅。"
+    ],
+    "tip": "下锅后别急着翻，等一面定型上色再动。"
+  },
+  {
+    "id": "r670",
+    "name": "榨菜炒肉丝",
+    "emoji": "🥓",
+    "cover": "linear-gradient(135deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "榨菜",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 473,
+      "protein": 32,
+      "carb": 5,
+      "fat": 36
+    },
+    "steps": [
+      "猪肉切丝，加生抽、料酒抓匀腌 5 分钟；榨菜洗净切好。",
+      "热锅下油，油热后下猪肉滑散，变色后盛出。",
+      "底油下榨菜大火炒至断生，倒回猪肉，加盐翻匀出锅。"
+    ],
+    "tip": "猪肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r672",
+    "name": "泡菜炒肉片",
+    "emoji": "🥓",
+    "cover": "linear-gradient(140deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "泡菜",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 474,
+      "protein": 31,
+      "carb": 4,
+      "fat": 36
+    },
+    "steps": [
+      "猪肉切丝，加生抽、料酒抓匀腌 5 分钟；泡菜洗净切好。",
+      "热锅下油，油热后下猪肉滑散，变色后盛出。",
+      "底油下泡菜大火炒至断生，倒回猪肉，加盐翻匀出锅。"
+    ],
+    "tip": "猪肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r673",
+    "name": "豆豉炒肉片",
+    "emoji": "🥓",
+    "cover": "linear-gradient(125deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "豆豉",
+        "amount": "15g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 489,
+      "protein": 34,
+      "carb": 4,
+      "fat": 38
+    },
+    "steps": [
+      "猪肉切丝，加生抽、料酒抓匀腌 5 分钟；豆豉洗净切好。",
+      "热锅下油，油热后下猪肉滑散，变色后盛出。",
+      "底油下豆豉大火炒至断生，倒回猪肉，加盐翻匀出锅。"
+    ],
+    "tip": "猪肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r675",
+    "name": "蒜苔炒腊肠",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "腊肠",
+        "amount": "100g"
+      },
+      {
+        "name": "蒜苔",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 765,
+      "protein": 26,
+      "carb": 35,
+      "fat": 60
+    },
+    "steps": [
+      "腊肠切丝，加生抽、料酒抓匀腌 5 分钟；蒜苔洗净切好。",
+      "热锅下油，油热后下腊肠滑散，变色后盛出。",
+      "底油下蒜苔大火炒至断生，倒回腊肠，加盐翻匀出锅。"
+    ],
+    "tip": "腊肠先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r676",
+    "name": "腊肠炒土豆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "腊肠",
+        "amount": "80g"
+      },
+      {
+        "name": "土豆",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 703,
+      "protein": 22,
+      "carb": 40,
+      "fat": 51
+    },
+    "steps": [
+      "腊肠切丝，加生抽、料酒抓匀腌 5 分钟；土豆洗净切好。",
+      "热锅下油，油热后下腊肠滑散，变色后盛出。",
+      "底油下土豆大火炒至断生，倒回腊肠，加盐翻匀出锅。"
+    ],
+    "tip": "腊肠先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r677",
+    "name": "培根炒包菜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "培根",
+        "amount": "80g"
+      },
+      {
+        "name": "包菜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 541,
+      "protein": 16,
+      "carb": 16,
+      "fat": 47
+    },
+    "steps": [
+      "培根切丝，加生抽、料酒抓匀腌 5 分钟；包菜洗净切好。",
+      "热锅下油，油热后下培根滑散，变色后盛出。",
+      "底油下包菜大火炒至断生，倒回培根，加盐翻匀出锅。"
+    ],
+    "tip": "培根先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r678",
+    "name": "火腿炒玉米",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "火腿",
+        "amount": "80g"
+      },
+      {
+        "name": "玉米",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 567,
+      "protein": 17,
+      "carb": 35,
+      "fat": 39
+    },
+    "steps": [
+      "火腿切丝，加生抽、料酒抓匀腌 5 分钟；玉米洗净切好。",
+      "热锅下油，油热后下火腿滑散，变色后盛出。",
+      "底油下玉米大火炒至断生，倒回火腿，加盐翻匀出锅。"
+    ],
+    "tip": "火腿先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r679",
+    "name": "双椒炒肉",
+    "emoji": "🥓",
+    "cover": "linear-gradient(135deg,#f9e3d8,#e8bfa6)",
+    "ingredients": [
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "青椒",
+        "amount": "80g"
+      },
+      {
+        "name": "彩椒",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 488,
+      "protein": 32,
+      "carb": 9,
+      "fat": 36
+    },
+    "steps": [
+      "猪肉切丝，加生抽、料酒抓匀腌 5 分钟；青椒洗净切好。",
+      "热锅下油，油热后下猪肉滑散，变色后盛出。",
+      "底油下青椒大火炒至断生，倒回猪肉，加盐翻匀出锅。"
+    ],
+    "tip": "猪肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r686",
+    "name": "鸡丁炒玉米",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "150g"
+      },
+      {
+        "name": "玉米",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 503,
+      "protein": 42,
+      "carb": 33,
+      "fat": 23
+    },
+    "steps": [
+      "鸡肉切丝，加生抽、料酒抓匀腌 5 分钟；玉米洗净切好。",
+      "热锅下油，油热后下鸡肉滑散，变色后盛出。",
+      "底油下玉米大火炒至断生，倒回鸡肉，加盐翻匀出锅。"
+    ],
+    "tip": "鸡肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r693",
+    "name": "虾皮炒蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(125deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": "150g"
+      },
+      {
+        "name": "虾皮",
+        "amount": "10g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 366,
+      "protein": 23,
+      "carb": 2,
+      "fat": 29
+    },
+    "steps": [
+      "鸡蛋打散加少许盐；虾皮洗净切好。",
+      "热锅下油，倒入蛋液炒至凝固盛出。",
+      "底油下虾皮炒软，倒回鸡蛋，加盐翻匀出锅。"
+    ],
+    "tip": "蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。"
+  },
+  {
+    "id": "r694",
+    "name": "火腿炒蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(150deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": "150g"
+      },
+      {
+        "name": "火腿",
+        "amount": "50g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 516,
+      "protein": 27,
+      "carb": 3,
+      "fat": 43
+    },
+    "steps": [
+      "鸡蛋打散加少许盐；火腿洗净切好。",
+      "热锅下油，倒入蛋液炒至凝固盛出。",
+      "底油下火腿炒软，倒回鸡蛋，加盐翻匀出锅。"
+    ],
+    "tip": "蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。"
+  },
+  {
+    "id": "r695",
+    "name": "培根炒蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(140deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": "150g"
+      },
+      {
+        "name": "培根",
+        "amount": "50g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 560,
+      "protein": 26,
+      "carb": 2,
+      "fat": 49
+    },
+    "steps": [
+      "鸡蛋打散加少许盐；培根洗净切好。",
+      "热锅下油，倒入蛋液炒至凝固盛出。",
+      "底油下培根炒软，倒回鸡蛋，加盐翻匀出锅。"
+    ],
+    "tip": "蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。"
+  },
+  {
+    "id": "r696",
+    "name": "腐竹炒芹菜",
+    "emoji": "🧊",
+    "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
+    "ingredients": [
+      {
+        "name": "腐竹",
+        "amount": "100g"
+      },
+      {
+        "name": "芹菜",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 626,
+      "protein": 47,
+      "carb": 28,
+      "fat": 37
+    },
+    "steps": [
+      "芹菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下芹菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r697",
+    "name": "腐竹炒木耳",
+    "emoji": "🧊",
+    "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
+    "ingredients": [
+      {
+        "name": "腐竹",
+        "amount": "100g"
+      },
+      {
+        "name": "木耳",
+        "amount": "20g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 599,
+      "protein": 45,
+      "carb": 23,
+      "fat": 37
+    },
+    "steps": [
+      "木耳择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下木耳大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r699",
+    "name": "木耳炒黄瓜",
+    "emoji": "🍄",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "木耳",
+        "amount": "20g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 172,
+      "protein": 2,
+      "carb": 7,
+      "fat": 15
+    },
+    "steps": [
+      "黄瓜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下黄瓜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r702",
+    "name": "蒜蓉茼蒿",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "茼蒿",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 188,
+      "protein": 5,
+      "carb": 8,
+      "fat": 15
+    },
+    "steps": [
+      "茼蒿择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下茼蒿大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r705",
+    "name": "鱿鱼炒韭菜",
+    "emoji": "🦑",
+    "cover": "linear-gradient(150deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "鱿鱼",
+        "amount": "200g"
+      },
+      {
+        "name": "韭菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 358,
+      "protein": 37,
+      "carb": 14,
+      "fat": 17
+    },
+    "steps": [
+      "韭菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下韭菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r706",
+    "name": "鱿鱼炒芹菜",
+    "emoji": "🦑",
+    "cover": "linear-gradient(150deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "鱿鱼",
+        "amount": "200g"
+      },
+      {
+        "name": "芹菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 343,
+      "protein": 36,
+      "carb": 11,
+      "fat": 17
+    },
+    "steps": [
+      "芹菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下芹菜大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r708",
+    "name": "冬瓜炒虾皮",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "冬瓜",
+        "amount": "280g"
+      },
+      {
+        "name": "虾皮",
+        "amount": "10g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 184,
+      "protein": 3,
+      "carb": 9,
+      "fat": 15
+    },
+    "steps": [
+      "虾皮择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下虾皮大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r709",
+    "name": "圆白菜炒粉丝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#eaf4e4,#c4e0b4)",
+    "ingredients": [
+      {
+        "name": "包菜",
+        "amount": "300g"
+      },
+      {
+        "name": "粉丝",
+        "amount": "60g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 409,
+      "protein": 7,
+      "carb": 65,
+      "fat": 15
+    },
+    "steps": [
+      "粉丝择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下粉丝大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r711",
+    "name": "韭菜炒豆芽",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "韭菜",
+        "amount": "200g"
+      },
+      {
+        "name": "豆芽",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 223,
+      "protein": 8,
+      "carb": 16,
+      "fat": 15
+    },
+    "steps": [
+      "豆芽择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下豆芽大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r713",
+    "name": "茄子炒豆角",
+    "emoji": "🍆",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "茄子",
+        "amount": "200g"
+      },
+      {
+        "name": "豆角",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 224,
+      "protein": 5,
+      "carb": 19,
+      "fat": 15
+    },
+    "steps": [
+      "豆角择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下豆角大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r722",
+    "name": "萝卜汤",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f4f2ea,#ddd8c6)",
+    "ingredients": [
+      {
+        "name": "白萝卜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 108,
+      "protein": 3,
+      "carb": 15,
+      "fat": 5
+    },
+    "steps": [
+      "白萝卜洗净处理好，白萝卜切块。",
+      "锅中加足量水烧开，下白萝卜煮 20 分钟。",
+      "下白萝卜再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r724",
+    "name": "金针菇汤",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f2f0e6,#d8d2bd)",
+    "ingredients": [
+      {
+        "name": "金针菇",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 109,
+      "protein": 4,
+      "carb": 12,
+      "fat": 5
+    },
+    "steps": [
+      "金针菇洗净处理好，金针菇切块。",
+      "锅中加足量水烧开，下金针菇煮 15 分钟。",
+      "下金针菇再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r734",
+    "name": "三鲜汤",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "100g"
+      },
+      {
+        "name": "虾",
+        "amount": "50g"
+      },
+      {
+        "name": "香菇",
+        "amount": "50g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 241,
+      "protein": 37,
+      "carb": 3,
+      "fat": 10
+    },
+    "steps": [
+      "鸡肉洗净处理好，虾切块。",
+      "锅中加足量水烧开，下鸡肉煮 25 分钟。",
+      "下虾再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r736",
+    "name": "紫菜汤",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f4f2ea,#ddd8c6)",
+    "ingredients": [
+      {
+        "name": "紫菜",
+        "amount": "20g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 50,
+      "protein": 5,
+      "carb": 9,
+      "fat": 0
+    },
+    "steps": [
+      "紫菜洗净处理好，紫菜切块。",
+      "锅中加足量水烧开，下紫菜煮 8 分钟。",
+      "下紫菜再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r737",
+    "name": "红豆汤",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f4f2ea,#ddd8c6)",
+    "ingredients": [
+      {
+        "name": "红豆",
+        "amount": "60g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 194,
+      "protein": 12,
+      "carb": 38,
+      "fat": 1
+    },
+    "steps": [
+      "红豆洗净处理好，红豆切块。",
+      "锅中加足量水烧开，下红豆煮 40 分钟。",
+      "下红豆再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r739",
+    "name": "蒸饺",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "饺子皮",
+        "amount": "150g"
+      },
+      {
+        "name": "猪肉",
+        "amount": "100g"
+      },
+      {
+        "name": "白菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 660,
+      "protein": 32,
+      "carb": 84,
+      "fat": 21
+    },
+    "steps": [
+      "猪肉剁末，白菜切碎挤干水，加生抽、姜末拌成馅。",
+      "取饺子皮包馅，捏紧封口，摆入蒸笼。",
+      "水开后上锅蒸 12 分钟，关火焖 2 分钟再开盖。"
+    ],
+    "tip": "蒸饺的皮比水饺薄，蒸比煮更不容易破。"
+  },
+  {
+    "id": "r740",
+    "name": "水饺",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "饺子皮",
+        "amount": "150g"
+      },
+      {
+        "name": "猪肉",
+        "amount": "100g"
+      },
+      {
+        "name": "白菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 615,
+      "protein": 32,
+      "carb": 84,
+      "fat": 16
+    },
+    "steps": [
+      "饺子皮洗净处理好，猪肉切好备用。",
+      "水烧开后下饺子皮煮 20 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r741",
+    "name": "煎饺",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "饺子皮",
+        "amount": "150g"
+      },
+      {
+        "name": "猪肉",
+        "amount": "100g"
+      },
+      {
+        "name": "白菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 705,
+      "protein": 32,
+      "carb": 84,
+      "fat": 26
+    },
+    "steps": [
+      "饺子皮切成 1 厘米厚的片，用盐和料酒腌 10 分钟。",
+      "平底锅刷一层薄油，中火下饺子皮煎至两面金黄。",
+      "撒少许椒盐或黑胡椒，出锅。"
+    ],
+    "tip": "下锅后别急着翻，等一面定型上色再动。"
+  },
+  {
+    "id": "r749",
+    "name": "鸡丝拌黄瓜",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "150g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "减脂",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 314,
+      "protein": 38,
+      "carb": 5,
+      "fat": 16
+    },
+    "steps": [
+      "黄瓜洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在黄瓜上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r756",
+    "name": "溏心蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(150deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 144,
+      "protein": 13,
+      "carb": 1,
+      "fat": 9
+    },
+    "steps": [
+      "鸡蛋洗净处理好，鸡蛋切好备用。",
+      "水烧开后下鸡蛋煮 8 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r757",
+    "name": "豆浆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "豆浆",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 5,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 93,
+      "protein": 9,
+      "carb": 6,
+      "fat": 6
+    },
+    "steps": [
+      "豆浆洗净处理好，豆浆切好备用。",
+      "水烧开后下豆浆煮 5 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r759",
+    "name": "韭菜鸡蛋饼",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "面粉",
+        "amount": "100g"
+      },
+      {
+        "name": "韭菜",
+        "amount": "100g"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 590,
+      "protein": 23,
+      "carb": 78,
+      "fat": 18
+    },
+    "steps": [
+      "面粉切成 1 厘米厚的片，用盐和料酒腌 10 分钟。",
+      "平底锅刷一层薄油，中火下面粉煎至两面金黄。",
+      "撒少许椒盐或黑胡椒，出锅。"
+    ],
+    "tip": "下锅后别急着翻，等一面定型上色再动。"
+  },
+  {
+    "id": "r765",
+    "name": "锅贴",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "饺子皮",
+        "amount": "150g"
+      },
+      {
+        "name": "猪肉",
+        "amount": "100g"
+      },
+      {
+        "name": "白菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 705,
+      "protein": 32,
+      "carb": 84,
+      "fat": 26
+    },
+    "steps": [
+      "饺子皮切成 1 厘米厚的片，用盐和料酒腌 10 分钟。",
+      "平底锅刷一层薄油，中火下饺子皮煎至两面金黄。",
+      "撒少许椒盐或黑胡椒，出锅。"
+    ],
+    "tip": "下锅后别急着翻，等一面定型上色再动。"
+  },
+  {
+    "id": "r771",
+    "name": "杂粮饭",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "糙米",
+        "amount": "60g"
+      },
+      {
+        "name": "黑米",
+        "amount": "40g"
+      },
+      {
+        "name": "米饭",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "均衡"
+    ],
+    "time": 35,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 461,
+      "protein": 11,
+      "carb": 101,
+      "fat": 3
+    },
+    "steps": [
+      "糙米洗净处理好，黑米切好备用。",
+      "水烧开后下糙米煮 35 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r772",
+    "name": "糙米饭",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "糙米",
+        "amount": "60g"
+      },
+      {
+        "name": "米饭",
+        "amount": "60g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "均衡"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 278,
+      "protein": 6,
+      "carb": 62,
+      "fat": 2
+    },
+    "steps": [
+      "糙米洗净处理好，米饭切好备用。",
+      "水烧开后下糙米煮 40 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r773",
+    "name": "藜麦饭",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "藜麦",
+        "amount": "80g"
+      },
+      {
+        "name": "米饭",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "均衡"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 410,
+      "protein": 14,
+      "carb": 77,
+      "fat": 5
+    },
+    "steps": [
+      "藜麦洗净处理好，米饭切好备用。",
+      "水烧开后下藜麦煮 25 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r804",
+    "name": "牛奶燕麦粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "燕麦",
+        "amount": "40g"
+      },
+      {
+        "name": "牛奶",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 237,
+      "protein": 11,
+      "carb": 34,
+      "fat": 7
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下燕麦和牛奶再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r806",
+    "name": "鱼片粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "鱼肉",
+        "amount": "100g"
+      },
+      {
+        "name": "米饭",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 198,
+      "protein": 20,
+      "carb": 21,
+      "fat": 3
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下鱼肉和米饭再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r808",
+    "name": "绿豆小米粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "绿豆",
+        "amount": "40g"
+      },
+      {
+        "name": "小米",
+        "amount": "40g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 276,
+      "protein": 12,
+      "carb": 55,
+      "fat": 2
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下绿豆和小米再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r813",
+    "name": "醋溜西葫芦",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "西葫芦",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 183,
+      "protein": 3,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "西葫芦择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下西葫芦大火快炒 12 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r814",
+    "name": "蒜香西兰花",
+    "emoji": "🥦",
+    "cover": "linear-gradient(135deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 220,
+      "protein": 8,
+      "carb": 18,
+      "fat": 15
+    },
+    "steps": [
+      "西兰花择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下西兰花大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r815",
+    "name": "白灼西兰花",
+    "emoji": "🥦",
+    "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 85,
+      "protein": 8,
+      "carb": 18,
+      "fat": 0
+    },
+    "steps": [
+      "西兰花洗净处理好，西兰花切好备用。",
+      "水烧开后下西兰花煮 8 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r826",
+    "name": "清蒸鱼",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "鱼肉",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "减脂"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 360,
+      "protein": 54,
+      "carb": 0,
+      "fat": 14
+    },
+    "steps": [
+      "鱼洗净，两面各划两刀，用盐和料酒腌 10 分钟。",
+      "盘底垫葱段姜片，鱼放上去，鱼腹里也塞几片姜。",
+      "水开后上锅，大火蒸 8 分钟，倒掉汤水，淋蒸鱼豉油、撒葱丝浇热油。"
+    ],
+    "tip": "一斤左右的鱼蒸 8 分钟刚好，蒸久了肉就柴。"
+  },
+  {
+    "id": "r832",
+    "name": "清蒸扇贝",
+    "emoji": "🦪",
+    "cover": "linear-gradient(140deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "扇贝",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 225,
+      "protein": 33,
+      "carb": 9,
+      "fat": 8
+    },
+    "steps": [
+      "扇贝刷净外壳，取出贝肉去沙线，洗净放回壳里。",
+      "蒜末一半炸香一半生用，拌生抽铺在贝肉上。",
+      "水开后大火蒸 6 分钟，撒葱花浇热油。"
+    ],
+    "tip": "扇贝蒸久了会缩成橡皮，6 分钟就要出锅。"
+  },
+  {
+    "id": "r834",
+    "name": "三文鱼沙拉",
+    "emoji": "🐟",
+    "cover": "linear-gradient(140deg,#e8f4f8,#c2e0ea)",
+    "ingredients": [
+      {
+        "name": "三文鱼",
+        "amount": "150g"
+      },
+      {
+        "name": "生菜",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 418,
+      "protein": 31,
+      "carb": 3,
+      "fat": 30
+    },
+    "steps": [
+      "生菜洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在生菜上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r838",
+    "name": "绿豆沙",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "绿豆",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 45,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 329,
+      "protein": 22,
+      "carb": 62,
+      "fat": 1
+    },
+    "steps": [
+      "绿豆洗净处理好，绿豆切好备用。",
+      "水烧开后下绿豆煮 45 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r839",
+    "name": "冰糖雪梨",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f2f0e6,#d8d2bd)",
+    "ingredients": [
+      {
+        "name": "梨",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 35,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 171,
+      "protein": 0,
+      "carb": 45,
+      "fat": 0
+    },
+    "steps": [
+      "梨洗净处理好，梨切块。",
+      "锅中加足量水烧开，下梨煮 35 分钟。",
+      "下梨再煮 5 分钟，加盐调味，撒葱花。"
+    ],
+    "tip": "水一次加够，中途加水汤会寡淡。"
+  },
+  {
+    "id": "r840",
+    "name": "酸奶水果捞",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "酸奶",
+        "amount": "200g"
+      },
+      {
+        "name": "香蕉",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 233,
+      "protein": 7,
+      "carb": 43,
+      "fat": 4
+    },
+    "steps": [
+      "香蕉洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在香蕉上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r843",
+    "name": "香蕉燕麦杯",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "香蕉",
+        "amount": "100g"
+      },
+      {
+        "name": "燕麦",
+        "amount": "50g"
+      },
+      {
+        "name": "酸奶",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 356,
+      "protein": 13,
+      "carb": 66,
+      "fat": 6
+    },
+    "steps": [
+      "燕麦洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在燕麦上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r846",
+    "name": "牛奶吐司",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "吐司",
+        "amount": "100g"
+      },
+      {
+        "name": "牛奶",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 5,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 388,
+      "protein": 15,
+      "carb": 60,
+      "fat": 10
+    },
+    "steps": [
+      "吐司洗净处理好，牛奶切好备用。",
+      "水烧开后下吐司煮 5 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r854",
+    "name": "黄豆炖排骨",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f4f2ea,#ddd8c6)",
+    "ingredients": [
+      {
+        "name": "排骨",
+        "amount": "150g"
+      },
+      {
+        "name": "黄豆",
+        "amount": "50g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "增肌"
+    ],
+    "time": 60,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 600,
+      "protein": 48,
+      "carb": 17,
+      "fat": 39
+    },
+    "steps": [
+      "排骨切块，冷水下锅焯去血沫，捞出冲净。",
+      "热锅下油，下排骨煸炒出香，加生抽、老抽上色。",
+      "加热水没过食材，大火烧开转小火炖 60 分钟，下黄豆再炖 10 分钟收汁。"
+    ],
+    "tip": "一定要加热水，冷水会让肉收紧、炖不烂。"
+  },
+  {
+    "id": "r860",
+    "name": "鸭肉炖土豆",
+    "emoji": "🦆",
+    "cover": "linear-gradient(140deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸭肉",
+        "amount": "180g"
+      },
+      {
+        "name": "土豆",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 50,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 644,
+      "protein": 32,
+      "carb": 27,
+      "fat": 44
+    },
+    "steps": [
+      "鸭肉切块，冷水下锅焯去血沫，捞出冲净。",
+      "热锅下油，下鸭肉煸炒出香，加生抽、老抽上色。",
+      "加热水没过食材，大火烧开转小火炖 50 分钟，下土豆再炖 10 分钟收汁。"
+    ],
+    "tip": "一定要加热水，冷水会让肉收紧、炖不烂。"
+  },
+  {
+    "id": "r865",
+    "name": "蒸豆腐",
+    "emoji": "🧊",
+    "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
+    "ingredients": [
+      {
+        "name": "豆腐",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 288,
+      "protein": 24,
+      "carb": 6,
+      "fat": 20
+    },
+    "steps": [
+      "豆腐切厚片，摆入盘中，撒少许盐。",
+      "水开后上锅，中火蒸 10 分钟。",
+      "倒掉盘底水，淋生抽、香油，撒葱花。"
+    ],
+    "tip": "蒸过的豆腐会出水，倒掉再调味才不会寡淡。"
+  },
+  {
+    "id": "r867",
+    "name": "清蒸鸡肉",
+    "emoji": "🍗",
+    "cover": "linear-gradient(140deg,#fdf3e0,#f0d6a8)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "减脂"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 444,
+      "protein": 72,
+      "carb": 0,
+      "fat": 17
+    },
+    "steps": [
+      "鸡肉斩块，用盐、料酒、姜片腌 20 分钟。",
+      "盘底垫葱段，鸡块码上，淋一勺油锁住水分。",
+      "水开后上锅，大火蒸 25 分钟至骨边不见血水。"
+    ],
+    "tip": "蒸鸡用带骨鸡腿肉，比鸡胸嫩得多。"
+  },
+  {
+    "id": "r868",
+    "name": "蒸鸡翅",
+    "emoji": "🍗",
+    "cover": "linear-gradient(135deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡翅",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 25,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 530,
+      "protein": 43,
+      "carb": 0,
+      "fat": 35
+    },
+    "steps": [
+      "鸡翅两面各划两刀，用生抽、料酒、姜末腌 30 分钟。",
+      "摆入盘中，淋一勺油。",
+      "水开后上锅，大火蒸 20 分钟。"
+    ],
+    "tip": "划刀是为了入味，不划的话里面会淡。"
+  },
+  {
+    "id": "r872",
+    "name": "卤鸡腿",
+    "emoji": "🍗",
+    "cover": "linear-gradient(135deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡腿",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "增肌"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 453,
+      "protein": 48,
+      "carb": 0,
+      "fat": 28
+    },
+    "steps": [
+      "鸡腿洗净处理好，鸡腿切好备用。",
+      "水烧开后下鸡腿煮 40 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r873",
+    "name": "卤鸡翅",
+    "emoji": "🍗",
+    "cover": "linear-gradient(135deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡翅",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 35,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 485,
+      "protein": 43,
+      "carb": 0,
+      "fat": 30
+    },
+    "steps": [
+      "鸡翅洗净处理好，鸡翅切好备用。",
+      "水烧开后下鸡翅煮 35 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r875",
+    "name": "盐水花生",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "花生",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 454,
+      "protein": 21,
+      "carb": 13,
+      "fat": 39
+    },
+    "steps": [
+      "花生洗净处理好，花生切好备用。",
+      "水烧开后下花生煮 30 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r876",
+    "name": "盐水毛豆",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(135deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "毛豆",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 262,
+      "protein": 26,
+      "carb": 22,
+      "fat": 10
+    },
+    "steps": [
+      "毛豆洗净处理好，毛豆切好备用。",
+      "水烧开后下毛豆煮 20 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r877",
+    "name": "白灼鱿鱼",
+    "emoji": "🦑",
+    "cover": "linear-gradient(140deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "鱿鱼",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "增肌",
+      "减脂",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 230,
+      "protein": 43,
+      "carb": 8,
+      "fat": 3
+    },
+    "steps": [
+      "鱿鱼洗净处理好，鱿鱼切好备用。",
+      "水烧开后下鱿鱼煮 12 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r879",
+    "name": "白灼生菜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "生菜",
+        "amount": "350g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 56,
+      "protein": 4,
+      "carb": 11,
+      "fat": 0
+    },
+    "steps": [
+      "生菜洗净处理好，生菜切好备用。",
+      "水烧开后下生菜煮 8 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r881",
+    "name": "白灼芦笋",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "芦笋",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 66,
+      "protein": 9,
+      "carb": 12,
+      "fat": 0
+    },
+    "steps": [
+      "芦笋洗净处理好，芦笋切好备用。",
+      "水烧开后下芦笋煮 8 分钟至熟。",
+      "捞出装盘，配喜欢的蘸汁吃。"
+    ],
+    "tip": "水里加一点盐，食材本身会更有底味。"
+  },
+  {
+    "id": "r884",
+    "name": "凉拌青椒",
+    "emoji": "🫑",
+    "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "青椒",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 134,
+      "protein": 2,
+      "carb": 10,
+      "fat": 10
+    },
+    "steps": [
+      "青椒洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在青椒上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r899",
+    "name": "干锅豆角",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#edf6e6,#cde3bd)",
+    "ingredients": [
+      {
+        "name": "豆角",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 197,
+      "protein": 4,
+      "carb": 12,
+      "fat": 15
+    },
+    "steps": [
+      "豆角择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下豆角大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r900",
+    "name": "干锅茶树菇",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "茶树菇",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 195,
+      "protein": 6,
+      "carb": 12,
+      "fat": 15
+    },
+    "steps": [
+      "茶树菇择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下茶树菇大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r902",
+    "name": "干锅娃娃菜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "娃娃菜",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 174,
+      "protein": 3,
+      "carb": 9,
+      "fat": 15
+    },
+    "steps": [
+      "娃娃菜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下娃娃菜大火快炒 15 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r903",
+    "name": "干锅千页豆腐",
+    "emoji": "🧊",
+    "cover": "linear-gradient(125deg,#f6f2e8,#e2d8c2)",
+    "ingredients": [
+      {
+        "name": "豆腐",
+        "amount": "300g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "香辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 18,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 378,
+      "protein": 24,
+      "carb": 6,
+      "fat": 30
+    },
+    "steps": [
+      "豆腐择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下豆腐大火快炒 18 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r911",
+    "name": "清炒胡萝卜丝",
+    "emoji": "🥕",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "胡萝卜",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 213,
+      "protein": 2,
+      "carb": 18,
+      "fat": 15
+    },
+    "steps": [
+      "胡萝卜择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下胡萝卜大火快炒 10 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r912",
+    "name": "清炒西葫芦丝",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
+    "ingredients": [
+      {
+        "name": "西葫芦",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "清淡",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 8,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 183,
+      "protein": 3,
+      "carb": 10,
+      "fat": 15
+    },
+    "steps": [
+      "西葫芦择洗干净，沥干水分。",
+      "热锅下油，爆香蒜末。",
+      "下西葫芦大火快炒 8 分钟左右至断生，加盐调味翻匀出锅。"
+    ],
+    "tip": "叶菜要大火快炒，火小会出水变软。"
+  },
+  {
+    "id": "r930",
+    "name": "虾仁炒鸡蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(125deg,#fbf0dc,#edcfa0)",
+    "ingredients": [
+      {
+        "name": "鸡蛋",
+        "amount": "150g"
+      },
+      {
+        "name": "虾",
+        "amount": "80g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 430,
+      "protein": 39,
+      "carb": 2,
+      "fat": 29
+    },
+    "steps": [
+      "鸡蛋打散加少许盐；虾洗净切好。",
+      "热锅下油，倒入蛋液炒至凝固盛出。",
+      "底油下虾炒软，倒回鸡蛋，加盐翻匀出锅。"
+    ],
+    "tip": "蛋液凝固就盛出，回锅时再和配菜拌一下，口感更嫩。"
+  },
+  {
+    "id": "r937",
+    "name": "猪肉炒西兰花",
+    "emoji": "🥓",
+    "cover": "linear-gradient(125deg,#fbe6e2,#eebfb5)",
+    "ingredients": [
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "西兰花",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 518,
+      "protein": 36,
+      "carb": 14,
+      "fat": 36
+    },
+    "steps": [
+      "猪肉切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。",
+      "热锅下油，油热后下猪肉滑散，变色后盛出。",
+      "底油下西兰花大火炒至断生，倒回猪肉，加盐翻匀出锅。"
+    ],
+    "tip": "猪肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r947",
+    "name": "红豆小米粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "红豆",
+        "amount": "40g"
+      },
+      {
+        "name": "小米",
+        "amount": "40g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 274,
+      "protein": 12,
+      "carb": 55,
+      "fat": 2
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下红豆和小米再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r948",
+    "name": "牛奶小米粥",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(150deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "小米",
+        "amount": "50g"
+      },
+      {
+        "name": "牛奶",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 30,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 262,
+      "protein": 9,
+      "carb": 45,
+      "fat": 6
+    },
+    "steps": [
+      "大米淘洗干净，加 8 倍水大火烧开。",
+      "转小火煮 20 分钟，其间搅两次防粘底。",
+      "下小米和牛奶再煮 10 分钟，加盐调味。"
+    ],
+    "tip": "米和水的比例约 1:8，中途别加冷水。"
+  },
+  {
+    "id": "r963",
+    "name": "凉拌粉丝黄瓜",
+    "emoji": "🍽️",
+    "cover": "linear-gradient(140deg,#f8f0e2,#e3cfa8)",
+    "ingredients": [
+      {
+        "name": "粉丝",
+        "amount": "80g"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 384,
+      "protein": 2,
+      "carb": 71,
+      "fat": 10
+    },
+    "steps": [
+      "黄瓜洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在黄瓜上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r966",
+    "name": "凉拌西兰花",
+    "emoji": "🥦",
+    "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "amount": "250g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 175,
+      "protein": 8,
+      "carb": 18,
+      "fat": 10
+    },
+    "steps": [
+      "西兰花洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在西兰花上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r969",
+    "name": "凉拌腐竹花生",
+    "emoji": "🧊",
+    "cover": "linear-gradient(140deg,#f6f2e8,#e2d8c2)",
+    "ingredients": [
+      {
+        "name": "腐竹",
+        "amount": "80g"
+      },
+      {
+        "name": "花生",
+        "amount": "40g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "香醋",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "香油",
+        "amount": "1小勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "酸辣",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 684,
+      "protein": 46,
+      "carb": 24,
+      "fat": 47
+    },
+    "steps": [
+      "花生洗净，焯水后过凉水沥干。",
+      "调汁：蒜末、生抽、香醋、香油、少许糖搅匀。",
+      "浇在花生上拌匀，静置 5 分钟入味。"
+    ],
+    "tip": "焯水后过凉水能保住口感，也不会继续变软。"
+  },
+  {
+    "id": "r971",
+    "name": "蜂蜜拌西红柿",
+    "emoji": "🍅",
+    "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
+    "ingredients": [
+      {
+        "name": "西红柿",
+        "amount": "300g"
+      },
+      {
+        "name": "蜂蜜",
+        "amount": "15g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食盐",
+        "amount": "少许"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 5,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 100,
+      "protein": 3,
+      "carb": 23,
+      "fat": 0
+    },
+    "steps": [
+      "西红柿洗净切块，摆入盘中。",
+      "蜂蜜加两勺温水化开，均匀淋在西红柿上。",
+      "冷藏 10 分钟更清爽，上桌前拌一下。"
+    ],
+    "tip": "西红柿挑熟透的甜味足，蜂蜜就能少放一点，热量也更好控。"
+  },
+  {
+    "id": "r972",
+    "name": "炒年糕",
+    "emoji": "🍘",
+    "cover": "linear-gradient(125deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "年糕",
+        "amount": "200g"
+      },
+      {
+        "name": "包菜",
+        "amount": "100g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "老抽",
+        "amount": "半勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 789,
+      "protein": 12,
+      "carb": 149,
+      "fat": 17
+    },
+    "steps": [
+      "年糕煮至八分熟，捞出过凉水沥干，拌一点油防粘。",
+      "热锅下油，下包菜炒至断生。",
+      "下面大火翻炒 3 分钟，加生抽、老抽炒匀上色出锅。"
+    ],
+    "tip": "面煮到八分就捞，后面还要炒，煮透了会烂。"
+  },
+  {
+    "id": "r973",
+    "name": "汤年糕",
+    "emoji": "🍘",
+    "cover": "linear-gradient(135deg,#faf3e8,#e8d7b4)",
+    "ingredients": [
+      {
+        "name": "年糕",
+        "amount": "200g"
+      },
+      {
+        "name": "白菜",
+        "amount": "150g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "葱",
+        "amount": "1根"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "均衡",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 701,
+      "protein": 12,
+      "carb": 149,
+      "fat": 7
+    },
+    "steps": [
+      "白菜切好，锅中加水烧开，下白菜煮 12 分钟成汤底。",
+      "另起锅煮年糕至熟，捞进碗里。",
+      "汤底加生抽和盐调味，浇在面上，撒葱花。"
+    ],
+    "tip": "面和汤分开煮，汤不会浑，面也不会坨。"
+  },
+  {
+    "id": "r989",
+    "name": "西兰花炒虾仁",
+    "emoji": "🦐",
+    "cover": "linear-gradient(150deg,#e6f2f6,#bcdae4)",
+    "ingredients": [
+      {
+        "name": "虾",
+        "amount": "150g"
+      },
+      {
+        "name": "西兰花",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "增肌",
+      "均衡"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 352,
+      "protein": 42,
+      "carb": 14,
+      "fat": 17
+    },
+    "steps": [
+      "虾切丝，加生抽、料酒抓匀腌 5 分钟；西兰花洗净切好。",
+      "热锅下油，油热后下虾滑散，变色后盛出。",
+      "底油下西兰花大火炒至断生，倒回虾，加盐翻匀出锅。"
+    ],
+    "tip": "虾先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r994",
+    "name": "韭黄炒肉丝",
+    "emoji": "🥓",
+    "cover": "linear-gradient(140deg,#fae8e0,#e5c1b3)",
+    "ingredients": [
+      {
+        "name": "猪肉",
+        "amount": "150g"
+      },
+      {
+        "name": "韭黄",
+        "amount": "200g"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 494,
+      "protein": 34,
+      "carb": 8,
+      "fat": 36
+    },
+    "steps": [
+      "猪肉切丝，加生抽、料酒抓匀腌 5 分钟；韭黄洗净切好。",
+      "热锅下油，油热后下猪肉滑散，变色后盛出。",
+      "底油下韭黄大火炒至断生，倒回猪肉，加盐翻匀出锅。"
+    ],
+    "tip": "猪肉先滑油再回锅，比一直炒到底更嫩。"
+  },
+  {
+    "id": "r1009",
+    "name": "葱爆羊肉",
+    "emoji": "🐐",
+    "cover": "linear-gradient(135deg,#f7f1e6,#e2d3bb)",
+    "ingredients": [
+      {
+        "name": "羊肉",
+        "amount": "200"
+      },
+      {
+        "name": "葱",
+        "amount": "150"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 586,
+      "protein": 41,
+      "carb": 9,
+      "fat": 43
+    },
+    "steps": [
+      "羊肉切薄片，用生抽、料酒抓匀；大葱斜切段，葱白葱绿分开。",
+      "热锅下油烧到冒烟，下羊肉大火爆炒至变色。",
+      "下葱白炒 30 秒，再下葱绿，加盐翻匀立刻出锅。"
+    ],
+    "tip": "锅要够热，葱下锅只炒半分钟，脆甜才在。"
+  },
+  {
+    "id": "r1013",
+    "name": "蚝油西兰花",
+    "emoji": "🥦",
+    "cover": "linear-gradient(135deg,#eaf4e4,#c3ddb6)",
+    "ingredients": [
+      {
+        "name": "西兰花",
+        "amount": "300"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蚝油",
+        "amount": "1勺"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 10,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 237,
+      "protein": 9,
+      "carb": 21,
+      "fat": 15
+    },
+    "steps": [
+      "西兰花掰小朵，淡盐水泡 10 分钟后冲净。",
+      "水开加几滴油，西兰花焯 1 分钟捞出过凉水。",
+      "热锅下油爆香蒜末，下西兰花大火翻炒，淋蚝油翻匀出锅。"
+    ],
+    "tip": "焯水时加点油，颜色才翠绿；过凉水保脆。"
+  },
+  {
+    "id": "r1023",
+    "name": "蒜苔炒蛋",
+    "emoji": "🥚",
+    "cover": "linear-gradient(135deg,#f7f4e2,#ddd6b6)",
+    "ingredients": [
+      {
+        "name": "蒜苔",
+        "amount": "150"
+      },
+      {
+        "name": "鸡蛋",
+        "amount": "100"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 371,
+      "protein": 16,
+      "carb": 24,
+      "fat": 24
+    },
+    "steps": [
+      "蒜苔去老根切段，鸡蛋打散加少许盐。",
+      "热锅下油，蛋液下锅炒成块盛出。",
+      "底油下蒜苔大火炒 2 分钟，倒回鸡蛋，加盐翻匀。"
+    ],
+    "tip": "蒜苔断生就好，炒久会发黄变软。"
+  },
+  {
+    "id": "r1025",
+    "name": "洋葱炒木耳",
+    "emoji": "🧅",
+    "cover": "linear-gradient(135deg,#f3ece4,#dcc9b6)",
+    "ingredients": [
+      {
+        "name": "洋葱",
+        "amount": "150"
+      },
+      {
+        "name": "木耳",
+        "amount": "30"
+      }
+    ],
+    "staples": [
+      {
+        "name": "生抽",
+        "amount": "1勺"
+      },
+      {
+        "name": "食盐",
+        "amount": "适量"
+      },
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "素食",
+      "减脂",
+      "快手"
+    ],
+    "time": 12,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 203,
+      "protein": 2,
+      "carb": 15,
+      "fat": 15
+    },
+    "steps": [
+      "木耳提前泡发撕小朵，洋葱切丝。",
+      "热锅下油，洋葱下锅炒到边缘透明出甜味。",
+      "下木耳翻炒 2 分钟，加生抽和盐翻匀出锅。"
+    ],
+    "tip": "木耳泡发别超过 4 小时，泡久了容易变质。"
+  },
+  {
+    "id": "r1026",
+    "name": "糯米红枣",
+    "emoji": "🍡",
+    "cover": "linear-gradient(135deg,#f8f0e4,#e4cdb0)",
+    "ingredients": [
+      {
+        "name": "糯米",
+        "amount": "80"
+      },
+      {
+        "name": "红枣",
+        "amount": "40"
+      }
+    ],
+    "staples": [
+      {
+        "name": "蜂蜜",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 40,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 386,
+      "protein": 7,
+      "carb": 90,
+      "fat": 1
+    },
+    "steps": [
+      "糯米提前泡 2 小时，红枣去核。",
+      "糯米塞进红枣里，摆入盘中。",
+      "水开后上锅蒸 30 分钟至糯米软糯，淋一点蜂蜜。"
+    ],
+    "tip": "糯米塞八分满，蒸的时候会膨胀。"
+  },
+  {
+    "id": "r1028",
+    "name": "松仁玉米",
+    "emoji": "🌽",
+    "cover": "linear-gradient(135deg,#fdf6dd,#e6d79c)",
+    "ingredients": [
+      {
+        "name": "玉米",
+        "amount": "200"
+      },
+      {
+        "name": "松子",
+        "amount": "20"
+      },
+      {
+        "name": "胡萝卜",
+        "amount": "60"
+      },
+      {
+        "name": "黄瓜",
+        "amount": "60"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      },
+      {
+        "name": "淀粉",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 532,
+      "protein": 12,
+      "carb": 53.6,
+      "fat": 31
+    },
+    "steps": [
+      "玉米粒剥下来，胡萝卜和黄瓜切小丁。",
+      "松子冷锅小火干炒到微黄出香，盛出备用。",
+      "热锅下油，先炒胡萝卜丁 1 分钟，下玉米粒和黄瓜丁大火翻炒 2 分钟，加盐调味。",
+      "关火后拌入松子，趁热装盘。"
+    ],
+    "tip": "松子一定要最后放，回锅一炒就软，脆感全没了。"
+  },
+  {
+    "id": "r1029",
+    "name": "板栗烧鸡",
+    "emoji": "🌰",
+    "cover": "linear-gradient(150deg,#f6e7d2,#d9b483)",
+    "ingredients": [
+      {
+        "name": "鸡肉",
+        "amount": "250"
+      },
+      {
+        "name": "板栗",
+        "amount": "120"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      },
+      {
+        "name": "生抽",
+        "amount": "2勺"
+      },
+      {
+        "name": "料酒",
+        "amount": "1勺"
+      },
+      {
+        "name": "姜",
+        "amount": "3片"
+      },
+      {
+        "name": "盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡",
+      "增肌"
+    ],
+    "time": 45,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 690,
+      "protein": 64.8,
+      "carb": 50.4,
+      "fat": 26.2
+    },
+    "steps": [
+      "鸡肉剁成块，冷水下锅焯去血沫，捞出冲净。",
+      "板栗划十字口，下开水煮 5 分钟，趁热剥掉外壳和内衣。",
+      "热锅下油，姜片爆香后下鸡块煸到表面微黄，烹料酒、加生抽翻匀。",
+      "倒入没过鸡块的热水，下板栗，小火焖 25 分钟，最后大火收汁加盐。"
+    ],
+    "tip": "板栗别太早下锅，焖久了会化成泥，汤汁发糊。"
+  },
+  {
+    "id": "r1030",
+    "name": "混合坚果酸奶杯",
+    "emoji": "🥣",
+    "cover": "linear-gradient(135deg,#f7f1e6,#dfcbb0)",
+    "ingredients": [
+      {
+        "name": "酸奶",
+        "amount": "150"
+      },
+      {
+        "name": "燕麦",
+        "amount": "20"
+      },
+      {
+        "name": "开心果",
+        "amount": "5"
+      },
+      {
+        "name": "榛子",
+        "amount": "5"
+      },
+      {
+        "name": "南瓜子",
+        "amount": "5"
+      },
+      {
+        "name": "葵花籽",
+        "amount": "5"
+      },
+      {
+        "name": "夏威夷果",
+        "amount": "5"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "减脂",
+      "快手"
+    ],
+    "time": 5,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 340,
+      "protein": 12.8,
+      "carb": 32.1,
+      "fat": 18.5
+    },
+    "steps": [
+      "坚果装进保鲜袋，用杯底轻轻敲成粗碎（带点颗粒口感更好）。",
+      "酸奶倒进杯里，撒上燕麦片。",
+      "铺上坚果碎即可，喜欢更脆可以先把燕麦干炒 1 分钟。"
+    ],
+    "tip": "一小把坚果约 25 克就是一份，多抓两把热量会翻倍。"
+  },
+  {
+    "id": "r1031",
+    "name": "莲子银耳羹",
+    "emoji": "🍲",
+    "cover": "linear-gradient(135deg,#f8f3e9,#dcc9a6)",
+    "ingredients": [
+      {
+        "name": "莲子",
+        "amount": "20"
+      },
+      {
+        "name": "银耳",
+        "amount": "20"
+      },
+      {
+        "name": "红枣",
+        "amount": "15"
+      },
+      {
+        "name": "蜂蜜",
+        "amount": "5"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食盐",
+        "amount": "适量"
+      }
+    ],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "均衡"
+    ],
+    "time": 60,
+    "difficulty": "中等",
+    "nutrition": {
+      "kcal": 164,
+      "protein": 5.9,
+      "carb": 41.1,
+      "fat": 0.6
+    },
+    "steps": [
+      "银耳提前泡发 2 小时，撕成小朵，剪掉发硬的黄色根部。",
+      "莲子温水泡 30 分钟，掰开去掉中间的莲心，不去会发苦。",
+      "银耳和莲子加水大火烧开，转小火煮 40 分钟，煮到汤汁挂勺。",
+      "下红枣再煮 10 分钟，关火晾到不烫嘴再调蜂蜜。"
+    ],
+    "tip": "蜂蜜别在滚烫时放，60 度以下再加，香味才留得住。"
+  },
+  {
+    "id": "r1032",
+    "name": "五香西瓜子",
+    "emoji": "🫘",
+    "cover": "linear-gradient(135deg,#f2eee6,#cfc5b4)",
+    "ingredients": [
+      {
+        "name": "西瓜子",
+        "amount": "50"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食盐",
+        "amount": "适量"
+      },
+      {
+        "name": "八角",
+        "amount": "2颗"
+      },
+      {
+        "name": "桂皮",
+        "amount": "1小块"
+      },
+      {
+        "name": "花椒",
+        "amount": "1小勺"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "家常"
+    ],
+    "goals": [
+      "均衡"
+    ],
+    "time": 40,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 287,
+      "protein": 15,
+      "carb": 6,
+      "fat": 22.5
+    },
+    "steps": [
+      "西瓜子淘洗两遍，冲掉表面的浮灰。",
+      "锅里加水没过瓜子，放盐、八角、桂皮、花椒，大火烧开转小火煮 20 分钟。",
+      "关火后连汤泡 1 小时，味道是泡进去的。",
+      "捞出沥干，平底锅小火慢炒到壳干、一捏就开。"
+    ],
+    "tip": "炒的时候听到噼啪声就差不多了，炒过了仁会发苦。"
+  },
+  {
+    "id": "r1033",
+    "name": "碧根果燕麦能量球",
+    "emoji": "🍪",
+    "cover": "linear-gradient(135deg,#f7f0e2,#dcc4a2)",
+    "ingredients": [
+      {
+        "name": "燕麦",
+        "amount": "40"
+      },
+      {
+        "name": "碧根果",
+        "amount": "15"
+      },
+      {
+        "name": "亚麻籽",
+        "amount": "5"
+      },
+      {
+        "name": "奇亚籽",
+        "amount": "5"
+      },
+      {
+        "name": "黑芝麻",
+        "amount": "5"
+      },
+      {
+        "name": "蜂蜜",
+        "amount": "10"
+      }
+    ],
+    "staples": [],
+    "taste": [
+      "甜口",
+      "清淡"
+    ],
+    "goals": [
+      "均衡",
+      "快手"
+    ],
+    "time": 20,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 369,
+      "protein": 10.9,
+      "carb": 41.5,
+      "fat": 19.6
+    },
+    "steps": [
+      "燕麦片用擀面杖稍微压碎，碧根果装袋敲成小颗粒。",
+      "燕麦、碧根果、亚麻籽、奇亚籽、黑芝麻倒进碗里拌匀。",
+      "淋蜂蜜，边淋边搅，抓到能捏成团不散为止。",
+      "搓成小球，冷藏 30 分钟定型，冷藏能放三天。"
+    ],
+    "tip": "蜂蜜别一次倒完，能捏成团就够了，多了会黏手。"
+  },
+  {
+    "id": "r1034",
+    "name": "白果炒芹菜",
+    "emoji": "🥬",
+    "cover": "linear-gradient(135deg,#f4f6e6,#d3ddb4)",
+    "ingredients": [
+      {
+        "name": "白果",
+        "amount": "40"
+      },
+      {
+        "name": "芹菜",
+        "amount": "200"
+      },
+      {
+        "name": "胡萝卜",
+        "amount": "50"
+      }
+    ],
+    "staples": [
+      {
+        "name": "食用油",
+        "amount": "1勺"
+      },
+      {
+        "name": "食盐",
+        "amount": "适量"
+      },
+      {
+        "name": "大蒜",
+        "amount": "2瓣"
+      }
+    ],
+    "taste": [
+      "咸鲜",
+      "清淡"
+    ],
+    "goals": [
+      "素食",
+      "减脂"
+    ],
+    "time": 15,
+    "difficulty": "简单",
+    "nutrition": {
+      "kcal": 259,
+      "protein": 4.1,
+      "carb": 25.7,
+      "fat": 15.8
+    },
+    "steps": [
+      "白果去壳，开水烫 2 分钟撕掉薄衣，切开两半去掉中间的芯。",
+      "芹菜去筋切段，胡萝卜切薄片。",
+      "水开下白果焯 1 分钟捞出，去掉涩味。",
+      "热锅下油爆香蒜片，先下胡萝卜炒 1 分钟，再下芹菜大火炒 1 分钟，倒入白果加盐翻匀。"
+    ],
+    "tip": "白果一次十来颗就够，别当零嘴多吃。"
+  }
 ];
 
-// 食材营养参考表（每 100g 可食部），用于创意食谱的营养估算
 const NUTRITION_DB = {
   // 主食
   '米饭': {kcal:116, protein:3, carb:26, fat:0}, '面条': {kcal:138, protein:5, carb:28, fat:1},

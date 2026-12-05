@@ -12,8 +12,8 @@ const d = sandbox.__app;
 test('菜谱规模与唯一性', () => {
   // 早期要求「1000+ 道」，后来为了清掉「换个叫法」的重复菜（胡萝卜炒鸡蛋 / 胡萝卜炒蛋、
   // 小米南瓜粥 / 南瓜小米粥 等），用户明确表示「数量可以没有那么多，但不要出现明显的重复」。
-  // 因此允许为去重下调数量，这里只守住不至于大幅缩水的下限。
-  assert.ok(d.RECIPES.length >= 900, '菜谱数量不应少于 900 道');
+  // 2026-12-06 按用户要求精简掉不常用菜（同类过密 / 食材少见 / 难度高），保留约 500 道家常菜。
+  assert.ok(d.RECIPES.length >= 480, '菜谱数量不应少于 480 道');
   const ids = d.RECIPES.map(r => r.id);
   const names = d.RECIPES.map(r => r.name);
   assert.equal(new Set(ids).size, ids.length, '菜谱 ID 必须唯一');

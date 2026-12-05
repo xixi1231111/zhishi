@@ -152,18 +152,21 @@ async function main() {
   check('生成推荐结果', cardCount >= 3, `共 ${cardCount} 张卡片`);
   check('结果筛选条出现', await cdp.evaluate(`!document.getElementById('resultToolbar').hidden`));
 
-  // 卡片封面真的换成了菜谱专属图形，而不是继续显示一个共用 emoji
+  // 菜谱封面恢复为最初期的 emoji 图标：每张卡片直接显示该菜数据里的 emoji 字符
   const coverRes = await cdp.evaluate(`
     (() => {
       const cards = [...document.querySelectorAll('#recipeGrid .recipe-card')];
-      const svgs = cards.map(c => c.querySelector('.cover-emoji svg.dish-art'));
-      return { cards: cards.length, arts: svgs.filter(Boolean).length,
-        keys: new Set(svgs.filter(Boolean).map(s => s.dataset.k)).size };
+      const emojis = cards.map(c => {
+        const el = c.querySelector('.cover-emoji');
+        return el && !el.querySelector('svg') ? el.textContent.trim() : '';
+      });
+      return { cards: cards.length, arts: emojis.filter(Boolean).length,
+        fallback: emojis.filter(e => e === '🍽️').length };
     })()
   `);
-  check('推荐卡片封面全部使用专属图形', coverRes && coverRes.cards > 0 && coverRes.arts === coverRes.cards,
+  check('推荐卡片封面全部使用 emoji 图标', coverRes && coverRes.cards > 0 && coverRes.arts === coverRes.cards,
     JSON.stringify(coverRes));
-  check('同屏菜谱封面图形互不相同', coverRes && coverRes.keys === coverRes.cards, JSON.stringify(coverRes));
+  check('封面 emoji 不是空碗兜底', coverRes && coverRes.fallback === 0, JSON.stringify(coverRes));
 
   // 个性化画像：冷启动为空，收藏后应形成画像并影响推荐
   check('口味画像卡渲染', await cdp.evaluate(`!!document.getElementById('profileStrip') && !!document.getElementById('profileSummary').textContent`));
@@ -410,76 +413,38 @@ async function main() {
   // 19 种坚果 + 35 种 emoji 里没有的食材 + 本轮补齐的撞车食材，共 112 种走手绘 SVG
   check('手绘图标共 112 种', artRes && artRes.arts === 112, JSON.stringify(artRes && artRes.arts));
 
-  // ---------- 菜谱专属图标 ----------
-  // 近千道菜此前只共用 83 个 emoji（🍽️ 一个就出现 177 次）。
-  // 现在每道菜画的是「做熟之后端上桌的样子」：容器跟做法走，盘里是带汤汁酱色的
-  // 熟料堆，不再是几枚生食材图形摆在盘上。必须两两不同、形态覆盖齐全、无旧版装饰。
+  // ---------- 菜谱图标 ----------
+  // 恢复为最初期的实现：每道菜的图标就是数据里的 emoji 字符，不再生成 SVG 插画。
   const dishRes = await cdp.evaluate(`
     (() => {
       const F = window.ZhishiDish;
       if (!F) return null;
       const icons = RECIPES.map(r => F.dishIcon(r));
-      const bodies = icons.map(s => s.replace(/data-k="\\d+"/, ''));
-      const forms = [...new Set(RECIPES.map(r => F.dishMeta(r).form))];
-      const sample = n => { const r = RECIPES.find(x => x.name === n); return r ? F.dishMeta(r) : null; };
+      const sample = n => { const r = RECIPES.find(x => x.name === n); return r ? F.dishIcon(r) : null; };
       return {
         total: RECIPES.length,
-        keys: new Set(icons.map(s => (s.match(/data-k="(\\d+)"/) || [])[1])).size,
-        unique: new Set(bodies).size,
         empty: icons.filter(s => !s).length,
-        fallback: icons.filter(s => s.includes('🍽️')).length,
-        // 旧版图标的廉价装饰：虚线盘沿、八角盘、圆角方盘
-        legacy: icons.filter(s => s.includes('stroke-dasharray') || s.includes('M20 3.5h24') || s.includes('rx="17"')).length,
-        noForm: icons.filter(s => !s.includes('data-form=')).length,
-        thin: icons.filter(s => ((+(s.match(/data-bits="(\\d+)"/) || [])[1]) || 0) < 2).length,
-        // 成品图不能整只照搬生食材手绘图（那正是上一版被否掉的样子）
-        borrowed: RECIPES.filter(r => { const a = F.art[F.primary(r)]; return a && F.dishIcon(r).includes(a); }).length,
-        blue: icons.filter(s => s.includes('hsla(196,')).length,
-        // 漫画卡通风格：纯白背景 + 白瓷浅盘粗黑描边，不再有奶咖色陶器
-        latte: icons.filter(s => s.includes('#F1E5D0') || s.includes('#FEFDFB') || s.includes('#F7F4EF')).length,
-        paper: icons.filter(s => s.includes('<rect width="64" height="64" fill="#FFFFFF"/>')).length,
-        ink: icons.filter(s => !s.includes('stroke="#241C14"')).length,
-        grad: icons.filter(s => s.includes('Gradient') || s.includes('opacity=')).length,
-        forms,
+        svg: icons.filter(s => s.includes('<svg')).length,
+        // 图标必须严格等于该菜数据里的 emoji（162 道数据本身就是 🍽️，属最初版本的原样）
+        mismatch: RECIPES.filter((r, i) => icons[i] !== r.emoji).length,
         samples: {
-          '番茄炒蛋': sample('番茄炒蛋')?.form, '冬瓜排骨汤': sample('冬瓜排骨汤')?.form,
-          '西红柿打卤面': sample('西红柿打卤面')?.form, '黑米粥': sample('黑米粥')?.form,
-          '葱油饼': sample('葱油饼')?.form, '草莓奶昔': sample('草莓奶昔')?.form,
-          '豆豉蒸鱼': sample('豆豉蒸鱼')?.form, '凉拌莲藕': sample('凉拌莲藕')?.form,
-          '炸茄盒': sample('炸茄盒')?.form, '红烧莲藕': sample('红烧莲藕')?.form,
-          '土豆焖饭': sample('土豆焖饭')?.form, '蛤蜊鸡蛋羹': sample('蛤蜊鸡蛋羹')?.form
+          '番茄炒蛋': sample('番茄炒蛋'), '酸辣土豆丝': sample('酸辣土豆丝'),
+          '蒜蓉西兰花': sample('蒜蓉西兰花'), '宫保鸡丁': sample('宫保鸡丁')
         }
       };
     })()
   `);
-  // 数量会随去重调整，所以用「等于实际菜谱数」的相对断言，不写死某个数字
-  check('每道菜都有菜谱图标', dishRes && dishRes.total >= 900 && dishRes.empty === 0,
+  check('每道菜都有 emoji 图标', dishRes && dishRes.total >= 480 && dishRes.empty === 0,
     JSON.stringify(dishRes && { total: dishRes.total, empty: dishRes.empty }));
-  check('菜谱图标两两不同', dishRes && dishRes.keys === dishRes.total && dishRes.unique === dishRes.total,
-    JSON.stringify(dishRes && { total: dishRes.total, keys: dishRes.keys, unique: dishRes.unique }));
-  check('菜谱图标不含兜底碗', dishRes && dishRes.fallback === 0, JSON.stringify(dishRes && dishRes.fallback));
-  check('菜谱图标不含旧版廉价装饰', dishRes && dishRes.legacy === 0,
-    JSON.stringify(dishRes && dishRes.legacy));
-  check('成菜图标都有形态标记且料块铺满盘心', dishRes && dishRes.noForm === 0 && dishRes.thin === 0,
-    JSON.stringify(dishRes && { noForm: dishRes.noForm, thin: dishRes.thin }));
-  check('成菜图标不再整只照搬生食材图形', dishRes && dishRes.borrowed === 0,
-    JSON.stringify(dishRes && dishRes.borrowed));
-  check('水产不再画成蓝色块/蓝盘子', dishRes && dishRes.blue === 0,
-    JSON.stringify(dishRes && dishRes.blue));
-  check('全部菜谱都是纯白底 + 粗黑描边漫画图标', dishRes && dishRes.paper === dishRes.total && dishRes.ink === 0 && dishRes.latte === 0,
-    JSON.stringify(dishRes && { total: dishRes.total, paper: dishRes.paper, ink: dishRes.ink, latte: dishRes.latte }));
-  check('赛璐璐平涂：无渐变、无半透明柔影', dishRes && dishRes.grad === 0,
-    JSON.stringify(dishRes && dishRes.grad));
-  check('成菜形态覆盖汤面饭粥蒸拌炒炸烧甜点等 12 类', dishRes && dishRes.forms.length >= 10,
-    dishRes ? dishRes.forms.join('/') : 'null');
-  const FORM_EXPECT = {
-    '番茄炒蛋': 'stir', '冬瓜排骨汤': 'soup', '西红柿打卤面': 'noodle', '黑米粥': 'porridge',
-    '葱油饼': 'pastry', '草莓奶昔': 'drink', '豆豉蒸鱼': 'steam', '凉拌莲藕': 'cold',
-    '炸茄盒': 'fry', '红烧莲藕': 'braise', '土豆焖饭': 'rice', '蛤蜊鸡蛋羹': 'custard'
+  check('菜谱图标是纯 emoji 字符、不再用 SVG 插画', dishRes && dishRes.svg === 0,
+    JSON.stringify(dishRes && dishRes.svg));
+  check('菜谱图标严格取数据 emoji', dishRes && dishRes.mismatch === 0, JSON.stringify(dishRes && dishRes.mismatch));
+  const EMOJI_EXPECT = {
+    '番茄炒蛋': '🍅', '酸辣土豆丝': '🥔', '蒜蓉西兰花': '🥦', '宫保鸡丁': '🍗'
   };
-  const formMismatch = dishRes ? Object.entries(FORM_EXPECT).filter(([n, f]) => dishRes.samples[n] !== f).map(([n]) => n) : ['null'];
-  check('做法与器皿决定成菜形态（12 道回归样本）', formMismatch.length === 0,
-    formMismatch.length ? formMismatch.join('/') : '全部命中');
+  const emojiMismatch = dishRes ? Object.entries(EMOJI_EXPECT).filter(([n, e]) => dishRes.samples[n] !== e).map(([n]) => n) : ['null'];
+  check('菜谱图标按数据 emoji 渲染（4 道回归样本）', emojiMismatch.length === 0,
+    emojiMismatch.length ? emojiMismatch.join('/') : '全部命中');
 
   // 「胡萝卜炒鸡蛋 / 胡萝卜炒蛋」这类同义词重复曾在库里并存；这里再卡一道回归。
   const dupNames = await cdp.evaluate(`
