@@ -2188,7 +2188,7 @@ const RECIPES = [
   {
     "id": "r61",
     "name": "红枣小米粥",
-    "emoji": "🫘",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
     "ingredients": [
       {
@@ -2944,7 +2944,7 @@ const RECIPES = [
   {
     "id": "r86",
     "name": "凉拌海带丝",
-    "emoji": "🌊",
+    "emoji": "🥗",
     "cover": "linear-gradient(135deg,#fbe9e7,#f0ccc6)",
     "ingredients": [
       {
@@ -3480,7 +3480,7 @@ const RECIPES = [
   {
     "id": "r96",
     "name": "青菜年糕汤",
-    "emoji": "🍮",
+    "emoji": "🍢",
     "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
     "ingredients": [
       {
@@ -3532,7 +3532,7 @@ const RECIPES = [
   {
     "id": "r97",
     "name": "韩式炒年糕",
-    "emoji": "🍮",
+    "emoji": "🍢",
     "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
     "ingredients": [
       {
@@ -4084,7 +4084,7 @@ const RECIPES = [
   {
     "id": "r110",
     "name": "蒜蓉山药",
-    "emoji": "🥔",
+    "emoji": "🍠",
     "cover": "linear-gradient(135deg,#e9efe6,#d2e0cb)",
     "ingredients": [
       {
@@ -4684,7 +4684,7 @@ const RECIPES = [
   {
     "id": "r125",
     "name": "清炒山药",
-    "emoji": "🥔",
+    "emoji": "🍠",
     "cover": "linear-gradient(135deg,#ffe7d1,#ffd0b0)",
     "ingredients": [
       {
@@ -6799,7 +6799,7 @@ const RECIPES = [
   {
     "id": "r182",
     "name": "凉拌山药",
-    "emoji": "🥔",
+    "emoji": "🍠",
     "cover": "linear-gradient(135deg,#f7ecd8,#e6d0a8)",
     "ingredients": [
       {
@@ -6879,7 +6879,7 @@ const RECIPES = [
   {
     "id": "r184",
     "name": "凉拌海带",
-    "emoji": "🌊",
+    "emoji": "🥗",
     "cover": "linear-gradient(135deg,#f2ebdc,#ddd0b0)",
     "ingredients": [
       {
@@ -6919,7 +6919,7 @@ const RECIPES = [
   {
     "id": "r185",
     "name": "凉拌豆腐",
-    "emoji": "🧄",
+    "emoji": "🥗",
     "cover": "linear-gradient(135deg,#ffe7d1,#ffd0b0)",
     "ingredients": [
       {
@@ -7275,7 +7275,7 @@ const RECIPES = [
   {
     "id": "r208",
     "name": "蒜蓉蒸山药",
-    "emoji": "🥔",
+    "emoji": "🍠",
     "cover": "linear-gradient(135deg,#ffe7d1,#ffd0b0)",
     "ingredients": [
       {
@@ -8138,7 +8138,7 @@ const RECIPES = [
   {
     "id": "r235",
     "name": "核桃粥",
-    "emoji": "🫘",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
     "ingredients": [
       {
@@ -8178,7 +8178,7 @@ const RECIPES = [
   {
     "id": "r236",
     "name": "花生粥",
-    "emoji": "🫘",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#e5f3ef,#c9e5dd)",
     "ingredients": [
       {
@@ -8218,7 +8218,7 @@ const RECIPES = [
   {
     "id": "r237",
     "name": "红枣粥",
-    "emoji": "🫘",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
     "ingredients": [
       {
@@ -8418,7 +8418,7 @@ const RECIPES = [
   {
     "id": "r243",
     "name": "芝麻粥",
-    "emoji": "🫘",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#e6eff5,#cbdcea)",
     "ingredients": [
       {
@@ -9082,7 +9082,7 @@ const RECIPES = [
   {
     "id": "r261",
     "name": "香煎豆腐",
-    "emoji": "🍲",
+    "emoji": "🍳",
     "cover": "linear-gradient(135deg,#eef3e2,#d4e4bd)",
     "ingredients": [
       {
@@ -9789,7 +9789,7 @@ const RECIPES = [
   {
     "id": "r295",
     "name": "山药炒虾",
-    "emoji": "🥔",
+    "emoji": "🍠",
     "cover": "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
     "ingredients": [
       {
@@ -10205,7 +10205,7 @@ const RECIPES = [
   {
     "id": "r324",
     "name": "紫菜鸡蛋汤",
-    "emoji": "🍗",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#f0e9f5,#dccfe8)",
     "ingredients": [
       {
@@ -10366,7 +10366,7 @@ const RECIPES = [
   {
     "id": "r332",
     "name": "韭菜鸡蛋汤",
-    "emoji": "🍗",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#e8f2f7,#cfe3ef)",
     "ingredients": [
       {
@@ -11715,7 +11715,7 @@ const RECIPES = [
   {
     "id": "r379",
     "name": "红枣核桃粥",
-    "emoji": "🫘",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#eaf3dd,#cfe3b6)",
     "ingredients": [
       {
@@ -12009,7 +12009,7 @@ const RECIPES = [
   {
     "id": "r389",
     "name": "蛤蜊鸡蛋羹",
-    "emoji": "🍗",
+    "emoji": "🥚",
     "cover": "linear-gradient(135deg,#f3efe0,#e2dbc0)",
     "ingredients": [
       {
@@ -15728,7 +15728,7 @@ const RECIPES = [
   {
     "id": "r473",
     "name": "蒸芋头",
-    "emoji": "🥔",
+    "emoji": "🍠",
     "cover": "linear-gradient(135deg,#f0ecf4,#cfc4dc)",
     "ingredients": [
       {
@@ -15898,7 +15898,7 @@ const RECIPES = [
   {
     "id": "r494",
     "name": "农家小炒肉",
-    "emoji": "🍽️",
+    "emoji": "🥩",
     "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -15953,7 +15953,7 @@ const RECIPES = [
   {
     "id": "r495",
     "name": "盐煎肉",
-    "emoji": "🍽️",
+    "emoji": "🥩",
     "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -16008,7 +16008,7 @@ const RECIPES = [
   {
     "id": "r496",
     "name": "青椒炒猪肝",
-    "emoji": "🍽️",
+    "emoji": "🥩",
     "cover": "linear-gradient(125deg,#fae8e0,#e5c1b3)",
     "ingredients": [
       {
@@ -16064,7 +16064,7 @@ const RECIPES = [
   {
     "id": "r497",
     "name": "洋葱炒猪肝",
-    "emoji": "🍽️",
+    "emoji": "🥩",
     "cover": "linear-gradient(150deg,#fae8e0,#e5c1b3)",
     "ingredients": [
       {
@@ -16120,7 +16120,7 @@ const RECIPES = [
   {
     "id": "r498",
     "name": "芹菜炒猪肝",
-    "emoji": "🍽️",
+    "emoji": "🥩",
     "cover": "linear-gradient(140deg,#fae8e0,#e5c1b3)",
     "ingredients": [
       {
@@ -16176,7 +16176,7 @@ const RECIPES = [
   {
     "id": "r500",
     "name": "培根炒芦笋",
-    "emoji": "🍽️",
+    "emoji": "🥓",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -16232,7 +16232,7 @@ const RECIPES = [
   {
     "id": "r501",
     "name": "火腿炒豌豆",
-    "emoji": "🍽️",
+    "emoji": "🥓",
     "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -16288,7 +16288,7 @@ const RECIPES = [
   {
     "id": "r506",
     "name": "豆豉蒸排骨",
-    "emoji": "🍽️",
+    "emoji": "🍖",
     "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -17194,7 +17194,7 @@ const RECIPES = [
   {
     "id": "r562",
     "name": "猪肝菠菜汤",
-    "emoji": "🍽️",
+    "emoji": "🥩",
     "cover": "linear-gradient(125deg,#fae8e0,#e5c1b3)",
     "ingredients": [
       {
@@ -17632,7 +17632,7 @@ const RECIPES = [
   {
     "id": "r576",
     "name": "清炒空心菜",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
     "ingredients": [
       {
@@ -17677,7 +17677,7 @@ const RECIPES = [
   {
     "id": "r577",
     "name": "清炒茼蒿",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -17722,7 +17722,7 @@ const RECIPES = [
   {
     "id": "r579",
     "name": "蒜蓉豆角",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(135deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -17766,7 +17766,7 @@ const RECIPES = [
   {
     "id": "r580",
     "name": "清炒荷兰豆",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -17900,7 +17900,7 @@ const RECIPES = [
   {
     "id": "r588",
     "name": "清炒苦瓜",
-    "emoji": "🍽️",
+    "emoji": "🥒",
     "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -17944,7 +17944,7 @@ const RECIPES = [
   {
     "id": "r589",
     "name": "炝炒圆白菜",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
     "ingredients": [
       {
@@ -17989,7 +17989,7 @@ const RECIPES = [
   {
     "id": "r590",
     "name": "干锅包菜",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(125deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -18033,7 +18033,7 @@ const RECIPES = [
   {
     "id": "r592",
     "name": "蒜蓉西葫芦",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -18078,7 +18078,7 @@ const RECIPES = [
   {
     "id": "r594",
     "name": "清炒毛豆",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -18122,7 +18122,7 @@ const RECIPES = [
   {
     "id": "r595",
     "name": "清炒扁豆",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -18167,7 +18167,7 @@ const RECIPES = [
   {
     "id": "r596",
     "name": "清炒四季豆",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -18212,7 +18212,7 @@ const RECIPES = [
   {
     "id": "r597",
     "name": "蒜蓉茭白",
-    "emoji": "🍽️",
+    "emoji": "🎋",
     "cover": "linear-gradient(135deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -18257,7 +18257,7 @@ const RECIPES = [
   {
     "id": "r598",
     "name": "清炒竹笋",
-    "emoji": "🍽️",
+    "emoji": "🎋",
     "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -18347,7 +18347,7 @@ const RECIPES = [
   {
     "id": "r600",
     "name": "清炒紫甘蓝",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -18486,7 +18486,7 @@ const RECIPES = [
   {
     "id": "r606",
     "name": "蚝油杏鲍菇",
-    "emoji": "🍽️",
+    "emoji": "🍄",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -18531,7 +18531,7 @@ const RECIPES = [
   {
     "id": "r607",
     "name": "干煸杏鲍菇",
-    "emoji": "🍽️",
+    "emoji": "🍄",
     "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -18575,7 +18575,7 @@ const RECIPES = [
   {
     "id": "r608",
     "name": "清炒平菇",
-    "emoji": "🍽️",
+    "emoji": "🍄",
     "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -18620,7 +18620,7 @@ const RECIPES = [
   {
     "id": "r609",
     "name": "清炒口蘑",
-    "emoji": "🍽️",
+    "emoji": "🍄",
     "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -18665,7 +18665,7 @@ const RECIPES = [
   {
     "id": "r610",
     "name": "清炒茶树菇",
-    "emoji": "🍽️",
+    "emoji": "🍄",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -18807,7 +18807,7 @@ const RECIPES = [
   {
     "id": "r615",
     "name": "蒸娃蒿",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(135deg,#eaf4e4,#c4e0b4)",
     "ingredients": [
       {
@@ -18856,7 +18856,7 @@ const RECIPES = [
   {
     "id": "r616",
     "name": "凉拌粉丝",
-    "emoji": "🍽️",
+    "emoji": "🍜",
     "cover": "linear-gradient(140deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -18912,7 +18912,7 @@ const RECIPES = [
   {
     "id": "r625",
     "name": "凉拌紫甘蓝",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -18969,7 +18969,7 @@ const RECIPES = [
   {
     "id": "r630",
     "name": "凉拌腐竹",
-    "emoji": "🧊",
+    "emoji": "🥗",
     "cover": "linear-gradient(140deg,#f6f2e8,#e2d8c2)",
     "ingredients": [
       {
@@ -19030,7 +19030,7 @@ const RECIPES = [
   {
     "id": "r633",
     "name": "酸辣汤",
-    "emoji": "🧊",
+    "emoji": "🍲",
     "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
     "ingredients": [
       {
@@ -19086,7 +19086,7 @@ const RECIPES = [
   {
     "id": "r635",
     "name": "豆腐鱼片汤",
-    "emoji": "🍽️",
+    "emoji": "🐟",
     "cover": "linear-gradient(125deg,#e8f4f8,#c2e0ea)",
     "ingredients": [
       {
@@ -19138,7 +19138,7 @@ const RECIPES = [
   {
     "id": "r636",
     "name": "紫菜虾皮汤",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(150deg,#f4f2ea,#ddd8c6)",
     "ingredients": [
       {
@@ -19303,7 +19303,7 @@ const RECIPES = [
   {
     "id": "r649",
     "name": "炒河粉",
-    "emoji": "🍽️",
+    "emoji": "🍜",
     "cover": "linear-gradient(125deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -19407,7 +19407,7 @@ const RECIPES = [
   {
     "id": "r651",
     "name": "干炒牛河",
-    "emoji": "🍽️",
+    "emoji": "🍜",
     "cover": "linear-gradient(125deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -19459,7 +19459,7 @@ const RECIPES = [
   {
     "id": "r659",
     "name": "凉拌荞麦面",
-    "emoji": "🍽️",
+    "emoji": "🍜",
     "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -19516,7 +19516,7 @@ const RECIPES = [
   {
     "id": "r660",
     "name": "番茄意面",
-    "emoji": "🍽️",
+    "emoji": "🍝",
     "cover": "linear-gradient(125deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -19575,7 +19575,7 @@ const RECIPES = [
   {
     "id": "r661",
     "name": "酸辣粉",
-    "emoji": "🍽️",
+    "emoji": "🍜",
     "cover": "linear-gradient(135deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -19631,7 +19631,7 @@ const RECIPES = [
   {
     "id": "r662",
     "name": "绿豆粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -19675,7 +19675,7 @@ const RECIPES = [
   {
     "id": "r663",
     "name": "红豆粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -19719,7 +19719,7 @@ const RECIPES = [
   {
     "id": "r664",
     "name": "八宝粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(150deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -19767,7 +19767,7 @@ const RECIPES = [
   {
     "id": "r665",
     "name": "黑米粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -19856,7 +19856,7 @@ const RECIPES = [
   {
     "id": "r669",
     "name": "鸡蛋饼",
-    "emoji": "🍽️",
+    "emoji": "🥞",
     "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -20071,7 +20071,7 @@ const RECIPES = [
   {
     "id": "r675",
     "name": "蒜苔炒腊肠",
-    "emoji": "🍽️",
+    "emoji": "🌭",
     "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -20127,7 +20127,7 @@ const RECIPES = [
   {
     "id": "r676",
     "name": "腊肠炒土豆",
-    "emoji": "🍽️",
+    "emoji": "🌭",
     "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -20182,7 +20182,7 @@ const RECIPES = [
   {
     "id": "r677",
     "name": "培根炒包菜",
-    "emoji": "🍽️",
+    "emoji": "🥓",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -20238,7 +20238,7 @@ const RECIPES = [
   {
     "id": "r678",
     "name": "火腿炒玉米",
-    "emoji": "🍽️",
+    "emoji": "🥓",
     "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -20542,7 +20542,7 @@ const RECIPES = [
   {
     "id": "r696",
     "name": "腐竹炒芹菜",
-    "emoji": "🧊",
+    "emoji": "🫘",
     "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
     "ingredients": [
       {
@@ -20590,7 +20590,7 @@ const RECIPES = [
   {
     "id": "r697",
     "name": "腐竹炒木耳",
-    "emoji": "🧊",
+    "emoji": "🍄",
     "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
     "ingredients": [
       {
@@ -20687,7 +20687,7 @@ const RECIPES = [
   {
     "id": "r702",
     "name": "蒜蓉茼蒿",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(135deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -20828,7 +20828,7 @@ const RECIPES = [
   {
     "id": "r708",
     "name": "冬瓜炒虾皮",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#e8f3e0,#bcd9ab)",
     "ingredients": [
       {
@@ -20876,7 +20876,7 @@ const RECIPES = [
   {
     "id": "r709",
     "name": "圆白菜炒粉丝",
-    "emoji": "🍽️",
+    "emoji": "🍜",
     "cover": "linear-gradient(125deg,#eaf4e4,#c4e0b4)",
     "ingredients": [
       {
@@ -20925,7 +20925,7 @@ const RECIPES = [
   {
     "id": "r711",
     "name": "韭菜炒豆芽",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(140deg,#e8f3e0,#bcd9ab)",
     "ingredients": [
       {
@@ -21022,7 +21022,7 @@ const RECIPES = [
   {
     "id": "r722",
     "name": "萝卜汤",
-    "emoji": "🍽️",
+    "emoji": "🥕",
     "cover": "linear-gradient(140deg,#f4f2ea,#ddd8c6)",
     "ingredients": [
       {
@@ -21071,7 +21071,7 @@ const RECIPES = [
   {
     "id": "r724",
     "name": "金针菇汤",
-    "emoji": "🍽️",
+    "emoji": "🍄",
     "cover": "linear-gradient(140deg,#f2f0e6,#d8d2bd)",
     "ingredients": [
       {
@@ -21176,7 +21176,7 @@ const RECIPES = [
   {
     "id": "r736",
     "name": "紫菜汤",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(150deg,#f4f2ea,#ddd8c6)",
     "ingredients": [
       {
@@ -21220,7 +21220,7 @@ const RECIPES = [
   {
     "id": "r737",
     "name": "红豆汤",
-    "emoji": "🍽️",
+    "emoji": "🫘",
     "cover": "linear-gradient(125deg,#f4f2ea,#ddd8c6)",
     "ingredients": [
       {
@@ -21264,7 +21264,7 @@ const RECIPES = [
   {
     "id": "r739",
     "name": "蒸饺",
-    "emoji": "🍽️",
+    "emoji": "🥟",
     "cover": "linear-gradient(135deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -21319,7 +21319,7 @@ const RECIPES = [
   {
     "id": "r740",
     "name": "水饺",
-    "emoji": "🍽️",
+    "emoji": "🥟",
     "cover": "linear-gradient(135deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -21366,7 +21366,7 @@ const RECIPES = [
   {
     "id": "r741",
     "name": "煎饺",
-    "emoji": "🍽️",
+    "emoji": "🥟",
     "cover": "linear-gradient(125deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -21518,7 +21518,7 @@ const RECIPES = [
   {
     "id": "r757",
     "name": "豆浆",
-    "emoji": "🍽️",
+    "emoji": "🥛",
     "cover": "linear-gradient(125deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -21559,7 +21559,7 @@ const RECIPES = [
   {
     "id": "r759",
     "name": "韭菜鸡蛋饼",
-    "emoji": "🍽️",
+    "emoji": "🥞",
     "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -21611,7 +21611,7 @@ const RECIPES = [
   {
     "id": "r765",
     "name": "锅贴",
-    "emoji": "🍽️",
+    "emoji": "🥟",
     "cover": "linear-gradient(140deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -21662,7 +21662,7 @@ const RECIPES = [
   {
     "id": "r771",
     "name": "杂粮饭",
-    "emoji": "🍽️",
+    "emoji": "🍚",
     "cover": "linear-gradient(125deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -21711,7 +21711,7 @@ const RECIPES = [
   {
     "id": "r772",
     "name": "糙米饭",
-    "emoji": "🍽️",
+    "emoji": "🍚",
     "cover": "linear-gradient(140deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -21756,7 +21756,7 @@ const RECIPES = [
   {
     "id": "r773",
     "name": "藜麦饭",
-    "emoji": "🍽️",
+    "emoji": "🍚",
     "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -21801,7 +21801,7 @@ const RECIPES = [
   {
     "id": "r804",
     "name": "牛奶燕麦粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -21846,7 +21846,7 @@ const RECIPES = [
   {
     "id": "r806",
     "name": "鱼片粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(135deg,#e8f4f8,#c2e0ea)",
     "ingredients": [
       {
@@ -21890,7 +21890,7 @@ const RECIPES = [
   {
     "id": "r808",
     "name": "绿豆小米粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -21934,7 +21934,7 @@ const RECIPES = [
   {
     "id": "r813",
     "name": "醋溜西葫芦",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -22065,7 +22065,7 @@ const RECIPES = [
   {
     "id": "r826",
     "name": "清蒸鱼",
-    "emoji": "🍽️",
+    "emoji": "🐟",
     "cover": "linear-gradient(140deg,#e8f4f8,#c2e0ea)",
     "ingredients": [
       {
@@ -22222,7 +22222,7 @@ const RECIPES = [
   {
     "id": "r838",
     "name": "绿豆沙",
-    "emoji": "🍽️",
+    "emoji": "🫘",
     "cover": "linear-gradient(150deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -22262,7 +22262,7 @@ const RECIPES = [
   {
     "id": "r839",
     "name": "冰糖雪梨",
-    "emoji": "🍽️",
+    "emoji": "🍐",
     "cover": "linear-gradient(135deg,#f2f0e6,#d8d2bd)",
     "ingredients": [
       {
@@ -22306,7 +22306,7 @@ const RECIPES = [
   {
     "id": "r840",
     "name": "酸奶水果捞",
-    "emoji": "🍽️",
+    "emoji": "🥤",
     "cover": "linear-gradient(135deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -22363,7 +22363,7 @@ const RECIPES = [
   {
     "id": "r843",
     "name": "香蕉燕麦杯",
-    "emoji": "🍽️",
+    "emoji": "🥤",
     "cover": "linear-gradient(140deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -22424,7 +22424,7 @@ const RECIPES = [
   {
     "id": "r846",
     "name": "牛奶吐司",
-    "emoji": "🍽️",
+    "emoji": "🍞",
     "cover": "linear-gradient(150deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -22468,7 +22468,7 @@ const RECIPES = [
   {
     "id": "r854",
     "name": "黄豆炖排骨",
-    "emoji": "🍽️",
+    "emoji": "🍖",
     "cover": "linear-gradient(135deg,#f4f2ea,#ddd8c6)",
     "ingredients": [
       {
@@ -22579,7 +22579,7 @@ const RECIPES = [
   {
     "id": "r865",
     "name": "蒸豆腐",
-    "emoji": "🧊",
+    "emoji": "🍮",
     "cover": "linear-gradient(135deg,#f8f5ec,#e8dfcc)",
     "ingredients": [
       {
@@ -22801,7 +22801,7 @@ const RECIPES = [
   {
     "id": "r875",
     "name": "盐水花生",
-    "emoji": "🍽️",
+    "emoji": "🥜",
     "cover": "linear-gradient(135deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -22841,7 +22841,7 @@ const RECIPES = [
   {
     "id": "r876",
     "name": "盐水毛豆",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(135deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -22923,7 +22923,7 @@ const RECIPES = [
   {
     "id": "r879",
     "name": "白灼生菜",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -22964,7 +22964,7 @@ const RECIPES = [
   {
     "id": "r881",
     "name": "白灼芦笋",
-    "emoji": "🍽️",
+    "emoji": "🌿",
     "cover": "linear-gradient(140deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -23062,7 +23062,7 @@ const RECIPES = [
   {
     "id": "r899",
     "name": "干锅豆角",
-    "emoji": "🍽️",
+    "emoji": "🫛",
     "cover": "linear-gradient(125deg,#edf6e6,#cde3bd)",
     "ingredients": [
       {
@@ -23106,7 +23106,7 @@ const RECIPES = [
   {
     "id": "r900",
     "name": "干锅茶树菇",
-    "emoji": "🍽️",
+    "emoji": "🍄",
     "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -23150,7 +23150,7 @@ const RECIPES = [
   {
     "id": "r902",
     "name": "干锅娃娃菜",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(125deg,#e8f3e0,#bcd9ab)",
     "ingredients": [
       {
@@ -23195,7 +23195,7 @@ const RECIPES = [
   {
     "id": "r903",
     "name": "干锅千页豆腐",
-    "emoji": "🧊",
+    "emoji": "🥘",
     "cover": "linear-gradient(125deg,#f6f2e8,#e2d8c2)",
     "ingredients": [
       {
@@ -23284,7 +23284,7 @@ const RECIPES = [
   {
     "id": "r912",
     "name": "清炒西葫芦丝",
-    "emoji": "🍽️",
+    "emoji": "🥬",
     "cover": "linear-gradient(140deg,#f7f0e2,#e6d3b3)",
     "ingredients": [
       {
@@ -23428,7 +23428,7 @@ const RECIPES = [
   {
     "id": "r947",
     "name": "红豆小米粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(125deg,#f9f2e6,#ead9ba)",
     "ingredients": [
       {
@@ -23472,7 +23472,7 @@ const RECIPES = [
   {
     "id": "r948",
     "name": "牛奶小米粥",
-    "emoji": "🍽️",
+    "emoji": "🥣",
     "cover": "linear-gradient(150deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -23517,7 +23517,7 @@ const RECIPES = [
   {
     "id": "r963",
     "name": "凉拌粉丝黄瓜",
-    "emoji": "🍽️",
+    "emoji": "🍜",
     "cover": "linear-gradient(140deg,#f8f0e2,#e3cfa8)",
     "ingredients": [
       {
@@ -23634,7 +23634,7 @@ const RECIPES = [
   {
     "id": "r969",
     "name": "凉拌腐竹花生",
-    "emoji": "🧊",
+    "emoji": "🥜",
     "cover": "linear-gradient(140deg,#f6f2e8,#e2d8c2)",
     "ingredients": [
       {
@@ -23739,7 +23739,7 @@ const RECIPES = [
   {
     "id": "r972",
     "name": "炒年糕",
-    "emoji": "🍘",
+    "emoji": "🍢",
     "cover": "linear-gradient(125deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
@@ -23792,7 +23792,7 @@ const RECIPES = [
   {
     "id": "r973",
     "name": "汤年糕",
-    "emoji": "🍘",
+    "emoji": "🍢",
     "cover": "linear-gradient(135deg,#faf3e8,#e8d7b4)",
     "ingredients": [
       {
